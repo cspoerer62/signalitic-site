@@ -402,7 +402,7 @@ form.blank ::placeholder { color: #98a1ad; font-weight: 400; opacity: 1; }
         <div class="fld"><span class="lbl">5. State of incorporation</span><div>Illinois</div></div>
         <div class="fld"><span class="lbl">6. Primary NAICS</span><div data-f="primaryNaics">424130</div></div>
         <div class="fld"><span class="lbl">7. Supplier type</span><div>Reseller</div></div>
-        <div class="fld"><span class="lbl">8. Payment</span><div data-f="payment">EFT, Net 30</div></div>
+        <div class="fld"><span class="lbl">8. Payment</span><div data-f="payment">GPC / card, EFT, Net 30</div></div>
         <div class="fld"><span class="lbl">9. Delivery</span><div>FOB Destination</div></div>
         <div class="fld wide"><span class="lbl">10. Quotes and RFQs</span><div><a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a></div></div>
       </div>
@@ -479,14 +479,14 @@ form.blank ::placeholder { color: #98a1ad; font-weight: 400; opacity: 1; }
       <div class="sec-num">04</div>
       <div>
         <h2>How a buy works</h2>
-        <p data-f="buyLede">Built for micro-purchases and simplified acquisitions: RFQs and combined synopsis/solicitations for commercial items.</p>
+        <p data-f="buyLede">Built for micro-purchases and simplified acquisitions: Government Purchase Card buys, RFQs and combined synopsis/solicitations for commercial items.</p>
       </div>
     </div>
     <div class="steps rv">
       <div class="step"><h3>Send the requirement</h3><p>Solicitation or RFQ number, or just the item list, quantity, delivery ZIP and need-by date.</p></div>
       <div class="step"><h3>We confirm the spec</h3><p>Part numbers, units of issue, brand name or equal, and any clauses that affect sourcing.</p></div>
       <div class="step"><h3>You get a firm quote</h3><p>Line-item pricing, manufacturer, country of origin, delivery in days and the date the quote is valid through, on your form or ours.</p></div>
-      <div class="step"><h3>Award and ship</h3><p data-f="awardStep">Purchase order. Items ship FOB Destination with tracking to your point of contact. Card payment is not available yet.</p></div>
+      <div class="step"><h3>Award and ship</h3><p data-f="awardStep">Purchase order or Government Purchase Card. Items ship FOB Destination with tracking to your point of contact.</p></div>
       <div class="step"><h3>Invoice and close</h3><p>Invoice submitted through WAWF or your payment system, matched to the order.</p></div>
     </div>
   </div>
@@ -509,7 +509,7 @@ form.blank ::placeholder { color: #98a1ad; font-weight: 400; opacity: 1; }
       <div><dt>Pricing</dt><dd><strong>Firm-fixed-price.</strong> Delivery included in the line-item price unless the solicitation asks for freight to be broken out. Each quote states the date it is valid through.</dd></div>
       <div><dt>Origin</dt><dd><strong>Manufacturer and country of origin disclosed per line.</strong> Buy American and Trade Agreements requirements are addressed in each quote, not assumed.</dd></div>
       <div><dt>Hazardous items</dt><dd><strong>Safety Data Sheets</strong> supplied with the quote for cleaning chemicals, batteries and other regulated products.</dd></div>
-      <div><dt>Payment</dt><dd><strong data-f="paymentLong">EFT, Net 30.</strong> Invoicing through WAWF (PIEE), the Invoice Processing Platform, or your agency system.</dd></div>
+      <div><dt>Payment</dt><dd><strong data-f="paymentLong">Government Purchase Card accepted. EFT, Net 30.</strong> Invoicing through WAWF (PIEE), the Invoice Processing Platform, or your agency system.</dd></div>
       <div><dt>Delivery</dt><dd><strong>FOB Destination</strong> within the United States. Other destinations on request.</dd></div>
       <div><dt>Telecom rule</dt><dd><strong>Section 889:</strong> we do not offer covered telecommunications or video surveillance equipment or services. The formal representation is in our SAM.gov registration.</dd></div>
       <div><dt>Where we respond</dt><dd><strong>SAM.gov Contract Opportunities</strong> and direct requests from contracting officers, purchase card holders and small business specialists.</dd></div>
@@ -601,7 +601,7 @@ window.SIGNALITIC = {
   email: "signalitic@gmail.com",
   phone: "",                 // optional, shows only when filled
 
-  acceptsCards: false,       // set true once Square/Stripe is live (Government Purchase Card)
+  acceptsCards: true,        // Stripe live 2026-12-08 (Government Purchase Card)
 
   primaryNaics: "424130",
   // the handful of NAICS codes shown on the one-page capability statement

@@ -18,7 +18,7 @@ window.SIGNALITIC = {
   email: "signalitic@gmail.com",
   phone: "",                 // optional, shows only when filled
 
-  acceptsCards: false,       // set true once Square/Stripe is live (Government Purchase Card)
+  acceptsCards: true,        // Stripe live 2026-12-08 (Government Purchase Card)
 
   primaryNaics: "424130",
   // the handful of NAICS codes shown on the one-page capability statement
