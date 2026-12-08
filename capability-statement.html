@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Signalitic Inc | Capability Statement</title>
 <meta name="description" content="One-page capability statement for Signalitic Inc, an Illinois small business supplying commercial products to federal buyers.">
+<meta name="theme-color" content="#0f1b2a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%230f1b2a'/%3E%3Crect x='8' y='24' width='8' height='8' fill='%23e0481a'/%3E%3Cpath d='M8 17a15 15 0 0 1 15 15M8 9a23 23 0 0 1 23 23' fill='none' stroke='%23f2eee4' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,6 +15,7 @@
   body { background: #cfc8b8; background-image: none; }
   .bar { width: min(8.5in, 100% - 24px); margin: 18px auto 12px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .bar .btn { padding: 11px 16px; font-size: 12px; }
+  .bar div { display: flex; gap: 10px; flex-wrap: wrap; }
   .page { width: min(8.5in, 100% - 24px); min-height: 11in; margin: 0 auto 40px; background: #fbf9f3; border: 2px solid var(--ink); box-shadow: 12px 12px 0 var(--ink); display: flex; flex-direction: column; font-size: 11.4px; line-height: 1.36; }
   .cs-top { background: var(--ink); color: var(--paper); padding: 16px 30px 13px; display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
   .cs-top .nm { font-family: var(--display); font-weight: 900; font-size: 46px; line-height: 0.85; letter-spacing: 0.03em; }
@@ -33,7 +36,11 @@
   .kv dt { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); padding-top: 2px; }
   .kv dd { margin: 0; font-family: var(--mono); font-weight: 600; font-size: 12px; word-break: break-word; }
   .codes { font-family: var(--mono); font-size: 10px; line-height: 1.5; }
-  .codes b { background: var(--signal); color: #fff; padding: 0 4px; }
+  .codes b { background: var(--signal-btn); color: #fff; padding: 0 4px; font-weight: 600; }
+  .codes i { font-style: normal; font-weight: 600; }
+  .codes div { margin-bottom: 1px; }
+  .fineprint { font-size: 10px; margin-top: 4px; color: var(--ink-2); }
+  .onreq { margin-top: 5px; }
   .cs-foot { border-top: 2px solid var(--ink); padding: 6px 30px; display: flex; justify-content: space-between; gap: 16px; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.06em; color: var(--ink-2); }
   @media (max-width: 720px) { .cs-body { grid-template-columns: 1fr; } .cs-main { border-right: 0; border-bottom: 2px solid var(--ink); } .cs-top { flex-direction: column; align-items: flex-start; } .cs-top .ttl { text-align: left; } }
   @page { size: letter; margin: 0; }
@@ -49,7 +56,10 @@
 
 <div class="bar">
   <a class="btn ghost" href="index.html">&larr; Back to site</a>
-  <button class="btn signal" onclick="window.print()">Print / save as PDF</button>
+  <div>
+    <a class="btn ghost" href="Signalitic-Capability-Statement.pdf" download>Download PDF</a>
+    <button class="btn signal" type="button" onclick="window.print()">Print</button>
+  </div>
 </div>
 
 <article class="page">
@@ -65,33 +75,35 @@
   <div class="cs-body">
     <div class="cs-main">
       <h3>Who we are</h3>
-      <p>Signalitic Inc is an Illinois small business that supplies commercial off-the-shelf products to federal agencies and military installations. We focus on the consumable items that offices, shops, galleys and clinics reorder all year, and on the small buys where a fast, complete quote matters most: micro-purchases, Government Purchase Card orders and simplified acquisitions.</p>
+      <p>Signalitic Inc is a new, owner-operated Illinois small business set up to supply commercial off-the-shelf products to federal agencies and military installations. We are a reseller, not a manufacturer. We focus on the consumable items that offices, shops and clinics reorder all year, and on the small buys where a fast, complete quote matters most: <span data-f="csWho">micro-purchases and simplified acquisitions</span>.</p>
 
       <h3>Core competencies</h3>
       <ul data-f="csLines"></ul>
+      <p class="onreq" data-f="csOnRequest"></p>
 
       <h3>Differentiators</h3>
       <ul>
-        <li><b>One business day quotes.</b> We review new federal supply solicitations every morning and answer direct RFQs the same day they arrive.</li>
-        <li><b>Line-item, firm-fixed-price quotes.</b> Unit, quantity, extended price and delivery on every line. No charges added after award.</li>
+        <li><b>One business day quotes.</b> We review new federal supply solicitations each business morning and answer direct RFQs within one business day.</li>
+        <li><b>Line-item, firm-fixed-price quotes.</b> Unit, quantity, extended price and delivery on every line, with the date the quote is valid through. No charges added after award.</li>
         <li><b>Exact match or documented equal.</b> Requested brand and part number quoted first. Equals come with spec sheets.</li>
-        <li><b>Origin stated on every line.</b> Country of origin disclosed so Buy American and Trade Agreements determinations rest on facts.</li>
+        <li><b>Manufacturer and origin on every line.</b> Each quote names the manufacturer, part number and country of origin, so Buy American and Trade Agreements determinations rest on facts.</li>
         <li><b>FOB Destination with tracking.</b> Packing lists match the order line items. Safety Data Sheets supplied for regulated products.</li>
         <li><b>Clean invoicing.</b> WAWF (PIEE), Invoice Processing Platform or agency system, matched to the order. EFT payment.</li>
       </ul>
 
       <h3>Past performance</h3>
-      <p>Signalitic Inc is a new entrant to the federal market. We welcome micro-purchases and small simplified acquisitions as first orders, and we quote every requirement as if it were the only one we will ever be judged on.</p>
+      <p>Signalitic Inc is a new entrant to the federal market with no federal awards yet. We welcome micro-purchases and small simplified acquisitions as first orders, and we quote every requirement as if it were the only one we will ever be judged on.</p>
     </div>
 
     <div class="cs-side">
       <h3>Company data</h3>
       <dl class="kv">
         <dt>Legal name</dt><dd>Signalitic Inc</dd>
-        <dt>UEI</dt><dd data-f="uei">Pending</dd>
+        <dt>UEI</dt><dd data-f="uei">X3CHCA59D4G3</dd>
         <dt>CAGE</dt><dd data-f="cage">Pending</dd>
-        <dt>SAM.gov</dt><dd data-f="samShort">Registration in process</dd>
+        <dt>SAM.gov</dt><dd data-f="samShort">Submitted December 8, 2026</dd>
         <dt>Size</dt><dd>Small business</dd>
+        <dt>Type</dt><dd>Reseller</dd>
         <dt>Structure</dt><dd>Illinois corporation</dd>
         <dt>Payment</dt><dd data-f="payment">EFT, Net 30</dd>
         <dt>Delivery</dt><dd>FOB Destination</dd>
@@ -99,7 +111,7 @@
 
       <h3>NAICS codes</h3>
       <div class="codes" data-f="csNaics"></div>
-      <p style="font-size:10px;margin-top:4px;color:var(--ink-3)">* Primary: 424130 Industrial and Personal Service Paper Merchant Wholesalers</p>
+      <p class="fineprint">* Primary. Additional wholesale NAICS codes are listed in our SAM.gov registration.</p>
 
       <h3>Product service codes</h3>
       <div class="codes" data-f="csPsc"></div>
@@ -109,13 +121,14 @@
         <dt>RFQs</dt><dd><a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a></dd>
         <dt>Web</dt><dd>signalitic.net</dd>
       </dl>
+      <div data-f="ownerBlock" hidden><dl class="kv"><dt>Contact</dt><dd data-f="ownerName"></dd></dl></div>
       <div data-f="phoneBlock" hidden><dl class="kv"><dt>Phone</dt><dd><a data-f="phoneLink" href="#"></a></dd></dl></div>
     </div>
   </div>
 
   <div class="cs-foot">
     <span>Signalitic Inc is an independent commercial supplier, not a government agency.</span>
-    <span>Rev. 12/2026</span>
+    <span>Updated <span data-f="updated">December 8, 2026</span></span>
   </div>
 </article>
 

@@ -11,13 +11,18 @@ window.SIGNALITIC = {
   uei: "X3CHCA59D4G3",
   cage: "",
   samActive: false,          // set true when SAM shows "Active"
+  samSubmitted: "December 8, 2026",   // the day the registration was submitted
+  updated: "December 8, 2026",        // shown in the footer; change it when facts change
 
+  owner: "",                 // optional: owner's name and title, shows only when filled
   email: "signalitic@gmail.com",
   phone: "",                 // optional, shows only when filled
 
   acceptsCards: false,       // set true once Square/Stripe is live (Government Purchase Card)
 
   primaryNaics: "424130",
+  // the handful of NAICS codes shown on the one-page capability statement
+  csNaics: ["424130", "424120", "424690", "423840", "423850", "423610", "423710"],
 
   lines: [
     { name: "Janitorial & Sanitation", psc: ["8540", "7930", "7920", "7910"],
@@ -29,16 +34,16 @@ window.SIGNALITIC = {
     { name: "Packaging & Shipping", psc: ["8105", "8115"],
       items: "Poly bags, sacks, corrugated boxes, cartons, crates, tape, stretch wrap" },
     { name: "Safety & Protective Gear", psc: ["4240", "8415", "8465"],
-      items: "Nitrile gloves, eye and ear protection, hi-vis apparel, respirators, individual equipment" },
-    { name: "Medical Consumables", psc: ["6515", "6545"],
+      items: "Nitrile gloves, eye and ear protection, hi-vis apparel, individual equipment" },
+    { name: "Medical Consumables", onRequest: true, psc: ["6515", "6545"],
       items: "Exam gloves, bandages, wipes, first aid kits and refills, non-prescription clinic supplies" },
     { name: "Batteries & Lighting", psc: ["6135", "6240"],
       items: "AA, AAA, C, D, 9V and lithium cells, LED lamps, tubes and bulbs" },
     { name: "Tools & Hardware", psc: ["5120"],
       items: "Wrenches, pliers, hammers, screwdrivers, tool sets, shop consumables" },
-    { name: "Food Service & Subsistence", psc: ["7350", "7210", "8915", "8940"],
+    { name: "Food Service & Subsistence", onRequest: true, psc: ["7350", "7210", "8915", "8940"],
       items: "Disposable tableware, cups, cutlery, linens, shelf-stable foods, produce, specialty diet items" },
-    { name: "Animal Care & Feed", psc: ["8710"],
+    { name: "Animal Care & Feed", onRequest: true, psc: ["8710"],
       items: "Working-dog food and treats, forage, feed, kennel supplies" }
   ],
 
