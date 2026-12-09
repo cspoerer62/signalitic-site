@@ -1,17 +1,26 @@
 """Builds the hosted site into docs/.
 Run:  python build.py            (everything, about 15 minutes)
       python build.py shop/catalog.html [more pages]   (just those pages, no PDF)
+      python build.py sites            (the sector sites: sites/<slug>/ -> sites-dist/<slug>/)
+      python build.py sites/restroom-supply            (one sector site)
+      add --fast to a sites build to inline only (no prerender; seconds instead of minutes)
 
 1. Inlines styles.css, config.js and app.js into each page (self-contained files).
 2. If Chrome or Edge is installed: saves each page with its lists already filled in,
    so the content is there even for a reader whose browser blocks JavaScript,
    and saves the capability statement as a real PDF.
 Step 2 is skipped with a warning when no browser is found; the pages still work.
+
+Every headless browser started here uses its own temporary --user-data-dir. It is never killed by name:
+if one hangs, only processes whose command line contains that temporary folder are stopped, so a Chrome
+you are using yourself (and its extensions) is never touched.
 """
 import io, os, pathlib, re, shutil, subprocess, sys, tempfile
 
 here = os.path.dirname(os.path.abspath(__file__))
 docs = os.path.join(here, "docs")
+SITES_SRC = os.path.join(here, "sites")
+SITES_DIST = os.path.join(here, "sites-dist")
 PAGES = ("index.html", "capability-statement.html", "shop/index.html", "shop/paper-products.html", "shop/catalog.html",
          "shop/janitorial.html", "shop/hygiene.html", "shop/office.html", "shop/packaging.html", "shop/safety-ppe.html",
          "shop/medical.html", "shop/batteries-lighting.html", "shop/tools-hardware.html", "shop/food-service.html",
@@ -42,6 +51,40 @@ def inline():
     io.open(os.path.join(docs, ".nojekyll"), "w").write("")
 
 
+def site_slugs(only=None):
+    if not os.path.isdir(SITES_SRC):
+        return []
+    found = sorted(d for d in os.listdir(SITES_SRC) if os.path.isfile(os.path.join(SITES_SRC, d, "index.html")))
+    return [d for d in found if not only or d in only]
+
+
+def inline_sites(slugs):
+    """sites/<slug>/ (sources) -> sites-dist/<slug>/ : one standalone folder per site, all CSS, JS and catalog data inlined."""
+    built = []
+    for slug in slugs:
+        src, dst = os.path.join(SITES_SRC, slug), os.path.join(SITES_DIST, slug)
+        if os.path.isdir(dst):
+            shutil.rmtree(dst)
+        os.makedirs(dst)
+        css = io.open(os.path.join(src, "site.css"), encoding="utf-8").read()
+        js = {n: io.open(os.path.join(src, n), encoding="utf-8").read() for n in ("config.js", "app.js", "catalog.js")}
+        for name in sorted(os.listdir(src)):
+            if not name.endswith(".html"):
+                continue
+            h = io.open(os.path.join(src, name), encoding="utf-8").read()
+            h = h.replace('<link rel="stylesheet" href="site.css">', "<style>\n" + css + "\n</style>")
+            for n, text in js.items():
+                h = h.replace('<script src="%s"></script>' % n, "<script>\n" + text + "\n</script>")
+            assert 'href="site.css"' not in h and not re.search(r'<script src="(config|app|catalog)\.js">', h), name
+            out = os.path.join(dst, name)
+            io.open(out, "w", encoding="utf-8", newline="\n").write(h)
+            built.append(out)
+            print("inlined   ", "sites-dist/%s/%s" % (slug, name), len(h), "bytes")
+        shutil.copyfile(os.path.join(src, "CNAME.example"), os.path.join(dst, "CNAME.example"))
+        io.open(os.path.join(dst, ".nojekyll"), "w").write("")
+    return built
+
+
 def find_browser():
     for p in (r"C:\Program Files\Google\Chrome\Application\chrome.exe",
               r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
@@ -52,6 +95,18 @@ def find_browser():
     return shutil.which("chrome") or shutil.which("chromium") or shutil.which("msedge")
 
 
+def kill_profile(profile):
+    """Stop only the browser processes that were started with this temporary profile folder."""
+    if os.name != "nt" or not profile or "signalitic-build-" not in profile:
+        return
+    ps = ("Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -and $_.CommandLine.Contains('%s') -and $_.Name -match 'chrome|msedge' } "
+          "| ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }") % profile.replace("'", "''")
+    try:
+        subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", ps], capture_output=True, timeout=60)
+    except Exception:
+        pass
+
+
 def headless(browser, profile, *args):
     cmd = [browser, "--headless=new", "--disable-gpu", "--no-first-run", "--disable-extensions",
            "--user-data-dir=" + profile, "--virtual-time-budget=6000"] + list(args)
@@ -60,21 +115,25 @@ def headless(browser, profile, *args):
             return subprocess.run(cmd, capture_output=True, timeout=120)
         except subprocess.TimeoutExpired:
             print("WARNING: headless browser timed out (attempt %d)" % attempt)
+            kill_profile(profile)   # subprocess.run only stops the main process; this stops its helpers too, and nothing else
     return subprocess.CompletedProcess(cmd, 1, b"", b"")
 
 
-def prerender(browser, profile):
-    for page in PAGES:
-        path = os.path.join(docs, page)
+def prerender(browser, profile, paths=None):
+    """Save each built page with its script-built lists already in it. paths = absolute files (default: the docs/ pages)."""
+    for path in (paths or [os.path.join(docs, p) for p in PAGES]):
+        page = os.path.relpath(path, here).replace("\\", "/")
         before = io.open(path, encoding="utf-8").read()
         r = headless(browser, profile, "--dump-dom", pathlib.Path(path).as_uri())
         dom = r.stdout.decode("utf-8", "replace").strip()
         # sanity: must be the whole page with the script-built lists in it
         ok = dom.lower().startswith("<!doctype html") and dom.rstrip().endswith("</html>") and "SIGNALITIC INC" in dom
-        if page == "index.html":
+        if page == "docs/index.html":
             ok = ok and "<tr><td" in dom and dom.count("<li") > 20
-        if "/" in page:
+        if "/" in page[5:] or page.startswith("sites-dist/"):
             ok = dom.lower().startswith("<!doctype html") and dom.rstrip().endswith("</html>")
+        if page.endswith("/catalog.html"):
+            ok = ok and 'class="ccard"' in dom
         if not ok or len(dom) < len(before):
             print("WARNING: could not prerender", page, "- keeping the plain inlined page")
             continue
@@ -97,7 +156,28 @@ def make_pdf(browser, profile):
 
 
 if __name__ == "__main__":
-    only = [a for a in sys.argv[1:] if a in PAGES]
+    args = sys.argv[1:]
+    site_args = [a for a in args if a == "sites" or a.startswith("sites/")]
+    only = [a for a in args if a in PAGES]
+    if site_args:
+        wanted = [a.split("/", 1)[1].strip("/") for a in site_args if "/" in a]
+        slugs = site_slugs(wanted or None)
+        if not slugs:
+            sys.exit("no sector sites found in sites/ (run python sites.py first)")
+        built = inline_sites(slugs)
+        if "--fast" in args:
+            sys.exit(0)
+        browser = find_browser()
+        if not browser:
+            print("WARNING: no Chrome or Edge found - skipped prerender")
+            sys.exit(0)
+        profile = tempfile.mkdtemp(prefix="signalitic-build-")
+        try:
+            prerender(browser, profile, built)
+        finally:
+            kill_profile(profile)
+            shutil.rmtree(profile, ignore_errors=True)
+        sys.exit(0)
     if only:
         PAGES = tuple(only)
     inline()
@@ -111,4 +191,5 @@ if __name__ == "__main__":
         if not only:
             make_pdf(browser, profile)
     finally:
+        kill_profile(profile)
         shutil.rmtree(profile, ignore_errors=True)

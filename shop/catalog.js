@@ -304,7 +304,7 @@
   function compose() {
     var v = function (n) { return (qForm.elements[n].value || "").trim(); };
     var n = lines.length;
-    var subject = "RFQ: " + n + (n === 1 ? " item" : " items") + " from the Signalitic catalog";
+    var subject = "RFQ: " + n + (n === 1 ? " item" : " items") + " from the " + (D.site || "Signalitic catalog");
     var out = ["Quote list (" + n + (n === 1 ? " line" : " lines") + "):", ""];
     lines.forEach(function (l) {
       out.push(l.q + " x " + l.n + (l.p && l.n.indexOf(l.p) < 0 ? " (" + l.p + ")" : ""));
@@ -316,7 +316,7 @@
       "Deliver-to ZIP: " + v("zip"),
       "I am a: " + v("who"),
       "How will you pay: " + v("pay"),
-      "Reply to: " + v("email")]);
+      "Reply to: " + v("email")].concat(D.site ? ["Sent from: " + D.site + ", a Signalitic Inc store"] : []));
     return { subject: subject, body: out.join("\n") };
   }
   qForm.addEventListener("submit", function (ev) {

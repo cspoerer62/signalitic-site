@@ -37,13 +37,21 @@ REG = ('<div class="regstrip"><div class="wrap"><span>UEI <b data-f="uei">X3CHCA
        '<span data-f="cardOnly">' + GPC + '</span></div></div>')
 
 
+# Where the sector sites live. Domains are not bought yet: these are the candidate names. Change them here (one place)
+# and rerun gen_site.py and sites.py. MAIN_URL is the published federal site; the shop is MAIN_URL + "shop/".
+MAIN_URL = "https://cspoerer62.github.io/signalitic-site/"
+SECTOR_LINKS = {"paper-janitorial": "https://bulkpapersupply.com/", "restroom-supply": "https://restroomsupplydirect.com/"}
+
+
 def doors(p):
     """p = path prefix from the page to the site root ('' or '../')."""
     return ('<div class="doors"><b>Other ways to buy</b>'
             '<a href="%s">Federal contracting officers</a>'
             '<a href="%sshop/">Office &amp; campus</a>'
             '<a href="%sfacilities/">Facilities &amp; custodial</a>'
-            '<a href="%sprimes/">Primes &amp; teaming</a></div>') % (p or "./", p, p, p)
+            '<a href="%sprimes/">Primes &amp; teaming</a>'
+            '<a href="%s">Paper &amp; janitorial supply</a>'
+            '<a href="%s">Restroom supply</a></div>') % (p or "./", p, p, p, SECTOR_LINKS["paper-janitorial"], SECTOR_LINKS["restroom-supply"])
 
 
 # ---------------------------------------------------------------- drawings
@@ -385,32 +393,35 @@ LINES = {
 
 
 # ---------------------------------------------------------------- paper page
+PAPER_TOWELS = [("hardwound", "Hardwound roll towels", "Solid roll of towel for wall dispensers, manual or touchless. Common in restrooms and break areas."),
+          ("hicap", "High-capacity rolls", "Larger, longer rolls for touchless and automatic dispensers, so there are fewer refills."),
+          ("multifold", "Multifold", "Z-shaped interfolded sheets pulled one at a time from a folded-towel dispenser."),
+          ("cfold", "C-fold", "Three-panel folded towels for C-fold dispensers, a common restroom format."),
+          ("singlefold", "Singlefold", "Simple one-fold sheets for basic dispensers and counter stacks."),
+          ("centerpull", "Center-pull", "Pulled from the center of the roll for one-at-a-time dispensing."),
+          ("kitchen", "Perforated kitchen roll", "Household-style roll with tear-off sheets for breakrooms and food prep areas.")]
+PAPER_TISSUE = [("tp", "Standard 2-ply roll", "Standard-size roll for household-style holders, bundled by the case."),
+          ("jrt", "Jumbo roll (JRT)", "Large-diameter roll for jumbo dispensers in busy restrooms."),
+          ("coreless", "Coreless and high-capacity small-core", "No-core rolls and long small-core rolls for high-capacity dispensers, with less waste."),
+          ("seat", "Toilet seat covers", "Disposable covers in flush-safe and flat-pack styles for dispensers.")]
+PAPER_OTHER = [("facial", "Facial tissue", "Cube and flat boxes for offices and waiting areas."),
+         ("napkin", "Lunch napkins", "Small napkins for breakrooms and cafes."),
+         ("dinner", "Dinner napkins", "Larger, often two- or three-ply napkins for events and dining."),
+         ("dispnap", "Dispenser napkins", "Interfolded napkins loaded into tabletop dispensers."),
+         ("wiper", "Wipers", "Pop-up box wipers for light cleaning and wiping."),
+         ("shoptowel", "Shop towels", "Heavy-duty towels for shops, garages and maintenance.")]
+PAPER_DISP = [("manual", "Manual dispensers", "Lever or push-to-dispense units. Lowest cost, no batteries."),
+        ("touchless", "Touchless dispensers", "Sensor-activated units that dispense without touching, using batteries or a plug-in adapter."),
+        ("keylock", "Key-lock dispensers", "Locked cabinets that protect refills in public and shared spaces.")]
+def grp(h, d, items):
+    return '<div class="group"><h2>%s</h2><p>%s</p><div class="types">%s</div></div>' % (h, d, "".join(tcard(*i) for i in items))
+PAPER_SPEC = [("Ply:", "1-, 2- or 3-ply."), ("Sheets or feet per roll:", "and sheet size."), ("Roll width and core size:", "in inches."), ("Case pack:", "rolls or packs per case."),
+        ("Color:", "white or natural."), ("Recycled content:", "percent, and post-consumer percent if required."), ("Certification:", "Green Seal, UL ECOLOGO, or none."),
+        ("Dispenser make and model:", "the most useful single detail.")]
+
+
 def paper_page():
-    towels = [("hardwound", "Hardwound roll towels", "Solid roll of towel for wall dispensers, manual or touchless. Common in restrooms and break areas."),
-              ("hicap", "High-capacity rolls", "Larger, longer rolls for touchless and automatic dispensers, so there are fewer refills."),
-              ("multifold", "Multifold", "Z-shaped interfolded sheets pulled one at a time from a folded-towel dispenser."),
-              ("cfold", "C-fold", "Three-panel folded towels for C-fold dispensers, a common restroom format."),
-              ("singlefold", "Singlefold", "Simple one-fold sheets for basic dispensers and counter stacks."),
-              ("centerpull", "Center-pull", "Pulled from the center of the roll for one-at-a-time dispensing."),
-              ("kitchen", "Perforated kitchen roll", "Household-style roll with tear-off sheets for breakrooms and food prep areas.")]
-    tissue = [("tp", "Standard 2-ply roll", "Standard-size roll for household-style holders, bundled by the case."),
-              ("jrt", "Jumbo roll (JRT)", "Large-diameter roll for jumbo dispensers in busy restrooms."),
-              ("coreless", "Coreless and high-capacity small-core", "No-core rolls and long small-core rolls for high-capacity dispensers, with less waste."),
-              ("seat", "Toilet seat covers", "Disposable covers in flush-safe and flat-pack styles for dispensers.")]
-    other = [("facial", "Facial tissue", "Cube and flat boxes for offices and waiting areas."),
-             ("napkin", "Lunch napkins", "Small napkins for breakrooms and cafes."),
-             ("dinner", "Dinner napkins", "Larger, often two- or three-ply napkins for events and dining."),
-             ("dispnap", "Dispenser napkins", "Interfolded napkins loaded into tabletop dispensers."),
-             ("wiper", "Wipers", "Pop-up box wipers for light cleaning and wiping."),
-             ("shoptowel", "Shop towels", "Heavy-duty towels for shops, garages and maintenance.")]
-    disp = [("manual", "Manual dispensers", "Lever or push-to-dispense units. Lowest cost, no batteries."),
-            ("touchless", "Touchless dispensers", "Sensor-activated units that dispense without touching, using batteries or a plug-in adapter."),
-            ("keylock", "Key-lock dispensers", "Locked cabinets that protect refills in public and shared spaces.")]
-    def grp(h, d, items):
-        return '<div class="group"><h2>%s</h2><p>%s</p><div class="types">%s</div></div>' % (h, d, "".join(tcard(*i) for i in items))
-    spec = [("Ply:", "1-, 2- or 3-ply."), ("Sheets or feet per roll:", "and sheet size."), ("Roll width and core size:", "in inches."), ("Case pack:", "rolls or packs per case."),
-            ("Color:", "white or natural."), ("Recycled content:", "percent, and post-consumer percent if required."), ("Certification:", "Green Seal, UL ECOLOGO, or none."),
-            ("Dispenser make and model:", "the most useful single detail.")]
+    towels, tissue, other, disp, spec = PAPER_TOWELS, PAPER_TISSUE, PAPER_OTHER, PAPER_DISP, PAPER_SPEC
     body = shop_head() + '''
 <main id="main">
 <section class="phero"><div class="wrap">
@@ -570,8 +581,8 @@ def catalog_data():
     return {"total": len(items), "cats": cats, "items": items}
 
 
-def catalog_page():
-    data = catalog_data()
+def catalog_inner(data, crumb, h1, lede, placeholder, note, fine):
+    """Catalog markup from the icon sprite through the data script (shared by the shop and the sector sites)."""
     payload = json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
     sprite = "".join('<symbol id="ci-%s" viewBox="0 0 24 24">%s</symbol>' % (k, v) for k, v in CATALOG_ICONS.items())
     total = data["total"]
@@ -579,23 +590,23 @@ def catalog_page():
     who_opts = "".join('<option value="%s">%s</option>' % w_ for w_ in who)
     pay_who = ["Office or department buyer", "Purchase card holder", "Facilities or custodial manager", "University buyer", "State or local buyer", "Other"]
     pay_opts = "".join("<option>%s</option>" % o for o in pay_who)
-    body = shop_head() + '''
+    return '''
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>%s</defs></svg>
 <main id="main">
 <section class="phero cat-hero"><div class="wrap">
-  <div class="crumbs"><a href="index.html">Shop</a> / Catalog</div>
-  <h1>Browse everyday supplies</h1>
-  <p>%d item types across ten product lines. Search, narrow by line, add what you need to a quote list, and send it. We reply with a firm line-item quote within one business day.</p>
+  <div class="crumbs">%s</div>
+  <h1>%s</h1>
+  <p>%s</p>
   <form class="cat-search" id="catSearchForm" role="search" action="#" autocomplete="off">
     <label for="catQ" class="sr">Search the catalog by item, size or keyword</label>
     <span class="cat-search-field"><span class="cat-search-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
-    <input id="catQ" type="search" name="q" placeholder="Search: towel, nitrile gloves, AA battery, 33 gallon liner..." spellcheck="false"></span>
+    <input id="catQ" type="search" name="q" placeholder="%s" spellcheck="false"></span>
     <button class="btn" type="submit">Search</button>
   </form>
 </div></section>
 
 <section class="cat-main"><div class="wrap">
-  <p class="note cat-note"><strong>Not seeing your item?</strong> We quote almost anything in these lines; add a free-text line. Open your quote list and use "Add a custom line".</p>
+  <p class="note cat-note">%s</p>
   <noscript><p class="note warn"><strong>This catalog needs JavaScript.</strong> You can still email a list to <a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a> and we quote it.</p></noscript>
 
   <div class="cat-chips" id="catChips" role="group" aria-label="Product line"></div>
@@ -628,7 +639,7 @@ def catalog_page():
       <div class="cat-more"><button class="btn blue" id="catMore" type="button" hidden>Show more</button></div>
     </div>
   </div>
-  <p class="cat-fine">Item types are listed by what a buyer specifies. We are a reseller; every quote names the manufacturer and country of origin line by line. No prices are shown here; the quote has them.</p>
+  <p class="cat-fine">%s</p>
 </div></section>
 </main>
 
@@ -666,7 +677,19 @@ def catalog_page():
   </div>
 </aside>
 <script type="application/json" id="catalog-data">%s</script>
-''' % (sprite, total, who_opts, total, total, pay_opts, payload) + shop_foot() + '\n<script src="catalog.js"></script>'
+''' % (sprite, crumb, h1, lede, placeholder, note, who_opts, total, total, fine, pay_opts, payload)
+
+
+def catalog_page():
+    data = catalog_data()
+    total = data["total"]
+    body = shop_head() + catalog_inner(
+        data, '<a href="index.html">Shop</a> / Catalog', "Browse everyday supplies",
+        "%d item types across ten product lines. Search, narrow by line, add what you need to a quote list, and send it. We reply with a firm line-item quote within one business day." % total,
+        "Search: towel, nitrile gloves, AA battery, 33 gallon liner...",
+        '<strong>Not seeing your item?</strong> We quote almost anything in these lines; add a free-text line. Open your quote list and use "Add a custom line".',
+        "Item types are listed by what a buyer specifies. We are a reseller; every quote names the manufacturer and country of origin line by line. No prices are shown here; the quote has them.") \
+        + shop_foot() + '\n<script src="catalog.js"></script>'
     return page("Browse everyday supplies | Signalitic Supplies",
                 "Search %d everyday supply item types across janitorial, office, safety, packaging, batteries and more. Build a quote list and send it for a firm line-item quote." % total,
                 body, css=("shop.css", "catalog.css"))
@@ -686,9 +709,12 @@ def fac_head():
 ''' + REG) % LOGO_SVG
 
 
+LINERS = [("7-10 gal", "24 x 24", "Under-desk and small office cans"), ("12-16 gal", "24 x 33", "Office and restroom cans"), ("20-30 gal", "30 x 36", "Hallway and break area cans"),
+          ("33 gal", "33 x 39", "Standard commercial can"), ("40-45 gal", "40 x 46", "Large commercial can"), ("55-60 gal", "38 x 58", "Drum-size cans and dumpster liners")]
+
+
 def fac_page():
-    liners = [("7-10 gal", "24 x 24", "Under-desk and small office cans"), ("12-16 gal", "24 x 33", "Office and restroom cans"), ("20-30 gal", "30 x 36", "Hallway and break area cans"),
-              ("33 gal", "33 x 39", "Standard commercial can"), ("40-45 gal", "40 x 46", "Large commercial can"), ("55-60 gal", "38 x 58", "Drum-size cans and dumpster liners")]
+    liners = LINERS
     rows = "".join("<tr><td>%s</td><td>%s</td><td>%s</td></tr>" % r for r in liners)
     body = fac_head() + '''
 <main id="main">

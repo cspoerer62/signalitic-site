@@ -371,6 +371,14 @@ footer .doors { grid-column: 1 / -1; border-top: 1px solid rgba(255, 255, 255, 0
 footer .doors b { color: #fff; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 footer .doors a { display: inline; color: #fff; text-decoration: underline; padding: 0; }
 
+/* "send us the requirement" call to action in the what-we-quote section */
+.sendreq { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin: 0 0 28px; padding: 26px 28px; background: var(--ink); color: var(--paper); border-left: 8px solid var(--signal); }
+.sendreq h3 { margin: 0 0 6px; font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1; text-transform: uppercase; }
+.sendreq p { margin: 0; max-width: 40em; color: #d9d6cc; font-size: 17.5px; }
+.sendreq .btn { background: var(--signal-btn); border-color: var(--signal-btn); color: #fff; }
+.sendreq .btn:hover { box-shadow: 6px 6px 0 #fff; }
+@media (max-width: 640px) { .sendreq { padding: 20px; } .sendreq h3 { font-size: 28px; } }
+
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Signalitic Inc","description":"Illinois small business supplying commercial off-the-shelf products to federal buyers.","email":"signalitic@gmail.com","address":{"@type":"PostalAddress","addressRegion":"IL","addressCountry":"US"}}
@@ -394,7 +402,7 @@ footer .doors a { display: inline; color: #fff; text-decoration: underline; padd
       <span><strong>SIGNALITIC INC</strong><small>SUPPLIES FOR FEDERAL BUYERS</small></span>
     </a>
     <nav class="nav" id="mainnav" aria-label="Main">
-      <a href="#supplies">Products</a>
+      <a href="#supplies">What we quote</a>
       <a href="#card" data-f="cardOnly">Purchase card</a>
       <a href="#primes">Primes</a>
       <a href="#illinois">Illinois</a>
@@ -482,15 +490,23 @@ footer .doors a { display: inline; color: #fff; text-decoration: underline; padd
     <div class="sec-head rv">
       <div class="sec-num">02</div>
       <div>
-        <h2>Product lines</h2>
-        <p>Commercial items, new and in original packaging, sourced through distributors and manufacturers. If the item is something an office, shop or clinic uses up, we can quote it.</p>
+        <h2>What we quote</h2>
+        <p>Commercial items, new and in original packaging, sourced through distributors and manufacturers. If it is something an office, shop or clinic uses up, send us the requirement and we quote it. There is no catalog to browse here: you tell us what you need and the specs, and we bid it.</p>
       </div>
+    </div>
+    <div class="sendreq rv">
+      <div>
+        <h3>Send us the requirement</h3>
+        <p>Item, specs, quantity, ship-to and due date. A solicitation number, a part number or an NSN is enough to start. We answer within one business day.</p>
+      </div>
+      <a class="btn signal" href="#rfq">Send the requirement →</a>
     </div>
     <table class="schedule rv">
       <thead><tr><th>No.</th><th>Product line</th><th>Typical items</th><th>PSC</th></tr></thead>
       <tbody id="schedule"><tr><td class="clin">01</td><td class="name">Janitorial &amp; Sanitation</td><td class="items">Toilet tissue, paper towels, trash liners, disinfectants, degreasers, floor care, mops, brooms, vacuums</td><td class="codes"><span class="chip">8540</span><span class="chip">7930</span><span class="chip">7920</span><span class="chip">7910</span></td></tr><tr><td class="clin">02</td><td class="name">Personal Hygiene</td><td class="items">Hand soap, sanitizer, shaving and dental items, hygiene kits, toiletries</td><td class="codes"><span class="chip">8520</span><span class="chip">8530</span></td></tr><tr><td class="clin">03</td><td class="name">Office Supplies &amp; Furniture</td><td class="items">Copy paper, toner, pens, binders, labels, staplers, forms, desks, chairs, filing</td><td class="codes"><span class="chip">7510</span><span class="chip">7520</span><span class="chip">7530</span><span class="chip">7110</span></td></tr><tr><td class="clin">04</td><td class="name">Packaging &amp; Shipping</td><td class="items">Poly bags, sacks, corrugated boxes, cartons, crates, tape, stretch wrap</td><td class="codes"><span class="chip">8105</span><span class="chip">8115</span></td></tr><tr><td class="clin">05</td><td class="name">Safety &amp; Protective Gear</td><td class="items">Nitrile gloves, eye and ear protection, hi-vis apparel, individual equipment</td><td class="codes"><span class="chip">4240</span><span class="chip">8415</span><span class="chip">8465</span></td></tr><tr><td class="clin">06</td><td class="name">Medical Consumables<span class="req">On request</span></td><td class="items">Exam gloves, bandages, wipes, first aid kits and refills, non-prescription clinic supplies</td><td class="codes"><span class="chip">6515</span><span class="chip">6545</span></td></tr><tr><td class="clin">07</td><td class="name">Batteries &amp; Lighting</td><td class="items">AA, AAA, C, D, 9V and lithium cells, LED lamps, tubes and bulbs</td><td class="codes"><span class="chip">6135</span><span class="chip">6240</span></td></tr><tr><td class="clin">08</td><td class="name">Tools &amp; Hardware</td><td class="items">Wrenches, pliers, hammers, screwdrivers, tool sets, shop consumables</td><td class="codes"><span class="chip">5120</span></td></tr><tr><td class="clin">09</td><td class="name">Food Service &amp; Subsistence<span class="req">On request</span></td><td class="items">Disposable tableware, cups, cutlery, linens, shelf-stable foods, produce, specialty diet items</td><td class="codes"><span class="chip">7350</span><span class="chip">7210</span><span class="chip">8915</span><span class="chip">8940</span></td></tr><tr><td class="clin">10</td><td class="name">Animal Care &amp; Feed<span class="req">On request</span></td><td class="items">Working-dog food and treats, forage, feed, kennel supplies</td><td class="codes"><span class="chip">8710</span></td></tr></tbody>
     </table>
     <p class="note">Lines marked ON REQUEST need sourcing and handling confirmed for each requirement before we quote. Do not see your item? Send the description, part number or NSN. We quote one-time buys, recurring orders and brand name or equal requirements.</p>
+    <p class="note">Want to see products before you buy with a purchase card? The <a href="shop/">office and campus shop</a>, <a href="https://bulkpapersupply.com/">paper and janitorial supply</a> and <a href="https://restroomsupplydirect.com/">restroom supply</a> stores show each item type with its size and pack.</p>
   </div>
 </section>
 
@@ -689,7 +705,7 @@ footer .doors a { display: inline; color: #fff; text-decoration: underline; padd
     </div>
     <div>
       <h4>Site</h4>
-      <a href="#supplies">Product lines</a>
+      <a href="#supplies">What we quote</a>
       <a href="#codes">NAICS and PSC codes</a>
       <a href="#primes">Primes and teaming</a>
       <a href="#illinois">Illinois public buyers</a>
@@ -704,7 +720,7 @@ footer .doors a { display: inline; color: #fff; text-decoration: underline; padd
       <a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a>
       <a href="#rfq">Request a quote</a>
     </div>
-    <div class="doors"><b>Other ways to buy</b><a href="./">Federal contracting officers</a><a href="shop/">Office &amp; campus</a><a href="facilities/">Facilities &amp; custodial</a><a href="primes/">Primes &amp; teaming</a></div>
+    <div class="doors"><b>Other ways to buy</b><a href="./">Federal contracting officers</a><a href="shop/">Office &amp; campus</a><a href="facilities/">Facilities &amp; custodial</a><a href="primes/">Primes &amp; teaming</a><a href="https://bulkpapersupply.com/">Paper &amp; janitorial supply</a><a href="https://restroomsupplydirect.com/">Restroom supply</a></div>
     <div class="fine"><span data-f="cardOnly">Government purchase cards (GSA SmartPay Visa and Mastercard) accepted. </span>© <span id="yr">2026</span> Signalitic Inc. Signalitic Inc is an independent commercial supplier. This is not a government website and Signalitic Inc is not affiliated with or endorsed by any U.S. government agency. Last updated <span data-f="updated">December 9, 2026</span>.</div>
   </div>
 </footer>

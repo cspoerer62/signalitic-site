@@ -75,7 +75,9 @@
     "6530",
     "7240",
     "7350",
-    "8105"
+    "8105",
+    "8520",
+    "8530"
    ],
    "naics": [
     "424130",
@@ -144,6 +146,30 @@
      "name": "Cloths, Sponges & Wipers",
      "blurb": "Microfiber, sponges, scouring pads and industrial wipers.",
      "icon": "sponge"
+    },
+    {
+     "id": "restroom-receptacles",
+     "name": "Restroom & Waste Receptacles",
+     "blurb": "Step-on, open-top, swing-top and recycling receptacles for restrooms, halls and offices.",
+     "icon": "trash-bag"
+    },
+    {
+     "id": "restroom-accessories",
+     "name": "Restroom Accessories",
+     "blurb": "Toilet brushes, plungers, baby changing stations, air-freshener systems and urinal care.",
+     "icon": "toilet-tissue"
+    },
+    {
+     "id": "sanitizer-stations",
+     "name": "Sanitizer & Wipe Stations",
+     "blurb": "Floor-standing and wall-mount sanitizer stations, drip trays and wipe stations.",
+     "icon": "sanitizer"
+    },
+    {
+     "id": "feminine-hygiene",
+     "name": "Feminine Hygiene Units",
+     "blurb": "Sanitary napkin receptacles, liners, bags and dispenser-ready product.",
+     "icon": "tissue-box"
     }
    ]
   },
@@ -4732,6 +4758,1241 @@
    "lead_for": [
     "facilities",
     "federal_card"
+   ]
+  },
+  {
+   "id": "restroom-step-on-receptacle-12-gal-round-stainless-steel",
+   "category": "janitorial",
+   "subcategory": "restroom-receptacles",
+   "name": "Restroom step-on receptacle, 12 gal, round, stainless steel",
+   "specs": {
+    "capacity_gal": 12,
+    "shape": "round",
+    "material": "stainless steel",
+    "lid": "foot pedal"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "CAN,WASTE",
+    "step can",
+    "restroom trash can",
+    "pedal receptacle"
+   ],
+   "psc": "7240",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "restroom-step-on-receptacle-23-gal-rectangular-stainless-steel",
+   "category": "janitorial",
+   "subcategory": "restroom-receptacles",
+   "name": "Restroom step-on receptacle, 23 gal, rectangular, stainless steel",
+   "specs": {
+    "capacity_gal": 23,
+    "shape": "rectangular",
+    "material": "stainless steel",
+    "lid": "foot pedal"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "CAN,WASTE",
+    "step can",
+    "restroom trash can"
+   ],
+   "psc": "7240",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "restroom-step-on-receptacle-7-gal-round-plastic-white",
+   "category": "janitorial",
+   "subcategory": "restroom-receptacles",
+   "name": "Restroom step-on receptacle, 7 gal, round, plastic, white",
+   "specs": {
+    "capacity_gal": 7,
+    "shape": "round",
+    "material": "plastic",
+    "lid": "foot pedal"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "CAN,WASTE",
+    "step can",
+    "small restroom can"
+   ],
+   "psc": "7240",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "open-top-waste-receptacle-14-gal-round-plastic-gray",
+   "category": "janitorial",
+   "subcategory": "restroom-receptacles",
+   "name": "Open-top waste receptacle, 14 gal, round, plastic, gray",
+   "specs": {
+    "capacity_gal": 14,
+    "shape": "round",
+    "material": "plastic",
+    "lid": "open top"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "CAN,WASTE",
+    "wastebasket",
+    "open top can"
+   ],
+   "psc": "7240",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "open-top-waste-receptacle-23-gal-rectangular-plastic-gray",
+   "category": "janitorial",
+   "subcategory": "restroom-receptacles",
+   "name": "Open-top waste receptacle, 23 gal, rectangular, plastic, gray",
+   "specs": {
+    "capacity_gal": 23,
+    "shape": "rectangular",
+    "material": "plastic",
+    "lid": "open top"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "CAN,WASTE",
+    "slim receptacle",
+    "hallway can"
+   ],
+   "psc": "7240",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "swing-top-waste-receptacle-35-gal-round-plastic-gray",
+   "category": "janitorial",
+   "subcategory": "restroom-receptacles",
+   "name": "Swing-top waste receptacle, 35 gal, round, plastic, gray",
+   "specs": {
+    "capacity_gal": 35,
+    "shape": "round",
+    "material": "plastic",
+    "lid": "swing top"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "CAN,WASTE",
+    "swing top can",
+    "lobby trash can"
+   ],
+   "psc": "7240",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "swing-top-waste-receptacle-15-gal-square-stainless-steel",
+   "category": "janitorial",
+   "subcategory": "restroom-receptacles",
+   "name": "Swing-top waste receptacle, 15 gal, square, stainless steel",
+   "specs": {
+    "capacity_gal": 15,
+    "shape": "square",
+    "material": "stainless steel",
+    "lid": "swing top"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "CAN,WASTE",
+    "swing top can",
+    "stainless trash can"
+   ],
+   "psc": "7240",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "towel-waste-receptacle-12-gal-semi-recessed-wall-mount-stainless-steel",
+   "category": "janitorial",
+   "subcategory": "restroom-receptacles",
+   "name": "Towel waste receptacle, 12 gal, semi-recessed, wall-mount, stainless steel",
+   "specs": {
+    "capacity_gal": 12,
+    "mount": "semi-recessed wall",
+    "material": "stainless steel"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "CAN,WASTE",
+    "towel disposal",
+    "recessed trash"
+   ],
+   "psc": "7240",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "free-standing-towel-waste-receptacle-18-gal-stainless-steel-open-top",
+   "category": "janitorial",
+   "subcategory": "restroom-receptacles",
+   "name": "Free-standing towel waste receptacle, 18 gal, stainless steel, open top",
+   "specs": {
+    "capacity_gal": 18,
+    "mount": "floor",
+    "material": "stainless steel",
+    "lid": "open top"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "CAN,WASTE",
+    "towel disposal",
+    "restroom receptacle"
+   ],
+   "psc": "7240",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "touchless-sensor-receptacle-13-gal-rectangular-stainless-steel-battery",
+   "category": "janitorial",
+   "subcategory": "restroom-receptacles",
+   "name": "Touchless sensor receptacle, 13 gal, rectangular, stainless steel, battery",
+   "specs": {
+    "capacity_gal": 13,
+    "shape": "rectangular",
+    "material": "stainless steel",
+    "operation": "touchless sensor, battery"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "CAN,WASTE",
+    "touchless trash can",
+    "sensor can"
+   ],
+   "psc": "7240",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "recycling-receptacle-23-gal-slim-blue-paper-slot-lid",
+   "category": "janitorial",
+   "subcategory": "restroom-receptacles",
+   "name": "Recycling receptacle, 23 gal, slim, blue, paper slot lid",
+   "specs": {
+    "capacity_gal": 23,
+    "shape": "slim rectangular",
+    "color": "blue",
+    "lid": "paper slot"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "CAN,WASTE",
+    "recycling bin",
+    "paper recycling"
+   ],
+   "psc": "7240",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "recycling-receptacle-32-gal-round-blue-bottle-and-can-opening-lid",
+   "category": "janitorial",
+   "subcategory": "restroom-receptacles",
+   "name": "Recycling receptacle, 32 gal, round, blue, bottle and can opening lid",
+   "specs": {
+    "capacity_gal": 32,
+    "shape": "round",
+    "color": "blue",
+    "lid": "bottle and can opening"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "CAN,WASTE",
+    "recycling bin",
+    "bottle can recycling"
+   ],
+   "psc": "7240",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "flat-or-dome-lid-for-32-gal-round-receptacle-gray",
+   "category": "janitorial",
+   "subcategory": "restroom-receptacles",
+   "name": "Flat or dome lid for 32 gal round receptacle, gray",
+   "specs": {
+    "fits_gal": 32,
+    "shape": "round",
+    "type": "lid"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "LID,CAN",
+    "trash can lid",
+    "container lid"
+   ],
+   "psc": "7240",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "desk-side-recycling-bin-28-qt-rectangular-blue",
+   "category": "janitorial",
+   "subcategory": "restroom-receptacles",
+   "name": "Desk-side recycling bin, 28 qt, rectangular, blue",
+   "specs": {
+    "capacity_qt": 28,
+    "shape": "rectangular",
+    "color": "blue"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "BASKET,WASTE",
+    "recycling basket",
+    "desk recycling"
+   ],
+   "psc": "7240",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "toilet-bowl-brush-and-holder-set-plastic-12-case",
+   "category": "janitorial",
+   "subcategory": "restroom-accessories",
+   "name": "Toilet bowl brush and holder set, plastic, 12/case",
+   "specs": {
+    "material": "plastic",
+    "case_pack": 12
+   },
+   "unit": "CS",
+   "pack": "12/case",
+   "keywords": [
+    "BRUSH,TOILET",
+    "toilet brush",
+    "bowl brush",
+    "brush and holder"
+   ],
+   "psc": "7240",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "toilet-plunger-rubber-cup-6-in-cup-18-in-handle-6-case",
+   "category": "janitorial",
+   "subcategory": "restroom-accessories",
+   "name": "Toilet plunger, rubber cup, 6 in cup, 18 in handle, 6/case",
+   "specs": {
+    "cup_in": 6,
+    "handle_in": 18,
+    "case_pack": 6
+   },
+   "unit": "CS",
+   "pack": "6/case",
+   "keywords": [
+    "PLUNGER",
+    "toilet plunger",
+    "force cup"
+   ],
+   "psc": "7240",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "baby-changing-station-horizontal-wall-mount-plastic",
+   "category": "janitorial",
+   "subcategory": "restroom-accessories",
+   "name": "Baby changing station, horizontal, wall-mount, plastic",
+   "specs": {
+    "orientation": "horizontal",
+    "mount": "wall",
+    "material": "plastic"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "BABY CHANGING STATION",
+    "diaper changing station",
+    "changing table"
+   ],
+   "psc": "7240",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "baby-changing-station-liners-500-case",
+   "category": "janitorial",
+   "subcategory": "restroom-accessories",
+   "name": "Baby changing station liners, 500/case",
+   "specs": {
+    "type": "liner",
+    "case_pack": 500
+   },
+   "unit": "CS",
+   "pack": "500/case",
+   "keywords": [
+    "LINER,CHANGING STATION",
+    "changing station liner",
+    "bed liner"
+   ],
+   "psc": "7240",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "urinal-screen-deodorizing-12-case-2",
+   "category": "janitorial",
+   "subcategory": "restroom-accessories",
+   "name": "Urinal screen, deodorizing, 12/case",
+   "specs": {
+    "type": "urinal screen",
+    "case_pack": 12
+   },
+   "unit": "CS",
+   "pack": "12/case",
+   "keywords": [
+    "SCREEN,URINAL",
+    "urinal screen",
+    "urinal deodorizer"
+   ],
+   "psc": "7240",
+   "naics": "423850",
+   "sds": true,
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "urinal-block-deodorant-3-lb-pail",
+   "category": "janitorial",
+   "subcategory": "restroom-accessories",
+   "name": "Urinal block, deodorant, 3 lb pail",
+   "specs": {
+    "type": "urinal block",
+    "size_lb": 3
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "BLOCK,URINAL",
+    "urinal cake",
+    "urinal block"
+   ],
+   "psc": "7240",
+   "naics": "423850",
+   "sds": true,
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "metered-air-freshener-dispenser-wall-mount-battery",
+   "category": "janitorial",
+   "subcategory": "restroom-accessories",
+   "name": "Metered air freshener dispenser, wall-mount, battery",
+   "specs": {
+    "type": "metered aerosol",
+    "mount": "wall",
+    "power": "battery"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "DISPENSER,AIR FRESHENER",
+    "odor control",
+    "air freshener dispenser"
+   ],
+   "psc": "7240",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "metered-air-freshener-refill-cans-3-oz-12-case",
+   "category": "janitorial",
+   "subcategory": "restroom-accessories",
+   "name": "Metered air freshener refill cans, 3 oz, 12/case",
+   "specs": {
+    "type": "refill",
+    "size_oz": 3,
+    "case_pack": 12
+   },
+   "unit": "CS",
+   "pack": "12/case",
+   "keywords": [
+    "AIR FRESHENER",
+    "metered refill",
+    "air freshener refill"
+   ],
+   "psc": "7240",
+   "naics": "423850",
+   "sds": true,
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "restroom-partition-mount-coat-hook-stainless-steel-each",
+   "category": "janitorial",
+   "subcategory": "restroom-accessories",
+   "name": "Restroom partition-mount coat hook, stainless steel, each",
+   "specs": {
+    "material": "stainless steel",
+    "mount": "partition or wall"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "HOOK,COAT",
+    "restroom hook",
+    "stall hook"
+   ],
+   "psc": "7240",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "restroom-sign-set-men-women-and-all-gender-adhesive-3-each",
+   "category": "janitorial",
+   "subcategory": "restroom-accessories",
+   "name": "Restroom sign set, men, women and all-gender, adhesive, 3 each",
+   "specs": {
+    "type": "sign",
+    "set": "men, women, all-gender",
+    "mount": "adhesive"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,RESTROOM",
+    "restroom sign"
+   ],
+   "psc": "7240",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "wall-mount-paper-towel-and-trash-combination-unit-stainless-steel-recessed",
+   "category": "janitorial",
+   "subcategory": "restroom-accessories",
+   "name": "Wall-mount paper towel and trash combination unit, stainless steel, recessed",
+   "specs": {
+    "type": "combination",
+    "material": "stainless steel",
+    "mount": "recessed wall"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "TOWEL AND WASTE UNIT",
+    "recessed towel dispenser and waste"
+   ],
+   "psc": "7240",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "hand-sanitizer-station-floor-standing-manual-pump-powder-coated-steel-for-1-000-ml-cartrid",
+   "category": "janitorial",
+   "subcategory": "sanitizer-stations",
+   "name": "Hand sanitizer station, floor-standing, manual pump, powder-coated steel, for 1,000 mL cartridge",
+   "specs": {
+    "mount": "floor",
+    "operation": "manual pump",
+    "material": "powder-coated steel",
+    "capacity": "1000 mL"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SANITIZER STATION",
+    "sanitizer stand",
+    "hand hygiene station"
+   ],
+   "psc": "8520",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "hand-sanitizer-station-floor-standing-touchless-with-drip-tray-and-1-000-ml-dispenser",
+   "category": "janitorial",
+   "subcategory": "sanitizer-stations",
+   "name": "Hand sanitizer station, floor-standing, touchless, with drip tray and 1,000 mL dispenser",
+   "specs": {
+    "mount": "floor",
+    "operation": "touchless",
+    "capacity": "1000 mL",
+    "drip_tray": true
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SANITIZER STATION",
+    "touchless sanitizer stand"
+   ],
+   "psc": "8520",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "hand-sanitizer-station-wall-mount-manual-with-lockable-cover",
+   "category": "janitorial",
+   "subcategory": "sanitizer-stations",
+   "name": "Hand sanitizer station, wall-mount, manual, with lockable cover",
+   "specs": {
+    "mount": "wall",
+    "operation": "manual",
+    "lock": true
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SANITIZER STATION",
+    "wall sanitizer dispenser"
+   ],
+   "psc": "8520",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "drip-tray-for-wall-mount-sanitizer-dispenser-clear-12-case",
+   "category": "janitorial",
+   "subcategory": "sanitizer-stations",
+   "name": "Drip tray for wall-mount sanitizer dispenser, clear, 12/case",
+   "specs": {
+    "type": "drip tray",
+    "color": "clear",
+    "case_pack": 12
+   },
+   "unit": "CS",
+   "pack": "12/case",
+   "keywords": [
+    "DRIP TRAY",
+    "dispenser drip tray",
+    "sanitizer tray"
+   ],
+   "psc": "8520",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "wall-mount-station-for-disinfecting-wipe-canister-6-x-8-in-canister",
+   "category": "janitorial",
+   "subcategory": "sanitizer-stations",
+   "name": "Wall-mount station for disinfecting wipe canister, 6 x 8 in canister",
+   "specs": {
+    "mount": "wall",
+    "fits": "6 x 8 in canister"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "WIPE STATION",
+    "wipes holder",
+    "canister bracket"
+   ],
+   "psc": "8520",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "hand-sanitizer-1-000-ml-station-refill-cartridge-foam-or-gel-8-case",
+   "category": "janitorial",
+   "subcategory": "sanitizer-stations",
+   "name": "Hand sanitizer, 1,000 mL station refill cartridge, foam or gel, 8/case",
+   "specs": {
+    "form": "foam or gel",
+    "size": "1000 mL",
+    "case_pack": 8
+   },
+   "unit": "CS",
+   "pack": "8/case",
+   "keywords": [
+    "SANITIZER,HAND",
+    "station refill"
+   ],
+   "psc": "8520",
+   "naics": "423850",
+   "sds": true,
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "floor-stand-pole-for-wall-dispensers-42-in-steel-with-base",
+   "category": "janitorial",
+   "subcategory": "sanitizer-stations",
+   "name": "Floor stand pole for wall dispensers, 42 in, steel, with base",
+   "specs": {
+    "height_in": 42,
+    "material": "steel",
+    "type": "floor stand"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "STAND,DISPENSER",
+    "dispenser floor stand"
+   ],
+   "psc": "8520",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "table-top-sanitizer-pump-bottle-8-oz-refillable-12-case",
+   "category": "janitorial",
+   "subcategory": "sanitizer-stations",
+   "name": "Table-top sanitizer pump bottle, 8 oz, refillable, 12/case",
+   "specs": {
+    "size_oz": 8,
+    "form": "pump bottle",
+    "case_pack": 12
+   },
+   "unit": "CS",
+   "pack": "12/case",
+   "keywords": [
+    "SANITIZER,HAND",
+    "tabletop sanitizer"
+   ],
+   "psc": "8520",
+   "naics": "423850",
+   "sds": true,
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "sanitary-napkin-receptacle-foot-pedal-4-gal-plastic-with-liner",
+   "category": "janitorial",
+   "subcategory": "feminine-hygiene",
+   "name": "Sanitary napkin receptacle, foot-pedal, 4 gal, plastic, with liner",
+   "specs": {
+    "capacity_gal": 4,
+    "lid": "foot pedal",
+    "material": "plastic"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "RECEPTACLE,SANITARY NAPKIN",
+    "feminine hygiene disposal",
+    "sanitary napkin disposal"
+   ],
+   "psc": "8530",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "sanitary-napkin-receptacle-swing-lid-1-5-gal-stainless-steel-wall-or-stall-mount",
+   "category": "janitorial",
+   "subcategory": "feminine-hygiene",
+   "name": "Sanitary napkin receptacle, swing-lid, 1.5 gal, stainless steel, wall or stall mount",
+   "specs": {
+    "capacity_gal": 1.5,
+    "lid": "swing",
+    "material": "stainless steel"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "RECEPTACLE,SANITARY NAPKIN",
+    "stall disposal unit"
+   ],
+   "psc": "8530",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "sanitary-napkin-receptacle-liners-500-case",
+   "category": "janitorial",
+   "subcategory": "feminine-hygiene",
+   "name": "Sanitary napkin receptacle liners, 500/case",
+   "specs": {
+    "type": "liner",
+    "case_pack": 500
+   },
+   "unit": "CS",
+   "pack": "500/case",
+   "keywords": [
+    "LINER,SANITARY",
+    "receptacle liner",
+    "feminine disposal liner"
+   ],
+   "psc": "8530",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "sanitary-napkin-disposal-bags-wax-paper-500-case",
+   "category": "janitorial",
+   "subcategory": "feminine-hygiene",
+   "name": "Sanitary napkin disposal bags, wax paper, 500/case",
+   "specs": {
+    "type": "disposal bag",
+    "material": "wax paper",
+    "case_pack": 500
+   },
+   "unit": "CS",
+   "pack": "500/case",
+   "keywords": [
+    "BAG,SANITARY DISPOSAL",
+    "feminine disposal bag",
+    "wax bag"
+   ],
+   "psc": "8530",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "feminine-hygiene-product-dispenser-wall-mount-for-pads-and-tampons-coin-free",
+   "category": "janitorial",
+   "subcategory": "feminine-hygiene",
+   "name": "Feminine hygiene product dispenser, wall-mount, for pads and tampons, coin-free",
+   "specs": {
+    "mount": "wall",
+    "vend": "coin-free",
+    "supplies": "pads and tampons"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "DISPENSER,FEMININE HYGIENE",
+    "pad and tampon dispenser",
+    "feminine hygiene vendor"
+   ],
+   "psc": "8530",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "sanitary-napkins-maxi-pad-individually-wrapped-250-case-for-dispensers",
+   "category": "janitorial",
+   "subcategory": "feminine-hygiene",
+   "name": "Sanitary napkins, maxi pad, individually wrapped, 250/case, for dispensers",
+   "specs": {
+    "form": "pad",
+    "wrap": "individual",
+    "case_pack": 250
+   },
+   "unit": "CS",
+   "pack": "250/case",
+   "keywords": [
+    "SANITARY NAPKIN",
+    "feminine pads",
+    "dispenser pads"
+   ],
+   "psc": "8530",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "tampons-regular-individually-wrapped-500-case-for-dispensers",
+   "category": "janitorial",
+   "subcategory": "feminine-hygiene",
+   "name": "Tampons, regular, individually wrapped, 500/case, for dispensers",
+   "specs": {
+    "form": "tampon",
+    "size": "regular",
+    "wrap": "individual",
+    "case_pack": 500
+   },
+   "unit": "CS",
+   "pack": "500/case",
+   "keywords": [
+    "TAMPON",
+    "feminine hygiene",
+    "dispenser tampons"
+   ],
+   "psc": "8530",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "panty-liners-individually-wrapped-500-case",
+   "category": "janitorial",
+   "subcategory": "feminine-hygiene",
+   "name": "Panty liners, individually wrapped, 500/case",
+   "specs": {
+    "form": "panty liner",
+    "wrap": "individual",
+    "case_pack": 500
+   },
+   "unit": "CS",
+   "pack": "500/case",
+   "keywords": [
+    "PANTY LINER",
+    "feminine hygiene"
+   ],
+   "psc": "8530",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
    ]
   },
   {

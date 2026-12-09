@@ -64,6 +64,10 @@ SUBS = [
     ("floor-care", "janitorial", "Floor Care & Vacuums", "Vacuums, floor pads and floor-care accessories.", "vacuum", "7910", "423850"),
     ("carts-containers", "janitorial", "Carts, Buckets & Receptacles", "Janitor carts, mop buckets, trash cans and recycling containers.", "cart", "7240", "423850"),
     ("cloths-sponges", "janitorial", "Cloths, Sponges & Wipers", "Microfiber, sponges, scouring pads and industrial wipers.", "sponge", "7920", "423850"),
+    ("restroom-receptacles", "janitorial", "Restroom & Waste Receptacles", "Step-on, open-top, swing-top and recycling receptacles for restrooms, halls and offices.", "trash-bag", "7240", "423850"),
+    ("restroom-accessories", "janitorial", "Restroom Accessories", "Toilet brushes, plungers, baby changing stations, air-freshener systems and urinal care.", "toilet-tissue", "7240", "423850"),
+    ("sanitizer-stations", "janitorial", "Sanitizer & Wipe Stations", "Floor-standing and wall-mount sanitizer stations, drip trays and wipe stations.", "sanitizer", "8520", "423850"),
+    ("feminine-hygiene", "janitorial", "Feminine Hygiene Units", "Sanitary napkin receptacles, liners, bags and dispenser-ready product.", "tissue-box", "8530", "423850"),
 
     ("soap-sanitizer", "hygiene", "Hand Soap & Sanitizer", "Liquid, foam and bar soap, hand sanitizer and wipes.", "soap", "8520", "424210"),
     ("personal-care", "hygiene", "Toiletries & Hygiene Kits", "Dental, shaving and personal care items and kits.", "toothbrush", "8530", "424210"),
@@ -1370,6 +1374,67 @@ for nm, sp, kw, psc in [
     I("dog-food" if psc == "8710" else "kennel", nm, sp, "BG" if "lb bag" in nm else "CS" if "case" in nm else "EA", nm.split(",")[-1].strip() if "/" in nm.split(",")[-1] else "1 each", kw, psc=psc, naics="424590" if psc == "8710" else "424990",
       sds="Kennel cleaner" in nm, brands=["Purina", "Pedigree", "Hill's", "Royal Canin", "Blue Buffalo"] if psc == "8710" else None)
 
+
+# ---------------------------------------------------------------- RESTROOM: receptacles, accessories, sanitizer stations, feminine hygiene units
+# Generic item types only (size, material, capacity). No brands, no part numbers, no prices.
+for nm, sp, kw in [
+    ("Restroom step-on receptacle, 12 gal, round, stainless steel", {"capacity_gal": 12, "shape": "round", "material": "stainless steel", "lid": "foot pedal"}, ["CAN,WASTE", "step can", "restroom trash can", "pedal receptacle"]),
+    ("Restroom step-on receptacle, 23 gal, rectangular, stainless steel", {"capacity_gal": 23, "shape": "rectangular", "material": "stainless steel", "lid": "foot pedal"}, ["CAN,WASTE", "step can", "restroom trash can"]),
+    ("Restroom step-on receptacle, 7 gal, round, plastic, white", {"capacity_gal": 7, "shape": "round", "material": "plastic", "lid": "foot pedal"}, ["CAN,WASTE", "step can", "small restroom can"]),
+    ("Open-top waste receptacle, 14 gal, round, plastic, gray", {"capacity_gal": 14, "shape": "round", "material": "plastic", "lid": "open top"}, ["CAN,WASTE", "wastebasket", "open top can"]),
+    ("Open-top waste receptacle, 23 gal, rectangular, plastic, gray", {"capacity_gal": 23, "shape": "rectangular", "material": "plastic", "lid": "open top"}, ["CAN,WASTE", "slim receptacle", "hallway can"]),
+    ("Swing-top waste receptacle, 35 gal, round, plastic, gray", {"capacity_gal": 35, "shape": "round", "material": "plastic", "lid": "swing top"}, ["CAN,WASTE", "swing top can", "lobby trash can"]),
+    ("Swing-top waste receptacle, 15 gal, square, stainless steel", {"capacity_gal": 15, "shape": "square", "material": "stainless steel", "lid": "swing top"}, ["CAN,WASTE", "swing top can", "stainless trash can"]),
+    ("Towel waste receptacle, 12 gal, semi-recessed, wall-mount, stainless steel", {"capacity_gal": 12, "mount": "semi-recessed wall", "material": "stainless steel"}, ["CAN,WASTE", "towel disposal", "recessed trash"]),
+    ("Free-standing towel waste receptacle, 18 gal, stainless steel, open top", {"capacity_gal": 18, "mount": "floor", "material": "stainless steel", "lid": "open top"}, ["CAN,WASTE", "towel disposal", "restroom receptacle"]),
+    ("Touchless sensor receptacle, 13 gal, rectangular, stainless steel, battery", {"capacity_gal": 13, "shape": "rectangular", "material": "stainless steel", "operation": "touchless sensor, battery"}, ["CAN,WASTE", "touchless trash can", "sensor can"]),
+    ("Recycling receptacle, 23 gal, slim, blue, paper slot lid", {"capacity_gal": 23, "shape": "slim rectangular", "color": "blue", "lid": "paper slot"}, ["CAN,WASTE", "recycling bin", "paper recycling"]),
+    ("Recycling receptacle, 32 gal, round, blue, bottle and can opening lid", {"capacity_gal": 32, "shape": "round", "color": "blue", "lid": "bottle and can opening"}, ["CAN,WASTE", "recycling bin", "bottle can recycling"]),
+    ("Flat or dome lid for 32 gal round receptacle, gray", {"fits_gal": 32, "shape": "round", "type": "lid"}, ["LID,CAN", "trash can lid", "container lid"]),
+    ("Desk-side recycling bin, 28 qt, rectangular, blue", {"capacity_qt": 28, "shape": "rectangular", "color": "blue"}, ["BASKET,WASTE", "recycling basket", "desk recycling"]),
+]:
+    I("restroom-receptacles", nm, sp, "EA", "1 each", kw)
+
+for nm, sp, kw, sds in [
+    ("Toilet bowl brush and holder set, plastic, 12/case", {"material": "plastic", "case_pack": 12}, ["BRUSH,TOILET", "toilet brush", "bowl brush", "brush and holder"], False),
+    ("Toilet plunger, rubber cup, 6 in cup, 18 in handle, 6/case", {"cup_in": 6, "handle_in": 18, "case_pack": 6}, ["PLUNGER", "toilet plunger", "force cup"], False),
+    ("Baby changing station, horizontal, wall-mount, plastic", {"orientation": "horizontal", "mount": "wall", "material": "plastic"}, ["BABY CHANGING STATION", "diaper changing station", "changing table"], False),
+    ("Baby changing station liners, 500/case", {"type": "liner", "case_pack": 500}, ["LINER,CHANGING STATION", "changing station liner", "bed liner"], False),
+    ("Urinal screen, deodorizing, 12/case", {"type": "urinal screen", "case_pack": 12}, ["SCREEN,URINAL", "urinal screen", "urinal deodorizer"], True),
+    ("Urinal block, deodorant, 3 lb pail", {"type": "urinal block", "size_lb": 3}, ["BLOCK,URINAL", "urinal cake", "urinal block"], True),
+    ("Metered air freshener dispenser, wall-mount, battery", {"type": "metered aerosol", "mount": "wall", "power": "battery"}, ["DISPENSER,AIR FRESHENER", "odor control", "air freshener dispenser"], False),
+    ("Metered air freshener refill cans, 3 oz, 12/case", {"type": "refill", "size_oz": 3, "case_pack": 12}, ["AIR FRESHENER", "metered refill", "air freshener refill"], True),
+    ("Restroom partition-mount coat hook, stainless steel, each", {"material": "stainless steel", "mount": "partition or wall"}, ["HOOK,COAT", "restroom hook", "stall hook"], False),
+    ("Restroom sign set, men, women and all-gender, adhesive, 3 each", {"type": "sign", "set": "men, women, all-gender", "mount": "adhesive"}, ["SIGN,RESTROOM", "restroom sign"], False),
+    ("Wall-mount paper towel and trash combination unit, stainless steel, recessed", {"type": "combination", "material": "stainless steel", "mount": "recessed wall"}, ["TOWEL AND WASTE UNIT", "recessed towel dispenser and waste"], False),
+]:
+    I("restroom-accessories", nm, sp, "EA" if "case" not in nm and "pail" not in nm else "CS" if "case" in nm else "EA", "1 each" if "/case" not in nm else nm.split(",")[-1].strip(), kw, sds=sds)
+
+for nm, sp, kw, sds in [
+    ("Hand sanitizer station, floor-standing, manual pump, powder-coated steel, for 1,000 mL cartridge", {"mount": "floor", "operation": "manual pump", "material": "powder-coated steel", "capacity": "1000 mL"}, ["SANITIZER STATION", "sanitizer stand", "hand hygiene station"], False),
+    ("Hand sanitizer station, floor-standing, touchless, with drip tray and 1,000 mL dispenser", {"mount": "floor", "operation": "touchless", "capacity": "1000 mL", "drip_tray": True}, ["SANITIZER STATION", "touchless sanitizer stand"], False),
+    ("Hand sanitizer station, wall-mount, manual, with lockable cover", {"mount": "wall", "operation": "manual", "lock": True}, ["SANITIZER STATION", "wall sanitizer dispenser"], False),
+    ("Drip tray for wall-mount sanitizer dispenser, clear, 12/case", {"type": "drip tray", "color": "clear", "case_pack": 12}, ["DRIP TRAY", "dispenser drip tray", "sanitizer tray"], False),
+    ("Wall-mount station for disinfecting wipe canister, 6 x 8 in canister", {"mount": "wall", "fits": "6 x 8 in canister"}, ["WIPE STATION", "wipes holder", "canister bracket"], False),
+    ("Hand sanitizer, 1,000 mL station refill cartridge, foam or gel, 8/case", {"form": "foam or gel", "size": "1000 mL", "case_pack": 8}, ["SANITIZER,HAND", "station refill"], True),
+    ("Floor stand pole for wall dispensers, 42 in, steel, with base", {"height_in": 42, "material": "steel", "type": "floor stand"}, ["STAND,DISPENSER", "dispenser floor stand"], False),
+    ("Table-top sanitizer pump bottle, 8 oz, refillable, 12/case", {"size_oz": 8, "form": "pump bottle", "case_pack": 12}, ["SANITIZER,HAND", "tabletop sanitizer"], True),
+]:
+    I("sanitizer-stations", nm, sp, "EA" if "case" not in nm else "CS", "1 each" if "/case" not in nm else nm.split(",")[-1].strip(), kw, sds=sds)
+
+for nm, sp, kw in [
+    ("Sanitary napkin receptacle, foot-pedal, 4 gal, plastic, with liner", {"capacity_gal": 4, "lid": "foot pedal", "material": "plastic"}, ["RECEPTACLE,SANITARY NAPKIN", "feminine hygiene disposal", "sanitary napkin disposal"]),
+    ("Sanitary napkin receptacle, swing-lid, 1.5 gal, stainless steel, wall or stall mount", {"capacity_gal": 1.5, "lid": "swing", "material": "stainless steel"}, ["RECEPTACLE,SANITARY NAPKIN", "stall disposal unit"]),
+    ("Sanitary napkin receptacle liners, 500/case", {"type": "liner", "case_pack": 500}, ["LINER,SANITARY", "receptacle liner", "feminine disposal liner"]),
+    ("Sanitary napkin disposal bags, wax paper, 500/case", {"type": "disposal bag", "material": "wax paper", "case_pack": 500}, ["BAG,SANITARY DISPOSAL", "feminine disposal bag", "wax bag"]),
+    ("Feminine hygiene product dispenser, wall-mount, for pads and tampons, coin-free", {"mount": "wall", "vend": "coin-free", "supplies": "pads and tampons"}, ["DISPENSER,FEMININE HYGIENE", "pad and tampon dispenser", "feminine hygiene vendor"]),
+    ("Sanitary napkins, maxi pad, individually wrapped, 250/case, for dispensers", {"form": "pad", "wrap": "individual", "case_pack": 250}, ["SANITARY NAPKIN", "feminine pads", "dispenser pads"]),
+    ("Tampons, regular, individually wrapped, 500/case, for dispensers", {"form": "tampon", "size": "regular", "wrap": "individual", "case_pack": 500}, ["TAMPON", "feminine hygiene", "dispenser tampons"]),
+    ("Panty liners, individually wrapped, 500/case", {"form": "panty liner", "wrap": "individual", "case_pack": 500}, ["PANTY LINER", "feminine hygiene"]),
+]:
+    _m = re.search(r"(\d[\d,]*)/case", nm)
+    I("feminine-hygiene", nm, sp, "CS" if _m else "EA", (_m.group(1) + "/case") if _m else "1 each", kw)
+
 # ============================================================================
 # Output
 # ============================================================================
@@ -1403,6 +1468,8 @@ LEAD = {
     "trash-liners": ["facilities", "federal_card"], "chemicals": ["facilities", "federal_card"],
     "mops-brooms": ["facilities", "federal_card"], "floor-care": ["facilities", "campus"],
     "carts-containers": ["facilities", "campus"], "cloths-sponges": ["facilities", "federal_card"],
+    "restroom-receptacles": ["facilities", "campus", "state_local"], "restroom-accessories": ["facilities", "campus", "state_local"],
+    "sanitizer-stations": ["facilities", "campus", "state_local"], "feminine-hygiene": ["facilities", "campus", "state_local"],
     "soap-sanitizer": ["facilities", "campus", "federal_card"], "personal-care": ["federal_card", "state_local"],
     "breakroom": ALL4,
     "copy-paper": [], "writing": [], "toner": [],
