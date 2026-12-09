@@ -366,6 +366,14 @@ footer .doors { grid-column: 1 / -1; border-top: 1px solid rgba(255, 255, 255, 0
 footer .doors b { color: #fff; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 footer .doors a { display: inline; color: #fff; text-decoration: underline; padding: 0; }
 
+/* "send us the requirement" call to action in the what-we-quote section */
+.sendreq { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin: 0 0 28px; padding: 26px 28px; background: var(--ink); color: var(--paper); border-left: 8px solid var(--signal); }
+.sendreq h3 { margin: 0 0 6px; font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1; text-transform: uppercase; }
+.sendreq p { margin: 0; max-width: 40em; color: #d9d6cc; font-size: 17.5px; }
+.sendreq .btn { background: var(--signal-btn); border-color: var(--signal-btn); color: #fff; }
+.sendreq .btn:hover { box-shadow: 6px 6px 0 #fff; }
+@media (max-width: 640px) { .sendreq { padding: 20px; } .sendreq h3 { font-size: 28px; } }
+
 </style>
 <style>
   body { background: #cfc8b8; background-image: none; }
