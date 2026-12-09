@@ -2,7 +2,7 @@
 
 `catalog.json` lists item TYPES at the level a government buyer orders (for example "Hardwound roll towel, 8 in x 800 ft, white, 6 rolls/case"). It has no prices, no manufacturer part numbers and no NSNs. A wholesaler data feed will be merged in later through the placeholder fields below.
 
-Regenerate: `python -X utf8 generate_catalog.py`. Check: `python -X utf8 validate.py`. The generator holds roughly 940 item types; `CAPS` limits each subcategory to a launch set of 413. The four restroom subcategories (receptacles, accessories, sanitizer stations, feminine hygiene units) are uncapped and add 41, for 454 in all. Raise or remove a cap to publish more.
+Regenerate: `python -X utf8 generate_catalog.py`. Check: `python -X utf8 validate.py`. The generator holds roughly 940 item types; `CAPS` limits most subcategories to a launch set. The four restroom subcategories (receptacles, accessories, sanitizer stations, feminine hygiene units) and the safety and first aid subcategories (gloves, eye and ear, head and hi-vis, respiratory, site safety, first aid, plus the new safety signs, floor marking, spill and eyewash, cut-resistant gloves and first aid kits) are uncapped: 631 item types in all. Uncapping only adds items; every earlier id is unchanged. Raise or remove a cap to publish more.
 
 ## Top level
 

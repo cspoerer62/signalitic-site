@@ -92,9 +92,14 @@ SUBS = [
     ("head-hivis", "safety", "Head Protection & Hi-Vis", "Hard hats and high-visibility vests and apparel.", "vest", "8415", "423840"),
     ("respiratory", "safety", "Respiratory & Disposable Apparel", "Dust masks, N95 respirators, respirators and disposable coveralls.", "mask", "4240", "423840"),
     ("site-safety", "safety", "Site Safety, Spill & Fire", "Cones, signs, tape, spill control and fire extinguishers.", "sign", "9905", "423840"),
+    ("safety-signs", "safety", "Safety Signs & Labels", "DANGER, WARNING, CAUTION and NOTICE signs, PPE and exit signs, hazard labels and lockout tags.", "sign", "9905", "423840"),
+    ("floor-marking", "safety", "Floor Marking & Barriers", "Floor marking and hazard tape, anti-slip tape, stanchions, barricades and cones.", "tape", "9905", "423840"),
+    ("spill-eyewash", "safety", "Spill Control & Eyewash", "Spill kits, absorbents, containment, eyewash stations and emergency flush.", "general", "4240", "423840"),
+    ("cut-gloves", "safety", "Cut-Resistant & Specialty Gloves", "Cut-resistant gloves by ANSI cut level, sleeves, heat, impact and chemical gloves.", "glove", "8415", "423840"),
 
     ("exam-gloves", "medical", "Exam Gloves", "Medical-grade exam gloves by material and size.", "glove", "6515", "423450"),
     ("first-aid", "medical", "First Aid & Wound Care", "First aid kits, refills, bandages, dressings and clinic consumables.", "first-aid", "6545", "423450"),
+    ("first-aid-kits", "medical", "First Aid Kits & Cabinets", "ANSI/ISEA Z308.1 Class A and Class B kits, cabinets and refill packs, burn, eye and bleeding-control kits.", "first-aid", "6545", "423450"),
 
     ("alkaline-lithium", "batteries-lighting", "Disposable Batteries", "Alkaline and lithium cells in common sizes.", "battery", "6135", "423610"),
     ("rechargeable", "batteries-lighting", "Rechargeable Batteries & Chargers", "NiMH cells, chargers and sealed lead-acid batteries.", "battery", "6140", "423610"),
@@ -1435,6 +1440,138 @@ for nm, sp, kw in [
     _m = re.search(r"(\d[\d,]*)/case", nm)
     I("feminine-hygiene", nm, sp, "CS" if _m else "EA", (_m.group(1) + "/case") if _m else "1 each", kw)
 
+
+# ---------------------------------------------------------------- SAFETY & PPE (Safety & PPE Supply site): signs, floor marking, spill and eyewash, cut-resistant gloves, first aid kits
+# Generic item types only (size, material, standard named by its public designation). No brands, no part numbers, no prices.
+_SIGN_SIZES = "10 x 14 in"
+for hdr, msgs in [
+    ("DANGER", ["High Voltage", "Keep Out, Authorized Personnel Only", "Confined Space, Do Not Enter Without Permit", "Do Not Operate, Equipment Locked Out"]),
+    ("WARNING", ["Forklift Traffic", "Hearing Protection Required", "Hazardous Chemicals, Wear Protective Equipment", "Overhead Hazard, Hard Hat Area"]),
+    ("CAUTION", ["Watch Your Step", "Low Overhead Clearance", "Slippery When Wet", "Caution, Moving Equipment"]),
+    ("NOTICE", ["Authorized Visitors Check In", "Area Under Video Surveillance", "Emergency Contact Numbers"]),
+]:
+    for msg in msgs:
+        I("safety-signs", f"Safety sign, '{hdr}', {msg}, aluminum, {_SIGN_SIZES}",
+          {"signal_word": hdr, "message": msg, "material": "aluminum, .040 in", "size_in": "10 x 14", "format": "ANSI Z535 style, with symbol", "mount": "screw holes"},
+          "EA", "1 each", ["SIGN,SAFETY", f"{hdr.lower()} sign", f"{msg.lower()} sign", "OSHA sign", "ANSI sign"], psc="9905")
+for nm, sp, kw in [
+    ("Safety sign, 'DANGER', High Voltage, rigid plastic, 7 x 10 in", {"signal_word": "DANGER", "material": "rigid plastic", "size_in": "7 x 10"}, ["SIGN,SAFETY", "danger high voltage", "electrical sign"]),
+    ("Safety sign, 'WARNING', Forklift Traffic, adhesive vinyl, 10 x 14 in", {"signal_word": "WARNING", "material": "adhesive vinyl", "size_in": "10 x 14"}, ["SIGN,SAFETY", "forklift sign"]),
+    ("Safety sign, 'CAUTION', Wet Floor, rigid plastic, 7 x 10 in, wall or door", {"signal_word": "CAUTION", "material": "rigid plastic", "size_in": "7 x 10"}, ["SIGN,SAFETY", "wet floor wall sign"]),
+    ("Safety sign, 'Hard Hat Required', PPE mandatory action, aluminum, 10 x 14 in", {"type": "mandatory action", "message": "Hard Hat Required", "material": "aluminum"}, ["SIGN,SAFETY", "hard hat required", "PPE sign"]),
+    ("Safety sign, 'Safety Glasses Required', PPE mandatory action, aluminum, 10 x 14 in", {"type": "mandatory action", "message": "Safety Glasses Required", "material": "aluminum"}, ["SIGN,SAFETY", "eye protection required", "PPE sign"]),
+    ("Safety sign, 'Eyewash Station', green safety instruction, aluminum, 10 x 14 in", {"type": "safety instruction", "message": "Eyewash Station", "color": "green", "material": "aluminum"}, ["SIGN,SAFETY", "eyewash sign"]),
+    ("Safety sign, 'First Aid', green safety instruction, aluminum, 10 x 14 in", {"type": "safety instruction", "message": "First Aid", "color": "green", "material": "aluminum"}, ["SIGN,SAFETY", "first aid sign"]),
+    ("Safety sign, 'Fire Extinguisher', red fire equipment, adhesive vinyl, 6 x 8 in", {"type": "fire equipment", "message": "Fire Extinguisher", "material": "adhesive vinyl"}, ["SIGN,FIRE", "fire extinguisher sign"]),
+    ("Safety sign, 'No Smoking', prohibition symbol, aluminum, 10 x 14 in", {"type": "prohibition", "message": "No Smoking", "material": "aluminum"}, ["SIGN,SAFETY", "no smoking sign"]),
+    ("Exit sign, photoluminescent, 'EXIT', rigid plastic, 7 x 10 in, no power", {"type": "exit", "light": "photoluminescent", "material": "rigid plastic"}, ["SIGN,EXIT", "glow exit sign"]),
+    ("Exit directional arrow sign, photoluminescent, adhesive, 10 x 3.5 in", {"type": "directional", "light": "photoluminescent", "material": "adhesive"}, ["SIGN,EXIT", "exit arrow"]),
+    ("Hazard communication label kit, rolls of GHS pictogram labels, 4 in, 500 labels", {"type": "labels", "size_in": 4, "count": 500, "format": "GHS pictograms"}, ["LABEL,HAZARD", "GHS labels", "chemical labels"]),
+    ("Lockout tag, 'DANGER, DO NOT OPERATE', polyester, with cable tie, 25/pack", {"type": "tag", "message": "DANGER, DO NOT OPERATE", "pack": 25}, ["TAG,LOCKOUT", "lockout tag", "do not operate tag"]),
+    ("Safety sign mounting kit, stainless screws and anchors, 25 sets", {"type": "hardware", "pack": 25}, ["SIGN HARDWARE", "sign mounting"]),
+    ("Blank sign holder bracket, 10 x 14 in, free-standing floor stand, yellow", {"type": "floor stand", "fits_in": "10 x 14"}, ["STAND,SIGN", "sign stand"]),
+    ("Floor stand safety cone sign, 'CAUTION, WET FLOOR', English/Spanish, folding, 25 in", {"signal_word": "CAUTION", "height_in": 25, "language": "English/Spanish"}, ["SIGN,CAUTION", "wet floor sign", "A-frame sign"]),
+]:
+    I("safety-signs", nm, sp, "PK" if "/pack" in nm else "EA", nm.split(",")[-1].strip() if "/pack" in nm else "1 each", kw, psc="9905")
+
+for nm, sp, kw in [
+    ("Floor marking tape, 2 in x 108 ft, white vinyl", {"width_in": 2, "length_ft": 108, "color": "white", "material": "vinyl"}, ["TAPE,MARKING", "floor tape", "aisle tape"]),
+    ("Floor marking tape, 2 in x 108 ft, red vinyl", {"width_in": 2, "length_ft": 108, "color": "red", "material": "vinyl"}, ["TAPE,MARKING", "floor tape", "aisle tape"]),
+    ("Floor marking tape, 2 in x 108 ft, blue vinyl", {"width_in": 2, "length_ft": 108, "color": "blue", "material": "vinyl"}, ["TAPE,MARKING", "floor tape"]),
+    ("Floor marking tape, 2 in x 108 ft, green vinyl", {"width_in": 2, "length_ft": 108, "color": "green", "material": "vinyl"}, ["TAPE,MARKING", "floor tape"]),
+    ("Floor marking tape, 2 in x 108 ft, black vinyl", {"width_in": 2, "length_ft": 108, "color": "black", "material": "vinyl"}, ["TAPE,MARKING", "floor tape"]),
+    ("Floor marking tape, 3 in x 108 ft, yellow vinyl", {"width_in": 3, "length_ft": 108, "color": "yellow", "material": "vinyl"}, ["TAPE,MARKING", "floor tape", "wide aisle tape"]),
+    ("Hazard stripe tape, 2 in x 108 ft, black and yellow, vinyl", {"width_in": 2, "length_ft": 108, "color": "black/yellow stripe", "material": "vinyl"}, ["TAPE,HAZARD", "hazard tape", "stripe tape", "caution tape floor"]),
+    ("Hazard stripe tape, 2 in x 108 ft, red and white, vinyl", {"width_in": 2, "length_ft": 108, "color": "red/white stripe", "material": "vinyl"}, ["TAPE,HAZARD", "fire equipment tape", "stripe tape"]),
+    ("Anti-slip safety tape, 2 in x 60 ft, yellow grit", {"width_in": 2, "length_ft": 60, "color": "yellow", "surface": "grit"}, ["TAPE,ANTISLIP", "grip tape", "non slip tape", "stair tape"]),
+    ("Anti-slip stair tread tape, 6 in x 24 in, black grit, 50/case", {"size_in": "6 x 24", "color": "black", "case_pack": 50}, ["TAPE,ANTISLIP", "stair treads", "non slip strips"]),
+    ("Glow-in-the-dark egress tape, 1 in x 30 ft, photoluminescent", {"width_in": 1, "length_ft": 30, "light": "photoluminescent"}, ["TAPE,PHOTOLUMINESCENT", "glow tape", "egress marking"]),
+    ("Floor marking shapes, adhesive vinyl, corners, T's and dots, yellow, 100/pack", {"type": "shapes", "color": "yellow", "pack": 100}, ["MARKER,FLOOR", "floor corners", "floor dots"]),
+    ("Floor marking tape dispenser applicator, for 2 in rolls", {"type": "applicator", "fits_in": 2}, ["DISPENSER,TAPE", "floor tape applicator"]),
+    ("Barricade tape, 3 in x 1,000 ft, 'CAUTION', yellow, 12 rolls/case", {"width_in": 3, "length_ft": 1000, "message": "CAUTION", "case_pack": 12}, ["TAPE,BARRICADE", "caution tape"]),
+    ("Barricade tape, 3 in x 1,000 ft, 'DO NOT ENTER', red/white, 12 rolls/case", {"width_in": 3, "length_ft": 1000, "message": "DO NOT ENTER", "case_pack": 12}, ["TAPE,BARRICADE", "do not enter tape"]),
+    ("Retractable belt stanchion, 7 ft belt, steel post, black, with base", {"belt_ft": 7, "material": "steel", "color": "black"}, ["STANCHION", "crowd control", "belt barrier", "queue post"]),
+    ("Chain stanchion post, 40 in, plastic, yellow, with 6 ft chain and base", {"height_in": 40, "material": "plastic", "color": "yellow", "chain_ft": 6}, ["STANCHION", "chain post", "plastic chain barrier"]),
+    ("Traffic cone, 36 in, orange, PVC, 2 reflective collars, 10 lb base", {"height_in": 36, "base_lb": 10, "collars": 2}, ["CONE,TRAFFIC", "traffic cone", "safety cone", "road cone"]),
+    ("Folding barricade, 'DANGER', plastic, 8 ft, with reflective stripes", {"length_ft": 8, "material": "plastic", "message": "DANGER"}, ["BARRICADE", "plastic barricade", "pedestrian barricade"]),
+    ("Cable protector, 5-channel, 3 ft section, yellow lid, rubber", {"channels": 5, "length_ft": 3, "material": "rubber"}, ["PROTECTOR,CABLE", "cord cover", "cable ramp"]),
+    ("Wheel chock, urethane, 8 x 6 x 4 in, with rope handle", {"material": "urethane", "size_in": "8 x 6 x 4"}, ["CHOCK,WHEEL", "wheel chock", "dock chock"]),
+    ("Corner guard, high-visibility, 4 ft, yellow/black, adhesive back", {"length_ft": 4, "color": "yellow/black", "mount": "adhesive"}, ["GUARD,CORNER", "wall guard", "post guard"]),
+]:
+    I("floor-marking", nm, sp, "CS" if "/case" in nm else "PK" if "/pack" in nm else "EA", nm.split(",")[-1].strip() if "/case" in nm or "/pack" in nm else "1 each", kw, psc="9905" if "tape" in nm.lower() or "marking" in nm.lower() else "4240")
+
+for nm, sp, kw, sds in [
+    ("Spill kit, universal, 5 gal bucket, absorbs 3 gal, with pads, socks and disposal bag", {"container": "5 gal bucket", "absorbs_gal": 3, "type": "universal"}, ["KIT,SPILL", "spill kit", "spill response"], True),
+    ("Spill kit, universal, 20 gal wheeled bin, absorbs 15 gal", {"container": "20 gal wheeled bin", "absorbs_gal": 15, "type": "universal"}, ["KIT,SPILL", "spill kit", "spill response"], True),
+    ("Spill kit, universal, 65 gal overpack drum, absorbs 55 gal", {"container": "65 gal overpack", "absorbs_gal": 55, "type": "universal"}, ["KIT,SPILL", "spill kit", "drum spill kit"], True),
+    ("Spill kit, oil-only, 20 gal, absorbs 15 gal, with pads and socks", {"container": "20 gal", "absorbs_gal": 15, "type": "oil-only"}, ["KIT,SPILL", "oil spill kit", "hydrocarbon kit"], True),
+    ("Spill kit, hazmat/chemical, 20 gal, absorbs 15 gal, with PPE", {"container": "20 gal", "absorbs_gal": 15, "type": "chemical/hazmat", "ppe": "included"}, ["KIT,SPILL", "chemical spill kit", "hazmat spill"], True),
+    ("Spill kit refill, universal, pads, socks and disposal bags, 20 gal", {"type": "refill", "absorbs_gal": 15}, ["REFILL,SPILL", "spill kit refill"], True),
+    ("Absorbent mat roll, universal, 30 in x 150 ft, medium weight", {"width_in": 30, "length_ft": 150, "type": "universal"}, ["MAT,ABSORBENT", "absorbent roll", "sorbent mat"], True),
+    ("Absorbent mat roll, oil-only, 30 in x 150 ft, medium weight", {"width_in": 30, "length_ft": 150, "type": "oil-only"}, ["MAT,ABSORBENT", "oil absorbent roll"], True),
+    ("Absorbent pads, chemical/hazmat, 15 x 19 in, 100/bale", {"size_in": "15 x 19", "pack": 100, "type": "chemical"}, ["PAD,ABSORBENT", "chemical absorbent pad"], True),
+    ("Absorbent pillows, universal, 18 x 18 in, 16/case", {"size_in": "18 x 18", "case_pack": 16, "type": "universal"}, ["PILLOW,ABSORBENT", "spill pillow"], True),
+    ("Loose absorbent granules, clay, 25 lb bag", {"material": "clay", "bag_lb": 25}, ["ABSORBENT,LOOSE", "oil dry", "floor dry", "kitty litter absorbent"], False),
+    ("Drum-top absorbent pad, 22 in round, 25/case", {"size_in": 22, "shape": "round", "case_pack": 25}, ["PAD,DRUM", "drum cover absorbent"], True),
+    ("Spill berm, collapsible, 6 x 8 ft, 4 in wall", {"size_ft": "6 x 8", "wall_in": 4}, ["BERM,SPILL", "containment berm"], False),
+    ("Drain cover, polyurethane, 36 x 36 in, 1/4 in thick, reusable", {"size_in": "36 x 36", "material": "polyurethane"}, ["COVER,DRAIN", "drain seal", "drain blocker"], False),
+    ("Spill disposal bags, 6 mil, labeled, with ties, 50/case", {"mil": 6, "case_pack": 50}, ["BAG,DISPOSAL", "hazard waste bag", "spill debris bag"], False),
+    ("Portable eyewash station, gravity-fed, 16 gal tank, wall-mount, with cover", {"capacity_gal": 16, "type": "gravity-fed portable", "mount": "wall", "standard": "designed to meet ANSI/ISEA Z358.1; confirm on the quote"}, ["EYEWASH,EMERGENCY", "portable eyewash", "emergency eyewash station"], False),
+    ("Plumbed eyewash, wall-mount, bowl and stainless spray heads, with dust covers", {"type": "plumbed", "mount": "wall", "standard": "designed to meet ANSI/ISEA Z358.1; confirm on the quote"}, ["EYEWASH,EMERGENCY", "plumbed eyewash", "emergency eyewash"], False),
+    ("Eyewash bottle station, double, wall-mount, with two 16 oz bottles", {"bottles": 2, "size_oz": 16, "mount": "wall"}, ["EYEWASH,EMERGENCY", "eyewash bottle station", "personal eyewash"], False),
+    ("Eyewash bottle, personal, 32 oz, sterile saline, with eyecup", {"size_oz": 32, "solution": "sterile saline"}, ["EYEWASH,EMERGENCY", "eyewash bottle"], False),
+    ("Eyewash solution, sterile saline, 16 oz bottle, 12/case", {"size_oz": 16, "case_pack": 12, "solution": "sterile saline"}, ["EYEWASH,SOLUTION", "eye flush"], False),
+    ("Eyewash station bacteriostatic additive, 8 oz, for portable tank", {"size_oz": 8, "type": "additive"}, ["EYEWASH,ADDITIVE", "eyewash preservative"], True),
+    ("Emergency shower and eyewash combination, plumbed, free-standing", {"type": "combination", "mount": "free-standing", "supply": "plumbed"}, ["SHOWER,EMERGENCY", "drench shower", "safety shower"], False),
+]:
+    I("spill-eyewash", nm, sp, "CS" if "/case" in nm else "BL" if "/bale" in nm else "BG" if "lb bag" in nm else "EA", nm.split(",")[-1].strip() if "/case" in nm or "/bale" in nm else "1 each", kw, psc="4240", sds=sds)
+
+# cut-resistant gloves by ANSI/ISEA 105 cut level (general guidance: confirm the level and the standard on the quote)
+for lvl, liner, coat, ex in [
+    ("A1", "13-gauge HPPE knit", "polyurethane palm", "light assembly"), ("A2", "13-gauge HPPE knit", "polyurethane palm", "light assembly"),
+    ("A2", "13-gauge HPPE knit", "uncoated", "light handling"), ("A3", "13-gauge HPPE/glass blend knit", "polyurethane palm", "sheet metal and glass handling"),
+    ("A3", "15-gauge HPPE knit", "nitrile foam palm", "general work"), ("A4", "13-gauge HPPE knit", "nitrile palm", "general work"),
+    ("A4", "13-gauge HPPE knit", "sandy nitrile palm", "oily parts"), ("A5", "13-gauge HPPE/steel blend knit", "nitrile palm", "sheet metal handling"),
+    ("A6", "13-gauge HPPE/steel blend knit", "polyurethane palm", "stamping and glass"), ("A7", "13-gauge high-performance blend knit", "nitrile palm", "heavy metal handling"),
+]:
+    for sz in ("L",):
+        I("cut-gloves", f"Cut-resistant glove, {liner}, {coat}, ANSI cut {lvl}, size {sz}, pair",
+          {"standard": "ANSI/ISEA 105 cut level", "cut_level": lvl, "liner": liner, "coating": coat, "size": sz, "typical_use": ex},
+          "PR", "1 pair", ["GLOVES,CUT RESISTANT", "cut resistant gloves", f"{lvl} cut gloves", f"ANSI {lvl} gloves"], psc="8415")
+for nm, sp, kw in [
+    ("Cut-resistant sleeve, HPPE knit, 18 in, ANSI cut A4, thumb hole, pair", {"cut_level": "A4", "length_in": 18, "type": "sleeve"}, ["SLEEVE,CUT RESISTANT", "cut sleeves", "arm guard"]),
+    ("Impact-resistant mechanic glove, TPR back, synthetic leather palm, size L, pair", {"type": "impact", "back": "TPR", "size": "L"}, ["GLOVES,MECHANIC", "impact gloves", "mechanic glove"]),
+    ("Heat-resistant glove, aramid knit, 13 in, to 500 F, size L, pair", {"max_temp_f": 500, "length_in": 13, "size": "L"}, ["GLOVES,HEAT", "heat resistant gloves", "hot work gloves"]),
+    ("Chemical-resistant glove, butyl, 14 mil, 14 in, size L, pair", {"material": "butyl", "mil": 14, "length_in": 14, "size": "L"}, ["GLOVES,CHEMICAL", "butyl gloves"]),
+    ("Puncture-resistant glove, leather with needle guard, size L, pair", {"type": "puncture", "size": "L"}, ["GLOVES,PUNCTURE", "needle resistant gloves"]),
+    ("Disposable glove dispenser, wall-mount, three-box holder, steel, white", {"type": "dispenser", "boxes": 3, "mount": "wall"}, ["DISPENSER,GLOVE", "glove box holder"]),
+]:
+    I("cut-gloves", nm, sp, "PR" if nm.endswith("pair") else "EA", "1 pair" if nm.endswith("pair") else "1 each", kw, psc="8415")
+
+# first aid kits and cabinets (Medical category; sold on the Safety site). ANSI/ISEA Z308.1: general guidance, confirm on the quote.
+for nm, sp, kw in [
+    ("First aid kit, ANSI/ISEA Z308.1 Class A, 10 person, plastic case", {"standard": "ANSI/ISEA Z308.1 Class A", "persons": 10, "case": "plastic"}, ["KIT,FIRST AID", "first aid kit class A", "small office first aid"]),
+    ("First aid kit, ANSI/ISEA Z308.1 Class A, 50 person, plastic case, wall bracket", {"standard": "ANSI/ISEA Z308.1 Class A", "persons": 50, "case": "plastic", "mount": "wall bracket"}, ["KIT,FIRST AID", "first aid kit class A"]),
+    ("First aid kit, ANSI/ISEA Z308.1 Class A, 100 person, metal cabinet", {"standard": "ANSI/ISEA Z308.1 Class A", "persons": 100, "case": "metal cabinet"}, ["KIT,FIRST AID", "first aid cabinet class A"]),
+    ("First aid kit, ANSI/ISEA Z308.1 Class A, weatherproof, 25 person, gasketed case", {"standard": "ANSI/ISEA Z308.1 Class A", "persons": 25, "case": "weatherproof gasketed"}, ["KIT,FIRST AID", "weatherproof first aid kit", "outdoor first aid"]),
+    ("First aid kit, ANSI/ISEA Z308.1 Class B, 25 person, plastic case", {"standard": "ANSI/ISEA Z308.1 Class B", "persons": 25, "case": "plastic"}, ["KIT,FIRST AID", "first aid kit class B"]),
+    ("First aid kit, ANSI/ISEA Z308.1 Class B, 100 person, metal cabinet", {"standard": "ANSI/ISEA Z308.1 Class B", "persons": 100, "case": "metal cabinet"}, ["KIT,FIRST AID", "first aid cabinet class B", "industrial first aid"]),
+    ("First aid kit, ANSI/ISEA Z308.1 Class B, 200 person, steel cabinet, wall-mount", {"standard": "ANSI/ISEA Z308.1 Class B", "persons": 200, "case": "steel cabinet", "mount": "wall"}, ["KIT,FIRST AID", "first aid station", "industrial first aid cabinet"]),
+    ("First aid refill pack, ANSI Class B, 100 person", {"standard": "ANSI/ISEA Z308.1 Class B", "persons": 100}, ["REFILL,FIRST AID", "first aid refill class B"]),
+    ("First aid refill pack, ANSI Class A, 50 person", {"standard": "ANSI/ISEA Z308.1 Class A", "persons": 50}, ["REFILL,FIRST AID", "first aid refill class A"]),
+    ("First aid refill, burn treatment pack, burn dressings and gel, 6 units", {"type": "refill", "contents": "burn dressings and gel", "units": 6}, ["REFILL,FIRST AID", "burn kit refill"]),
+    ("First aid refill, adhesive bandage assortment, 150 pieces", {"type": "refill", "count": 150}, ["REFILL,FIRST AID", "bandage assortment"]),
+    ("First aid cabinet, empty, steel, wall-mount, 16 x 12 x 4 in, with lock", {"material": "steel", "size_in": "16 x 12 x 4", "lock": True}, ["CABINET,FIRST AID", "first aid cabinet empty", "medical cabinet"]),
+    ("Bleeding control kit, wall-mount, tourniquet, pressure bandage and hemostatic gauze", {"type": "bleeding control", "mount": "wall"}, ["KIT,BLEEDING", "stop the bleed kit", "trauma kit"]),
+    ("Burn kit, workplace, dressings, gel and cold packs, plastic case", {"type": "burn kit", "case": "plastic"}, ["KIT,BURN", "burn first aid kit", "kitchen burn kit"]),
+    ("Bloodborne pathogen cleanup kit, with PPE, absorbent and disposal bags", {"type": "cleanup kit", "ppe": "included"}, ["KIT,BIOHAZARD", "body fluid kit", "BBP kit"]),
+    ("Eye care first aid kit, eyewash, eye pads and shields, wall-mount", {"type": "eye care", "mount": "wall"}, ["KIT,EYE", "eye first aid", "eye injury kit"]),
+    ("Emergency blanket, mylar, 52 x 84 in, 24/case", {"material": "mylar", "size_in": "52 x 84", "case_pack": 24}, ["BLANKET,EMERGENCY", "space blanket", "thermal blanket"]),
+    ("Disposable CPR barrier, keychain face shield with one-way valve, 24/case", {"type": "face shield", "valve": "one-way", "case_pack": 24}, ["MASK,CPR", "CPR barrier", "rescue breathing shield"]),
+]:
+    I("first-aid-kits", nm, sp, "CS" if "/case" in nm else "KT" if "kit" in nm.lower() or "refill" in nm.lower() else "EA", nm.split(",")[-1].strip() if "/case" in nm else "1 each", kw,
+      psc="6545", naics="423450", sds=any(x in nm for x in ("burn treatment", "Burn kit")))
+
 # ============================================================================
 # Output
 # ============================================================================
@@ -1445,8 +1582,7 @@ CAPS = {"paper-towels": 14, "toilet-tissue": 10, "facial-napkins": 8, "dispenser
         "soap-sanitizer": 8, "personal-care": 8, "breakroom": 8,
         "copy-paper": 10, "writing": 12, "filing": 10, "labels-envelopes": 8, "desk-supplies": 12, "notebooks-forms": 8,
         "toner": 12, "furniture": 8, "boxes": 10, "tape-wrap": 9, "mailers-bags": 10, "cushioning": 6,
-        "gloves": 16, "eye-ear": 8, "head-hivis": 7, "respiratory": 7, "site-safety": 8,
-        "exam-gloves": 5, "first-aid": 10, "alkaline-lithium": 10, "rechargeable": 6, "led-lamps": 10, "fixtures": 6, "cords-power": 5,
+        "exam-gloves": 5, "alkaline-lithium": 10, "rechargeable": 6, "led-lamps": 10, "fixtures": 6, "cords-power": 5,
         "wrenches-sockets": 8, "screwdrivers-pliers": 9, "hammers-striking": 6, "measuring-cutting": 10, "tool-sets": 5, "shop-consumables": 12,
         "disposables": 8, "food-wraps": 6, "dog-food": 5, "kennel": 4}
 _by = {}
@@ -1476,6 +1612,7 @@ LEAD = {
     "filing": ["federal_card"], "labels-envelopes": ["federal_card"], "desk-supplies": ["federal_card"],
     "notebooks-forms": ["federal_card"], "furniture": ["federal_card", "state_local"],
     "boxes": ALL4, "tape-wrap": ALL4, "mailers-bags": ALL4, "cushioning": ALL4,
+    "safety-signs": ALL4, "floor-marking": ALL4, "spill-eyewash": ALL4, "cut-gloves": ALL4, "first-aid-kits": ["federal_card", "state_local", "facilities", "campus"],
     "gloves": ALL4, "eye-ear": ALL4, "head-hivis": ALL4, "respiratory": ALL4, "site-safety": ALL4,
     "exam-gloves": ["federal_card", "state_local"], "first-aid": ["federal_card", "state_local", "facilities"],
     "alkaline-lithium": ALL4, "rechargeable": ALL4, "led-lamps": ALL4, "fixtures": ["facilities", "campus", "state_local"],

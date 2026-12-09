@@ -332,6 +332,7 @@
     "8415",
     "8465",
     "4210",
+    "6230",
     "9905"
    ],
    "naics": [
@@ -370,6 +371,30 @@
      "name": "Site Safety, Spill & Fire",
      "blurb": "Cones, signs, tape, spill control and fire extinguishers.",
      "icon": "sign"
+    },
+    {
+     "id": "safety-signs",
+     "name": "Safety Signs & Labels",
+     "blurb": "DANGER, WARNING, CAUTION and NOTICE signs, PPE and exit signs, hazard labels and lockout tags.",
+     "icon": "sign"
+    },
+    {
+     "id": "floor-marking",
+     "name": "Floor Marking & Barriers",
+     "blurb": "Floor marking and hazard tape, anti-slip tape, stanchions, barricades and cones.",
+     "icon": "tape"
+    },
+    {
+     "id": "spill-eyewash",
+     "name": "Spill Control & Eyewash",
+     "blurb": "Spill kits, absorbents, containment, eyewash stations and emergency flush.",
+     "icon": "general"
+    },
+    {
+     "id": "cut-gloves",
+     "name": "Cut-Resistant & Specialty Gloves",
+     "blurb": "Cut-resistant gloves by ANSI cut level, sleeves, heat, impact and chemical gloves.",
+     "icon": "glove"
     }
    ]
   },
@@ -398,6 +423,12 @@
      "id": "first-aid",
      "name": "First Aid & Wound Care",
      "blurb": "First aid kits, refills, bandages, dressings and clinic consumables.",
+     "icon": "first-aid"
+    },
+    {
+     "id": "first-aid-kits",
+     "name": "First Aid Kits & Cabinets",
+     "blurb": "ANSI/ISEA Z308.1 Class A and Class B kits, cabinets and refill packs, burn, eye and bleeding-control kits.",
      "icon": "first-aid"
     }
    ],
@@ -10762,6 +10793,52 @@
    ]
   },
   {
+   "id": "nitrile-disposable-glove-powder-free-industrial-4-mil-blue-size-m-100-box-10-boxes-case",
+   "category": "safety",
+   "subcategory": "gloves",
+   "name": "Nitrile disposable glove, powder-free, industrial, 4 mil, blue, size M, 100/box, 10 boxes/case",
+   "specs": {
+    "material": "nitrile",
+    "powder": "powder-free",
+    "thickness_mil": 4,
+    "length_in": 9.5,
+    "color": "blue",
+    "size": "M",
+    "grade": "industrial / general purpose",
+    "box": 100,
+    "case_pack": 1000
+   },
+   "unit": "CS",
+   "pack": "10 boxes/case",
+   "keywords": [
+    "GLOVES,NITRILE",
+    "nitrile gloves",
+    "disposable gloves",
+    "blue gloves",
+    "PF gloves",
+    "latex-free gloves"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "common_brands": [
+    "Ansell",
+    "Kimberly-Clark",
+    "SHOWA",
+    "Microflex"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
    "id": "nitrile-disposable-glove-powder-free-industrial-4-mil-blue-size-l-100-box-10-boxes-case",
    "category": "safety",
    "subcategory": "gloves",
@@ -10773,6 +10850,52 @@
     "length_in": 9.5,
     "color": "blue",
     "size": "L",
+    "grade": "industrial / general purpose",
+    "box": 100,
+    "case_pack": 1000
+   },
+   "unit": "CS",
+   "pack": "10 boxes/case",
+   "keywords": [
+    "GLOVES,NITRILE",
+    "nitrile gloves",
+    "disposable gloves",
+    "blue gloves",
+    "PF gloves",
+    "latex-free gloves"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "common_brands": [
+    "Ansell",
+    "Kimberly-Clark",
+    "SHOWA",
+    "Microflex"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "nitrile-disposable-glove-powder-free-industrial-4-mil-blue-size-xl-100-box-10-boxes-case",
+   "category": "safety",
+   "subcategory": "gloves",
+   "name": "Nitrile disposable glove, powder-free, industrial, 4 mil, blue, size XL, 100/box, 10 boxes/case",
+   "specs": {
+    "material": "nitrile",
+    "powder": "powder-free",
+    "thickness_mil": 4,
+    "length_in": 9.5,
+    "color": "blue",
+    "size": "XL",
     "grade": "industrial / general purpose",
     "box": 100,
     "case_pack": 1000
@@ -10854,6 +10977,47 @@
    ]
   },
   {
+   "id": "nitrile-disposable-glove-powder-free-industrial-6-mil-black-size-m-100-box-10-boxes-case",
+   "category": "safety",
+   "subcategory": "gloves",
+   "name": "Nitrile disposable glove, powder-free, industrial, 6 mil, black, size M, 100/box, 10 boxes/case",
+   "specs": {
+    "material": "nitrile",
+    "powder": "powder-free",
+    "thickness_mil": 6,
+    "length_in": 9.5,
+    "color": "black",
+    "size": "M",
+    "grade": "heavy-duty industrial",
+    "box": 100,
+    "case_pack": 1000
+   },
+   "unit": "CS",
+   "pack": "10 boxes/case",
+   "keywords": [
+    "GLOVES,NITRILE",
+    "black nitrile gloves",
+    "mechanic gloves disposable"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "common_brands": [
+    "Ansell",
+    "Microflex"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
    "id": "nitrile-disposable-glove-powder-free-industrial-6-mil-black-size-l-100-box-10-boxes-case",
    "category": "safety",
    "subcategory": "gloves",
@@ -10865,6 +11029,47 @@
     "length_in": 9.5,
     "color": "black",
     "size": "L",
+    "grade": "heavy-duty industrial",
+    "box": 100,
+    "case_pack": 1000
+   },
+   "unit": "CS",
+   "pack": "10 boxes/case",
+   "keywords": [
+    "GLOVES,NITRILE",
+    "black nitrile gloves",
+    "mechanic gloves disposable"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "common_brands": [
+    "Ansell",
+    "Microflex"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "nitrile-disposable-glove-powder-free-industrial-6-mil-black-size-xl-100-box-10-boxes-case",
+   "category": "safety",
+   "subcategory": "gloves",
+   "name": "Nitrile disposable glove, powder-free, industrial, 6 mil, black, size XL, 100/box, 10 boxes/case",
+   "specs": {
+    "material": "nitrile",
+    "powder": "powder-free",
+    "thickness_mil": 6,
+    "length_in": 9.5,
+    "color": "black",
+    "size": "XL",
     "grade": "heavy-duty industrial",
     "box": 100,
     "case_pack": 1000
@@ -10936,6 +11141,46 @@
    ]
   },
   {
+   "id": "nitrile-disposable-glove-powder-free-latex-free-8-mil-blue-9-5-in-size-l-50-box",
+   "category": "safety",
+   "subcategory": "gloves",
+   "name": "Nitrile disposable glove, powder-free, latex-free, 8 mil, blue, 9.5 in, size L, 50/box",
+   "specs": {
+    "material": "nitrile",
+    "powder": "powder-free",
+    "latex_free": true,
+    "thickness_mil": 8,
+    "length_in": 9.5,
+    "color": "blue",
+    "size": "L",
+    "box": 50
+   },
+   "unit": "BX",
+   "pack": "50/box",
+   "keywords": [
+    "GLOVES,NITRILE",
+    "heavy nitrile glove",
+    "8 mil nitrile"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "common_brands": [
+    "SHOWA",
+    "Greenwich"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
    "id": "nitrile-disposable-glove-powder-free-latex-free-8-mil-blue-9-5-in-size-xl-50-box",
    "category": "safety",
    "subcategory": "gloves",
@@ -10976,6 +11221,86 @@
    ]
   },
   {
+   "id": "nitrile-disposable-glove-powder-free-latex-free-8-mil-blue-9-5-in-size-xxl-50-box",
+   "category": "safety",
+   "subcategory": "gloves",
+   "name": "Nitrile disposable glove, powder-free, latex-free, 8 mil, blue, 9.5 in, size XXL, 50/box",
+   "specs": {
+    "material": "nitrile",
+    "powder": "powder-free",
+    "latex_free": true,
+    "thickness_mil": 8,
+    "length_in": 9.5,
+    "color": "blue",
+    "size": "XXL",
+    "box": 50
+   },
+   "unit": "BX",
+   "pack": "50/box",
+   "keywords": [
+    "GLOVES,NITRILE",
+    "heavy nitrile glove",
+    "8 mil nitrile"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "common_brands": [
+    "SHOWA",
+    "Greenwich"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "vinyl-disposable-glove-powder-free-4-5-mil-clear-size-s-100-box-10-boxes-case",
+   "category": "safety",
+   "subcategory": "gloves",
+   "name": "Vinyl disposable glove, powder-free, 4-5 mil, clear, size S, 100/box, 10 boxes/case",
+   "specs": {
+    "material": "vinyl",
+    "powder": "powder-free",
+    "thickness_mil": "4-5",
+    "color": "clear",
+    "size": "S",
+    "box": 100,
+    "case_pack": 1000
+   },
+   "unit": "CS",
+   "pack": "10 boxes/case",
+   "keywords": [
+    "GLOVES,VINYL",
+    "vinyl gloves",
+    "clear gloves",
+    "food service gloves"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "common_brands": [
+    "Ansell",
+    "Kimberly-Clark"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
    "id": "vinyl-disposable-glove-powder-free-4-5-mil-clear-size-m-100-box-10-boxes-case",
    "category": "safety",
    "subcategory": "gloves",
@@ -10986,6 +11311,46 @@
     "thickness_mil": "4-5",
     "color": "clear",
     "size": "M",
+    "box": 100,
+    "case_pack": 1000
+   },
+   "unit": "CS",
+   "pack": "10 boxes/case",
+   "keywords": [
+    "GLOVES,VINYL",
+    "vinyl gloves",
+    "clear gloves",
+    "food service gloves"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "common_brands": [
+    "Ansell",
+    "Kimberly-Clark"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "vinyl-disposable-glove-powder-free-4-5-mil-clear-size-l-100-box-10-boxes-case",
+   "category": "safety",
+   "subcategory": "gloves",
+   "name": "Vinyl disposable glove, powder-free, 4-5 mil, clear, size L, 100/box, 10 boxes/case",
+   "specs": {
+    "material": "vinyl",
+    "powder": "powder-free",
+    "thickness_mil": "4-5",
+    "color": "clear",
+    "size": "L",
     "box": 100,
     "case_pack": 1000
    },
@@ -11056,6 +11421,39 @@
    ]
   },
   {
+   "id": "poly-food-handling-glove-embossed-one-size-fits-most-500-box-10-boxes-case",
+   "category": "safety",
+   "subcategory": "gloves",
+   "name": "Poly food-handling glove, embossed, one size fits most, 500/box, 10 boxes/case",
+   "specs": {
+    "material": "polyethylene",
+    "size": "one size",
+    "box": 500,
+    "case_pack": 5000
+   },
+   "unit": "CS",
+   "pack": "10 boxes/case",
+   "keywords": [
+    "GLOVES,POLYETHYLENE",
+    "poly gloves",
+    "deli gloves",
+    "food handler gloves"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
    "id": "chemical-resistant-glove-nitrile-unlined-15-mil-13-in-green-size-9-l-pair",
    "category": "safety",
    "subcategory": "gloves",
@@ -11075,6 +11473,45 @@
     "GLOVES,CHEMICAL",
     "chemical gloves",
     "nitrile gauntlet"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "common_brands": [
+    "Ansell",
+    "SHOWA",
+    "MCR",
+    "Memphis",
+    "Wells Lamont"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "chemical-resistant-glove-pvc-coated-interlock-cotton-lined-12-in-size-l-pair",
+   "category": "safety",
+   "subcategory": "gloves",
+   "name": "Chemical-resistant glove, PVC-coated, interlock cotton lined, 12 in, size L, pair",
+   "specs": {
+    "material": "PVC coated",
+    "length_in": 12,
+    "lining": "cotton interlock",
+    "size": "L"
+   },
+   "unit": "PR",
+   "pack": "1 pair",
+   "keywords": [
+    "GLOVES,CHEMICAL",
+    "PVC gloves",
+    "chemical glove"
    ],
    "psc": "8415",
    "naics": "423840",
@@ -11137,6 +11574,48 @@
    ]
   },
   {
+   "id": "household-rubber-glove-latex-flock-lined-12-in-yellow-size-l-12-pairs-dozen",
+   "category": "safety",
+   "subcategory": "gloves",
+   "name": "Household rubber glove, latex, flock-lined, 12 in, yellow, size L, 12 pairs/dozen",
+   "specs": {
+    "material": "natural rubber latex",
+    "lining": "flock",
+    "color": "yellow",
+    "size": "L",
+    "length_in": 12
+   },
+   "unit": "PR",
+   "pack": "12 pairs/dozen",
+   "keywords": [
+    "GLOVES,RUBBER",
+    "dishwashing gloves",
+    "janitor gloves"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "common_brands": [
+    "Ansell",
+    "SHOWA",
+    "MCR",
+    "Memphis",
+    "Wells Lamont"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "abilityone_note": true,
+   "abilityone_check": true,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
    "id": "leather-palm-work-glove-canvas-back-knit-wrist-size-l-pair",
    "category": "safety",
    "subcategory": "gloves",
@@ -11152,6 +11631,87 @@
     "GLOVES,LEATHER",
     "work gloves",
     "leather palm gloves"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "common_brands": [
+    "Ansell",
+    "SHOWA",
+    "MCR",
+    "Memphis",
+    "Wells Lamont"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "abilityone_note": true,
+   "abilityone_check": true,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "leather-work-glove-cowhide-driver-unlined-size-l-pair",
+   "category": "safety",
+   "subcategory": "gloves",
+   "name": "Leather work glove, cowhide driver, unlined, size L, pair",
+   "specs": {
+    "material": "cowhide",
+    "style": "driver",
+    "lining": "unlined",
+    "size": "L"
+   },
+   "unit": "PR",
+   "pack": "1 pair",
+   "keywords": [
+    "GLOVES,LEATHER",
+    "driver gloves",
+    "leather gloves"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "common_brands": [
+    "Ansell",
+    "SHOWA",
+    "MCR",
+    "Memphis",
+    "Wells Lamont"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "abilityone_note": true,
+   "abilityone_check": true,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "leather-work-glove-cowhide-driver-unlined-size-xl-pair",
+   "category": "safety",
+   "subcategory": "gloves",
+   "name": "Leather work glove, cowhide driver, unlined, size XL, pair",
+   "specs": {
+    "material": "cowhide",
+    "style": "driver",
+    "lining": "unlined",
+    "size": "XL"
+   },
+   "unit": "PR",
+   "pack": "1 pair",
+   "keywords": [
+    "GLOVES,LEATHER",
+    "driver gloves"
    ],
    "psc": "8415",
    "naics": "423840",
@@ -11216,6 +11776,44 @@
    ]
   },
   {
+   "id": "cut-resistant-glove-hppe-knit-polyurethane-coated-palm-ansi-a2-size-l-pair",
+   "category": "safety",
+   "subcategory": "gloves",
+   "name": "Cut-resistant glove, HPPE knit, polyurethane-coated palm, ANSI A2, size L, pair",
+   "specs": {
+    "material": "HPPE/steel-free knit, PU coated palm",
+    "cut_level": "ANSI A2",
+    "size": "L"
+   },
+   "unit": "PR",
+   "pack": "1 pair",
+   "keywords": [
+    "GLOVES,CUT RESISTANT",
+    "cut resistant gloves",
+    "level 2 cut"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "common_brands": [
+    "Ansell",
+    "SHOWA",
+    "MCR",
+    "Memphis",
+    "Wells Lamont"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
    "id": "cut-resistant-glove-hppe-knit-nitrile-coated-palm-ansi-a4-size-l-pair",
    "category": "safety",
    "subcategory": "gloves",
@@ -11253,6 +11851,42 @@
    ]
   },
   {
+   "id": "cut-resistant-glove-ansi-a5-size-xl-pair",
+   "category": "safety",
+   "subcategory": "gloves",
+   "name": "Cut-resistant glove, ANSI A5, size XL, pair",
+   "specs": {
+    "cut_level": "ANSI A5",
+    "size": "XL"
+   },
+   "unit": "PR",
+   "pack": "1 pair",
+   "keywords": [
+    "GLOVES,CUT RESISTANT",
+    "cut gloves"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "common_brands": [
+    "Ansell",
+    "SHOWA",
+    "MCR",
+    "Memphis",
+    "Wells Lamont"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
    "id": "coated-work-glove-nitrile-coated-nylon-palm-dipped-size-l-pair",
    "category": "safety",
    "subcategory": "gloves",
@@ -11267,6 +11901,42 @@
     "GLOVES,COATED",
     "nitrile coated gloves",
     "palm dipped gloves"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "common_brands": [
+    "Ansell",
+    "SHOWA",
+    "MCR",
+    "Memphis",
+    "Wells Lamont"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "coated-work-glove-nitrile-coated-nylon-palm-dipped-size-xl-pair",
+   "category": "safety",
+   "subcategory": "gloves",
+   "name": "Coated work glove, nitrile-coated nylon, palm-dipped, size XL, pair",
+   "specs": {
+    "material": "nylon knit, nitrile palm coating",
+    "size": "XL"
+   },
+   "unit": "PR",
+   "pack": "1 pair",
+   "keywords": [
+    "GLOVES,COATED",
+    "nitrile coated gloves"
    ],
    "psc": "8415",
    "naics": "423840",
@@ -11330,6 +12000,45 @@
    ]
   },
   {
+   "id": "cotton-canvas-work-glove-knit-wrist-size-l-pair",
+   "category": "safety",
+   "subcategory": "gloves",
+   "name": "Cotton canvas work glove, knit wrist, size L, pair",
+   "specs": {
+    "material": "cotton canvas",
+    "cuff": "knit wrist",
+    "size": "L"
+   },
+   "unit": "PR",
+   "pack": "1 pair",
+   "keywords": [
+    "GLOVES,CANVAS",
+    "canvas gloves"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "common_brands": [
+    "Ansell",
+    "SHOWA",
+    "MCR",
+    "Memphis",
+    "Wells Lamont"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "abilityone_note": true,
+   "abilityone_check": true,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
    "id": "insulated-cold-weather-glove-waterproof-size-l-pair",
    "category": "safety",
    "subcategory": "gloves",
@@ -11344,6 +12053,81 @@
    "keywords": [
     "GLOVES,COLD WEATHER",
     "winter work gloves"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "common_brands": [
+    "Ansell",
+    "SHOWA",
+    "MCR",
+    "Memphis",
+    "Wells Lamont"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "mechanic-s-glove-synthetic-leather-palm-hook-and-loop-wrist-size-l-pair",
+   "category": "safety",
+   "subcategory": "gloves",
+   "name": "Mechanic's glove, synthetic leather palm, hook-and-loop wrist, size L, pair",
+   "specs": {
+    "material": "synthetic leather palm",
+    "closure": "hook-and-loop",
+    "size": "L"
+   },
+   "unit": "PR",
+   "pack": "1 pair",
+   "keywords": [
+    "GLOVES,MECHANIC",
+    "mechanics gloves"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "common_brands": [
+    "Ansell",
+    "SHOWA",
+    "MCR",
+    "Memphis",
+    "Wells Lamont"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "heat-resistant-glove-aramid-14-in-size-l-pair",
+   "category": "safety",
+   "subcategory": "gloves",
+   "name": "Heat-resistant glove, aramid, 14 in, size L, pair",
+   "specs": {
+    "material": "aramid",
+    "length_in": 14,
+    "size": "L"
+   },
+   "unit": "PR",
+   "pack": "1 pair",
+   "keywords": [
+    "GLOVES,HEAT RESISTANT",
+    "oven gloves",
+    "heat gloves"
    ],
    "psc": "8415",
    "naics": "423840",
@@ -11407,6 +12191,45 @@
    ]
   },
   {
+   "id": "safety-glasses-gray-tinted-lens-anti-scratch-ansi-z87-1",
+   "category": "safety",
+   "subcategory": "eye-ear",
+   "name": "Safety glasses, gray tinted lens, anti-scratch, ANSI Z87.1",
+   "specs": {
+    "lens": "gray",
+    "coating": "anti-scratch",
+    "standard": "ANSI Z87.1"
+   },
+   "unit": "PR",
+   "pack": "1 each",
+   "keywords": [
+    "GLASSES,INDUSTRIAL",
+    "sunglasses safety",
+    "tinted safety glasses"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "common_brands": [
+    "3M",
+    "Honeywell",
+    "Uvex",
+    "Pyramex",
+    "Howard Leight",
+    "Peltor"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
    "id": "safety-glasses-clear-lens-anti-fog-ansi-z87-1",
    "category": "safety",
    "subcategory": "eye-ear",
@@ -11421,6 +12244,43 @@
    "keywords": [
     "GLASSES,INDUSTRIAL",
     "anti-fog safety glasses"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "common_brands": [
+    "3M",
+    "Honeywell",
+    "Uvex",
+    "Pyramex",
+    "Howard Leight",
+    "Peltor"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "safety-glasses-amber-indoor-outdoor-mirror-lens-ansi-z87-1",
+   "category": "safety",
+   "subcategory": "eye-ear",
+   "name": "Safety glasses, amber/indoor-outdoor mirror lens, ANSI Z87.1",
+   "specs": {
+    "lens": "I/O mirror",
+    "standard": "ANSI Z87.1"
+   },
+   "unit": "PR",
+   "pack": "1 each",
+   "keywords": [
+    "GLASSES,INDUSTRIAL",
+    "mirror safety glasses"
    ],
    "psc": "4240",
    "naics": "423840",
@@ -11484,6 +12344,46 @@
    ]
   },
   {
+   "id": "safety-goggles-indirect-vent-clear-anti-fog-ansi-z87-1",
+   "category": "safety",
+   "subcategory": "eye-ear",
+   "name": "Safety goggles, indirect vent, clear, anti-fog, ANSI Z87.1+",
+   "specs": {
+    "vent": "indirect",
+    "lens": "clear",
+    "coating": "anti-fog",
+    "standard": "ANSI Z87.1+"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "GOGGLES,INDUSTRIAL",
+    "safety goggles",
+    "chemical splash goggles"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "common_brands": [
+    "3M",
+    "Honeywell",
+    "Uvex",
+    "Pyramex",
+    "Howard Leight",
+    "Peltor"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
    "id": "safety-goggles-direct-vent-clear-ansi-z87-1",
    "category": "safety",
    "subcategory": "eye-ear",
@@ -11499,6 +12399,81 @@
     "GOGGLES,INDUSTRIAL",
     "safety goggles",
     "dust goggles"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "common_brands": [
+    "3M",
+    "Honeywell",
+    "Uvex",
+    "Pyramex",
+    "Howard Leight",
+    "Peltor"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "face-shield-8-in-x-15-5-in-clear-polycarbonate-with-ratchet-headgear",
+   "category": "safety",
+   "subcategory": "eye-ear",
+   "name": "Face shield, 8 in x 15.5 in, clear polycarbonate, with ratchet headgear",
+   "specs": {
+    "window": "8 x 15.5 in",
+    "material": "polycarbonate",
+    "headgear": "ratchet"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "FACE SHIELD",
+    "faceshield",
+    "grinding shield"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "common_brands": [
+    "3M",
+    "Honeywell",
+    "Uvex",
+    "Pyramex",
+    "Howard Leight",
+    "Peltor"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "replacement-face-shield-window-8-x-15-5-in-clear",
+   "category": "safety",
+   "subcategory": "eye-ear",
+   "name": "Replacement face shield window, 8 x 15.5 in, clear",
+   "specs": {
+    "window": "8 x 15.5 in"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "FACE SHIELD",
+    "replacement visor"
    ],
    "psc": "4240",
    "naics": "423840",
@@ -11561,6 +12536,44 @@
    ]
   },
   {
+   "id": "eye-wash-station-portable-16-oz-bottle-wall-mount",
+   "category": "safety",
+   "subcategory": "eye-ear",
+   "name": "Eye wash station, portable, 16 oz bottle, wall-mount",
+   "specs": {
+    "type": "eyewash bottle",
+    "volume": "16 oz"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "EYEWASH",
+    "eye wash",
+    "eyewash station"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "common_brands": [
+    "3M",
+    "Honeywell",
+    "Uvex",
+    "Pyramex",
+    "Howard Leight",
+    "Peltor"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
    "id": "eyewash-solution-sterile-saline-4-oz-bottle",
    "category": "safety",
    "subcategory": "eye-ear",
@@ -11575,6 +12588,47 @@
     "EYEWASH,SOLUTION",
     "eye wash",
     "saline eye wash"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "common_brands": [
+    "3M",
+    "Honeywell",
+    "Uvex",
+    "Pyramex",
+    "Howard Leight",
+    "Peltor"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "foam-earplugs-disposable-uncorded-nrr-32-200-pairs-box",
+   "category": "safety",
+   "subcategory": "eye-ear",
+   "name": "Foam earplugs, disposable, uncorded, NRR 32, 200 pairs/box",
+   "specs": {
+    "type": "foam",
+    "cord": "uncorded",
+    "NRR_dB": 32,
+    "box": 200
+   },
+   "unit": "BX",
+   "pack": "200 pairs/box",
+   "keywords": [
+    "EARPLUGS",
+    "ear plugs",
+    "foam ear plugs",
+    "hearing protection"
    ],
    "psc": "4240",
    "naics": "423840",
@@ -11638,6 +12692,44 @@
    ]
   },
   {
+   "id": "reusable-earplugs-banded-nrr-24-pair",
+   "category": "safety",
+   "subcategory": "eye-ear",
+   "name": "Reusable earplugs, banded, NRR 24, pair",
+   "specs": {
+    "type": "banded semi-insert",
+    "NRR_dB": 24
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "EARPLUGS",
+    "banded ear plugs",
+    "reusable earplugs"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "common_brands": [
+    "3M",
+    "Honeywell",
+    "Uvex",
+    "Pyramex",
+    "Howard Leight",
+    "Peltor"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
    "id": "earmuffs-passive-headband-nrr-25-30",
    "category": "safety",
    "subcategory": "eye-ear",
@@ -11653,6 +12745,80 @@
     "ear muffs",
     "hearing muffs",
     "ear defenders"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "common_brands": [
+    "3M",
+    "Honeywell",
+    "Uvex",
+    "Pyramex",
+    "Howard Leight",
+    "Peltor"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "earmuffs-passive-folding-nrr-22-25",
+   "category": "safety",
+   "subcategory": "eye-ear",
+   "name": "Earmuffs, passive, folding, NRR 22-25",
+   "specs": {
+    "type": "folding",
+    "NRR_dB": "22-25"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "EARMUFF",
+    "folding ear muffs"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "common_brands": [
+    "3M",
+    "Honeywell",
+    "Uvex",
+    "Pyramex",
+    "Howard Leight",
+    "Peltor"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "electronic-earmuffs-sound-amplifying-nrr-22-25",
+   "category": "safety",
+   "subcategory": "eye-ear",
+   "name": "Electronic earmuffs, sound-amplifying, NRR 22-25",
+   "specs": {
+    "type": "electronic",
+    "NRR_dB": "22-25"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "EARMUFF",
+    "electronic ear muffs"
    ],
    "psc": "4240",
    "naics": "423840",
@@ -11716,6 +12882,43 @@
    ]
   },
   {
+   "id": "hard-hat-type-i-class-e-4-point-ratchet-suspension-yellow",
+   "category": "safety",
+   "subcategory": "head-hivis",
+   "name": "Hard hat, Type I Class E, 4-point ratchet suspension, yellow",
+   "specs": {
+    "standard": "ANSI Z89.1 Type I Class E",
+    "suspension": "4-point ratchet",
+    "color": "yellow"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "HELMET,SAFETY",
+    "hard hat"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "common_brands": [
+    "MSA",
+    "3M",
+    "Honeywell",
+    "ML Kishigo",
+    "Occunomix"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
    "id": "hard-hat-type-i-class-e-4-point-ratchet-suspension-orange",
    "category": "safety",
    "subcategory": "head-hivis",
@@ -11753,6 +12956,44 @@
    ]
   },
   {
+   "id": "hard-hat-type-i-class-c-vented-6-point-suspension-blue",
+   "category": "safety",
+   "subcategory": "head-hivis",
+   "name": "Hard hat, Type I Class C, vented, 6-point suspension, blue",
+   "specs": {
+    "standard": "ANSI Z89.1 Type I Class C",
+    "vented": true,
+    "suspension": "6-point",
+    "color": "blue"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "HELMET,SAFETY",
+    "vented hard hat"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "common_brands": [
+    "MSA",
+    "3M",
+    "Honeywell",
+    "ML Kishigo",
+    "Occunomix"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
    "id": "bump-cap-lightweight-with-ratchet-black",
    "category": "safety",
    "subcategory": "head-hivis",
@@ -11766,6 +13007,41 @@
    "keywords": [
     "CAP,BUMP",
     "bump cap"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "common_brands": [
+    "MSA",
+    "3M",
+    "Honeywell",
+    "ML Kishigo",
+    "Occunomix"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "hard-hat-liner-winter-flame-resistant",
+   "category": "safety",
+   "subcategory": "head-hivis",
+   "name": "Hard hat liner, winter, flame-resistant",
+   "specs": {
+    "type": "winter liner"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "LINER,HARD HAT",
+    "hard hat liner"
    ],
    "psc": "4240",
    "naics": "423840",
@@ -11831,6 +13107,46 @@
    ]
   },
   {
+   "id": "safety-vest-hi-vis-ansi-class-2-mesh-hook-and-loop-orange-size-2xl-3xl",
+   "category": "safety",
+   "subcategory": "head-hivis",
+   "name": "Safety vest, hi-vis, ANSI Class 2, mesh, hook-and-loop, orange, size 2XL/3XL",
+   "specs": {
+    "standard": "ANSI/ISEA 107 Class 2",
+    "color": "fluorescent orange",
+    "fabric": "mesh",
+    "closure": "hook-and-loop",
+    "size": "2XL/3XL"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "VEST,HIGH VISIBILITY",
+    "safety vest",
+    "orange safety vest"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "common_brands": [
+    "MSA",
+    "3M",
+    "Honeywell",
+    "ML Kishigo",
+    "Occunomix"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
    "id": "safety-vest-hi-vis-ansi-class-2-solid-with-pockets-yellow-lime-size-l-xl",
    "category": "safety",
    "subcategory": "head-hivis",
@@ -11846,6 +13162,43 @@
    "keywords": [
     "VEST,HIGH VISIBILITY",
     "safety vest"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "common_brands": [
+    "MSA",
+    "3M",
+    "Honeywell",
+    "ML Kishigo",
+    "Occunomix"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "safety-vest-hi-vis-ansi-class-3-with-sleeves-yellow-lime-size-l-xl",
+   "category": "safety",
+   "subcategory": "head-hivis",
+   "name": "Safety vest, hi-vis, ANSI Class 3, with sleeves, yellow/lime, size L/XL",
+   "specs": {
+    "standard": "ANSI/ISEA 107 Class 3",
+    "sleeves": "yes",
+    "size": "L/XL"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "VEST,HIGH VISIBILITY",
+    "class 3 vest"
    ],
    "psc": "8415",
    "naics": "423840",
@@ -11907,6 +13260,43 @@
    ]
   },
   {
+   "id": "hi-vis-jacket-ansi-class-3-waterproof-with-hood-yellow-lime-size-l",
+   "category": "safety",
+   "subcategory": "head-hivis",
+   "name": "Hi-vis jacket, ANSI Class 3, waterproof, with hood, yellow/lime, size L",
+   "specs": {
+    "standard": "ANSI/ISEA 107 Class 3",
+    "waterproof": true,
+    "size": "L"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "JACKET,HIGH VISIBILITY",
+    "rain jacket hi vis"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "common_brands": [
+    "MSA",
+    "3M",
+    "Honeywell",
+    "ML Kishigo",
+    "Occunomix"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
    "id": "hi-vis-rain-suit-2-piece-ansi-class-3-size-l",
    "category": "safety",
    "subcategory": "head-hivis",
@@ -11921,6 +13311,78 @@
    "keywords": [
     "RAINSUIT",
     "rain gear hi vis"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "common_brands": [
+    "MSA",
+    "3M",
+    "Honeywell",
+    "ML Kishigo",
+    "Occunomix"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "knee-pads-gel-or-foam-adjustable-straps-pair",
+   "category": "safety",
+   "subcategory": "head-hivis",
+   "name": "Knee pads, gel or foam, adjustable straps, pair",
+   "specs": {
+    "material": "gel/foam",
+    "straps": "adjustable"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "PAD,KNEE",
+    "knee pads"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "common_brands": [
+    "MSA",
+    "3M",
+    "Honeywell",
+    "ML Kishigo",
+    "Occunomix"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "safety-lanyard-belt-reflective-1-5-in",
+   "category": "safety",
+   "subcategory": "head-hivis",
+   "name": "Safety lanyard / belt, reflective, 1.5 in",
+   "specs": {
+    "width_in": 1.5,
+    "type": "reflective strap"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "BELT,REFLECTIVE",
+    "reflective belt"
    ],
    "psc": "8415",
    "naics": "423840",
@@ -11980,6 +13442,44 @@
    ]
   },
   {
+   "id": "n95-particulate-respirator-cup-style-with-exhalation-valve-20-box",
+   "category": "safety",
+   "subcategory": "respiratory",
+   "name": "N95 particulate respirator, cup style, with exhalation valve, 20/box",
+   "specs": {
+    "class": "NIOSH N95",
+    "style": "cup",
+    "valve": "yes",
+    "box": 20
+   },
+   "unit": "BX",
+   "pack": "20/box",
+   "keywords": [
+    "RESPIRATOR,N95",
+    "N95",
+    "particulate respirator",
+    "N95 mask"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "common_brands": [
+    "3M",
+    "Honeywell",
+    "Moldex"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
    "id": "n95-particulate-respirator-cup-style-no-valve-20-box",
    "category": "safety",
    "subcategory": "respiratory",
@@ -12016,6 +13516,41 @@
    ]
   },
   {
+   "id": "n95-particulate-respirator-flat-fold-50-box",
+   "category": "safety",
+   "subcategory": "respiratory",
+   "name": "N95 particulate respirator, flat-fold, 50/box",
+   "specs": {
+    "class": "NIOSH N95",
+    "style": "flat-fold",
+    "box": 50
+   },
+   "unit": "BX",
+   "pack": "50/box",
+   "keywords": [
+    "RESPIRATOR,N95",
+    "flat fold N95"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "common_brands": [
+    "3M",
+    "Honeywell",
+    "Moldex"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
    "id": "half-mask-elastomeric-respirator-2-cartridge-size-m",
    "category": "safety",
    "subcategory": "respiratory",
@@ -12023,6 +13558,41 @@
    "specs": {
     "type": "half-mask, reusable",
     "size": "M",
+    "cartridges": 2
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "RESPIRATOR,HALF MASK",
+    "half face respirator"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "common_brands": [
+    "3M",
+    "Honeywell",
+    "Moldex"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "half-mask-elastomeric-respirator-2-cartridge-size-l",
+   "category": "safety",
+   "subcategory": "respiratory",
+   "name": "Half-mask elastomeric respirator, 2-cartridge, size L",
+   "specs": {
+    "type": "half-mask, reusable",
+    "size": "L",
     "cartridges": 2
    },
    "unit": "EA",
@@ -12086,6 +13656,41 @@
    ]
   },
   {
+   "id": "cartridge-p100-particulate-filter-pair",
+   "category": "safety",
+   "subcategory": "respiratory",
+   "name": "Cartridge, P100 particulate filter, pair",
+   "specs": {
+    "type": "P100",
+    "pair": true
+   },
+   "unit": "PR",
+   "pack": "1 pair",
+   "keywords": [
+    "FILTER,RESPIRATOR",
+    "P100 filter",
+    "HEPA filter respirator"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "common_brands": [
+    "3M",
+    "Honeywell",
+    "Moldex"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
    "id": "disposable-coverall-sms-fabric-zipper-front-hood-white-size-l-25-case",
    "category": "safety",
    "subcategory": "respiratory",
@@ -12119,6 +13724,37 @@
    ]
   },
   {
+   "id": "disposable-coverall-sms-fabric-zipper-front-hood-white-size-xl-25-case",
+   "category": "safety",
+   "subcategory": "respiratory",
+   "name": "Disposable coverall, SMS fabric, zipper front, hood, white, size XL, 25/case",
+   "specs": {
+    "material": "SMS polypropylene",
+    "hood": "yes",
+    "size": "XL",
+    "case_pack": 25
+   },
+   "unit": "CS",
+   "pack": "25/case",
+   "keywords": [
+    "COVERALL,DISPOSABLE",
+    "disposable coverall"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
    "id": "disposable-shoe-covers-non-skid-polypropylene-150-pairs-case",
    "category": "safety",
    "subcategory": "respiratory",
@@ -12133,6 +13769,36 @@
     "COVER,SHOE",
     "shoe covers",
     "booties"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "disposable-sleeves-polyethylene-18-in-200-case",
+   "category": "safety",
+   "subcategory": "respiratory",
+   "name": "Disposable sleeves, polyethylene, 18 in, 200/case",
+   "specs": {
+    "length_in": 18,
+    "case_pack": 200
+   },
+   "unit": "CS",
+   "pack": "200/case",
+   "keywords": [
+    "SLEEVE,PROTECTIVE",
+    "arm sleeves",
+    "disposable sleeves"
    ],
    "psc": "8415",
    "naics": "423840",
@@ -12180,6 +13846,37 @@
    ]
   },
   {
+   "id": "hairnet-bouffant-cap-disposable-21-in-1-000-case",
+   "category": "safety",
+   "subcategory": "respiratory",
+   "name": "Hairnet, bouffant cap, disposable, 21 in, 1,000/case",
+   "specs": {
+    "size_in": 21,
+    "case_pack": 1000
+   },
+   "unit": "CS",
+   "pack": "1,000/case",
+   "keywords": [
+    "CAP,BOUFFANT",
+    "hair net",
+    "bouffant",
+    "hair cover"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
    "id": "traffic-cone-18-in-orange-pvc-reflective-collar",
    "category": "safety",
    "subcategory": "site-safety",
@@ -12194,6 +13891,36 @@
    "keywords": [
     "CONE,TRAFFIC",
     "safety cone",
+    "traffic cone"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "traffic-cone-28-in-orange-pvc-2-reflective-collars",
+   "category": "safety",
+   "subcategory": "site-safety",
+   "name": "Traffic cone, 28 in, orange, PVC, 2 reflective collars",
+   "specs": {
+    "height_in": 28,
+    "color": "orange",
+    "collar": "2 reflective"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "CONE,TRAFFIC",
     "traffic cone"
    ],
    "psc": "4240",
@@ -12243,6 +13970,37 @@
    ]
   },
   {
+   "id": "barricade-tape-3-in-x-1-000-ft-danger-red",
+   "category": "safety",
+   "subcategory": "site-safety",
+   "name": "Barricade tape, 3 in x 1,000 ft, 'DANGER', red",
+   "specs": {
+    "width_in": 3,
+    "length_ft": 1000,
+    "message": "DANGER",
+    "color": "red"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "TAPE,BARRICADE",
+    "danger tape"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
    "id": "floor-marking-tape-2-in-x-108-ft-yellow-vinyl",
    "category": "safety",
    "subcategory": "site-safety",
@@ -12275,6 +14033,68 @@
    ]
   },
   {
+   "id": "anti-slip-safety-tape-2-in-x-60-ft-black-grit",
+   "category": "safety",
+   "subcategory": "site-safety",
+   "name": "Anti-slip safety tape, 2 in x 60 ft, black grit",
+   "specs": {
+    "width_in": 2,
+    "length_ft": 60,
+    "color": "black"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "TAPE,ANTISKID",
+    "grip tape",
+    "non-slip tape"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "universal-spill-kit-20-gal-capacity-in-bag",
+   "category": "safety",
+   "subcategory": "site-safety",
+   "name": "Universal spill kit, 20 gal capacity, in bag",
+   "specs": {
+    "capacity_gal": 20,
+    "absorbs": "oil, water, coolant, mild chemicals"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "KIT,SPILL",
+    "spill kit",
+    "spill response kit"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "sds": true,
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
    "id": "absorbent-pads-universal-15-x-19-in-100-bale",
    "category": "safety",
    "subcategory": "site-safety",
@@ -12289,6 +14109,37 @@
     "PAD,ABSORBENT",
     "sorbent pad",
     "absorbent pad"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "sds": true,
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "absorbent-pads-oil-only-15-x-19-in-100-bale",
+   "category": "safety",
+   "subcategory": "site-safety",
+   "name": "Absorbent pads, oil-only, 15 x 19 in, 100/bale",
+   "specs": {
+    "size_in": "15 x 19",
+    "pack": 100,
+    "absorbs": "oil only"
+   },
+   "unit": "BL",
+   "pack": "100/bale",
+   "keywords": [
+    "PAD,ABSORBENT",
+    "oil pad"
    ],
    "psc": "4240",
    "naics": "423840",
@@ -12337,6 +14188,45 @@
    ]
   },
   {
+   "id": "fire-extinguisher-abc-dry-chemical-5-lb-wall-bracket",
+   "category": "safety",
+   "subcategory": "site-safety",
+   "name": "Fire extinguisher, ABC dry chemical, 5 lb, wall bracket",
+   "specs": {
+    "class": "ABC",
+    "agent": "dry chemical",
+    "weight_lb": 5,
+    "rating": "3-A:40-B:C approx.",
+    "bracket": "included"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "EXTINGUISHER,FIRE",
+    "fire extinguisher",
+    "ABC extinguisher"
+   ],
+   "psc": "4210",
+   "naics": "423840",
+   "common_brands": [
+    "Brady",
+    "Kidde",
+    "Amerex",
+    "Oil-Dri"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
    "id": "fire-extinguisher-abc-dry-chemical-10-lb-wall-bracket",
    "category": "safety",
    "subcategory": "site-safety",
@@ -12354,6 +14244,76 @@
     "fire extinguisher"
    ],
    "psc": "4210",
+   "naics": "423840",
+   "common_brands": [
+    "Brady",
+    "Kidde",
+    "Amerex",
+    "Oil-Dri"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "fire-extinguisher-co2-10-lb-class-bc",
+   "category": "safety",
+   "subcategory": "site-safety",
+   "name": "Fire extinguisher, CO2, 10 lb, class BC",
+   "specs": {
+    "class": "BC",
+    "agent": "CO2",
+    "weight_lb": 10
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "EXTINGUISHER,FIRE",
+    "CO2 extinguisher"
+   ],
+   "psc": "4210",
+   "naics": "423840",
+   "common_brands": [
+    "Brady",
+    "Kidde",
+    "Amerex",
+    "Oil-Dri"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "fire-extinguisher-cabinet-surface-mount-for-10-lb",
+   "category": "safety",
+   "subcategory": "site-safety",
+   "name": "Fire extinguisher cabinet, surface-mount, for 10 lb",
+   "specs": {
+    "fits_lb": 10
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "CABINET,EXTINGUISHER",
+    "extinguisher cabinet"
+   ],
+   "psc": "4240",
    "naics": "423840",
    "common_brands": [
     "Brady",
@@ -12406,6 +14366,37 @@
    ]
   },
   {
+   "id": "emergency-light-twin-head-led-battery-backup-wall-mount",
+   "category": "safety",
+   "subcategory": "site-safety",
+   "name": "Emergency light, twin-head LED, battery backup, wall-mount",
+   "specs": {
+    "light": "LED",
+    "heads": 2,
+    "backup": "battery"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "LIGHT,EMERGENCY",
+    "emergency lights",
+    "bug eyes"
+   ],
+   "psc": "6230",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
    "id": "safety-sign-aluminum-exit-10-x-14-in",
    "category": "safety",
    "subcategory": "site-safety",
@@ -12421,6 +14412,2995 @@
     "exit sign"
    ],
    "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "wet-floor-sign-a-frame-caution-wet-floor-english-spanish-yellow",
+   "category": "safety",
+   "subcategory": "site-safety",
+   "name": "Wet floor sign, A-frame, 'CAUTION WET FLOOR', English/Spanish, yellow",
+   "specs": {
+    "height_in": 25,
+    "language": "English/Spanish"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,CAUTION",
+    "wet floor sign"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "lockout-tagout-kit-padlocks-and-hasp-basic",
+   "category": "safety",
+   "subcategory": "site-safety",
+   "name": "Lockout tagout kit, padlocks and hasp, basic",
+   "specs": {
+    "contents": "padlocks, hasp, tags"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "KIT,LOCKOUT",
+    "LOTO kit",
+    "lock out tag out"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "safety-sign-danger-high-voltage-aluminum-10-x-14-in",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Safety sign, 'DANGER', High Voltage, aluminum, 10 x 14 in",
+   "specs": {
+    "signal_word": "DANGER",
+    "message": "High Voltage",
+    "material": "aluminum, .040 in",
+    "size_in": "10 x 14",
+    "format": "ANSI Z535 style, with symbol",
+    "mount": "screw holes"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,SAFETY",
+    "danger sign",
+    "high voltage sign",
+    "OSHA sign",
+    "ANSI sign"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "safety-sign-danger-keep-out-authorized-personnel-only-aluminum-10-x-14-in",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Safety sign, 'DANGER', Keep Out, Authorized Personnel Only, aluminum, 10 x 14 in",
+   "specs": {
+    "signal_word": "DANGER",
+    "message": "Keep Out, Authorized Personnel Only",
+    "material": "aluminum, .040 in",
+    "size_in": "10 x 14",
+    "format": "ANSI Z535 style, with symbol",
+    "mount": "screw holes"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,SAFETY",
+    "danger sign",
+    "keep out, authorized personnel only sign",
+    "OSHA sign",
+    "ANSI sign"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "safety-sign-danger-confined-space-do-not-enter-without-permit-aluminum-10-x-14-in",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Safety sign, 'DANGER', Confined Space, Do Not Enter Without Permit, aluminum, 10 x 14 in",
+   "specs": {
+    "signal_word": "DANGER",
+    "message": "Confined Space, Do Not Enter Without Permit",
+    "material": "aluminum, .040 in",
+    "size_in": "10 x 14",
+    "format": "ANSI Z535 style, with symbol",
+    "mount": "screw holes"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,SAFETY",
+    "danger sign",
+    "confined space, do not enter without permit sign",
+    "OSHA sign",
+    "ANSI sign"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "safety-sign-danger-do-not-operate-equipment-locked-out-aluminum-10-x-14-in",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Safety sign, 'DANGER', Do Not Operate, Equipment Locked Out, aluminum, 10 x 14 in",
+   "specs": {
+    "signal_word": "DANGER",
+    "message": "Do Not Operate, Equipment Locked Out",
+    "material": "aluminum, .040 in",
+    "size_in": "10 x 14",
+    "format": "ANSI Z535 style, with symbol",
+    "mount": "screw holes"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,SAFETY",
+    "danger sign",
+    "do not operate, equipment locked out sign",
+    "OSHA sign",
+    "ANSI sign"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "safety-sign-warning-forklift-traffic-aluminum-10-x-14-in",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Safety sign, 'WARNING', Forklift Traffic, aluminum, 10 x 14 in",
+   "specs": {
+    "signal_word": "WARNING",
+    "message": "Forklift Traffic",
+    "material": "aluminum, .040 in",
+    "size_in": "10 x 14",
+    "format": "ANSI Z535 style, with symbol",
+    "mount": "screw holes"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,SAFETY",
+    "warning sign",
+    "forklift traffic sign",
+    "OSHA sign",
+    "ANSI sign"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "safety-sign-warning-hearing-protection-required-aluminum-10-x-14-in",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Safety sign, 'WARNING', Hearing Protection Required, aluminum, 10 x 14 in",
+   "specs": {
+    "signal_word": "WARNING",
+    "message": "Hearing Protection Required",
+    "material": "aluminum, .040 in",
+    "size_in": "10 x 14",
+    "format": "ANSI Z535 style, with symbol",
+    "mount": "screw holes"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,SAFETY",
+    "warning sign",
+    "hearing protection required sign",
+    "OSHA sign",
+    "ANSI sign"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "safety-sign-warning-hazardous-chemicals-wear-protective-equipment-aluminum-10-x-14-in",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Safety sign, 'WARNING', Hazardous Chemicals, Wear Protective Equipment, aluminum, 10 x 14 in",
+   "specs": {
+    "signal_word": "WARNING",
+    "message": "Hazardous Chemicals, Wear Protective Equipment",
+    "material": "aluminum, .040 in",
+    "size_in": "10 x 14",
+    "format": "ANSI Z535 style, with symbol",
+    "mount": "screw holes"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,SAFETY",
+    "warning sign",
+    "hazardous chemicals, wear protective equipment sign",
+    "OSHA sign",
+    "ANSI sign"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "safety-sign-warning-overhead-hazard-hard-hat-area-aluminum-10-x-14-in",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Safety sign, 'WARNING', Overhead Hazard, Hard Hat Area, aluminum, 10 x 14 in",
+   "specs": {
+    "signal_word": "WARNING",
+    "message": "Overhead Hazard, Hard Hat Area",
+    "material": "aluminum, .040 in",
+    "size_in": "10 x 14",
+    "format": "ANSI Z535 style, with symbol",
+    "mount": "screw holes"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,SAFETY",
+    "warning sign",
+    "overhead hazard, hard hat area sign",
+    "OSHA sign",
+    "ANSI sign"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "safety-sign-caution-watch-your-step-aluminum-10-x-14-in",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Safety sign, 'CAUTION', Watch Your Step, aluminum, 10 x 14 in",
+   "specs": {
+    "signal_word": "CAUTION",
+    "message": "Watch Your Step",
+    "material": "aluminum, .040 in",
+    "size_in": "10 x 14",
+    "format": "ANSI Z535 style, with symbol",
+    "mount": "screw holes"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,SAFETY",
+    "caution sign",
+    "watch your step sign",
+    "OSHA sign",
+    "ANSI sign"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "safety-sign-caution-low-overhead-clearance-aluminum-10-x-14-in",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Safety sign, 'CAUTION', Low Overhead Clearance, aluminum, 10 x 14 in",
+   "specs": {
+    "signal_word": "CAUTION",
+    "message": "Low Overhead Clearance",
+    "material": "aluminum, .040 in",
+    "size_in": "10 x 14",
+    "format": "ANSI Z535 style, with symbol",
+    "mount": "screw holes"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,SAFETY",
+    "caution sign",
+    "low overhead clearance sign",
+    "OSHA sign",
+    "ANSI sign"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "safety-sign-caution-slippery-when-wet-aluminum-10-x-14-in",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Safety sign, 'CAUTION', Slippery When Wet, aluminum, 10 x 14 in",
+   "specs": {
+    "signal_word": "CAUTION",
+    "message": "Slippery When Wet",
+    "material": "aluminum, .040 in",
+    "size_in": "10 x 14",
+    "format": "ANSI Z535 style, with symbol",
+    "mount": "screw holes"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,SAFETY",
+    "caution sign",
+    "slippery when wet sign",
+    "OSHA sign",
+    "ANSI sign"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "safety-sign-caution-caution-moving-equipment-aluminum-10-x-14-in",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Safety sign, 'CAUTION', Caution, Moving Equipment, aluminum, 10 x 14 in",
+   "specs": {
+    "signal_word": "CAUTION",
+    "message": "Caution, Moving Equipment",
+    "material": "aluminum, .040 in",
+    "size_in": "10 x 14",
+    "format": "ANSI Z535 style, with symbol",
+    "mount": "screw holes"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,SAFETY",
+    "caution sign",
+    "caution, moving equipment sign",
+    "OSHA sign",
+    "ANSI sign"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "safety-sign-notice-authorized-visitors-check-in-aluminum-10-x-14-in",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Safety sign, 'NOTICE', Authorized Visitors Check In, aluminum, 10 x 14 in",
+   "specs": {
+    "signal_word": "NOTICE",
+    "message": "Authorized Visitors Check In",
+    "material": "aluminum, .040 in",
+    "size_in": "10 x 14",
+    "format": "ANSI Z535 style, with symbol",
+    "mount": "screw holes"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,SAFETY",
+    "notice sign",
+    "authorized visitors check in sign",
+    "OSHA sign",
+    "ANSI sign"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "safety-sign-notice-area-under-video-surveillance-aluminum-10-x-14-in",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Safety sign, 'NOTICE', Area Under Video Surveillance, aluminum, 10 x 14 in",
+   "specs": {
+    "signal_word": "NOTICE",
+    "message": "Area Under Video Surveillance",
+    "material": "aluminum, .040 in",
+    "size_in": "10 x 14",
+    "format": "ANSI Z535 style, with symbol",
+    "mount": "screw holes"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,SAFETY",
+    "notice sign",
+    "area under video surveillance sign",
+    "OSHA sign",
+    "ANSI sign"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "safety-sign-notice-emergency-contact-numbers-aluminum-10-x-14-in",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Safety sign, 'NOTICE', Emergency Contact Numbers, aluminum, 10 x 14 in",
+   "specs": {
+    "signal_word": "NOTICE",
+    "message": "Emergency Contact Numbers",
+    "material": "aluminum, .040 in",
+    "size_in": "10 x 14",
+    "format": "ANSI Z535 style, with symbol",
+    "mount": "screw holes"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,SAFETY",
+    "notice sign",
+    "emergency contact numbers sign",
+    "OSHA sign",
+    "ANSI sign"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "safety-sign-danger-high-voltage-rigid-plastic-7-x-10-in",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Safety sign, 'DANGER', High Voltage, rigid plastic, 7 x 10 in",
+   "specs": {
+    "signal_word": "DANGER",
+    "material": "rigid plastic",
+    "size_in": "7 x 10"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,SAFETY",
+    "danger high voltage",
+    "electrical sign"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "safety-sign-warning-forklift-traffic-adhesive-vinyl-10-x-14-in",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Safety sign, 'WARNING', Forklift Traffic, adhesive vinyl, 10 x 14 in",
+   "specs": {
+    "signal_word": "WARNING",
+    "material": "adhesive vinyl",
+    "size_in": "10 x 14"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,SAFETY",
+    "forklift sign"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "safety-sign-caution-wet-floor-rigid-plastic-7-x-10-in-wall-or-door",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Safety sign, 'CAUTION', Wet Floor, rigid plastic, 7 x 10 in, wall or door",
+   "specs": {
+    "signal_word": "CAUTION",
+    "material": "rigid plastic",
+    "size_in": "7 x 10"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,SAFETY",
+    "wet floor wall sign"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "safety-sign-hard-hat-required-ppe-mandatory-action-aluminum-10-x-14-in",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Safety sign, 'Hard Hat Required', PPE mandatory action, aluminum, 10 x 14 in",
+   "specs": {
+    "type": "mandatory action",
+    "message": "Hard Hat Required",
+    "material": "aluminum"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,SAFETY",
+    "hard hat required",
+    "PPE sign"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "safety-sign-safety-glasses-required-ppe-mandatory-action-aluminum-10-x-14-in",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Safety sign, 'Safety Glasses Required', PPE mandatory action, aluminum, 10 x 14 in",
+   "specs": {
+    "type": "mandatory action",
+    "message": "Safety Glasses Required",
+    "material": "aluminum"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,SAFETY",
+    "eye protection required",
+    "PPE sign"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "safety-sign-eyewash-station-green-safety-instruction-aluminum-10-x-14-in",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Safety sign, 'Eyewash Station', green safety instruction, aluminum, 10 x 14 in",
+   "specs": {
+    "type": "safety instruction",
+    "message": "Eyewash Station",
+    "color": "green",
+    "material": "aluminum"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,SAFETY",
+    "eyewash sign"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "safety-sign-first-aid-green-safety-instruction-aluminum-10-x-14-in",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Safety sign, 'First Aid', green safety instruction, aluminum, 10 x 14 in",
+   "specs": {
+    "type": "safety instruction",
+    "message": "First Aid",
+    "color": "green",
+    "material": "aluminum"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,SAFETY",
+    "first aid sign"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "safety-sign-fire-extinguisher-red-fire-equipment-adhesive-vinyl-6-x-8-in",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Safety sign, 'Fire Extinguisher', red fire equipment, adhesive vinyl, 6 x 8 in",
+   "specs": {
+    "type": "fire equipment",
+    "message": "Fire Extinguisher",
+    "material": "adhesive vinyl"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,FIRE",
+    "fire extinguisher sign"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "safety-sign-no-smoking-prohibition-symbol-aluminum-10-x-14-in",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Safety sign, 'No Smoking', prohibition symbol, aluminum, 10 x 14 in",
+   "specs": {
+    "type": "prohibition",
+    "message": "No Smoking",
+    "material": "aluminum"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,SAFETY",
+    "no smoking sign"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "exit-sign-photoluminescent-exit-rigid-plastic-7-x-10-in-no-power",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Exit sign, photoluminescent, 'EXIT', rigid plastic, 7 x 10 in, no power",
+   "specs": {
+    "type": "exit",
+    "light": "photoluminescent",
+    "material": "rigid plastic"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,EXIT",
+    "glow exit sign"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "exit-directional-arrow-sign-photoluminescent-adhesive-10-x-3-5-in",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Exit directional arrow sign, photoluminescent, adhesive, 10 x 3.5 in",
+   "specs": {
+    "type": "directional",
+    "light": "photoluminescent",
+    "material": "adhesive"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,EXIT",
+    "exit arrow"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "hazard-communication-label-kit-rolls-of-ghs-pictogram-labels-4-in-500-labels",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Hazard communication label kit, rolls of GHS pictogram labels, 4 in, 500 labels",
+   "specs": {
+    "type": "labels",
+    "size_in": 4,
+    "count": 500,
+    "format": "GHS pictograms"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "LABEL,HAZARD",
+    "GHS labels",
+    "chemical labels"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "lockout-tag-danger-do-not-operate-polyester-with-cable-tie-25-pack",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Lockout tag, 'DANGER, DO NOT OPERATE', polyester, with cable tie, 25/pack",
+   "specs": {
+    "type": "tag",
+    "message": "DANGER, DO NOT OPERATE",
+    "pack": 25
+   },
+   "unit": "PK",
+   "pack": "25/pack",
+   "keywords": [
+    "TAG,LOCKOUT",
+    "lockout tag",
+    "do not operate tag"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "safety-sign-mounting-kit-stainless-screws-and-anchors-25-sets",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Safety sign mounting kit, stainless screws and anchors, 25 sets",
+   "specs": {
+    "type": "hardware",
+    "pack": 25
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN HARDWARE",
+    "sign mounting"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "blank-sign-holder-bracket-10-x-14-in-free-standing-floor-stand-yellow",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Blank sign holder bracket, 10 x 14 in, free-standing floor stand, yellow",
+   "specs": {
+    "type": "floor stand",
+    "fits_in": "10 x 14"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "STAND,SIGN",
+    "sign stand"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "floor-stand-safety-cone-sign-caution-wet-floor-english-spanish-folding-25-in",
+   "category": "safety",
+   "subcategory": "safety-signs",
+   "name": "Floor stand safety cone sign, 'CAUTION, WET FLOOR', English/Spanish, folding, 25 in",
+   "specs": {
+    "signal_word": "CAUTION",
+    "height_in": 25,
+    "language": "English/Spanish"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,CAUTION",
+    "wet floor sign",
+    "A-frame sign"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "floor-marking-tape-2-in-x-108-ft-white-vinyl",
+   "category": "safety",
+   "subcategory": "floor-marking",
+   "name": "Floor marking tape, 2 in x 108 ft, white vinyl",
+   "specs": {
+    "width_in": 2,
+    "length_ft": 108,
+    "color": "white",
+    "material": "vinyl"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "TAPE,MARKING",
+    "floor tape",
+    "aisle tape"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "floor-marking-tape-2-in-x-108-ft-red-vinyl",
+   "category": "safety",
+   "subcategory": "floor-marking",
+   "name": "Floor marking tape, 2 in x 108 ft, red vinyl",
+   "specs": {
+    "width_in": 2,
+    "length_ft": 108,
+    "color": "red",
+    "material": "vinyl"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "TAPE,MARKING",
+    "floor tape",
+    "aisle tape"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "floor-marking-tape-2-in-x-108-ft-blue-vinyl",
+   "category": "safety",
+   "subcategory": "floor-marking",
+   "name": "Floor marking tape, 2 in x 108 ft, blue vinyl",
+   "specs": {
+    "width_in": 2,
+    "length_ft": 108,
+    "color": "blue",
+    "material": "vinyl"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "TAPE,MARKING",
+    "floor tape"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "floor-marking-tape-2-in-x-108-ft-green-vinyl",
+   "category": "safety",
+   "subcategory": "floor-marking",
+   "name": "Floor marking tape, 2 in x 108 ft, green vinyl",
+   "specs": {
+    "width_in": 2,
+    "length_ft": 108,
+    "color": "green",
+    "material": "vinyl"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "TAPE,MARKING",
+    "floor tape"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "floor-marking-tape-2-in-x-108-ft-black-vinyl",
+   "category": "safety",
+   "subcategory": "floor-marking",
+   "name": "Floor marking tape, 2 in x 108 ft, black vinyl",
+   "specs": {
+    "width_in": 2,
+    "length_ft": 108,
+    "color": "black",
+    "material": "vinyl"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "TAPE,MARKING",
+    "floor tape"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "floor-marking-tape-3-in-x-108-ft-yellow-vinyl",
+   "category": "safety",
+   "subcategory": "floor-marking",
+   "name": "Floor marking tape, 3 in x 108 ft, yellow vinyl",
+   "specs": {
+    "width_in": 3,
+    "length_ft": 108,
+    "color": "yellow",
+    "material": "vinyl"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "TAPE,MARKING",
+    "floor tape",
+    "wide aisle tape"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "hazard-stripe-tape-2-in-x-108-ft-black-and-yellow-vinyl",
+   "category": "safety",
+   "subcategory": "floor-marking",
+   "name": "Hazard stripe tape, 2 in x 108 ft, black and yellow, vinyl",
+   "specs": {
+    "width_in": 2,
+    "length_ft": 108,
+    "color": "black/yellow stripe",
+    "material": "vinyl"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "TAPE,HAZARD",
+    "hazard tape",
+    "stripe tape",
+    "caution tape floor"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "hazard-stripe-tape-2-in-x-108-ft-red-and-white-vinyl",
+   "category": "safety",
+   "subcategory": "floor-marking",
+   "name": "Hazard stripe tape, 2 in x 108 ft, red and white, vinyl",
+   "specs": {
+    "width_in": 2,
+    "length_ft": 108,
+    "color": "red/white stripe",
+    "material": "vinyl"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "TAPE,HAZARD",
+    "fire equipment tape",
+    "stripe tape"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "anti-slip-safety-tape-2-in-x-60-ft-yellow-grit",
+   "category": "safety",
+   "subcategory": "floor-marking",
+   "name": "Anti-slip safety tape, 2 in x 60 ft, yellow grit",
+   "specs": {
+    "width_in": 2,
+    "length_ft": 60,
+    "color": "yellow",
+    "surface": "grit"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "TAPE,ANTISLIP",
+    "grip tape",
+    "non slip tape",
+    "stair tape"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "anti-slip-stair-tread-tape-6-in-x-24-in-black-grit-50-case",
+   "category": "safety",
+   "subcategory": "floor-marking",
+   "name": "Anti-slip stair tread tape, 6 in x 24 in, black grit, 50/case",
+   "specs": {
+    "size_in": "6 x 24",
+    "color": "black",
+    "case_pack": 50
+   },
+   "unit": "CS",
+   "pack": "50/case",
+   "keywords": [
+    "TAPE,ANTISLIP",
+    "stair treads",
+    "non slip strips"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "glow-in-the-dark-egress-tape-1-in-x-30-ft-photoluminescent",
+   "category": "safety",
+   "subcategory": "floor-marking",
+   "name": "Glow-in-the-dark egress tape, 1 in x 30 ft, photoluminescent",
+   "specs": {
+    "width_in": 1,
+    "length_ft": 30,
+    "light": "photoluminescent"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "TAPE,PHOTOLUMINESCENT",
+    "glow tape",
+    "egress marking"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "floor-marking-shapes-adhesive-vinyl-corners-t-s-and-dots-yellow-100-pack",
+   "category": "safety",
+   "subcategory": "floor-marking",
+   "name": "Floor marking shapes, adhesive vinyl, corners, T's and dots, yellow, 100/pack",
+   "specs": {
+    "type": "shapes",
+    "color": "yellow",
+    "pack": 100
+   },
+   "unit": "PK",
+   "pack": "100/pack",
+   "keywords": [
+    "MARKER,FLOOR",
+    "floor corners",
+    "floor dots"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "floor-marking-tape-dispenser-applicator-for-2-in-rolls",
+   "category": "safety",
+   "subcategory": "floor-marking",
+   "name": "Floor marking tape dispenser applicator, for 2 in rolls",
+   "specs": {
+    "type": "applicator",
+    "fits_in": 2
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "DISPENSER,TAPE",
+    "floor tape applicator"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "barricade-tape-3-in-x-1-000-ft-caution-yellow-12-rolls-case",
+   "category": "safety",
+   "subcategory": "floor-marking",
+   "name": "Barricade tape, 3 in x 1,000 ft, 'CAUTION', yellow, 12 rolls/case",
+   "specs": {
+    "width_in": 3,
+    "length_ft": 1000,
+    "message": "CAUTION",
+    "case_pack": 12
+   },
+   "unit": "CS",
+   "pack": "12 rolls/case",
+   "keywords": [
+    "TAPE,BARRICADE",
+    "caution tape"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "barricade-tape-3-in-x-1-000-ft-do-not-enter-red-white-12-rolls-case",
+   "category": "safety",
+   "subcategory": "floor-marking",
+   "name": "Barricade tape, 3 in x 1,000 ft, 'DO NOT ENTER', red/white, 12 rolls/case",
+   "specs": {
+    "width_in": 3,
+    "length_ft": 1000,
+    "message": "DO NOT ENTER",
+    "case_pack": 12
+   },
+   "unit": "CS",
+   "pack": "12 rolls/case",
+   "keywords": [
+    "TAPE,BARRICADE",
+    "do not enter tape"
+   ],
+   "psc": "9905",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "retractable-belt-stanchion-7-ft-belt-steel-post-black-with-base",
+   "category": "safety",
+   "subcategory": "floor-marking",
+   "name": "Retractable belt stanchion, 7 ft belt, steel post, black, with base",
+   "specs": {
+    "belt_ft": 7,
+    "material": "steel",
+    "color": "black"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "STANCHION",
+    "crowd control",
+    "belt barrier",
+    "queue post"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "chain-stanchion-post-40-in-plastic-yellow-with-6-ft-chain-and-base",
+   "category": "safety",
+   "subcategory": "floor-marking",
+   "name": "Chain stanchion post, 40 in, plastic, yellow, with 6 ft chain and base",
+   "specs": {
+    "height_in": 40,
+    "material": "plastic",
+    "color": "yellow",
+    "chain_ft": 6
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "STANCHION",
+    "chain post",
+    "plastic chain barrier"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "traffic-cone-36-in-orange-pvc-2-reflective-collars-10-lb-base",
+   "category": "safety",
+   "subcategory": "floor-marking",
+   "name": "Traffic cone, 36 in, orange, PVC, 2 reflective collars, 10 lb base",
+   "specs": {
+    "height_in": 36,
+    "base_lb": 10,
+    "collars": 2
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "CONE,TRAFFIC",
+    "traffic cone",
+    "safety cone",
+    "road cone"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "folding-barricade-danger-plastic-8-ft-with-reflective-stripes",
+   "category": "safety",
+   "subcategory": "floor-marking",
+   "name": "Folding barricade, 'DANGER', plastic, 8 ft, with reflective stripes",
+   "specs": {
+    "length_ft": 8,
+    "material": "plastic",
+    "message": "DANGER"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "BARRICADE",
+    "plastic barricade",
+    "pedestrian barricade"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "cable-protector-5-channel-3-ft-section-yellow-lid-rubber",
+   "category": "safety",
+   "subcategory": "floor-marking",
+   "name": "Cable protector, 5-channel, 3 ft section, yellow lid, rubber",
+   "specs": {
+    "channels": 5,
+    "length_ft": 3,
+    "material": "rubber"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "PROTECTOR,CABLE",
+    "cord cover",
+    "cable ramp"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "wheel-chock-urethane-8-x-6-x-4-in-with-rope-handle",
+   "category": "safety",
+   "subcategory": "floor-marking",
+   "name": "Wheel chock, urethane, 8 x 6 x 4 in, with rope handle",
+   "specs": {
+    "material": "urethane",
+    "size_in": "8 x 6 x 4"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "CHOCK,WHEEL",
+    "wheel chock",
+    "dock chock"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "corner-guard-high-visibility-4-ft-yellow-black-adhesive-back",
+   "category": "safety",
+   "subcategory": "floor-marking",
+   "name": "Corner guard, high-visibility, 4 ft, yellow/black, adhesive back",
+   "specs": {
+    "length_ft": 4,
+    "color": "yellow/black",
+    "mount": "adhesive"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "GUARD,CORNER",
+    "wall guard",
+    "post guard"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "spill-kit-universal-5-gal-bucket-absorbs-3-gal-with-pads-socks-and-disposal-bag",
+   "category": "safety",
+   "subcategory": "spill-eyewash",
+   "name": "Spill kit, universal, 5 gal bucket, absorbs 3 gal, with pads, socks and disposal bag",
+   "specs": {
+    "container": "5 gal bucket",
+    "absorbs_gal": 3,
+    "type": "universal"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "KIT,SPILL",
+    "spill kit",
+    "spill response"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "sds": true,
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "spill-kit-universal-20-gal-wheeled-bin-absorbs-15-gal",
+   "category": "safety",
+   "subcategory": "spill-eyewash",
+   "name": "Spill kit, universal, 20 gal wheeled bin, absorbs 15 gal",
+   "specs": {
+    "container": "20 gal wheeled bin",
+    "absorbs_gal": 15,
+    "type": "universal"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "KIT,SPILL",
+    "spill kit",
+    "spill response"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "sds": true,
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "spill-kit-universal-65-gal-overpack-drum-absorbs-55-gal",
+   "category": "safety",
+   "subcategory": "spill-eyewash",
+   "name": "Spill kit, universal, 65 gal overpack drum, absorbs 55 gal",
+   "specs": {
+    "container": "65 gal overpack",
+    "absorbs_gal": 55,
+    "type": "universal"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "KIT,SPILL",
+    "spill kit",
+    "drum spill kit"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "sds": true,
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "spill-kit-oil-only-20-gal-absorbs-15-gal-with-pads-and-socks",
+   "category": "safety",
+   "subcategory": "spill-eyewash",
+   "name": "Spill kit, oil-only, 20 gal, absorbs 15 gal, with pads and socks",
+   "specs": {
+    "container": "20 gal",
+    "absorbs_gal": 15,
+    "type": "oil-only"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "KIT,SPILL",
+    "oil spill kit",
+    "hydrocarbon kit"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "sds": true,
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "spill-kit-hazmat-chemical-20-gal-absorbs-15-gal-with-ppe",
+   "category": "safety",
+   "subcategory": "spill-eyewash",
+   "name": "Spill kit, hazmat/chemical, 20 gal, absorbs 15 gal, with PPE",
+   "specs": {
+    "container": "20 gal",
+    "absorbs_gal": 15,
+    "type": "chemical/hazmat",
+    "ppe": "included"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "KIT,SPILL",
+    "chemical spill kit",
+    "hazmat spill"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "sds": true,
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "spill-kit-refill-universal-pads-socks-and-disposal-bags-20-gal",
+   "category": "safety",
+   "subcategory": "spill-eyewash",
+   "name": "Spill kit refill, universal, pads, socks and disposal bags, 20 gal",
+   "specs": {
+    "type": "refill",
+    "absorbs_gal": 15
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "REFILL,SPILL",
+    "spill kit refill"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "sds": true,
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "absorbent-mat-roll-universal-30-in-x-150-ft-medium-weight",
+   "category": "safety",
+   "subcategory": "spill-eyewash",
+   "name": "Absorbent mat roll, universal, 30 in x 150 ft, medium weight",
+   "specs": {
+    "width_in": 30,
+    "length_ft": 150,
+    "type": "universal"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "MAT,ABSORBENT",
+    "absorbent roll",
+    "sorbent mat"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "sds": true,
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "absorbent-mat-roll-oil-only-30-in-x-150-ft-medium-weight",
+   "category": "safety",
+   "subcategory": "spill-eyewash",
+   "name": "Absorbent mat roll, oil-only, 30 in x 150 ft, medium weight",
+   "specs": {
+    "width_in": 30,
+    "length_ft": 150,
+    "type": "oil-only"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "MAT,ABSORBENT",
+    "oil absorbent roll"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "sds": true,
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "absorbent-pads-chemical-hazmat-15-x-19-in-100-bale",
+   "category": "safety",
+   "subcategory": "spill-eyewash",
+   "name": "Absorbent pads, chemical/hazmat, 15 x 19 in, 100/bale",
+   "specs": {
+    "size_in": "15 x 19",
+    "pack": 100,
+    "type": "chemical"
+   },
+   "unit": "BL",
+   "pack": "100/bale",
+   "keywords": [
+    "PAD,ABSORBENT",
+    "chemical absorbent pad"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "sds": true,
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "absorbent-pillows-universal-18-x-18-in-16-case",
+   "category": "safety",
+   "subcategory": "spill-eyewash",
+   "name": "Absorbent pillows, universal, 18 x 18 in, 16/case",
+   "specs": {
+    "size_in": "18 x 18",
+    "case_pack": 16,
+    "type": "universal"
+   },
+   "unit": "CS",
+   "pack": "16/case",
+   "keywords": [
+    "PILLOW,ABSORBENT",
+    "spill pillow"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "sds": true,
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "loose-absorbent-granules-clay-25-lb-bag",
+   "category": "safety",
+   "subcategory": "spill-eyewash",
+   "name": "Loose absorbent granules, clay, 25 lb bag",
+   "specs": {
+    "material": "clay",
+    "bag_lb": 25
+   },
+   "unit": "BG",
+   "pack": "1 each",
+   "keywords": [
+    "ABSORBENT,LOOSE",
+    "oil dry",
+    "floor dry",
+    "kitty litter absorbent"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "drum-top-absorbent-pad-22-in-round-25-case",
+   "category": "safety",
+   "subcategory": "spill-eyewash",
+   "name": "Drum-top absorbent pad, 22 in round, 25/case",
+   "specs": {
+    "size_in": 22,
+    "shape": "round",
+    "case_pack": 25
+   },
+   "unit": "CS",
+   "pack": "25/case",
+   "keywords": [
+    "PAD,DRUM",
+    "drum cover absorbent"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "sds": true,
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "spill-berm-collapsible-6-x-8-ft-4-in-wall",
+   "category": "safety",
+   "subcategory": "spill-eyewash",
+   "name": "Spill berm, collapsible, 6 x 8 ft, 4 in wall",
+   "specs": {
+    "size_ft": "6 x 8",
+    "wall_in": 4
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "BERM,SPILL",
+    "containment berm"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "drain-cover-polyurethane-36-x-36-in-1-4-in-thick-reusable",
+   "category": "safety",
+   "subcategory": "spill-eyewash",
+   "name": "Drain cover, polyurethane, 36 x 36 in, 1/4 in thick, reusable",
+   "specs": {
+    "size_in": "36 x 36",
+    "material": "polyurethane"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "COVER,DRAIN",
+    "drain seal",
+    "drain blocker"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "spill-disposal-bags-6-mil-labeled-with-ties-50-case",
+   "category": "safety",
+   "subcategory": "spill-eyewash",
+   "name": "Spill disposal bags, 6 mil, labeled, with ties, 50/case",
+   "specs": {
+    "mil": 6,
+    "case_pack": 50
+   },
+   "unit": "CS",
+   "pack": "50/case",
+   "keywords": [
+    "BAG,DISPOSAL",
+    "hazard waste bag",
+    "spill debris bag"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "portable-eyewash-station-gravity-fed-16-gal-tank-wall-mount-with-cover",
+   "category": "safety",
+   "subcategory": "spill-eyewash",
+   "name": "Portable eyewash station, gravity-fed, 16 gal tank, wall-mount, with cover",
+   "specs": {
+    "capacity_gal": 16,
+    "type": "gravity-fed portable",
+    "mount": "wall",
+    "standard": "designed to meet ANSI/ISEA Z358.1; confirm on the quote"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "EYEWASH,EMERGENCY",
+    "portable eyewash",
+    "emergency eyewash station"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "plumbed-eyewash-wall-mount-bowl-and-stainless-spray-heads-with-dust-covers",
+   "category": "safety",
+   "subcategory": "spill-eyewash",
+   "name": "Plumbed eyewash, wall-mount, bowl and stainless spray heads, with dust covers",
+   "specs": {
+    "type": "plumbed",
+    "mount": "wall",
+    "standard": "designed to meet ANSI/ISEA Z358.1; confirm on the quote"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "EYEWASH,EMERGENCY",
+    "plumbed eyewash",
+    "emergency eyewash"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "eyewash-bottle-station-double-wall-mount-with-two-16-oz-bottles",
+   "category": "safety",
+   "subcategory": "spill-eyewash",
+   "name": "Eyewash bottle station, double, wall-mount, with two 16 oz bottles",
+   "specs": {
+    "bottles": 2,
+    "size_oz": 16,
+    "mount": "wall"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "EYEWASH,EMERGENCY",
+    "eyewash bottle station",
+    "personal eyewash"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "eyewash-bottle-personal-32-oz-sterile-saline-with-eyecup",
+   "category": "safety",
+   "subcategory": "spill-eyewash",
+   "name": "Eyewash bottle, personal, 32 oz, sterile saline, with eyecup",
+   "specs": {
+    "size_oz": 32,
+    "solution": "sterile saline"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "EYEWASH,EMERGENCY",
+    "eyewash bottle"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "eyewash-solution-sterile-saline-16-oz-bottle-12-case",
+   "category": "safety",
+   "subcategory": "spill-eyewash",
+   "name": "Eyewash solution, sterile saline, 16 oz bottle, 12/case",
+   "specs": {
+    "size_oz": 16,
+    "case_pack": 12,
+    "solution": "sterile saline"
+   },
+   "unit": "CS",
+   "pack": "12/case",
+   "keywords": [
+    "EYEWASH,SOLUTION",
+    "eye flush"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "eyewash-station-bacteriostatic-additive-8-oz-for-portable-tank",
+   "category": "safety",
+   "subcategory": "spill-eyewash",
+   "name": "Eyewash station bacteriostatic additive, 8 oz, for portable tank",
+   "specs": {
+    "size_oz": 8,
+    "type": "additive"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "EYEWASH,ADDITIVE",
+    "eyewash preservative"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "sds": true,
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "emergency-shower-and-eyewash-combination-plumbed-free-standing",
+   "category": "safety",
+   "subcategory": "spill-eyewash",
+   "name": "Emergency shower and eyewash combination, plumbed, free-standing",
+   "specs": {
+    "type": "combination",
+    "mount": "free-standing",
+    "supply": "plumbed"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SHOWER,EMERGENCY",
+    "drench shower",
+    "safety shower"
+   ],
+   "psc": "4240",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "cut-resistant-glove-13-gauge-hppe-knit-polyurethane-palm-ansi-cut-a1-size-l-pair",
+   "category": "safety",
+   "subcategory": "cut-gloves",
+   "name": "Cut-resistant glove, 13-gauge HPPE knit, polyurethane palm, ANSI cut A1, size L, pair",
+   "specs": {
+    "standard": "ANSI/ISEA 105 cut level",
+    "cut_level": "A1",
+    "liner": "13-gauge HPPE knit",
+    "coating": "polyurethane palm",
+    "size": "L",
+    "typical_use": "light assembly"
+   },
+   "unit": "PR",
+   "pack": "1 pair",
+   "keywords": [
+    "GLOVES,CUT RESISTANT",
+    "cut resistant gloves",
+    "A1 cut gloves",
+    "ANSI A1 gloves"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "cut-resistant-glove-13-gauge-hppe-knit-polyurethane-palm-ansi-cut-a2-size-l-pair",
+   "category": "safety",
+   "subcategory": "cut-gloves",
+   "name": "Cut-resistant glove, 13-gauge HPPE knit, polyurethane palm, ANSI cut A2, size L, pair",
+   "specs": {
+    "standard": "ANSI/ISEA 105 cut level",
+    "cut_level": "A2",
+    "liner": "13-gauge HPPE knit",
+    "coating": "polyurethane palm",
+    "size": "L",
+    "typical_use": "light assembly"
+   },
+   "unit": "PR",
+   "pack": "1 pair",
+   "keywords": [
+    "GLOVES,CUT RESISTANT",
+    "cut resistant gloves",
+    "A2 cut gloves",
+    "ANSI A2 gloves"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "cut-resistant-glove-13-gauge-hppe-knit-uncoated-ansi-cut-a2-size-l-pair",
+   "category": "safety",
+   "subcategory": "cut-gloves",
+   "name": "Cut-resistant glove, 13-gauge HPPE knit, uncoated, ANSI cut A2, size L, pair",
+   "specs": {
+    "standard": "ANSI/ISEA 105 cut level",
+    "cut_level": "A2",
+    "liner": "13-gauge HPPE knit",
+    "coating": "uncoated",
+    "size": "L",
+    "typical_use": "light handling"
+   },
+   "unit": "PR",
+   "pack": "1 pair",
+   "keywords": [
+    "GLOVES,CUT RESISTANT",
+    "cut resistant gloves",
+    "A2 cut gloves",
+    "ANSI A2 gloves"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "cut-resistant-glove-13-gauge-hppe-glass-blend-knit-polyurethane-palm-ansi-cut-a3-size-l-pa",
+   "category": "safety",
+   "subcategory": "cut-gloves",
+   "name": "Cut-resistant glove, 13-gauge HPPE/glass blend knit, polyurethane palm, ANSI cut A3, size L, pair",
+   "specs": {
+    "standard": "ANSI/ISEA 105 cut level",
+    "cut_level": "A3",
+    "liner": "13-gauge HPPE/glass blend knit",
+    "coating": "polyurethane palm",
+    "size": "L",
+    "typical_use": "sheet metal and glass handling"
+   },
+   "unit": "PR",
+   "pack": "1 pair",
+   "keywords": [
+    "GLOVES,CUT RESISTANT",
+    "cut resistant gloves",
+    "A3 cut gloves",
+    "ANSI A3 gloves"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "cut-resistant-glove-15-gauge-hppe-knit-nitrile-foam-palm-ansi-cut-a3-size-l-pair",
+   "category": "safety",
+   "subcategory": "cut-gloves",
+   "name": "Cut-resistant glove, 15-gauge HPPE knit, nitrile foam palm, ANSI cut A3, size L, pair",
+   "specs": {
+    "standard": "ANSI/ISEA 105 cut level",
+    "cut_level": "A3",
+    "liner": "15-gauge HPPE knit",
+    "coating": "nitrile foam palm",
+    "size": "L",
+    "typical_use": "general work"
+   },
+   "unit": "PR",
+   "pack": "1 pair",
+   "keywords": [
+    "GLOVES,CUT RESISTANT",
+    "cut resistant gloves",
+    "A3 cut gloves",
+    "ANSI A3 gloves"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "cut-resistant-glove-13-gauge-hppe-knit-nitrile-palm-ansi-cut-a4-size-l-pair",
+   "category": "safety",
+   "subcategory": "cut-gloves",
+   "name": "Cut-resistant glove, 13-gauge HPPE knit, nitrile palm, ANSI cut A4, size L, pair",
+   "specs": {
+    "standard": "ANSI/ISEA 105 cut level",
+    "cut_level": "A4",
+    "liner": "13-gauge HPPE knit",
+    "coating": "nitrile palm",
+    "size": "L",
+    "typical_use": "general work"
+   },
+   "unit": "PR",
+   "pack": "1 pair",
+   "keywords": [
+    "GLOVES,CUT RESISTANT",
+    "cut resistant gloves",
+    "A4 cut gloves",
+    "ANSI A4 gloves"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "cut-resistant-glove-13-gauge-hppe-knit-sandy-nitrile-palm-ansi-cut-a4-size-l-pair",
+   "category": "safety",
+   "subcategory": "cut-gloves",
+   "name": "Cut-resistant glove, 13-gauge HPPE knit, sandy nitrile palm, ANSI cut A4, size L, pair",
+   "specs": {
+    "standard": "ANSI/ISEA 105 cut level",
+    "cut_level": "A4",
+    "liner": "13-gauge HPPE knit",
+    "coating": "sandy nitrile palm",
+    "size": "L",
+    "typical_use": "oily parts"
+   },
+   "unit": "PR",
+   "pack": "1 pair",
+   "keywords": [
+    "GLOVES,CUT RESISTANT",
+    "cut resistant gloves",
+    "A4 cut gloves",
+    "ANSI A4 gloves"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "cut-resistant-glove-13-gauge-hppe-steel-blend-knit-nitrile-palm-ansi-cut-a5-size-l-pair",
+   "category": "safety",
+   "subcategory": "cut-gloves",
+   "name": "Cut-resistant glove, 13-gauge HPPE/steel blend knit, nitrile palm, ANSI cut A5, size L, pair",
+   "specs": {
+    "standard": "ANSI/ISEA 105 cut level",
+    "cut_level": "A5",
+    "liner": "13-gauge HPPE/steel blend knit",
+    "coating": "nitrile palm",
+    "size": "L",
+    "typical_use": "sheet metal handling"
+   },
+   "unit": "PR",
+   "pack": "1 pair",
+   "keywords": [
+    "GLOVES,CUT RESISTANT",
+    "cut resistant gloves",
+    "A5 cut gloves",
+    "ANSI A5 gloves"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "cut-resistant-glove-13-gauge-hppe-steel-blend-knit-polyurethane-palm-ansi-cut-a6-size-l-pa",
+   "category": "safety",
+   "subcategory": "cut-gloves",
+   "name": "Cut-resistant glove, 13-gauge HPPE/steel blend knit, polyurethane palm, ANSI cut A6, size L, pair",
+   "specs": {
+    "standard": "ANSI/ISEA 105 cut level",
+    "cut_level": "A6",
+    "liner": "13-gauge HPPE/steel blend knit",
+    "coating": "polyurethane palm",
+    "size": "L",
+    "typical_use": "stamping and glass"
+   },
+   "unit": "PR",
+   "pack": "1 pair",
+   "keywords": [
+    "GLOVES,CUT RESISTANT",
+    "cut resistant gloves",
+    "A6 cut gloves",
+    "ANSI A6 gloves"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "cut-resistant-glove-13-gauge-high-performance-blend-knit-nitrile-palm-ansi-cut-a7-size-l-p",
+   "category": "safety",
+   "subcategory": "cut-gloves",
+   "name": "Cut-resistant glove, 13-gauge high-performance blend knit, nitrile palm, ANSI cut A7, size L, pair",
+   "specs": {
+    "standard": "ANSI/ISEA 105 cut level",
+    "cut_level": "A7",
+    "liner": "13-gauge high-performance blend knit",
+    "coating": "nitrile palm",
+    "size": "L",
+    "typical_use": "heavy metal handling"
+   },
+   "unit": "PR",
+   "pack": "1 pair",
+   "keywords": [
+    "GLOVES,CUT RESISTANT",
+    "cut resistant gloves",
+    "A7 cut gloves",
+    "ANSI A7 gloves"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "cut-resistant-sleeve-hppe-knit-18-in-ansi-cut-a4-thumb-hole-pair",
+   "category": "safety",
+   "subcategory": "cut-gloves",
+   "name": "Cut-resistant sleeve, HPPE knit, 18 in, ANSI cut A4, thumb hole, pair",
+   "specs": {
+    "cut_level": "A4",
+    "length_in": 18,
+    "type": "sleeve"
+   },
+   "unit": "PR",
+   "pack": "1 pair",
+   "keywords": [
+    "SLEEVE,CUT RESISTANT",
+    "cut sleeves",
+    "arm guard"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "impact-resistant-mechanic-glove-tpr-back-synthetic-leather-palm-size-l-pair",
+   "category": "safety",
+   "subcategory": "cut-gloves",
+   "name": "Impact-resistant mechanic glove, TPR back, synthetic leather palm, size L, pair",
+   "specs": {
+    "type": "impact",
+    "back": "TPR",
+    "size": "L"
+   },
+   "unit": "PR",
+   "pack": "1 pair",
+   "keywords": [
+    "GLOVES,MECHANIC",
+    "impact gloves",
+    "mechanic glove"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "heat-resistant-glove-aramid-knit-13-in-to-500-f-size-l-pair",
+   "category": "safety",
+   "subcategory": "cut-gloves",
+   "name": "Heat-resistant glove, aramid knit, 13 in, to 500 F, size L, pair",
+   "specs": {
+    "max_temp_f": 500,
+    "length_in": 13,
+    "size": "L"
+   },
+   "unit": "PR",
+   "pack": "1 pair",
+   "keywords": [
+    "GLOVES,HEAT",
+    "heat resistant gloves",
+    "hot work gloves"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "chemical-resistant-glove-butyl-14-mil-14-in-size-l-pair",
+   "category": "safety",
+   "subcategory": "cut-gloves",
+   "name": "Chemical-resistant glove, butyl, 14 mil, 14 in, size L, pair",
+   "specs": {
+    "material": "butyl",
+    "mil": 14,
+    "length_in": 14,
+    "size": "L"
+   },
+   "unit": "PR",
+   "pack": "1 pair",
+   "keywords": [
+    "GLOVES,CHEMICAL",
+    "butyl gloves"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "puncture-resistant-glove-leather-with-needle-guard-size-l-pair",
+   "category": "safety",
+   "subcategory": "cut-gloves",
+   "name": "Puncture-resistant glove, leather with needle guard, size L, pair",
+   "specs": {
+    "type": "puncture",
+    "size": "L"
+   },
+   "unit": "PR",
+   "pack": "1 pair",
+   "keywords": [
+    "GLOVES,PUNCTURE",
+    "needle resistant gloves"
+   ],
+   "psc": "8415",
+   "naics": "423840",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "disposable-glove-dispenser-wall-mount-three-box-holder-steel-white",
+   "category": "safety",
+   "subcategory": "cut-gloves",
+   "name": "Disposable glove dispenser, wall-mount, three-box holder, steel, white",
+   "specs": {
+    "type": "dispenser",
+    "boxes": 3,
+    "mount": "wall"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "DISPENSER,GLOVE",
+    "glove box holder"
+   ],
+   "psc": "8415",
    "naics": "423840",
    "image": null,
    "mfr": null,
@@ -12681,6 +17661,42 @@
    ]
   },
   {
+   "id": "first-aid-kit-ansi-isea-z308-1-class-b-50-person-metal-cabinet",
+   "category": "medical",
+   "subcategory": "first-aid",
+   "name": "First aid kit, ANSI/ISEA Z308.1 Class B, 50 person, metal cabinet",
+   "specs": {
+    "standard": "ANSI/ISEA Z308.1-2021 Class B",
+    "persons": 50,
+    "case": "metal cabinet"
+   },
+   "unit": "KT",
+   "pack": "1 each",
+   "keywords": [
+    "KIT,FIRST AID",
+    "first aid cabinet",
+    "first aid station"
+   ],
+   "psc": "6545",
+   "naics": "423450",
+   "common_brands": [
+    "Johnson & Johnson",
+    "Medline",
+    "First Aid Only",
+    "Zee Medical"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities"
+   ]
+  },
+  {
    "id": "first-aid-kit-personal-vehicle-10-person-soft-case",
    "category": "medical",
    "subcategory": "first-aid",
@@ -12716,6 +17732,34 @@
    ]
   },
   {
+   "id": "first-aid-refill-pack-ansi-class-a-25-person",
+   "category": "medical",
+   "subcategory": "first-aid",
+   "name": "First aid refill pack, ANSI Class A, 25 person",
+   "specs": {
+    "standard": "ANSI/ISEA Z308.1-2021 Class A",
+    "persons": 25
+   },
+   "unit": "KT",
+   "pack": "1 each",
+   "keywords": [
+    "REFILL,FIRST AID",
+    "first aid refill"
+   ],
+   "psc": "6545",
+   "naics": "423450",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities"
+   ]
+  },
+  {
    "id": "adhesive-bandage-strips-1-x-3-in-fabric-100-box",
    "category": "medical",
    "subcategory": "first-aid",
@@ -12732,6 +17776,41 @@
     "band aids",
     "adhesive bandage",
     "plasters"
+   ],
+   "psc": "6510",
+   "naics": "423450",
+   "common_brands": [
+    "Johnson & Johnson",
+    "Medline",
+    "First Aid Only",
+    "Zee Medical"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities"
+   ]
+  },
+  {
+   "id": "adhesive-bandage-strips-3-4-x-3-in-plastic-100-box",
+   "category": "medical",
+   "subcategory": "first-aid",
+   "name": "Adhesive bandage strips, 3/4 x 3 in, plastic, 100/box",
+   "specs": {
+    "size_in": "0.75 x 3",
+    "material": "plastic",
+    "box": 100
+   },
+   "unit": "BX",
+   "pack": "100/box",
+   "keywords": [
+    "BANDAGE,ADHESIVE",
+    "band aids"
    ],
    "psc": "6510",
    "naics": "423450",
@@ -12784,6 +17863,68 @@
    ]
   },
   {
+   "id": "gauze-sponge-non-sterile-4-x-4-in-12-ply-200-pack",
+   "category": "medical",
+   "subcategory": "first-aid",
+   "name": "Gauze sponge, non-sterile, 4 x 4 in, 12-ply, 200/pack",
+   "specs": {
+    "size_in": "4 x 4",
+    "sterile": false,
+    "ply": 12,
+    "pack": 200
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "GAUZE,PAD",
+    "gauze sponge non sterile"
+   ],
+   "psc": "6510",
+   "naics": "423450",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities"
+   ]
+  },
+  {
+   "id": "medical-tape-paper-1-in-x-10-yd-12-rolls-box",
+   "category": "medical",
+   "subcategory": "first-aid",
+   "name": "Medical tape, paper, 1 in x 10 yd, 12 rolls/box",
+   "specs": {
+    "width_in": 1,
+    "length_yd": 10,
+    "material": "paper",
+    "box": 12
+   },
+   "unit": "BX",
+   "pack": "12 rolls/box",
+   "keywords": [
+    "TAPE,SURGICAL",
+    "paper tape",
+    "medical tape",
+    "micropore"
+   ],
+   "psc": "6510",
+   "naics": "423450",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities"
+   ]
+  },
+  {
    "id": "elastic-bandage-3-in-x-5-yd-with-clips",
    "category": "medical",
    "subcategory": "first-aid",
@@ -12798,6 +17939,40 @@
     "BANDAGE,ELASTIC",
     "ace wrap",
     "elastic wrap"
+   ],
+   "psc": "6510",
+   "naics": "423450",
+   "common_brands": [
+    "Johnson & Johnson",
+    "Medline",
+    "First Aid Only",
+    "Zee Medical"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities"
+   ]
+  },
+  {
+   "id": "elastic-bandage-4-in-x-5-yd-with-clips",
+   "category": "medical",
+   "subcategory": "first-aid",
+   "name": "Elastic bandage, 4 in x 5 yd, with clips",
+   "specs": {
+    "width_in": 4,
+    "length_yd": 5
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "BANDAGE,ELASTIC",
+    "ace wrap"
    ],
    "psc": "6510",
    "naics": "423450",
@@ -12853,6 +18028,37 @@
    ]
   },
   {
+   "id": "alcohol-prep-pads-70-isopropyl-200-box",
+   "category": "medical",
+   "subcategory": "first-aid",
+   "name": "Alcohol prep pads, 70% isopropyl, 200/box",
+   "specs": {
+    "alcohol": "70% isopropyl",
+    "box": 200
+   },
+   "unit": "BX",
+   "pack": "200/box",
+   "keywords": [
+    "PAD,ALCOHOL",
+    "alcohol wipes",
+    "alcohol swab",
+    "prep pad"
+   ],
+   "psc": "6515",
+   "naics": "423450",
+   "sds": true,
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities"
+   ]
+  },
+  {
    "id": "antiseptic-towelette-bzk-100-box",
    "category": "medical",
    "subcategory": "first-aid",
@@ -12867,6 +18073,66 @@
     "WIPE,ANTISEPTIC",
     "BZK wipes",
     "antiseptic wipes"
+   ],
+   "psc": "6515",
+   "naics": "423450",
+   "sds": true,
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities"
+   ]
+  },
+  {
+   "id": "antibiotic-ointment-triple-0-9-g-packets-144-box",
+   "category": "medical",
+   "subcategory": "first-aid",
+   "name": "Antibiotic ointment, triple, 0.9 g packets, 144/box",
+   "specs": {
+    "packet_g": 0.9,
+    "box": 144
+   },
+   "unit": "BX",
+   "pack": "144/box",
+   "keywords": [
+    "OINTMENT,ANTIBIOTIC",
+    "triple antibiotic ointment",
+    "first aid cream"
+   ],
+   "psc": "6515",
+   "naics": "423450",
+   "sds": true,
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities"
+   ]
+  },
+  {
+   "id": "burn-gel-packets-3-5-g-25-box",
+   "category": "medical",
+   "subcategory": "first-aid",
+   "name": "Burn gel packets, 3.5 g, 25/box",
+   "specs": {
+    "packet_g": 3.5,
+    "box": 25
+   },
+   "unit": "BX",
+   "pack": "25/box",
+   "keywords": [
+    "GEL,BURN",
+    "burn gel",
+    "burn relief"
    ],
    "psc": "6515",
    "naics": "423450",
@@ -12913,6 +18179,35 @@
    ]
   },
   {
+   "id": "cpr-face-shield-pocket-mask-with-one-way-valve",
+   "category": "medical",
+   "subcategory": "first-aid",
+   "name": "CPR face shield / pocket mask with one-way valve",
+   "specs": {
+    "type": "pocket mask",
+    "valve": "one-way"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "MASK,CPR",
+    "CPR mask",
+    "rescue breathing"
+   ],
+   "psc": "6515",
+   "naics": "423450",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities"
+   ]
+  },
+  {
    "id": "face-mask-procedure-ear-loop-astm-level-1-50-box",
    "category": "medical",
    "subcategory": "first-aid",
@@ -12929,6 +18224,35 @@
     "face mask",
     "procedure mask",
     "surgical mask"
+   ],
+   "psc": "6515",
+   "naics": "423450",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities"
+   ]
+  },
+  {
+   "id": "sharps-container-5-qt-wall-mount-red",
+   "category": "medical",
+   "subcategory": "first-aid",
+   "name": "Sharps container, 5 qt, wall-mount, red",
+   "specs": {
+    "capacity_qt": 5,
+    "color": "red"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "CONTAINER,SHARPS",
+    "sharps container",
+    "needle disposal"
    ],
    "psc": "6515",
    "naics": "423450",
@@ -12969,6 +18293,610 @@
     "federal_card",
     "state_local",
     "facilities"
+   ]
+  },
+  {
+   "id": "tongue-depressors-wood-non-sterile-500-box",
+   "category": "medical",
+   "subcategory": "first-aid",
+   "name": "Tongue depressors, wood, non-sterile, 500/box",
+   "specs": {
+    "material": "wood",
+    "box": 500
+   },
+   "unit": "BX",
+   "pack": "500/box",
+   "keywords": [
+    "DEPRESSOR,TONGUE",
+    "tongue blade"
+   ],
+   "psc": "6515",
+   "naics": "423450",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities"
+   ]
+  },
+  {
+   "id": "cotton-tipped-applicators-6-in-non-sterile-1-000-box",
+   "category": "medical",
+   "subcategory": "first-aid",
+   "name": "Cotton-tipped applicators, 6 in, non-sterile, 1,000/box",
+   "specs": {
+    "length_in": 6,
+    "box": 1000
+   },
+   "unit": "BX",
+   "pack": "000/box",
+   "keywords": [
+    "APPLICATOR,COTTON TIPPED",
+    "swab sticks"
+   ],
+   "psc": "6515",
+   "naics": "423450",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities"
+   ]
+  },
+  {
+   "id": "first-aid-kit-ansi-isea-z308-1-class-a-10-person-plastic-case",
+   "category": "medical",
+   "subcategory": "first-aid-kits",
+   "name": "First aid kit, ANSI/ISEA Z308.1 Class A, 10 person, plastic case",
+   "specs": {
+    "standard": "ANSI/ISEA Z308.1 Class A",
+    "persons": 10,
+    "case": "plastic"
+   },
+   "unit": "KT",
+   "pack": "1 each",
+   "keywords": [
+    "KIT,FIRST AID",
+    "first aid kit class A",
+    "small office first aid"
+   ],
+   "psc": "6545",
+   "naics": "423450",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities",
+    "campus"
+   ]
+  },
+  {
+   "id": "first-aid-kit-ansi-isea-z308-1-class-a-50-person-plastic-case-wall-bracket",
+   "category": "medical",
+   "subcategory": "first-aid-kits",
+   "name": "First aid kit, ANSI/ISEA Z308.1 Class A, 50 person, plastic case, wall bracket",
+   "specs": {
+    "standard": "ANSI/ISEA Z308.1 Class A",
+    "persons": 50,
+    "case": "plastic",
+    "mount": "wall bracket"
+   },
+   "unit": "KT",
+   "pack": "1 each",
+   "keywords": [
+    "KIT,FIRST AID",
+    "first aid kit class A"
+   ],
+   "psc": "6545",
+   "naics": "423450",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities",
+    "campus"
+   ]
+  },
+  {
+   "id": "first-aid-kit-ansi-isea-z308-1-class-a-100-person-metal-cabinet",
+   "category": "medical",
+   "subcategory": "first-aid-kits",
+   "name": "First aid kit, ANSI/ISEA Z308.1 Class A, 100 person, metal cabinet",
+   "specs": {
+    "standard": "ANSI/ISEA Z308.1 Class A",
+    "persons": 100,
+    "case": "metal cabinet"
+   },
+   "unit": "KT",
+   "pack": "1 each",
+   "keywords": [
+    "KIT,FIRST AID",
+    "first aid cabinet class A"
+   ],
+   "psc": "6545",
+   "naics": "423450",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities",
+    "campus"
+   ]
+  },
+  {
+   "id": "first-aid-kit-ansi-isea-z308-1-class-a-weatherproof-25-person-gasketed-case",
+   "category": "medical",
+   "subcategory": "first-aid-kits",
+   "name": "First aid kit, ANSI/ISEA Z308.1 Class A, weatherproof, 25 person, gasketed case",
+   "specs": {
+    "standard": "ANSI/ISEA Z308.1 Class A",
+    "persons": 25,
+    "case": "weatherproof gasketed"
+   },
+   "unit": "KT",
+   "pack": "1 each",
+   "keywords": [
+    "KIT,FIRST AID",
+    "weatherproof first aid kit",
+    "outdoor first aid"
+   ],
+   "psc": "6545",
+   "naics": "423450",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities",
+    "campus"
+   ]
+  },
+  {
+   "id": "first-aid-kit-ansi-isea-z308-1-class-b-25-person-plastic-case",
+   "category": "medical",
+   "subcategory": "first-aid-kits",
+   "name": "First aid kit, ANSI/ISEA Z308.1 Class B, 25 person, plastic case",
+   "specs": {
+    "standard": "ANSI/ISEA Z308.1 Class B",
+    "persons": 25,
+    "case": "plastic"
+   },
+   "unit": "KT",
+   "pack": "1 each",
+   "keywords": [
+    "KIT,FIRST AID",
+    "first aid kit class B"
+   ],
+   "psc": "6545",
+   "naics": "423450",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities",
+    "campus"
+   ]
+  },
+  {
+   "id": "first-aid-kit-ansi-isea-z308-1-class-b-100-person-metal-cabinet",
+   "category": "medical",
+   "subcategory": "first-aid-kits",
+   "name": "First aid kit, ANSI/ISEA Z308.1 Class B, 100 person, metal cabinet",
+   "specs": {
+    "standard": "ANSI/ISEA Z308.1 Class B",
+    "persons": 100,
+    "case": "metal cabinet"
+   },
+   "unit": "KT",
+   "pack": "1 each",
+   "keywords": [
+    "KIT,FIRST AID",
+    "first aid cabinet class B",
+    "industrial first aid"
+   ],
+   "psc": "6545",
+   "naics": "423450",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities",
+    "campus"
+   ]
+  },
+  {
+   "id": "first-aid-kit-ansi-isea-z308-1-class-b-200-person-steel-cabinet-wall-mount",
+   "category": "medical",
+   "subcategory": "first-aid-kits",
+   "name": "First aid kit, ANSI/ISEA Z308.1 Class B, 200 person, steel cabinet, wall-mount",
+   "specs": {
+    "standard": "ANSI/ISEA Z308.1 Class B",
+    "persons": 200,
+    "case": "steel cabinet",
+    "mount": "wall"
+   },
+   "unit": "KT",
+   "pack": "1 each",
+   "keywords": [
+    "KIT,FIRST AID",
+    "first aid station",
+    "industrial first aid cabinet"
+   ],
+   "psc": "6545",
+   "naics": "423450",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities",
+    "campus"
+   ]
+  },
+  {
+   "id": "first-aid-refill-pack-ansi-class-b-100-person",
+   "category": "medical",
+   "subcategory": "first-aid-kits",
+   "name": "First aid refill pack, ANSI Class B, 100 person",
+   "specs": {
+    "standard": "ANSI/ISEA Z308.1 Class B",
+    "persons": 100
+   },
+   "unit": "KT",
+   "pack": "1 each",
+   "keywords": [
+    "REFILL,FIRST AID",
+    "first aid refill class B"
+   ],
+   "psc": "6545",
+   "naics": "423450",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities",
+    "campus"
+   ]
+  },
+  {
+   "id": "first-aid-refill-pack-ansi-class-a-50-person",
+   "category": "medical",
+   "subcategory": "first-aid-kits",
+   "name": "First aid refill pack, ANSI Class A, 50 person",
+   "specs": {
+    "standard": "ANSI/ISEA Z308.1 Class A",
+    "persons": 50
+   },
+   "unit": "KT",
+   "pack": "1 each",
+   "keywords": [
+    "REFILL,FIRST AID",
+    "first aid refill class A"
+   ],
+   "psc": "6545",
+   "naics": "423450",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities",
+    "campus"
+   ]
+  },
+  {
+   "id": "first-aid-refill-burn-treatment-pack-burn-dressings-and-gel-6-units",
+   "category": "medical",
+   "subcategory": "first-aid-kits",
+   "name": "First aid refill, burn treatment pack, burn dressings and gel, 6 units",
+   "specs": {
+    "type": "refill",
+    "contents": "burn dressings and gel",
+    "units": 6
+   },
+   "unit": "KT",
+   "pack": "1 each",
+   "keywords": [
+    "REFILL,FIRST AID",
+    "burn kit refill"
+   ],
+   "psc": "6545",
+   "naics": "423450",
+   "sds": true,
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities",
+    "campus"
+   ]
+  },
+  {
+   "id": "first-aid-refill-adhesive-bandage-assortment-150-pieces",
+   "category": "medical",
+   "subcategory": "first-aid-kits",
+   "name": "First aid refill, adhesive bandage assortment, 150 pieces",
+   "specs": {
+    "type": "refill",
+    "count": 150
+   },
+   "unit": "KT",
+   "pack": "1 each",
+   "keywords": [
+    "REFILL,FIRST AID",
+    "bandage assortment"
+   ],
+   "psc": "6545",
+   "naics": "423450",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities",
+    "campus"
+   ]
+  },
+  {
+   "id": "first-aid-cabinet-empty-steel-wall-mount-16-x-12-x-4-in-with-lock",
+   "category": "medical",
+   "subcategory": "first-aid-kits",
+   "name": "First aid cabinet, empty, steel, wall-mount, 16 x 12 x 4 in, with lock",
+   "specs": {
+    "material": "steel",
+    "size_in": "16 x 12 x 4",
+    "lock": true
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "CABINET,FIRST AID",
+    "first aid cabinet empty",
+    "medical cabinet"
+   ],
+   "psc": "6545",
+   "naics": "423450",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities",
+    "campus"
+   ]
+  },
+  {
+   "id": "bleeding-control-kit-wall-mount-tourniquet-pressure-bandage-and-hemostatic-gauze",
+   "category": "medical",
+   "subcategory": "first-aid-kits",
+   "name": "Bleeding control kit, wall-mount, tourniquet, pressure bandage and hemostatic gauze",
+   "specs": {
+    "type": "bleeding control",
+    "mount": "wall"
+   },
+   "unit": "KT",
+   "pack": "1 each",
+   "keywords": [
+    "KIT,BLEEDING",
+    "stop the bleed kit",
+    "trauma kit"
+   ],
+   "psc": "6545",
+   "naics": "423450",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities",
+    "campus"
+   ]
+  },
+  {
+   "id": "burn-kit-workplace-dressings-gel-and-cold-packs-plastic-case",
+   "category": "medical",
+   "subcategory": "first-aid-kits",
+   "name": "Burn kit, workplace, dressings, gel and cold packs, plastic case",
+   "specs": {
+    "type": "burn kit",
+    "case": "plastic"
+   },
+   "unit": "KT",
+   "pack": "1 each",
+   "keywords": [
+    "KIT,BURN",
+    "burn first aid kit",
+    "kitchen burn kit"
+   ],
+   "psc": "6545",
+   "naics": "423450",
+   "sds": true,
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities",
+    "campus"
+   ]
+  },
+  {
+   "id": "bloodborne-pathogen-cleanup-kit-with-ppe-absorbent-and-disposal-bags",
+   "category": "medical",
+   "subcategory": "first-aid-kits",
+   "name": "Bloodborne pathogen cleanup kit, with PPE, absorbent and disposal bags",
+   "specs": {
+    "type": "cleanup kit",
+    "ppe": "included"
+   },
+   "unit": "KT",
+   "pack": "1 each",
+   "keywords": [
+    "KIT,BIOHAZARD",
+    "body fluid kit",
+    "BBP kit"
+   ],
+   "psc": "6545",
+   "naics": "423450",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities",
+    "campus"
+   ]
+  },
+  {
+   "id": "eye-care-first-aid-kit-eyewash-eye-pads-and-shields-wall-mount",
+   "category": "medical",
+   "subcategory": "first-aid-kits",
+   "name": "Eye care first aid kit, eyewash, eye pads and shields, wall-mount",
+   "specs": {
+    "type": "eye care",
+    "mount": "wall"
+   },
+   "unit": "KT",
+   "pack": "1 each",
+   "keywords": [
+    "KIT,EYE",
+    "eye first aid",
+    "eye injury kit"
+   ],
+   "psc": "6545",
+   "naics": "423450",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities",
+    "campus"
+   ]
+  },
+  {
+   "id": "emergency-blanket-mylar-52-x-84-in-24-case",
+   "category": "medical",
+   "subcategory": "first-aid-kits",
+   "name": "Emergency blanket, mylar, 52 x 84 in, 24/case",
+   "specs": {
+    "material": "mylar",
+    "size_in": "52 x 84",
+    "case_pack": 24
+   },
+   "unit": "CS",
+   "pack": "24/case",
+   "keywords": [
+    "BLANKET,EMERGENCY",
+    "space blanket",
+    "thermal blanket"
+   ],
+   "psc": "6545",
+   "naics": "423450",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities",
+    "campus"
+   ]
+  },
+  {
+   "id": "disposable-cpr-barrier-keychain-face-shield-with-one-way-valve-24-case",
+   "category": "medical",
+   "subcategory": "first-aid-kits",
+   "name": "Disposable CPR barrier, keychain face shield with one-way valve, 24/case",
+   "specs": {
+    "type": "face shield",
+    "valve": "one-way",
+    "case_pack": 24
+   },
+   "unit": "CS",
+   "pack": "24/case",
+   "keywords": [
+    "MASK,CPR",
+    "CPR barrier",
+    "rescue breathing shield"
+   ],
+   "psc": "6545",
+   "naics": "423450",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local",
+    "facilities",
+    "campus"
    ]
   },
   {

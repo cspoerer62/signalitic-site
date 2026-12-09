@@ -37,21 +37,16 @@ REG = ('<div class="regstrip"><div class="wrap"><span>UEI <b data-f="uei">X3CHCA
        '<span data-f="cardOnly">' + GPC + '</span></div></div>')
 
 
-# Where the sector sites live. Domains are not bought yet: these are the candidate names. Change them here (one place)
-# and rerun gen_site.py and sites.py. MAIN_URL is the published federal site; the shop is MAIN_URL + "shop/".
-MAIN_URL = "https://cspoerer62.github.io/signalitic-site/"
-SECTOR_LINKS = {"paper-janitorial": "https://bulkpapersupply.com/", "restroom-supply": "https://restroomsupplydirect.com/"}
+# Where every Signalitic site lives: domains.py is the ONE list (edit a domain there, then rerun gen_site.py and sites.py).
+import domains as DOM
+MAIN_URL = DOM.url("federal")
+SHOP_URL = DOM.url("shop")
+SECTOR_LINKS = {k: DOM.url(k) for k in DOM.SECTOR_KEYS}
 
 
-def doors(p):
-    """p = path prefix from the page to the site root ('' or '../')."""
-    return ('<div class="doors"><b>Other ways to buy</b>'
-            '<a href="%s">Federal contracting officers</a>'
-            '<a href="%sshop/">Office &amp; campus</a>'
-            '<a href="%sfacilities/">Facilities &amp; custodial</a>'
-            '<a href="%sprimes/">Primes &amp; teaming</a>'
-            '<a href="%s">Paper &amp; janitorial supply</a>'
-            '<a href="%s">Restroom supply</a></div>') % (p or "./", p, p, p, SECTOR_LINKS["paper-janitorial"], SECTOR_LINKS["restroom-supply"])
+def doors(p, site="shop"):
+    """p = path prefix from the page to its site root ('' or '../'). The shop pages are the default; facilities and primes pass site="federal"."""
+    return DOM.doors(p, site)
 
 
 # ---------------------------------------------------------------- drawings
@@ -791,7 +786,7 @@ def fac_page():
   <div class="fine"><span data-f="cardOnly">Government purchase cards (GSA SmartPay Visa and Mastercard) accepted. </span>&copy; <span id="yr">2026</span> Signalitic Inc. Signalitic Inc is an independent commercial supplier and reseller, not affiliated with or endorsed by any government agency, university or manufacturer. Last updated <span data-f="updated">December 9, 2026</span>.</div>
 </div></footer>
 <script src="../config.js"></script>
-<script src="../app.js"></script>''' % doors("../")
+<script src="../app.js"></script>''' % doors("../", "federal")
     return page("Signalitic Facilities | Custodial and building-services supply for Illinois",
                 "Trash liners by can size, towels and tissue matched to installed dispensers, floor care and chemicals with SDS. Standing monthly restock, one invoice on Net 30, delivered to the dock.",
                 body, css=("../shop/shop.css", "facilities.css"))
@@ -930,13 +925,14 @@ def primes_page():
   <div class="fine">%s<br><span data-f="cardOnly">Government purchase cards (GSA SmartPay Visa and Mastercard) accepted. </span>&copy; <span id="yr">2026</span> Signalitic Inc. This is not a government website and Signalitic Inc is not affiliated with or endorsed by any U.S. government agency. Last updated <span data-f="updated">December 9, 2026</span>.</div>
 </div></footer>
 <script src="../config.js"></script>
-<script src="../app.js"></script>''' % doors("../")
+<script src="../app.js"></script>''' % doors("../", "federal")
     return page("Signalitic Inc | Supplier to primes and small businesses",
                 "Signalitic Inc quotes commercial supply line items to prime contractors and small businesses: firm price with validity date, country of origin per line.",
                 body, css=("../styles.css",), fonts=FONTS_FED)
 
 
 if __name__ == "__main__":
+    DOM.sync_federal_root()
     w("shop/index.html", shop_index())
     w("shop/paper-products.html", paper_page())
     w("shop/catalog.html", catalog_page())

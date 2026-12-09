@@ -10,10 +10,11 @@ so the shop, facilities and sector sites stay in step.
 
 Company facts (UEI, email, SAM status, card acceptance) come from config.js at page load, same as every other page.
 Links are relative inside a site, so a site works at the root of any domain. Links to the other Signalitic sites
-are absolute and come from gen_site.MAIN_URL and gen_site.SECTOR_LINKS (one place to change when domains are bought).
+are absolute and come from domains.py, the one list of domains (edit it, then rerun gen_site.py and sites.py).
 """
 import io, os, re, shutil
 import gen_site as G
+import domains as DOM
 
 here = G.here
 w = G.w
@@ -24,6 +25,12 @@ G.D["brush"] = '<path d="M46 4v32"/><ellipse cx="46" cy="42" rx="11" ry="7"/><pa
 G.D["station"] = '<rect x="30" y="6" width="32" height="26" rx="5"/><path d="M46 14v8M42 18h8"/><path d="M40 32v22M52 32v22"/><path d="M28 58h36"/>'
 G.D["sanitary"] = '<path d="M28 10h36l-3 38H31z"/><path d="M26 10h40"/><path d="M46 18v14"/><path d="M36 52h20l4 8H32z"/>'
 G.D["soapdisp"] = '<rect x="26" y="6" width="40" height="46" rx="6"/><path d="M40 52v6h12v-6M46 14v14M38 22h16"/>'
+
+G.D["warnsign"] = '<path d="M46 6l30 50H16z"/><path d="M46 24v16M46 47v3"/>'
+G.D["floorstripe"] = '<path d="M6 54h80"/><path d="M12 54l16-30h10L22 54zM38 54l16-30h10L48 54zM64 54l16-30"/>'
+G.D["spill"] = '<path d="M26 20h40l-4 38H30z"/><path d="M24 20h44"/><path d="M46 28c-6 8-6 12 0 12s6-4 0-12z"/>'
+G.D["eyewash"] = '<rect x="20" y="42" width="52" height="14" rx="4"/><path d="M34 42V30c0-6 7-6 7 0M58 42V30c0-6-7-6-7 0"/><path d="M34 22l-4-6M46 20v-8M58 22l4-6"/>'
+G.D["extinguisher"] = '<rect x="32" y="22" width="26" height="38" rx="8"/><path d="M40 22v-8h12v8M52 14h14l4 6M45 32v16"/>'
 
 # ------------------------------------------------------------------ sites
 PAPER_ALL = {t[0]: t for t in G.PAPER_TOWELS + G.PAPER_TISSUE + G.PAPER_OTHER + G.PAPER_DISP}
@@ -37,7 +44,6 @@ SITES = [
         name="Signalitic Paper & Janitorial Supply",          # working name: change here when the domain is chosen
         short="Paper & Janitorial Supply",
         sub="Towels, tissue, liners and cleaning supplies",
-        domain="bulkpapersupply.com",                          # candidate; not bought yet
         light_hero=True,
         palette=dict(dark="#0b3a42", dark2="#0f5560", link="#0a7486", linkdeep="#065a69", tint="#e8f7f9", tint2="#cdeef3",
                      accent="#2b7a2f", accent2="#1f6a28", bright="#7ccf45", soft="#e9f6e6", em="#0a7486",
@@ -76,14 +82,12 @@ SITES = [
              ("Can you match the refills for my dispensers?", None, "Yes. Send the dispenser make and model, or a photo of the label inside it, and we quote the correct refill or a compatible one, labeled as compatible."),
              ("Do you install dispensers or do the cleaning?", None, "No. We supply products only, delivered to your building. We do not install equipment or provide cleaning services."),
              ("Are you the manufacturer?", None, "No. We are a reseller. Every quote names the manufacturer and the country of origin.")],
-        sister="restroom-supply",
     ),
     dict(
         slug="restroom-supply",
         name="Signalitic Restroom Supply",
         short="Restroom Supply",
         sub="Dispensers, receptacles and restroom refills",
-        domain="restroomsupplydirect.com",
         light_hero=False,
         palette=dict(dark="#2a1740", dark2="#43285f", link="#6a3fa8", linkdeep="#4f2d86", tint="#f4effb", tint2="#e5d9f6",
                      accent="#b02a5b", accent2="#962150", bright="#f08cb0", soft="#fbe8ef", em="#f4b6cf",
@@ -124,10 +128,10 @@ SITES = [
              ("Can you match refills to the dispensers I already have?", None, "Yes. Send the make and model, or a photo of the label inside the cover, and we quote the correct refill or a compatible one, labeled as compatible."),
              ("Do you install dispensers or receptacles?", None, "No. We supply products only, delivered to your building. We do not install equipment or provide cleaning services."),
              ("Are you the manufacturer?", None, "No. We are a reseller. Every quote names the manufacturer and the country of origin.")],
-        sister="paper-janitorial",
     ),
 ]
-BY_SLUG = {s["slug"]: s for s in SITES}
+# SAFETY is defined below (it is long); every site takes its domain from domains.py
+BY_SLUG = {}
 
 
 # ------------------------------------------------------------------ catalog payload for one site
@@ -170,13 +174,19 @@ def site_payload(site):
 
 
 # ------------------------------------------------------------------ chrome
-def mark(p, size=None):
+def mark(p, site=None):
+    if site and site.get("shape") == "triangle":
+        return ('<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="%s"/><path d="M20 6L35 33H5z" fill="%s"/>'
+                '<rect x="18" y="15" width="4" height="10" fill="%s"/><rect x="18" y="27" width="4" height="4" fill="%s"/></svg>') % (p["dark"], p["bright"], p["dark"], p["dark"])
     return ('<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="%s"/><rect x="8" y="24" width="8" height="8" fill="%s"/>'
             '<path d="M8 17a15 15 0 0 1 15 15M8 9a23 23 0 0 1 23 23" fill="none" stroke="#fff" stroke-width="4"/></svg>') % (p["dark"], p["bright"])
 
 
-def favicon(p):
+def favicon(p, site=None):
     c = lambda h: h.replace("#", "%23")
+    if site and site.get("shape") == "triangle":
+        return ("data:image/svg+xml,%%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%%3E%%3Crect width='40' height='40' rx='9' fill='%s'/%%3E"
+                "%%3Cpath d='M20 6L35 33H5z' fill='%s'/%%3E%%3Crect x='18' y='15' width='4' height='10' fill='%s'/%%3E%%3Crect x='18' y='27' width='4' height='4' fill='%s'/%%3E%%3C/svg%%3E") % (c(p["dark"]), c(p["bright"]), c(p["dark"]), c(p["dark"]))
     return ("data:image/svg+xml,%%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%%3E%%3Crect width='40' height='40' rx='9' fill='%s'/%%3E"
             "%%3Crect x='8' y='24' width='8' height='8' fill='%s'/%%3E%%3Cpath d='M8 17a15 15 0 0 1 15 15M8 9a23 23 0 0 1 23 23' fill='none' stroke='%%23fff' stroke-width='4'/%%3E%%3C/svg%%3E") % (c(p["dark"]), c(p["bright"]))
 
@@ -209,7 +219,7 @@ def sector_page(site, title, desc, body):
 %s
 </body>
 </html>
-''' % (title.replace("&", "&amp;"), desc.replace("&", "&amp;").replace('"', "&quot;"), p["dark"], favicon(p), fonts_link(site), body)
+''' % (title.replace("&", "&amp;"), desc.replace("&", "&amp;").replace('"', "&quot;"), p["dark"], favicon(p, site), fonts_link(site), body)
 
 
 def esc(s):
@@ -236,13 +246,11 @@ def head(site, home=False):
   </nav>
   <div class="head-actions"><a class="btn sm" href="%s#quote">Get a quote</a><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button></div>
 </div></header>
-''' % (site["topline"], G.MAIN_URL, esc(site["name"]), mark(p), esc(site["name"]), esc(site["sub"]), nav_links(site, home), pre)) + G.REG
+''' % (site["topline"], G.MAIN_URL, esc(site["name"]), mark(p, site), esc(site["name"]), esc(site["sub"]), nav_links(site, home), pre)) + G.REG
 
 
 def foot(site, scripts=True):
-    other = BY_SLUG[site["sister"]]
-    doors = ('<div class="doors"><b>Other Signalitic Inc sites</b><a href="%s">Federal contracting officers</a><a href="%sshop/">Office &amp; campus shop</a>'
-             '<a href="%s">%s</a></div>') % (G.MAIN_URL, G.MAIN_URL, G.SECTOR_LINKS[other["slug"]], esc(other["name"]))
+    doors = DOM.sector_doors(site["slug"])
     return '''<footer><div class="wrap">
   <div class="cols">
     <div><div class="big">Signalitic Inc</div><p><strong>A Signalitic Inc store</strong><br>%s<br><span data-f="location">Illinois, USA</span></p></div>
@@ -333,6 +341,203 @@ def guide_restroom_checklist(site):
 GUIDES = {"liners": guide_liners, "dispensers": guide_dispensers, "restroom-checklist": guide_restroom_checklist}
 
 
+# ------------------------------------------------------------------ safety site guides (general guidance, not compliance advice)
+GENERAL_NOTE = ('<p class="note rv"><strong>General guidance only.</strong> This page explains common practice in plain words. It is not legal, safety or compliance advice. '
+                'Standards are revised from time to time and your workplace may be subject to rules not listed here. Your safety officer, your insurer or the rule itself decides what your '
+                'workplace needs, and the quote names the standard and class of each item so you can check it.</p>')
+
+
+def table(head, rows, first_class=""):
+    th = "".join("<th>%s</th>" % h for h in head)
+    tr = "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % c for c in r) for r in rows)
+    return '<div class="card rv" style="overflow-x:auto"><table class="sizes"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>' % (th, tr)
+
+
+def guide_signs(site):
+    rows = [
+        ('<span class="sw" style="--sw:#c8102e"></span>DANGER', "Red", "A hazard that will cause death or serious injury if it is not avoided.", "High voltage. Confined space. Equipment locked out."),
+        ('<span class="sw" style="--sw:#f26a21"></span>WARNING', "Orange", "A hazard that could cause death or serious injury if it is not avoided.", "Forklift traffic. Overhead hazard. Hazardous chemicals."),
+        ('<span class="sw" style="--sw:#ffc20e"></span>CAUTION', "Yellow", "A hazard that may cause minor or moderate injury if it is not avoided.", "Watch your step. Low clearance. Slippery when wet."),
+        ('<span class="sw" style="--sw:#0b5fa5"></span>NOTICE', "Blue", "Information about policy or property, with no injury hazard.", "Visitors check in. Area under video surveillance."),
+    ]
+    other = [("Safety instruction", "Green on white", "Where to find safety equipment or what to do: first aid, eyewash, safety shower, exits."),
+             ("Fire equipment", "Red", "Where fire extinguishers, alarms and hose connections are."),
+             ("Mandatory action", "Blue", "A required action, usually protective equipment: hard hat, safety glasses, hearing protection."),
+             ("Prohibition", "Red circle and slash", "Something that must not be done: no smoking, no entry, no open flame.")]
+    return dict(
+        file="sign-guide.html", title="DANGER, WARNING, CAUTION and NOTICE signs", blurb="What each signal word means, which color goes with it, and how to choose the right one for a hazard.", draw="warnsign",
+        cta=("Browse safety signs", "catalog.html?cat=signs"),
+        body='''<section><div class="wrap">
+  <div class="sec-head rv"><span class="kick">Signal words</span><h2>Four signal words, four levels</h2><p>A safety sign starts with a signal word in a colored header. The word tells a reader how serious the hazard is before they read anything else. The system used on most new signs in the United States is ANSI Z535.</p></div>
+  %s
+  <p class="note rv"><strong>Pick the word by the worst likely result.</strong> If the hazard can kill, it is DANGER or WARNING. If the worst result is a minor injury, it is CAUTION. If nobody can be hurt, it is NOTICE. Do not use DANGER on everything: signs that cry wolf get ignored.</p>
+</div></section>
+<section class="tint"><div class="wrap">
+  <div class="sec-head rv"><span class="kick">Other sign families</span><h2>Signs that do not use a signal word</h2></div>
+  %s
+</div></section>
+<section><div class="wrap">
+  <div class="sec-head rv"><span class="kick">Before you order</span><h2>What to tell us for a sign quote</h2></div>
+  <div class="steps3">
+    <div class="card rv"><h3>The wording</h3><p>Signal word and message, for example "DANGER, High Voltage, Keep Out". Say if you need a second language.</p></div>
+    <div class="card rv" style="--d:.06s"><h3>Size and material</h3><p>Aluminum for outdoors and rough use, rigid plastic for indoors, adhesive vinyl for flat walls and doors.</p></div>
+    <div class="card rv" style="--d:.12s"><h3>Where it goes</h3><p>Wall, door, post or floor stand, indoors or out, and how far away a reader will be. Larger text reads from farther away.</p></div>
+  </div>
+  %s
+</div></section>''' % (table(["Signal word", "Color", "What it means", "Example messages"], rows),
+                      table(["Family", "Color", "Used for"], other), GENERAL_NOTE))
+
+
+def guide_first_aid(site):
+    rows = [("Who it is for", "Typical offices, shops and low-hazard workplaces.", "Larger sites, higher-risk work and places where help is farther away."),
+            ("What it covers", "Common minor injuries: cuts, scrapes, minor burns, sprains and strains.", "The same, plus a wider range and more of each item, for more complex injuries."),
+            ("Quantity of supplies", "A basic set of each item.", "More of each item, and extra items such as splints and larger dressings."),
+            ("Examples of where it fits", "Offices, classrooms, front desks, break rooms, vehicles.", "Warehouses, workshops, kitchens, labs, maintenance shops, construction and other industrial areas."),
+            ("Size to pick", "By the number of people it should serve (10, 25, 50, 100).", "By the number of people, and the shifts and hazards in that area.")]
+    return dict(
+        file="first-aid-guide.html", title="First aid kits: ANSI Z308.1 Class A or Class B", blurb="The two kit classes in plain words, how to size a kit, and what to tell us to quote the right one.", draw="firstaid",
+        cta=("Browse first aid kits", "catalog.html?cat=first-aid"),
+        body='''<section><div class="wrap">
+  <div class="sec-head rv"><span class="kick">Class A and Class B</span><h2>Two classes, one question: how risky is the place?</h2><p>ANSI/ISEA Z308.1 is the American national standard for the minimum contents of a workplace first aid kit. It names two classes. Class A is for the common injuries of typical workplaces. Class B has more supplies and a wider range, for places with more people or higher risk.</p></div>
+  %s
+  <p class="note rv"><strong>Rule of thumb:</strong> when two classes could fit, the larger class leaves less to chance. If the hazards are unusual (chemicals, heavy machinery, far from a clinic), ask your safety officer or a first aid trainer what the area needs.</p>
+</div></section>
+<section class="tint"><div class="wrap">
+  <div class="sec-head rv"><span class="kick">How to choose</span><h2>Four questions that pick the kit</h2></div>
+  <div class="cards">
+    <div class="card rv"><h3>1. How many people?</h3><p>Kits are sized by the number of people they serve. Count the most people on site in that area at one time.</p></div>
+    <div class="card rv" style="--d:.06s"><h3>2. What hazards?</h3><p>Cuts and burns in a kitchen, cuts and impacts in a shop, falls on a job site. Match the class to the real risk.</p></div>
+    <div class="card rv" style="--d:.12s"><h3>3. Where does it live?</h3><p>Wall cabinet for a fixed spot, portable case for moving about, weatherproof case for outdoors and vehicles.</p></div>
+    <div class="card rv"><h3>4. Who restocks it?</h3><p>Kits use up their contents and some items expire. Plan refills; we quote refill packs and single items by the box.</p></div>
+  </div>
+  %s
+</div></section>
+<section><div class="wrap">
+  <div class="sec-head rv"><span class="kick">Good to know</span><h2>OSHA and the standard</h2></div>
+  <div class="cards two">
+    <div class="card rv">%s<h3>OSHA asks for "adequate" supplies</h3><p>The OSHA first aid rule (29 CFR 1910.151) asks employers to provide adequate first aid supplies where there is no clinic nearby. OSHA points to ANSI Z308.1 as a reference for minimum contents. Whether a kit is adequate for your workplace is your decision.</p></div>
+    <div class="card rv" style="--d:.06s">%s<h3>Eyewash is separate</h3><p>Some workplaces also need emergency eyewash where harmful materials are used. Personal eyewash bottles in a kit are not the same as a plumbed or gravity-fed eyewash station. See our spill and eyewash group.</p></div>
+  </div>
+</div></section>''' % (table(["", "Class A", "Class B"], rows), GENERAL_NOTE, G.tile("shield", "r"), G.tile("drop")))
+
+
+def guide_gloves(site):
+    mats = [("Nitrile (disposable)", "Puncture resistant, good with oils, many chemicals and solvents, latex-free.", "General work, cleaning, light chemical contact, auto and shop work, food service.", "Gloves for chemicals are thicker than exam-weight; check the chemical against the glove's chart."),
+            ("Vinyl (disposable)", "Low cost and loose-fitting. Little stretch, and less protection against chemicals and punctures.", "Short, light tasks: food prep, light cleaning, quick changes.", "Not for chemical work or tasks where the glove can tear."),
+            ("Latex (disposable)", "Stretchy and sensitive. Some people are allergic to natural rubber latex.", "Only where the whole workplace has agreed to it.", "Many sites ask for latex-free as a rule; tell us if yours does."),
+            ("Leather and coated work gloves", "Grip and abrasion protection for handling. Coatings add grip when wet or oily.", "Material handling, maintenance, grounds, warehouse.", "Not cut-rated or chemical-rated unless the listing says so."),
+            ("Cut-resistant (knit, coated)", "A knit of high-performance fiber, often with a coated palm. Rated by cut level, A1 to A9.", "Sheet metal, glass, blades, packaging, stamping.", "Cut-resistant is not cut-proof or puncture-proof.")]
+    cut = [("A1", "200 to 499", "Light: paper, packaging, light assembly"), ("A2", "500 to 999", "Light: small parts, light-duty handling"), ("A3", "1,000 to 1,499", "Medium: general handling, glass, sheet metal edges"),
+           ("A4", "1,500 to 2,199", "Medium: sheet metal and glass handling"), ("A5", "2,200 to 2,999", "Heavy: sharp metal edges, blades, stamping"),
+           ("A6", "3,000 to 3,999", "Heavy: larger blades and sharp parts"), ("A7", "4,000 to 4,999", "Very heavy: heavy-duty metal and glass"),
+           ("A8", "5,000 to 5,999", "Very heavy: demanding sharp-edge work"), ("A9", "6,000 and up", "Highest level: the most severe cut hazards")]
+    return dict(
+        file="glove-guide.html", title="Glove selection guide", blurb="Nitrile, vinyl or cut-resistant: what each is good for, and what the ANSI cut levels A1 to A9 mean.", draw="glove",
+        cta=("Browse gloves", "catalog.html?cat=gloves"),
+        body='''<section><div class="wrap">
+  <div class="sec-head rv"><span class="kick">By material</span><h2>Start with the task, then the material</h2><p>Ask what the glove is for: touching a product, a chemical, a sharp edge, or something hot or cold. Then pick the material that suits it.</p></div>
+  %s
+  <p class="note rv"><strong>Thickness:</strong> disposable gloves are sold by thickness in mil (a thousandth of an inch). About 3 to 4 mil is light and sensitive, 5 to 6 mil is the usual general-purpose weight, and 8 mil and up is heavy duty. Boxes of 100, ten boxes to a case, are common.</p>
+</div></section>
+<section class="tint"><div class="wrap">
+  <div class="sec-head rv"><span class="kick">Cut levels</span><h2>What ANSI cut levels A1 to A9 mean</h2><p>The ANSI/ISEA 105 glove standard rates cut resistance from A1 (lowest) to A9 (highest). The number comes from a lab test: how much weight, in grams, a blade needs to cut through the glove in one pass. It is a way to compare gloves, not a promise about any one job.</p></div>
+  %s
+  <p class="note rv"><strong>Match the level to the hazard.</strong> A higher level is not always better: the highest levels can be stiffer and hotter to wear, and hands work better in a glove that fits. If your risk assessment names a level, tell us and we quote to it. Cut-resistant gloves do not protect against punctures, heat or chemicals unless the listing says so.</p>
+  %s
+</div></section>
+<section><div class="wrap">
+  <div class="sec-head rv"><span class="kick">Before you order</span><h2>What to tell us for a glove quote</h2></div>
+  <div class="steps3">
+    <div class="card rv"><h3>The task</h3><p>What the glove touches: food, oils, chemicals (name them), sharp edges, hot parts, rough surfaces.</p></div>
+    <div class="card rv" style="--d:.06s"><h3>Material and level</h3><p>Nitrile, vinyl, coated or cut-resistant, and the cut level or thickness your program asks for.</p></div>
+    <div class="card rv" style="--d:.12s"><h3>Sizes and counts</h3><p>Sizes S to XXL by count, powder-free or not, latex-free if required, and the box or case pack you want.</p></div>
+  </div>
+</div></section>''' % (table(["Material", "Strengths", "Good for", "Watch for"], mats), table(["ANSI cut level", "Grams to cut (approx.)", "Typical use"], cut), GENERAL_NOTE))
+
+
+GUIDES.update({"signs": guide_signs, "first-aid": guide_first_aid, "gloves": guide_gloves})
+
+# ------------------------------------------------------------------ site 5: Safety & PPE Supply
+SAFETY = dict(
+    slug="safety-ppe",
+    name="Signalitic Safety & PPE Supply",
+    short="Safety & PPE Supply",
+    sub="Signs, floor marking, first aid and PPE",
+    shape="triangle",
+    light_hero=False,
+    palette=dict(dark="#1b1b1d", dark2="#2c2c30", link="#0b5fa5", linkdeep="#084a82", tint="#fff8e0", tint2="#ffeaa6",
+                 accent="#a85f00", accent2="#8c4e00", bright="#ffc20e", soft="#fff1c4", em="#ffc20e",
+                 shadow="27,27,29", acc_rgb="168,95,0", link_rgb="11,95,165", topbar_text="#ffe9a6"),
+    fonts=("Barlow", "Barlow:wght@400;500;600;700;800", "Barlow Condensed:wght@600;700;800"),
+    topline="Illinois small business. Quotes within one business day.",
+    pill="For facilities, schools, campuses and public buildings",
+    h1="Safety signs, floor marking, first aid and PPE, <em>quoted to the standard you name</em>",
+    lede="Signs by signal word, floor marking tape, first aid kits and refills, gloves, eye and ear protection, hi-vis and spill kits. Find the type, add it to a quote list, and get a firm line-item quote within one business day.",
+    title="Signalitic Safety & PPE Supply | Safety signs, floor marking, first aid kits, gloves and PPE",
+    desc="Safety signs, floor marking tape, ANSI Z308.1 first aid kits and refills, work gloves, eye and ear protection, hi-vis, spill kits and eyewash. Search the catalog, build a quote list and get a firm quote in one business day.",
+    bullets=[("clock", "Quote in one business day", "Firm prices by line, delivery included.", False),
+             ("card", "Purchase card friendly", "Pay by card on a secure invoice, up to your card's limit.", True),
+             ("list", "Standards named on the quote", "ANSI class, size and rating on every line, so you can check it.", False),
+             ("truck", "Delivered to your building", "FOB Destination, tracked, with a packing list.", False)],
+    groups=[
+        dict(id="signs", name="Safety signs and labels", draw="warnsign", subs=[("safety-signs", None), ("site-safety", r"^(Safety sign|Wet floor sign)")], blurb="DANGER, WARNING, CAUTION and NOTICE signs, PPE and exit signs, hazard labels and lockout tags."),
+        dict(id="floor", name="Floor marking and barriers", draw="floorstripe", subs=[("floor-marking", None), ("site-safety", r"^(Traffic cone|Barricade tape|Floor marking tape|Anti-slip)")], blurb="Floor marking and hazard tape, anti-slip tape, stanchions, barricades, cones and cable covers."),
+        dict(id="first-aid", name="First aid kits and refills", draw="firstaid", subs=[("first-aid-kits", None), ("first-aid", None)], blurb="ANSI Z308.1 Class A and Class B kits, cabinets, refill packs, bandages and wound care."),
+        dict(id="spill", name="Spill control and eyewash", draw="spill", subs=[("spill-eyewash", None), ("site-safety", r"^(Universal spill kit|Absorbent)"), ("eye-ear", r"^Eye ?wash")], blurb="Spill kits, absorbents, containment, and portable and plumbed eyewash stations."),
+        dict(id="gloves", name="Gloves", draw="glove", subs=[("gloves", None), ("cut-gloves", None)], blurb="Nitrile and vinyl disposables, work gloves, and cut-resistant gloves by ANSI cut level."),
+        dict(id="eye-ear", name="Eye and ear protection", draw="glasses", subs=[("eye-ear", r"^(?!Eye ?wash)")], blurb="Safety glasses, goggles, face shields, earplugs and earmuffs, with the standard and rating."),
+        dict(id="body", name="Head, hi-vis and respiratory", draw="vest", subs=[("head-hivis", None), ("respiratory", None)], blurb="Hard hats, hi-vis vests and apparel, dust masks, N95 respirators and disposable coveralls."),
+        dict(id="fire", name="Fire, exit and lockout", draw="extinguisher", subs=[("site-safety", r"^(Fire extinguisher|Exit sign|Emergency light|Lockout)")], blurb="Fire extinguishers and cabinets, exit signs, emergency lights and lockout tagout kits."),
+    ],
+    formats=[("warnsign", "Signs by signal word", "DANGER, WARNING, CAUTION and NOTICE, in aluminum, rigid plastic or adhesive vinyl."),
+             ("floorstripe", "Floor marking tape", "Solid colors, hazard stripes and anti-slip grit, in 2 and 3 inch widths."),
+             ("firstaid", "First aid kits", "Class A and Class B, by the number of people, in plastic cases and wall cabinets."),
+             ("glove", "Gloves", "Disposable nitrile and vinyl, coated work gloves, and cut-resistant by level."),
+             ("glasses", "Eye protection", "Glasses, goggles and face shields, marked to the ANSI Z87.1 standard."),
+             ("ear", "Hearing protection", "Earplugs and earmuffs, with the noise reduction rating on the listing."),
+             ("vest", "Hi-vis", "ANSI Class 2 and Class 3 vests, shirts and rain suits."),
+             ("spill", "Spill control", "Spill kits, pads and socks, and eyewash stations.")],
+    formats_head=("Common types at a glance", "Pick the shape that matches the job. The catalog lists each one by size, class and pack."),
+    guides=["signs", "first-aid", "gloves"],
+    match_btn="Match my requirement",
+    match=dict(kick="Matched to the standard", h2="We quote to the standard your program names",
+               lede="Safety buying often starts from a rule, a risk assessment or an insurer's list. Send the standard, class or rating you were given, or a photo of what you use now. We quote an item that meets it, name the standard on the quote, and say plainly when something is an equivalent.",
+               steps=[("send", "", "1. Send the requirement", "The standard or class (for example Class B kit, ANSI Z87.1 glasses, cut level A4) or a photo of what is in use now."),
+                      ("list", "r", "2. We pick the item", "Size, class and rating, with the part number and the standard printed on the quote."),
+                      ("check", "", "3. Equivalent, labeled", "If we offer an equivalent item, the quote says so and says how it differs from what you asked for.")]),
+    search_ph="Search: first aid kit, floor marking tape, cut resistant glove, DANGER sign, spill kit...",
+    checklist=[("Item type and use:", "sign, tape, kit, glove, eye or ear protection, spill kit."), ("Standard, class or rating:", "for example ANSI/ISEA Z308.1 Class B, ANSI Z87.1, cut level A4, NRR."),
+               ("Size and count:", "glove sizes by count, kit size by number of people, sign size and wording."), ("Material or finish:", "aluminum, rigid plastic or vinyl sign; nitrile, vinyl or coated glove."),
+               ("Where it is used:", "indoors or outdoors, wet or chemical areas, how far away a reader will be."), ("Locations:", "how many rooms, buildings or vehicles need one."),
+               ("Pack:", "box, case or each, and whether you want the same list quoted again next time."), ("Need-by date:", "and the delivery address.")],
+    checklist_head=("What to send us", "A photo of what you use now, plus the standard or class if you have one, is the fastest start. Partial lists are fine."),
+    match_lede="",
+    notes=dict(kick="Standards and guidance", h2="Standards named on every line",
+               cards=[("shield", "r", "Standards on the quote", "Each quote line names the standard and class that item is sold to, such as ANSI/ISEA Z308.1 for first aid kits, ANSI Z87.1 for eye protection and ANSI Z535 for signs. Standards are revised from time to time, so we state the edition we quote."),
+                      ("list", "", "General guidance, not compliance advice", "The guides on this site explain common practice in plain words. They are not legal, safety or compliance advice. Your safety officer, insurer or the rule itself decides what your workplace needs.")]),
+    faq=[("Can I pay with a purchase card?", "faqShopCards", None),
+         ("How fast do I get a quote?", None, "Within one business day of a complete request."),
+         ("Can you quote to a standard or a class?", None, "Yes. Tell us the standard or class you were given, such as a Class B first aid kit or ANSI cut level A4, and we quote to it and name it on the quote."),
+         ("Can you make a sign with our wording?", None, "Send the signal word, the message, the size and the material, and we quote it, or tell you if a stock sign already fits."),
+         ("Do you give safety advice or training?", None, "No. We supply products only. The guides on this site are general information, not compliance advice."),
+         ("Are you the manufacturer?", None, "No. We are a reseller. Every quote names the manufacturer and the country of origin.")],
+    guide_cta="A firm quote comes back within one business day, with the standard, manufacturer and country of origin on each line.",
+    extra_css='''
+/* hazard-stripe edge under the top bar, and sign-color swatches in the guides */
+.topbar { border-bottom: 5px solid transparent; border-image: repeating-linear-gradient(-45deg, #ffc20e 0 12px, #1b1b1d 12px 24px) 1; }
+.hero h1, .phero h1 { text-transform: none; }
+.sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; background: var(--sw); border: 1px solid rgba(0,0,0,.25); }
+.btn { color: #fff; }
+.pill { letter-spacing: .02em; }
+''',
+)
+SITES.append(SAFETY)
+for _s in SITES:
+    _s["domain"] = DOM.domain(_s["slug"])
+BY_SLUG.update({s["slug"]: s for s in SITES})
+assert [s["slug"] for s in SITES] == list(DOM.SECTOR_KEYS), "SITES and domains.SECTOR_KEYS differ"
+
+
 def guide_page(site, g):
     body = head(site) + '''
 <main id="main">
@@ -342,10 +547,45 @@ def guide_page(site, g):
   <div class="actions"><a class="btn" href="%s">%s</a><a class="btn line light" href="index.html#quote">Get a quote</a></div>
 </div></section>
 %s
-<section><div class="wrap"><div class="cta rv"><div><h2>Send the list</h2><p>A firm quote comes back within one business day, with recycled content and country of origin on each line.</p></div><a class="btn" href="index.html#quote">Request a quote &rarr;</a></div></div></section>
+<section><div class="wrap"><div class="cta rv"><div><h2>Send the list</h2><p>%s</p></div><a class="btn" href="index.html#quote">Request a quote &rarr;</a></div></div></section>
 </main>
-''' % (g["title"], g["title"], g["blurb"], g["cta"][1], g["cta"][0], g["body"]) + foot(site)
+''' % (g["title"], g["title"], g["blurb"], g["cta"][1], g["cta"][0], g["body"], site.get("guide_cta", "A firm quote comes back within one business day, with recycled content and country of origin on each line.")) + foot(site)
     return sector_page(site, "%s | %s" % (g["title"], site["name"]), g["blurb"], body)
+
+
+# ------------------------------------------------------------------ parameterized sections (default text is the paper and restroom wording)
+def match_head(site):
+    m = site.get("match")
+    if m:
+        return '<div class="sec-head rv"><span class="kick">%s</span><h2>%s</h2><p>%s</p></div>' % (m["kick"], m["h2"], m["lede"])
+    return ('<div class="sec-head rv"><span class="kick">Refills that fit</span><h2>We match refills to the dispenser already on your wall</h2><p>%s</p></div>' % site["match_lede"])
+
+
+def match_cards(site):
+    m = site.get("match")
+    steps = m["steps"] if m else [("send", "", "1. Send the dispenser", "Make and model, or a photo of the label. Count of dispensers per building if you know it."),
+                                  ("paper", "r", "2. We pick the refill", "The right roll or fold, width and core, with the part number on the quote."),
+                                  ("check", "", "3. Original or compatible, labeled", "If we offer a compatible refill, the quote says so and says what it is compatible with.")]
+    delay = ["", ' style="--d:.06s"', ' style="--d:.12s"']
+    return '<div class="cards">' + "".join('<div class="card rv"%s>%s<h3>%s</h3><p>%s</p></div>' % (delay[i], G.tile(t, c), h, p) for i, (t, c, h, p) in enumerate(steps)) + "</div>"
+
+
+NL = chr(10)
+
+
+def notes_block(site):
+    n = site.get("notes")
+    if n:
+        cards = [(G.tile(t, c), h, p) for t, c, h, p in n["cards"]]
+        kick, h2 = n["kick"], n["h2"]
+    else:
+        kick, h2 = "Buying notes", "Recycled content and AbilityOne"
+        cards = [(G.tile("globe"), "Recycled content", "Federal buyers must buy recycled-content paper under the EPA Comprehensive Procurement Guideline. We state recycled content on every line of the quote."),
+                 (G.tile("shield", "r"), "AbilityOne", "If an item is on the AbilityOne Procurement List, federal rules (FAR Subpart 8.7) make that source required for federal buyers. For federal orders we check the list, tell you when it applies, and do not quote a substitute for a required item.")]
+    delay = ["", ' style="--d:.06s"']
+    items = "".join('<div class="card rv"%s>%s<h3>%s</h3><p>%s</p></div>' % (delay[i], t, h, p) for i, (t, h, p) in enumerate(cards))
+    return ('<section class="tint"><div class="wrap">' + NL + '  <div class="sec-head rv"><span class="kick">%s</span><h2>%s</h2></div>' + NL
+            + '  <div class="cards two">' + NL + '    %s' + NL + '  </div>' + NL + '</div></section>') % (kick, h2, items)
 
 
 # ------------------------------------------------------------------ home page
@@ -373,7 +613,7 @@ def home_page(site, payload):
     <span class="pill">%s</span>
     <h1>%s</h1>
     <p class="lede">%s</p>
-    <div class="actions"><a class="btn" href="catalog.html">Browse the catalog</a><a class="btn line light" href="#quote">Get a quote</a><a class="btn line light" href="#match">Match my dispenser</a></div>
+    <div class="actions"><a class="btn" href="catalog.html">Browse the catalog</a><a class="btn line light" href="#quote">Get a quote</a><a class="btn line light" href="#match">%s</a></div>
   </div>
   <aside class="hero-card" aria-label="Why order here"><h2>Easy to order, easy to pay</h2>
     <ul>%s</ul></aside>
@@ -393,12 +633,8 @@ def home_page(site, payload):
 </div></section>
 
 <section id="match"><div class="wrap">
-  <div class="sec-head rv"><span class="kick">Refills that fit</span><h2>We match refills to the dispenser already on your wall</h2><p>%s</p></div>
-  <div class="cards">
-    <div class="card rv">%s<h3>1. Send the dispenser</h3><p>Make and model, or a photo of the label. Count of dispensers per building if you know it.</p></div>
-    <div class="card rv" style="--d:.06s">%s<h3>2. We pick the refill</h3><p>The right roll or fold, width and core, with the part number on the quote.</p></div>
-    <div class="card rv" style="--d:.12s">%s<h3>3. Original or compatible, labeled</h3><p>If we offer a compatible refill, the quote says so and says what it is compatible with.</p></div>
-  </div>
+  %s
+  %s
 </div></section>
 
 <section class="tint"><div class="wrap">
@@ -430,13 +666,7 @@ def home_page(site, payload):
   <p class="note rv">If your office has a required contract or preferred vendor for an item, use that for it. We are here for everything else, and for the items that are hard to find.</p>
 </div></section>
 
-<section class="tint"><div class="wrap">
-  <div class="sec-head rv"><span class="kick">Buying notes</span><h2>Recycled content and AbilityOne</h2></div>
-  <div class="cards two">
-    <div class="card rv">%s<h3>Recycled content</h3><p>Federal buyers must buy recycled-content paper under the EPA Comprehensive Procurement Guideline. We state recycled content on every line of the quote.</p></div>
-    <div class="card rv" style="--d:.06s">%s<h3>AbilityOne</h3><p>If an item is on the AbilityOne Procurement List, federal rules (FAR Subpart 8.7) make that source required for federal buyers. For federal orders we check the list, tell you when it applies, and do not quote a substitute for a required item.</p></div>
-  </div>
-</div></section>
+%s
 
 <section id="faq"><div class="wrap">
   <div class="sec-head rv"><span class="kick">Questions</span><h2>Quick answers</h2></div>
@@ -447,9 +677,9 @@ def home_page(site, payload):
 
 %s
 </main>
-''' % (site["pill"], site["h1"], site["lede"], bullets, total, ngroups, gt, site["formats_head"][0], site["formats_head"][1], fmts,
-       site["match_lede"], G.tile("send"), G.tile("paper", "r"), G.tile("check"), "What to send us", site["checklist_head"][0], site["checklist_head"][1], G.checks(site["checklist"]),
-       guides, G.GPC, G.tile("globe"), G.tile("shield", "r"), faq,
+''' % (site["pill"], site["h1"], site["lede"], site.get("match_btn", "Match my dispenser"), bullets, total, ngroups, gt, site["formats_head"][0], site["formats_head"][1], fmts,
+       match_head(site), match_cards(site), "What to send us", site["checklist_head"][0], site["checklist_head"][1], G.checks(site["checklist"]),
+       guides, G.GPC, notes_block(site), faq,
        G.quote_section(lede="Tell us what you need and where it goes, or build a list in the catalog. We send a firm line-item quote, with manufacturer and country of origin on each line.")) + foot(site)
     return sector_page(site, site["title"], site["desc"], body), guide_objs
 
@@ -515,7 +745,12 @@ def theme_css(site):
 .band p, .band li small { color: #fff; }
 ''' % dict(p, name=site["name"], font=font)
     if extra:
-        css += '\nh1, h2 { font-family: "%s", Georgia, serif; font-weight: 700; letter-spacing: -0.01em; }\n' % extra.split(":")[0]
+        fam2 = extra.split(":")[0]
+        cond = "Condensed" in fam2
+        css += '\nh1, h2 { font-family: "%s", %s; font-weight: %s; letter-spacing: %s; }\n' % (
+            fam2, '"Arial Narrow", Arial, sans-serif' if cond else "Georgia, serif", "800" if cond else "700", "0" if cond else "-0.01em")
+    if site.get("extra_css"):
+        css += site["extra_css"]
     if site["light_hero"]:
         css += '''
 /* bright variant: light hero and page headers */

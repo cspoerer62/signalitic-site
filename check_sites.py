@@ -18,6 +18,10 @@ OUT = os.path.join(here, "_preview", "sites")
 PY = sys.executable
 
 
+# words the sites must never carry: prices, stock claims, a phone number, owner-status claims, past performance
+COPY_RULES = re.compile(r"\$\s?\d|\bin stock\b|\bavailable now\b|\bships today\b|\(\d{3}\)\s?\d{3}-\d{4}|\b\d{3}[-.]\d{3}[-.]\d{4}\b|\bveteran[- ]owned|\bminority[- ]owned|\bwoman[- ]owned|\bwomen[- ]owned|\bservice[- ]disabled|\bpast performance\b|\btrusted by\b|\bour customers include\b", re.I)
+
+
 def free_port():
     s = socket.socket()
     s.bind(("127.0.0.1", 0))
@@ -149,6 +153,11 @@ def check_site(slug, browser, report):
                 page.go(base + f)
                 errs = [e for e in page.errors() if "fonts.g" not in e and "ERR_INTERNET" not in e]
                 ok("%s @%d no JS errors" % (f, mobile_w), not errs, "; ".join(errs[:3]))
+                if mobile_w == 1280:
+                    txt = page.js("document.body.innerText") or ""
+                    bad_copy = [m.group(0) for m in COPY_RULES.finditer(txt)]
+                    ok("%s copy rules (no prices, stock claims, phone, owner-status or past-performance claims)" % f, not bad_copy, "; ".join(bad_copy[:4]))
+                    ok("%s footer: A Signalitic Inc store, not a government website" % f, "A Signalitic Inc store" in txt and "not a government website" in txt.lower())
                 if mobile_w == 390:
                     sw = page.js("Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)")
                     bad = page.js("Array.from(document.querySelectorAll('body *')).filter(function(e){var r=e.getBoundingClientRect();return r.width>0 && r.right>392 && getComputedStyle(e).position!=='fixed' && !e.closest('.qpanel') && !e.closest('table') && !e.closest('.cat-chips')}).slice(0,4).map(function(e){return e.tagName+'.'+e.className}).join(' | ')")
@@ -172,7 +181,7 @@ def check_site(slug, browser, report):
         total = page.js("JSON.parse(document.getElementById('catalog-data').textContent).total")
         shown0 = page.js("document.querySelectorAll('.ccard').length")
         ok("catalog shows cards on load", shown0 > 0, "%s cards, %s items in data" % (shown0, total))
-        q = {"paper-janitorial": "towel", "restroom-supply": "receptacle"}.get(slug, "towel")
+        q = {"paper-janitorial": "towel", "restroom-supply": "receptacle", "safety-ppe": "glove"}.get(slug, "towel")
         page.js("var i=document.getElementById('catQ'); i.value=%s; i.dispatchEvent(new Event('input',{bubbles:true}))" % json.dumps(q))
         page.pump(0.8)
         count_txt = page.js("document.getElementById('catCount').textContent")
