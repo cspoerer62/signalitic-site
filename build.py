@@ -11,7 +11,10 @@ import io, os, pathlib, re, shutil, subprocess, sys, tempfile
 
 here = os.path.dirname(os.path.abspath(__file__))
 docs = os.path.join(here, "docs")
-PAGES = ("index.html", "capability-statement.html")
+PAGES = ("index.html", "capability-statement.html", "shop/index.html", "shop/paper-products.html", "shop/catalog.html",
+         "shop/janitorial.html", "shop/hygiene.html", "shop/office.html", "shop/packaging.html", "shop/safety-ppe.html",
+         "shop/medical.html", "shop/batteries-lighting.html", "shop/tools-hardware.html", "shop/food-service.html",
+         "shop/animal-care.html", "facilities/index.html", "primes/index.html")
 PDF = "Signalitic-Capability-Statement.pdf"
 rd = lambda n: io.open(os.path.join(here, n), encoding="utf-8").read()
 
@@ -21,10 +24,15 @@ def inline():
     os.makedirs(docs, exist_ok=True)
     for page in PAGES:
         h = rd(page)
-        h = h.replace('<link rel="stylesheet" href="styles.css">', "<style>\n" + css + "\n</style>")
-        h = h.replace('<script src="config.js"></script>', "<script>\n" + cfg + "\n</script>")
-        h = h.replace('<script src="app.js"></script>', "<script>\n" + app + "\n</script>")
-        assert "styles.css" not in h and 'src="config.js"' not in h and 'src="app.js"' not in h, page
+        pre = "../" if "/" in page else ""
+        fac = os.path.join(here, "facilities", "facilities.css")
+        for ref, text in ((pre + "styles.css", css), ("../shop/shop.css", rd("shop/shop.css")), ("shop.css", rd("shop/shop.css")),
+                          ("facilities.css", io.open(fac, encoding="utf-8").read() if os.path.exists(fac) else "")):
+            h = h.replace('<link rel="stylesheet" href="%s">' % ref, "<style>\n" + text + "\n</style>")
+        h = h.replace('<script src="%sconfig.js"></script>' % pre, "<script>\n" + cfg + "\n</script>")
+        h = h.replace('<script src="%sapp.js"></script>' % pre, "<script>\n" + app + "\n</script>")
+        assert 'rel="stylesheet" href="' not in h.replace("fonts.googleapis.com", "") and 'src="%sconfig.js"' % pre not in h and 'src="%sapp.js"' % pre not in h, page
+        os.makedirs(os.path.dirname(os.path.join(docs, page)), exist_ok=True)
         io.open(os.path.join(docs, page), "w", encoding="utf-8", newline="\n").write(h)
         print("inlined   ", page, len(h), "bytes")
     io.open(os.path.join(docs, ".nojekyll"), "w").write("")
@@ -56,6 +64,8 @@ def prerender(browser, profile):
         ok = dom.lower().startswith("<!doctype html") and dom.rstrip().endswith("</html>") and "SIGNALITIC INC" in dom
         if page == "index.html":
             ok = ok and "<tr><td" in dom and dom.count("<li") > 20
+        if "/" in page:
+            ok = dom.lower().startswith("<!doctype html") and dom.rstrip().endswith("</html>")
         if not ok or len(dom) < len(before):
             print("WARNING: could not prerender", page, "- keeping the plain inlined page")
             continue

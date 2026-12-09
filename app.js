@@ -60,7 +60,84 @@
     set("phoneBlock", function (e) { e.hidden = false; });
     set("phoneLink", function (e) { e.textContent = C.phone; e.href = "tel:" + C.phone.replace(/[^0-9+]/g, ""); });
   }
+  set("cardOnly", function (e) { if (!cards) e.parentNode.removeChild(e); });
+  set("faqSet", function (e) {
+    e.textContent = "Yes, as a small business. We are self-certified as a small business in our SAM.gov registration. " + (active
+      ? "The registration is active."
+      : "The registration was submitted" + submitted + " and activation is pending, so we answer RFQs now and respond to solicitations that require an active registration as soon as it activates.");
+  });
+  set("faqCards", function (e) {
+    e.textContent = cards
+      ? "Yes. Buys under the $15,000 micro-purchase threshold can go on a Government Purchase Card with no solicitation. Send part numbers and ship-to, get a quote in one business day, and pay by card on a secure invoice."
+      : "Not yet. We accept purchase orders and EFT, Net 30. Card payment is not available yet.";
+  });
+  set("faqShopCards", function (e) {
+    e.textContent = cards
+      ? "Yes, up to your card's limit. Send the items and ship-to, we quote back in one business day, and you pay on a secure online invoice. Larger orders go by purchase order."
+      : "Not yet. We accept purchase orders and EFT, Net 30. Card payment is not available yet.";
+  });
+  set("facPay", function (e) {
+    e.textContent = cards ? "One invoice per month, EFT, Net 30. Purchase card also accepted." : "One invoice per month, EFT, Net 30.";
+  });
+  set("facCard", function (e) {
+    if (cards) e.innerHTML = "<strong>Purchase card:</strong> pay by purchase card up to your card's limit.";
+    else e.parentNode.removeChild(e);
+  });
   var yr = $("#yr"); if (yr) yr.textContent = new Date().getFullYear();
+
+
+  /* ---- inline icons (24x24, stroke) ---- */
+  var ICONS = {
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    tag: '<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.4"/>',
+    check: '<path d="M4 12l5 5L20 6"/>',
+    equal: '<path d="M5 9h14M5 15h14"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    truck: '<path d="M2 6h12v10H2zM14 9h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+    receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+    bucket: '<path d="M5 8h14l-2 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+    drop: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+    clip: '<path d="M9 4h6v3H9zM7 5H5v16h14V5h-2M8 12h8M8 16h5"/>',
+    box: '<path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9"/>',
+    shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    cross: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
+    battery: '<rect x="2" y="8" width="18" height="8" rx="2"/><path d="M22 11v2M6 11v2M10 11v2"/>',
+    wrench: '<path d="M14.7 6.3a4 4 0 0 1 5 5l-9.5 9.5a2.1 2.1 0 0 1-3-3z"/><path d="M14.7 6.3l3 3"/>',
+    cup: '<path d="M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M17 10h2a2 2 0 0 1 0 4h-2M8 3v2M12 3v2"/>',
+    paw: '<circle cx="6" cy="10" r="1.6"/><circle cx="10" cy="6" r="1.6"/><circle cx="14" cy="6" r="1.6"/><circle cx="18" cy="10" r="1.6"/><path d="M12 12c-3 0-5 3-5 5a2 2 0 0 0 2.5 2c1-.4 1.7-.6 2.5-.6s1.5.2 2.5.6A2 2 0 0 0 17 17c0-2-2-5-5-5z"/>',
+    card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+    users: '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14a5 5 0 0 1 6 5"/>',
+    building: '<path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M4 21h16M8 11h2M14 11h2"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+    send: '<path d="M3 11l18-8-8 18-2-8z"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.1"/>',
+    paper: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/>',
+    list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1"/>',
+    cleaner: '<path d="M7 11h10v10H7z"/><path d="M9 11V7h6v4M15 7l4-2v3l-4 1"/>',
+    pallet: '<path d="M3 8h18v6H3zM3 14v3h18v-3M7 8v6M12 8v6M17 8v6"/>',
+    repeat: '<path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4"/>'
+  };
+  var svgOf = function (k) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[k] || "") + "</svg>";
+  };
+  $$("[data-ic]").forEach(function (e) { e.innerHTML = svgOf(e.getAttribute("data-ic")); });
+
+  /* ---- shop product-line cards ---- */
+  var shopLines = $("#shopLines");
+  if (shopLines) {
+    var pre = shopLines.getAttribute("data-prefix") || "";
+    shopLines.innerHTML = (C.lines || []).map(function (l, i) {
+      return '<a class="lc ' + (i % 2 ? "b" : "r") + '" href="' + pre + esc(l.page) + '"><span class="tile">' + svgOf(l.icon) + "</span><b>" + esc(l.name) + "</b><span>" +
+        esc(l.items.split(", ").slice(0, 5).join(", ")) + "</span></a>";
+    }).join("");
+  }
+  $$("[data-line]").forEach(function (e) {
+    var l = (C.lines || [])[+e.getAttribute("data-line")];
+    if (!l) return;
+    var nm = function (list, c) { var h = (list || []).filter(function (r) { return r[0] === c; })[0]; return h ? h[1] : ""; };
+    e.innerHTML = "<div><h3>PSC codes</h3><ul>" + l.psc.map(function (c) { return "<li><b>" + esc(c) + "</b> " + esc(nm(C.psc, c)) + "</li>"; }).join("") +
+      "</ul></div><div><h3>NAICS codes</h3><ul>" + (l.naics || []).map(function (c) { return "<li><b>" + esc(c) + "</b> " + esc(nm(C.naics, c)) + "</li>"; }).join("") + "</ul></div>";
+  });
 
   /* ---- mobile menu ---- */
   var head = $("#head"), menuBtn = $("#menuBtn");
@@ -139,6 +216,12 @@
   if (form) {
     var msg = $("#rfqMsg"), fb = $("#rfqFallback"), txt = $("#rfqText"), copy = $("#rfqCopy");
     var say = function (t, bad) { msg.textContent = t; msg.classList.toggle("err", !!bad); };
+    var qs = {};
+    (window.location.search || "").replace(/^\?/, "").split("&").forEach(function (kv) {
+      var a = kv.split("="); if (a[0]) { try { qs[a[0]] = decodeURIComponent((a[1] || "").replace(/\+/g, " ")); } catch (e) {} }
+    });
+    if (qs.item && form.elements.items && !form.elements.items.value) form.elements.items.value = qs.item + ": ";
+    if (qs.who && form.elements.who) form.elements.who.value = qs.who;
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
       var v = function (n) { return (form.elements[n].value || "").trim(); };
@@ -150,6 +233,8 @@
         "Agency and office: " + v("agency"),
         "Quote due / need-by date: " + v("due"),
         "Deliver-to ZIP: " + v("zip"),
+        "I am a: " + v("who"),
+        "Funding: " + v("fund"),
         "",
         "Items, part numbers and quantities:",
         v("items"),

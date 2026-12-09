@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signalitic Supplies | Everyday supplies for Illinois offices and campuses</title>
+<meta name="description" content="Paper towels and tissue matched to your dispensers, cleaning and janitorial supplies, gloves, batteries and packaging for Illinois offices, campuses and public buildings. Quotes within one business day.">
+<meta name="theme-color" content="#0b1f3f">
+<script>document.documentElement.className = "js";</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230b1f3f'/%3E%3Crect x='8' y='24' width='8' height='8' fill='%23ff6a3d'/%3E%3Cpath d='M8 17a15 15 0 0 1 15 15M8 9a23 23 0 0 1 23 23' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* SIGNALITIC INC - office and campus shop. Bright, friendly: white, navy, red-orange and bright blue. */
+:root {
+  --navy: #0b1f3f;
+  --navy-2: #12326a;
+  --blue: #1c5fe0;
+  --blue-deep: #1448b0;
+  --sky: #eaf2ff;
+  --sky-2: #d7e6ff;
+  --red: #c93f12;         /* white text passes AA */
+  --red-bright: #ff6a3d;
+  --red-soft: #ffece5;
+  --ink: #0e1a2b;
+  --muted: #44546a;
+  --faint: #5a6b82;
+  --line: #dce4f0;
+  --accent: var(--red);   /* primary button colour */
+  --accent-ink: #fff;
+  --font: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, monospace;
+  --wrap: 1180px;
+  --shadow: 0 6px 22px rgba(11, 31, 63, 0.09);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; color: var(--ink); background: #fff; font-family: var(--font); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+[hidden] { display: none !important; }
+a { color: var(--blue-deep); }
+.wrap { width: min(var(--wrap), 100% - 40px); margin-inline: auto; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 60; background: var(--navy); color: #fff; padding: 12px 16px; border-radius: 8px; }
+.skip:focus { top: 12px; }
+h1, h2, h3 { font-weight: 800; line-height: 1.12; margin: 0; letter-spacing: -0.015em; }
+
+/* top bar + header */
+.topbar { background: var(--navy); color: #cfe0ff; font-size: 13.5px; }
+.topbar .wrap { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; flex-wrap: wrap; }
+.topbar a { color: #fff; font-weight: 600; text-decoration: none; }
+.topbar a:hover { text-decoration: underline; }
+.head { position: sticky; top: 0; z-index: 40; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.head .wrap { display: flex; align-items: center; gap: 22px; height: 70px; }
+.logo { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--navy); }
+.logo svg { width: 38px; height: 38px; flex: none; border-radius: 10px; }
+.logo strong { font-size: 21px; font-weight: 800; letter-spacing: 0.01em; display: block; line-height: 1.05; }
+.logo small { display: block; font-size: 12px; color: var(--faint); font-weight: 600; }
+.nav { display: flex; gap: 20px; margin-left: auto; align-items: center; font-size: 15px; font-weight: 600; }
+.nav a { color: var(--ink); text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
+.nav a:hover { border-color: var(--blue); }
+.head-actions { display: flex; gap: 10px; align-items: center; }
+.menu-btn { display: none; font: inherit; font-weight: 700; font-size: 14px; background: #fff; color: var(--navy); border: 2px solid var(--navy); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-weight: 700; font-size: 16px; text-decoration: none; padding: 13px 22px; border-radius: 12px; border: 2px solid transparent; cursor: pointer; background: var(--accent); color: var(--accent-ink); box-shadow: 0 4px 14px rgba(201, 63, 18, 0.28); transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(201, 63, 18, 0.32); }
+.btn.blue { background: var(--blue); color: #fff; box-shadow: 0 4px 14px rgba(28, 95, 224, 0.3); }
+.btn.line { background: transparent; color: var(--navy); border-color: var(--navy); box-shadow: none; }
+.btn.line.light { color: #fff; border-color: rgba(255, 255, 255, 0.7); }
+.btn.sm { padding: 10px 16px; font-size: 14.5px; }
+
+/* hero */
+.hero { background: radial-gradient(900px 420px at 85% -10%, #2b6be8 0%, rgba(43, 107, 232, 0) 60%), linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff; padding: 76px 0 84px; position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; right: -120px; bottom: -160px; width: 420px; height: 420px; border-radius: 50%; background: var(--red-bright); opacity: 0.16; }
+.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr); gap: 48px; align-items: center; }
+.pill { display: inline-block; font-size: 13.5px; font-weight: 700; color: #fff; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28); padding: 6px 14px; border-radius: 99px; }
+.hero h1 { font-size: clamp(36px, 5vw, 62px); margin: 18px 0 18px; }
+.hero h1 em { font-style: normal; color: #ff9d7c; }
+.hero .lede { font-size: 19px; color: #d6e3fb; max-width: 34em; margin: 0; }
+.hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.hero-card { background: #fff; color: var(--ink); border-radius: 20px; padding: 24px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28); }
+.hero-card h2 { font-size: 20px; margin-bottom: 14px; }
+.hero-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.hero-card li { display: flex; gap: 12px; align-items: flex-start; font-size: 15.5px; color: var(--muted); }
+.hero-card li b { color: var(--ink); display: block; font-size: 16px; }
+.hero-card li .tile { margin-top: 2px; }
+.crumbs { font-size: 14px; color: #bcd0f3; margin-bottom: 6px; }
+.crumbs a { color: #fff; }
+
+/* tiles */
+.tile { flex: none; width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; background: var(--sky); color: var(--blue); }
+.tile svg { width: 25px; height: 25px; }
+.tile.r, .lc.r .tile { background: var(--red-soft); color: var(--red); }
+.lc.b .tile { background: var(--sky); color: var(--blue); }
+[data-ic] { display: inline-grid; place-items: center; }
+
+/* sections */
+section { padding: 78px 0; }
+section.tint { background: linear-gradient(180deg, var(--sky) 0%, #f6f9ff 100%); }
+section.dark { background: var(--navy); color: #fff; }
+.kick { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; }
+.dark .kick { color: #9cc3ff; }
+.sec-head { max-width: 46em; margin-bottom: 36px; }
+.sec-head h2 { font-size: clamp(28px, 3.6vw, 42px); }
+.sec-head p { margin: 12px 0 0; color: var(--muted); font-size: 18px; }
+.dark .sec-head p { color: #cbdcf7; }
+
+.lines { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.lc { display: flex; flex-direction: column; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px; text-decoration: none; color: var(--ink); box-shadow: var(--shadow); transition: transform .15s, border-color .15s; }
+.lc:hover { transform: translateY(-3px); border-color: var(--blue); }
+.lc b { font-size: 18px; line-height: 1.2; }
+.lc > span:last-child { color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+.lc.flag { background: linear-gradient(135deg, var(--red) 0%, #e8541f 100%); color: #fff; border: 0; grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 18px; flex-wrap: wrap; }
+.lc.flag .tile { background: rgba(255, 255, 255, 0.2); color: #fff; width: 56px; height: 56px; }
+.lc.flag b { font-size: 22px; }
+.lc.flag span:last-child { color: #fff; flex: 1 1 260px; font-size: 16px; }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.cards.two { grid-template-columns: repeat(2, 1fr); }
+.cards.four { grid-template-columns: repeat(4, 1fr); }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 24px; box-shadow: var(--shadow); }
+.card h3 { font-size: 19px; margin: 14px 0 6px; }
+.card p { margin: 0; color: var(--muted); font-size: 16px; }
+.card ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 16px; }
+
+.band { background: linear-gradient(135deg, var(--blue-deep), var(--blue)); color: #fff; border-radius: 24px; padding: 40px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 36px; align-items: center; box-shadow: 0 18px 44px rgba(28, 95, 224, 0.3); }
+.band h2 { font-size: clamp(26px, 3vw, 38px); }
+.band p { color: #dbe8ff; margin: 12px 0 0; }
+.band ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; counter-reset: n; }
+.band li { counter-increment: n; display: flex; gap: 14px; background: rgba(255, 255, 255, 0.12); border-radius: 14px; padding: 14px 16px; font-weight: 600; }
+.band li::before { content: counter(n); flex: none; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: var(--blue-deep); display: grid; place-items: center; font-weight: 800; }
+.band li small { display: block; font-weight: 500; color: #dbe8ff; font-size: 14.5px; }
+
+.steps3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: n; }
+.steps3 .card { counter-increment: n; position: relative; padding-top: 34px; }
+.steps3 .card::before { content: counter(n); position: absolute; top: -18px; left: 22px; width: 38px; height: 38px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 800; display: grid; place-items: center; box-shadow: 0 4px 12px rgba(201, 63, 18, 0.35); }
+.steps3 .card h3 { margin-top: 0; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 8px 16px; font-weight: 600; font-size: 15.5px; box-shadow: var(--shadow); }
+.note { margin-top: 22px; padding: 16px 20px; background: var(--sky); border-left: 5px solid var(--blue); border-radius: 12px; color: var(--ink); font-size: 16px; }
+.note.warn { background: var(--red-soft); border-color: var(--red); }
+.note strong { color: var(--navy); }
+
+/* faq */
+.faq { display: grid; gap: 12px; max-width: 52em; }
+.faq details { background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+.faq summary { cursor: pointer; padding: 18px 56px 18px 20px; font-weight: 700; font-size: 17.5px; list-style: none; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%; background: var(--sky); color: var(--blue-deep); display: grid; place-items: center; font-weight: 800; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq p { margin: 0; padding: 0 20px 20px; color: var(--muted); }
+
+/* product-line page */
+.phero { background: linear-gradient(160deg, var(--navy), var(--navy-2)); color: #fff; padding: 52px 0 56px; position: relative; overflow: hidden; }
+.phero::after { content: ""; position: absolute; right: -90px; top: -110px; width: 320px; height: 320px; border-radius: 50%; background: var(--red-bright); opacity: 0.18; }
+.phero .wrap { position: relative; z-index: 1; }
+.phero h1 { font-size: clamp(32px, 4.4vw, 52px); margin: 8px 0 14px; }
+.phero p { color: #d6e3fb; max-width: 40em; font-size: 18.5px; margin: 0; }
+.phero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.types { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.tc { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px; }
+.tc .draw { height: 84px; border-radius: 12px; background: var(--sky); display: grid; place-items: center; color: var(--blue); }
+.tc:nth-child(even) .draw { background: var(--red-soft); color: var(--red); }
+.tc .draw svg { width: 92px; height: 66px; }
+.tc h3 { font-size: 18px; }
+.tc p { margin: 0; color: var(--muted); font-size: 15.5px; }
+.group { margin-top: 44px; }
+.group:first-child { margin-top: 0; }
+.group > h2 { font-size: 26px; margin-bottom: 6px; }
+.group > p { margin: 0 0 18px; color: var(--muted); }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 28px; }
+.checks li { display: flex; gap: 10px; align-items: flex-start; }
+.checks li::before { content: ""; flex: none; width: 22px; height: 22px; margin-top: 2px; border-radius: 50%; background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.checks b { color: var(--navy); }
+.codes2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.codes2 h3 { font-size: 16px; margin-bottom: 8px; }
+.codes2 ul { list-style: none; margin: 0; padding: 0; font-size: 15px; color: var(--muted); display: grid; gap: 4px; }
+.codes2 li b { font-family: var(--mono); color: var(--ink); margin-right: 6px; }
+.cta { background: linear-gradient(135deg, var(--red), #e8541f); color: #fff; border-radius: 24px; padding: 38px; display: flex; gap: 24px; justify-content: space-between; align-items: center; flex-wrap: wrap; box-shadow: 0 16px 40px rgba(201, 63, 18, 0.28); }
+.cta h2 { font-size: clamp(24px, 3vw, 34px); }
+.cta p { margin: 8px 0 0; color: #fff; max-width: 36em; }
+.cta .btn { background: #fff; color: var(--red); box-shadow: none; }
+.other { display: flex; flex-wrap: wrap; gap: 10px; }
+.other a { text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 8px 16px; font-weight: 600; font-size: 15px; color: var(--navy); }
+.other a:hover { border-color: var(--blue); }
+
+/* quote form */
+.qform { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 26px; box-shadow: var(--shadow); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.qform .f.wide, .qform .send, .qform .fallback { grid-column: 1 / -1; }
+.qform label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 5px; color: var(--navy); }
+.qform input, .qform select, .qform textarea { width: 100%; font: inherit; font-size: 16px; padding: 11px 13px; border: 1.5px solid #b7c4d8; border-radius: 10px; background: #fff; color: var(--ink); }
+.qform textarea { resize: vertical; }
+.qform ::placeholder { color: #6b7a90; opacity: 1; }
+.qform .send { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.qform .send small { color: var(--muted); font-size: 14px; max-width: 32em; }
+.qform .send small.err { color: #b3260e; font-weight: 700; }
+.qform .fallback { border-top: 1px solid var(--line); padding-top: 16px; }
+.qform .fallback textarea { font-family: var(--mono); font-size: 13.5px; margin: 8px 0 12px; }
+.qside p { color: var(--muted); }
+.qgrid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 40px; align-items: start; }
+.qside .direct a { font-size: 22px; font-weight: 800; text-decoration: none; color: var(--blue-deep); word-break: break-all; }
+
+/* footer */
+footer { background: var(--navy); color: #c4d3ee; padding: 52px 0 36px; font-size: 15px; }
+footer .cols { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 36px; }
+footer h4 { color: #fff; margin: 0 0 10px; font-size: 15px; }
+footer a { color: #c4d3ee; display: block; padding: 3px 0; text-decoration: none; }
+footer a:hover { color: #fff; text-decoration: underline; }
+footer .big { color: #fff; font-weight: 800; font-size: 24px; margin-bottom: 8px; }
+footer .doors { border-top: 1px solid rgba(255, 255, 255, 0.18); margin-top: 30px; padding-top: 20px; }
+footer .doors b { color: #fff; font-size: 14.5px; margin-right: 10px; }
+footer .doors a { display: inline-block; margin: 4px 14px 4px 0; color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+footer .fine { margin-top: 22px; font-size: 13.5px; color: #a9bcdc; }
+
+/* reveal */
+.js .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; transition-delay: var(--d, 0s); }
+.js .rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+@media (max-width: 1100px) {
+  .menu-btn { display: inline-block; }
+  .head .wrap { position: relative; }
+  .nav { display: none; position: absolute; left: -20px; right: -20px; top: 100%; flex-direction: column; align-items: stretch; gap: 0; background: #fff; padding: 6px 20px 12px; border-bottom: 1px solid var(--line); box-shadow: 0 14px 24px rgba(11, 31, 63, 0.14); margin: 0; }
+  .head.open .nav { display: flex; }
+  .nav a { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .nav a:last-child { border-bottom: 0; }
+  .head-actions { margin-left: auto; }
+}
+@media (max-width: 900px) {
+  .hero .wrap, .band, .qgrid { grid-template-columns: 1fr; }
+  .cards, .cards.four, .steps3 { grid-template-columns: 1fr 1fr; }
+  footer .cols { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  section { padding: 56px 0; }
+  .hero { padding: 48px 0 56px; }
+  .cards, .cards.two, .cards.four, .steps3, .checks, .codes2, .qform { grid-template-columns: 1fr; }
+  .steps3 { gap: 30px; }
+  .band, .cta { padding: 26px; }
+  footer .cols { grid-template-columns: 1fr; }
+  .logo small { display: none; }
+  .logo strong { font-size: 18px; }
+  .head .wrap { gap: 10px; height: 62px; }
+  .head-actions .btn { padding: 9px 12px; font-size: 14px; }
+  .topbar .wrap { font-size: 12.5px; }
+}
+
+/* registration trust strip */
+.regstrip { background: var(--sky); border-bottom: 1px solid var(--line); font-size: 13px; color: var(--ink); }
+.regstrip .wrap { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 7px 0; }
+.regstrip b { font-family: var(--mono); font-weight: 600; }
+.regstrip span:last-child { font-weight: 700; color: var(--blue-deep); }
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap"><span>Illinois small business. Quotes within one business day.</span><span><a href="../">Federal contracting officers →</a> &nbsp; <a href="../facilities/">Facilities &amp; custodial →</a></span></div></div>
+<header class="head" id="head"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Signalitic Inc supplies home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#0b1f3f"></rect><rect x="8" y="24" width="8" height="8" fill="#ff6a3d"></rect><path d="M8 17a15 15 0 0 1 15 15M8 9a23 23 0 0 1 23 23" fill="none" stroke="#fff" stroke-width="4"></path></svg><span><strong>Signalitic Supplies</strong><small>Office and campus supplies</small></span></a>
+  <nav class="nav" id="mainnav" aria-label="Main">
+      <a href="index.html#categories">Shop</a>
+      <a href="paper-products.html">Paper &amp; dispensers</a>
+      <a href="index.html#card" data-f="cardOnly">Purchase card</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#illinois">Illinois buyers</a>
+      <a href="index.html#faq">FAQ</a>
+  </nav>
+  <div class="head-actions"><a class="btn sm" href="index.html#quote">Get a quote</a><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button></div>
+</div></header>
+<div class="regstrip"><div class="wrap"><span>UEI <b data-f="uei">X3CHCA59D4G3</b></span><span>CAGE <b data-f="cage">Pending</b></span><span>SAM.gov: <b data-f="samShort">Submitted December 8, 2026</b></span><span>Small business</span><span>Illinois, USA</span><span data-f="cardOnly">Government purchase cards (GSA SmartPay Visa and Mastercard) accepted</span></div></div>
+<main id="main">
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="pill">For offices, departments, campuses and buildings</span>
+    <h1>Everyday supplies for <em>Illinois offices and campuses</em></h1>
+    <p class="lede">Paper towels and tissue that fit the dispensers you already have, cleaning and janitorial supplies, breakroom items, gloves, batteries and packaging. Send a list, get a firm quote the next business day, and have it delivered to your building.</p>
+    <div class="actions"><a class="btn" href="#quote">Get a quote</a><a class="btn line light" href="paper-products.html">Paper towels and tissue</a></div>
+  </div>
+  <aside class="hero-card" aria-label="Why order here"><h2>Easy to order, easy to pay</h2>
+    <ul>
+      <li><span class="ic" data-ic="clock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><span><b>Quote in one business day</b>Firm prices by line, delivery included.</span></li>
+      <li data-f="cardOnly"><span class="ic" data-ic="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg></span><span><b>Purchase card friendly</b>Pay by card on a secure invoice, up to your card's limit.</span></li>
+      <li><span class="ic" data-ic="paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"></path><path d="M15 3v4h4M9 12h7M9 16h7"></path></svg></span><span><b>Matched to your dispensers</b>Tell us the make and model on the wall; we quote the right refill.</span></li>
+      <li><span class="ic" data-ic="truck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8"></path><circle cx="6" cy="18" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg></span><span><b>Delivered to your building</b>FOB Destination, tracked, with a packing list.</span></li>
+    </ul></aside>
+</div></section>
+
+<section id="categories"><div class="wrap">
+  <div class="sec-head rv"><span class="kick">Shop by category</span><h2>What do you need to restock?</h2><p>Start with the item you run out of most. Each page lists the types we quote and what to send us so the first quote is the right one.</p></div>
+  <div class="lines">
+    <a class="lc flag rv" href="paper-products.html"><span class="tile" data-ic="paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"></path><path d="M15 3v4h4M9 12h7M9 16h7"></path></svg></span><b>Paper towels, tissue and dispensers</b><span>Hand towels and toilet tissue matched to the dispensers already on your wall. <u>See every type and format →</u></span></a>
+    <a class="lc r rv" href="janitorial.html"><span class="tile" data-ic="bucket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-2 12H7z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg></span><b>Cleaning and janitorial</b><span>Trash liners, disinfectants, degreasers, floor care, mops and brooms.</span></a>
+    <a class="lc b rv" href="food-service.html"><span class="tile" data-ic="cup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"></path><path d="M17 10h2a2 2 0 0 1 0 4h-2M8 3v2M12 3v2"></path></svg></span><b>Breakroom and food service</b><span>Cups, tableware, shelf-stable items. Sourced per request.</span></a>
+    <a class="lc r rv" href="safety-ppe.html"><span class="tile" data-ic="shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg></span><b>Gloves and PPE</b><span>Nitrile gloves, eye and ear protection, hi-vis apparel.</span></a>
+    <a class="lc b rv" href="batteries-lighting.html"><span class="tile" data-ic="battery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="8" width="18" height="8" rx="2"></rect><path d="M22 11v2M6 11v2M10 11v2"></path></svg></span><b>Batteries and lighting</b><span>AA to D cells, 9V, lithium, LED lamps and tubes.</span></a>
+    <a class="lc r rv" href="packaging.html"><span class="tile" data-ic="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9"></path></svg></span><b>Packaging and shipping</b><span>Boxes, poly bags, tape and stretch wrap.</span></a>
+    <a class="lc b rv" href="hygiene.html"><span class="tile" data-ic="drop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"></path></svg></span><b>Personal hygiene</b><span>Hand soap, sanitizer, dental and toiletry items.</span></a>
+    <a class="lc r rv" href="tools-hardware.html"><span class="tile" data-ic="wrench"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 1 5 5l-9.5 9.5a2.1 2.1 0 0 1-3-3z"></path><path d="M14.7 6.3l3 3"></path></svg></span><b>Tools and hardware</b><span>Hand tools, tool sets and shop consumables.</span></a>
+    <a class="lc b rv" href="medical.html"><span class="tile" data-ic="cross"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"></path></svg></span><b>Medical consumables</b><span>Exam gloves, bandages, first aid refills. Sourced per request.</span></a>
+    <a class="lc r rv" href="animal-care.html"><span class="tile" data-ic="paw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="10" r="1.6"></circle><circle cx="10" cy="6" r="1.6"></circle><circle cx="14" cy="6" r="1.6"></circle><circle cx="18" cy="10" r="1.6"></circle><path d="M12 12c-3 0-5 3-5 5a2 2 0 0 0 2.5 2c1-.4 1.7-.6 2.5-.6s1.5.2 2.5.6A2 2 0 0 0 17 17c0-2-2-5-5-5z"></path></svg></span><b>Animal care and feed</b><span>Working-dog food, feed and kennel supplies. Sourced per request.</span></a>
+  </div>
+</div></section>
+
+<section id="card" class="tint" data-f="cardOnly"><div class="wrap">
+  <div class="band rv">
+    <div><span class="kick" style="color:#cfe0ff">Purchase cards</span><h2>Put it on the card</h2><p>Pay by purchase card up to your card's limit. Larger orders go by purchase order. Send the items and the ship-to, we quote back in one business day, and you pay on a secure online invoice. Check your own card's per-purchase limit before ordering.</p></div>
+    <ol><li>Send items and ship-to<small>Part numbers if you have them, a description if you do not.</small></li><li>Get the quote<small>Firm prices, manufacturer and country of origin on each line.</small></li><li>Pay the invoice by card<small>Items ship to your building with tracking.</small></li></ol>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="sec-head rv"><span class="kick">How ordering works</span><h2>Three steps, no account to set up</h2></div>
+  <div class="steps3">
+    <div class="card rv"><h3>Tell us what you need</h3><p>Use the form, or email a list or a photo of the dispenser label. Include a ship-to address and when you need it.</p></div>
+    <div class="card rv" style="--d:.06s"><h3>Review a firm quote</h3><p>Each line shows the manufacturer, part number, country of origin, price and the date the quote is good through.</p></div>
+    <div class="card rv" style="--d:.12s"><h3>Approve and receive</h3><p data-f="awardStep">Purchase order or Government Purchase Card. Items ship FOB Destination with tracking to your point of contact.</p></div>
+  </div>
+  <p class="note rv">If your office has a required contract or preferred vendor for an item, use that for it. We are here for everything else, and for the items that are hard to find.</p>
+</div></section>
+
+<section id="illinois" class="tint"><div class="wrap">
+  <div class="sec-head rv"><span class="kick">Illinois buyers</span><h2>Built for Illinois public offices</h2><p>We are an Illinois business and we quote the way public buyers need it: line by line, with the paperwork details written down.</p></div>
+  <div class="cards">
+    <div class="card rv"><span class="tile " data-ic="building"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M4 21h16M8 11h2M14 11h2"></path></svg></span><h3>State agencies</h3><p>Office, facility and field-site supplies for agency staff.</p></div>
+    <div class="card rv" style="--d:.06s"><span class="tile r" data-ic="building"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M4 21h16M8 11h2M14 11h2"></path></svg></span><h3>Public universities</h3><p>The University of Illinois first, then other public universities. Departments, labs and campus facilities.</p></div>
+    <div class="card rv" style="--d:.12s"><span class="tile " data-ic="building"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M4 21h16M8 11h2M14 11h2"></path></svg></span><h3>Community colleges</h3><p>Campus operations, classrooms and offices.</p></div>
+    <div class="card rv"><span class="tile r" data-ic="building"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M4 21h16M8 11h2M14 11h2"></path></svg></span><h3>Counties and cities</h3><p>County and municipal offices, parks and public works.</p></div>
+    <div class="card rv" style="--d:.06s"><span class="tile " data-ic="building"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M4 21h16M8 11h2M14 11h2"></path></svg></span><h3>School districts</h3><p>Custodial, classroom and office supplies for the building.</p></div>
+    <div class="card rv" style="--d:.12s"><span class="tile r" data-ic="receipt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg></span><h3>Tax and registration</h3><p>Registered with the Illinois Department of Revenue to collect and remit use tax. Illinois Procurement Gateway registration is in progress.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head rv"><span class="kick">Hard-to-find items</span><h2>Off-contract and hard-to-find office items</h2><p>Specialty toner and ink, labels, archival and storage supplies, and the odd item your usual source does not carry. Send us the part number.</p></div>
+  <div class="chips rv"><span class="chip">Specialty toner and ink</span><span class="chip">Labels and forms</span><span class="chip">Archival boxes and folders</span><span class="chip">Storage and filing</span><span class="chip">Binders and organizers</span><span class="chip">Office furniture on request</span></div>
+  <p style="margin-top:22px"><a class="btn blue sm" href="office.html">See office supply types</a></p>
+</div></section>
+
+<section id="faq" class="tint"><div class="wrap">
+  <div class="sec-head rv"><span class="kick">Questions</span><h2>Quick answers</h2></div>
+  <div class="faq rv">
+    <details><summary>Can I pay with a purchase card?</summary><p data-f="faqShopCards">Yes, up to your card's limit. Send the items and ship-to, we quote back in one business day, and you pay on a secure online invoice. Larger orders go by purchase order.</p></details>
+    <details><summary>How fast do I get a quote?</summary><p>Within one business day of a complete request.</p></details>
+    <details><summary>Can you match the refills for my dispensers?</summary><p>Yes. Send the dispenser make and model, or a photo of the label inside it, and we quote the correct refill or a compatible one, labeled as compatible.</p></details>
+    <details><summary>Do you install dispensers or do the cleaning?</summary><p>No. We supply products only, delivered to your building. We do not install equipment or provide cleaning services.</p></details>
+    <details><summary>Are you the manufacturer?</summary><p>No. We are a reseller. Every quote names the manufacturer and the country of origin.</p></details>
+  </div>
+</div></section>
+
+<section id="quote" class="tint"><div class="wrap qgrid">
+  <div class="qside rv"><span class="kick">Quote</span><h2 style="font-size:clamp(28px,3.4vw,40px)">Request a quote</h2><p>Tell us what you need and where it goes. We send a firm line-item quote, with manufacturer and country of origin on each line.</p>
+    <div class="direct"><p style="margin:14px 0 4px;font-weight:700">Or email us directly</p><a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a></div></div>
+  <form class="qform rv" id="rfqForm" novalidate="">
+  <div class="f"><label for="q-who">I am a</label><select id="q-who" name="who"><option value="">Select</option><option>Office or department buyer</option><option>Purchase card holder</option><option>Facilities or custodial manager</option><option>University buyer</option><option>State or local buyer</option><option>Other</option></select></div>
+  <div class="f"><label for="q-fund">How will you pay?</label><select id="q-fund" name="fund"><option value="">Select</option><option>Purchase order or contract</option><option data-f="cardOnly">Government purchase card</option><option>Not sure yet</option></select></div>
+  <div class="f wide"><label for="q-items">Items, sizes and quantities</label><textarea id="q-items" name="items" rows="5" placeholder="Item / brand and part number / size / quantity"></textarea></div>
+  <div class="f"><label for="q-agency">Department or office</label><input id="q-agency" name="agency" placeholder="e.g. Facilities and Services"></div>
+  <div class="f"><label for="q-zip">Deliver-to ZIP</label><input id="q-zip" name="zip" inputmode="numeric" autocomplete="postal-code" placeholder="61820"></div>
+  <div class="f"><label for="q-due">Needed by (optional)</label><input id="q-due" name="due" type="date"></div>
+  <div class="f"><label for="q-sol">Reference or PO number (optional)</label><input id="q-sol" name="sol"></div>
+  <div class="f"><label for="q-name">Your name and title</label><input id="q-name" name="name" autocomplete="name"></div>
+  <div class="f"><label for="q-email">Your email</label><input id="q-email" name="email" type="email" autocomplete="email"></div>
+  <div class="send"><small id="rfqMsg" role="status">Fill in what you have. A part number or a photo of the dispenser label is plenty. We reply within one business day. This opens a ready-to-send message in your email program. Nothing is stored on this site.</small>
+    <button class="btn" type="submit">Compose quote email →</button></div>
+  <div class="fallback" id="rfqFallback" hidden="">
+    <p><strong>Email program did not open?</strong> Copy the text below and send it to <a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a>.</p>
+    <textarea id="rfqText" rows="9" readonly="" aria-label="Quote text to copy"></textarea>
+    <button class="btn blue sm" type="button" id="rfqCopy">Copy RFQ text</button>
+  </div>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div class="cols">
+    <div><div class="big">Signalitic Inc</div><p>Everyday supplies for offices, campuses and buildings.<br><span data-f="location">Illinois, USA</span></p></div>
+    <div><h4>Shop</h4><a href="paper-products.html">Paper towels, tissue and dispensers</a><a href="janitorial.html">Janitorial and cleaning</a><a href="index.html#categories">All categories</a><a href="catalog.html">Catalog</a></div>
+    <div><h4>Contact</h4><a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a><a href="index.html#quote">Request a quote</a></div>
+  </div>
+  <div class="doors"><b>Other ways to buy</b><a href="../">Federal contracting officers</a><a href="../shop/">Office &amp; campus</a><a href="../facilities/">Facilities &amp; custodial</a><a href="../primes/">Primes &amp; teaming</a></div>
+  <div class="fine"><span data-f="cardOnly">Government purchase cards (GSA SmartPay Visa and Mastercard) accepted. </span>© <span id="yr">2026</span> Signalitic Inc. Signalitic Inc is an independent commercial supplier and reseller. This is not a government website and Signalitic Inc is not affiliated with or endorsed by any government agency, university or manufacturer. Last updated <span data-f="updated">December 9, 2026</span>.</div>
+</div></footer>
+<script>
+/* ------------------------------------------------------------------
+   SIGNALITIC INC - company facts used by every page.
+   Change a value here and both pages update.
+   ------------------------------------------------------------------ */
+window.SIGNALITIC = {
+  legalName: "Signalitic Inc",
+  state: "Illinois",
+  location: "Illinois, USA",
+
+  // Fill these in the day SAM.gov issues them. Leave "" until then.
+  uei: "X3CHCA59D4G3",
+  cage: "",
+  samActive: false,          // set true when SAM shows "Active"
+  samSubmitted: "December 8, 2026",   // the day the registration was submitted
+  updated: "December 9, 2026",        // shown in the footer; change it when facts change
+
+  owner: "",                 // optional: owner's name and title, shows only when filled
+  email: "signalitic@gmail.com",
+  phone: "",                 // optional, shows only when filled
+
+  acceptsCards: true,        // Stripe live 2026-12-08 (Government Purchase Card)
+
+  primaryNaics: "424130",
+  // the handful of NAICS codes shown on the one-page capability statement
+  csNaics: ["424130", "424120", "424690", "423840", "423850", "423610", "423710"],
+
+  lines: [
+    { name: "Janitorial & Sanitation", icon: "bucket", page: "janitorial.html", naics: ["424130", "424690", "423850"], psc: ["8540", "7930", "7920", "7910"],
+      items: "Toilet tissue, paper towels, trash liners, disinfectants, degreasers, floor care, mops, brooms, vacuums" },
+    { name: "Personal Hygiene", icon: "drop", page: "hygiene.html", naics: ["424210", "424130"], psc: ["8520", "8530"],
+      items: "Hand soap, sanitizer, shaving and dental items, hygiene kits, toiletries" },
+    { name: "Office Supplies & Furniture", icon: "clip", page: "office.html", naics: ["424120", "423210"], psc: ["7510", "7520", "7530", "7110"],
+      items: "Copy paper, toner, pens, binders, labels, staplers, forms, desks, chairs, filing" },
+    { name: "Packaging & Shipping", icon: "box", page: "packaging.html", naics: ["424130", "423840"], psc: ["8105", "8115"],
+      items: "Poly bags, sacks, corrugated boxes, cartons, crates, tape, stretch wrap" },
+    { name: "Safety & Protective Gear", icon: "shield", page: "safety-ppe.html", naics: ["423840"], psc: ["4240", "8415", "8465"],
+      items: "Nitrile gloves, eye and ear protection, hi-vis apparel, individual equipment" },
+    { name: "Medical Consumables", icon: "cross", page: "medical.html", naics: ["423450", "424210"], onRequest: true, psc: ["6515", "6545"],
+      items: "Exam gloves, bandages, wipes, first aid kits and refills, non-prescription clinic supplies" },
+    { name: "Batteries & Lighting", icon: "battery", page: "batteries-lighting.html", naics: ["423610", "423690"], psc: ["6135", "6240"],
+      items: "AA, AAA, C, D, 9V and lithium cells, LED lamps, tubes and bulbs" },
+    { name: "Tools & Hardware", icon: "wrench", page: "tools-hardware.html", naics: ["423710", "423840"], psc: ["5120"],
+      items: "Wrenches, pliers, hammers, screwdrivers, tool sets, shop consumables" },
+    { name: "Food Service & Subsistence", icon: "cup", page: "food-service.html", naics: ["424410", "424490"], onRequest: true, psc: ["7350", "7210", "8915", "8940"],
+      items: "Disposable tableware, cups, cutlery, linens, shelf-stable foods, produce, specialty diet items" },
+    { name: "Animal Care & Feed", icon: "paw", page: "animal-care.html", naics: ["424910"], onRequest: true, psc: ["8710"],
+      items: "Working-dog food and treats, forage, feed, kennel supplies" }
+  ],
+
+  psc: [
+    ["8540", "Toiletry Paper Products"],
+    ["8520", "Toilet Soap, Shaving Preparations, and Dentifrices"],
+    ["8530", "Personal Toiletry Articles"],
+    ["7930", "Cleaning and Polishing Compounds and Preparations"],
+    ["7920", "Brooms, Brushes, Mops, and Sponges"],
+    ["7910", "Floor Polishers and Vacuum Cleaning Equipment"],
+    ["7510", "Office Supplies"],
+    ["7520", "Office Devices and Accessories"],
+    ["7530", "Stationery and Record Forms"],
+    ["7110", "Office Furniture"],
+    ["8105", "Bags and Sacks"],
+    ["8115", "Boxes, Cartons, and Crates"],
+    ["4240", "Safety and Rescue Equipment"],
+    ["8415", "Clothing, Special Purpose"],
+    ["8465", "Individual Equipment"],
+    ["6515", "Medical and Surgical Instruments, Equipment, and Supplies"],
+    ["6545", "Replenishable Field Medical Sets, Kits, and Outfits"],
+    ["6135", "Batteries, Nonrechargeable"],
+    ["6240", "Electric Lamps"],
+    ["5120", "Hand Tools, Nonedged, Nonpowered"],
+    ["7350", "Tableware"],
+    ["7210", "Household Furnishings"],
+    ["8915", "Fruits and Vegetables"],
+    ["8940", "Special Dietary Foods and Food Specialty Preparations"],
+    ["8710", "Forage and Feed"]
+  ],
+
+  naics: [
+    ["424130", "Industrial and Personal Service Paper Merchant Wholesalers"],
+    ["424110", "Printing and Writing Paper Merchant Wholesalers"],
+    ["424120", "Stationery and Office Supplies Merchant Wholesalers"],
+    ["424210", "Drugs and Druggists' Sundries Merchant Wholesalers"],
+    ["424310", "Piece Goods, Notions, and Other Dry Goods Merchant Wholesalers"],
+    ["424340", "Footwear Merchant Wholesalers"],
+    ["424350", "Clothing and Clothing Accessories Merchant Wholesalers"],
+    ["424410", "General Line Grocery Merchant Wholesalers"],
+    ["424420", "Packaged Frozen Food Merchant Wholesalers"],
+    ["424430", "Dairy Product (except Dried or Canned) Merchant Wholesalers"],
+    ["424440", "Poultry and Poultry Product Merchant Wholesalers"],
+    ["424450", "Confectionery Merchant Wholesalers"],
+    ["424460", "Fish and Seafood Merchant Wholesalers"],
+    ["424470", "Meat and Meat Product Merchant Wholesalers"],
+    ["424480", "Fresh Fruit and Vegetable Merchant Wholesalers"],
+    ["424490", "Other Grocery and Related Products Merchant Wholesalers"],
+    ["424610", "Plastics Materials and Basic Forms and Shapes Merchant Wholesalers"],
+    ["424690", "Other Chemical and Allied Products Merchant Wholesalers"],
+    ["424720", "Petroleum and Petroleum Products Merchant Wholesalers (except Bulk Stations and Terminals)"],
+    ["424910", "Farm Supplies Merchant Wholesalers"],
+    ["424920", "Book, Periodical, and Newspaper Merchant Wholesalers"],
+    ["424930", "Flower, Nursery Stock, and Florists' Supplies Merchant Wholesalers"],
+    ["424950", "Paint, Varnish, and Supplies Merchant Wholesalers"],
+    ["424990", "Other Miscellaneous Nondurable Goods Merchant Wholesalers"],
+    ["423120", "Motor Vehicle Supplies and New Parts Merchant Wholesalers"],
+    ["423130", "Tire and Tube Merchant Wholesalers"],
+    ["423210", "Furniture Merchant Wholesalers"],
+    ["423220", "Home Furnishing Merchant Wholesalers"],
+    ["423310", "Lumber, Plywood, Millwork, and Wood Panel Merchant Wholesalers"],
+    ["423320", "Brick, Stone, and Related Construction Material Merchant Wholesalers"],
+    ["423330", "Roofing, Siding, and Insulation Material Merchant Wholesalers"],
+    ["423390", "Other Construction Material Merchant Wholesalers"],
+    ["423410", "Photographic Equipment and Supplies Merchant Wholesalers"],
+    ["423420", "Office Equipment Merchant Wholesalers"],
+    ["423430", "Computer and Computer Peripheral Equipment and Software Merchant Wholesalers"],
+    ["423440", "Other Commercial Equipment Merchant Wholesalers"],
+    ["423450", "Medical, Dental, and Hospital Equipment and Supplies Merchant Wholesalers"],
+    ["423460", "Ophthalmic Goods Merchant Wholesalers"],
+    ["423490", "Other Professional Equipment and Supplies Merchant Wholesalers"],
+    ["423510", "Metal Service Centers and Other Metal Merchant Wholesalers"],
+    ["423610", "Electrical Apparatus and Equipment, Wiring Supplies, and Related Equipment Merchant Wholesalers"],
+    ["423620", "Household Appliances, Electric Housewares, and Consumer Electronics Merchant Wholesalers"],
+    ["423690", "Other Electronic Parts and Equipment Merchant Wholesalers"],
+    ["423710", "Hardware Merchant Wholesalers"],
+    ["423720", "Plumbing and Heating Equipment and Supplies (Hydronics) Merchant Wholesalers"],
+    ["423730", "Warm Air Heating and Air-Conditioning Equipment and Supplies Merchant Wholesalers"],
+    ["423740", "Refrigeration Equipment and Supplies Merchant Wholesalers"],
+    ["423810", "Construction and Mining (except Oil Well) Machinery and Equipment Merchant Wholesalers"],
+    ["423820", "Farm and Garden Machinery and Equipment Merchant Wholesalers"],
+    ["423830", "Industrial Machinery and Equipment Merchant Wholesalers"],
+    ["423840", "Industrial Supplies Merchant Wholesalers"],
+    ["423850", "Service Establishment Equipment and Supplies Merchant Wholesalers"],
+    ["423860", "Transportation Equipment and Supplies (except Motor Vehicle) Merchant Wholesalers"],
+    ["423910", "Sporting and Recreational Goods and Supplies Merchant Wholesalers"],
+    ["423920", "Toy and Hobby Goods and Supplies Merchant Wholesalers"],
+    ["423990", "Other Miscellaneous Durable Goods Merchant Wholesalers"]
+  ]
+};
+
+</script>
+<script>
+(function () {
+  var C = window.SIGNALITIC || {};
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var set = function (key, fn) { $$('[data-f="' + key + '"]').forEach(fn); };
+
+  /* ---- company facts ---- */
+  var active = !!C.samActive, cards = !!C.acceptsCards;
+  var pay = cards ? "GPC / card, EFT, Net 30" : "EFT, Net 30";
+  var submitted = C.samSubmitted ? " " + C.samSubmitted : "";
+  set("uei", function (e) { e.textContent = C.uei || "Pending"; });
+  set("cage", function (e) { e.textContent = C.cage || "Pending"; });
+  set("ueiField", function (e) { if (C.uei) e.textContent = C.uei; });
+  set("cageField", function (e) { if (C.cage) e.textContent = C.cage; });
+  set("primaryNaics", function (e) { if (C.primaryNaics) e.textContent = C.primaryNaics; });
+  set("samShort", function (e) { e.textContent = active ? "Active" : "Submitted" + submitted; });
+  set("stamp", function (e) {
+    if (active) { e.classList.add("ok"); e.innerHTML = "Active<small>SAM.gov registration</small>"; }
+    else { e.innerHTML = "Submitted<small>SAM.gov registration</small>"; }
+  });
+  set("samTerm", function (e) {
+    e.innerHTML = active
+      ? "<strong>Active registration in SAM.gov.</strong> UEI " + esc(C.uei || "") + (C.cage ? ", CAGE " + esc(C.cage) : "") +
+        ". Representations and certifications are maintained in SAM.gov."
+      : "<strong>SAM.gov registration submitted" + esc(submitted) + ", activation pending.</strong> UEI " + esc(C.uei || "pending") +
+        " is assigned. The CAGE code is posted here the day it is issued. Representations and certifications were completed with the registration.";
+  });
+  set("codesTitle", function (e) { e.textContent = active ? "Codes on file in SAM.gov" : "Codes in our SAM.gov registration"; });
+  set("codesLede", function (e) {
+    e.textContent = active
+      ? "Type a code or a keyword to check that we are registered for your requirement before you send the solicitation."
+      : "Entered with our registration, which is submitted and pending activation. Type a code or a keyword to see whether your requirement fits.";
+  });
+  set("buyLede", function (e) {
+    e.textContent = "Built for micro-purchases and simplified acquisitions: " + (cards ? "Government Purchase Card buys, " : "") +
+      "RFQs and combined synopsis/solicitations for commercial items.";
+  });
+  set("awardStep", function (e) {
+    e.textContent = cards
+      ? "Purchase order or Government Purchase Card. Items ship FOB Destination with tracking to your point of contact."
+      : "Purchase order. Items ship FOB Destination with tracking to your point of contact. Card payment is not available yet.";
+  });
+  set("csWho", function (e) {
+    e.textContent = "micro-purchases" + (cards ? ", Government Purchase Card orders" : "") + " and simplified acquisitions";
+  });
+  set("payment", function (e) { e.textContent = pay; });
+  set("paymentLong", function (e) {
+    e.textContent = cards ? "Government Purchase Card accepted. EFT, Net 30." : "EFT, Net 30.";
+  });
+  set("location", function (e) { e.textContent = C.location || ""; });
+  set("updated", function (e) { if (C.updated) e.textContent = C.updated; });
+  set("emailLink", function (e) { e.textContent = C.email; e.href = "mailto:" + C.email; });
+  if (C.owner) {
+    set("ownerLine", function (e) { e.hidden = false; e.textContent = " Point of contact: " + C.owner + "."; });
+    set("ownerBlock", function (e) { e.hidden = false; });
+    set("ownerName", function (e) { e.textContent = C.owner; });
+  }
+  if (C.phone) {
+    set("phoneBlock", function (e) { e.hidden = false; });
+    set("phoneLink", function (e) { e.textContent = C.phone; e.href = "tel:" + C.phone.replace(/[^0-9+]/g, ""); });
+  }
+  set("cardOnly", function (e) { if (!cards) e.parentNode.removeChild(e); });
+  set("faqSet", function (e) {
+    e.textContent = "Yes, as a small business. We are self-certified as a small business in our SAM.gov registration. " + (active
+      ? "The registration is active."
+      : "The registration was submitted" + submitted + " and activation is pending, so we answer RFQs now and respond to solicitations that require an active registration as soon as it activates.");
+  });
+  set("faqCards", function (e) {
+    e.textContent = cards
+      ? "Yes. Buys under the $15,000 micro-purchase threshold can go on a Government Purchase Card with no solicitation. Send part numbers and ship-to, get a quote in one business day, and pay by card on a secure invoice."
+      : "Not yet. We accept purchase orders and EFT, Net 30. Card payment is not available yet.";
+  });
+  set("faqShopCards", function (e) {
+    e.textContent = cards
+      ? "Yes, up to your card's limit. Send the items and ship-to, we quote back in one business day, and you pay on a secure online invoice. Larger orders go by purchase order."
+      : "Not yet. We accept purchase orders and EFT, Net 30. Card payment is not available yet.";
+  });
+  set("facPay", function (e) {
+    e.textContent = cards ? "One invoice per month, EFT, Net 30. Purchase card also accepted." : "One invoice per month, EFT, Net 30.";
+  });
+  set("facCard", function (e) {
+    if (cards) e.innerHTML = "<strong>Purchase card:</strong> pay by purchase card up to your card's limit.";
+    else e.parentNode.removeChild(e);
+  });
+  var yr = $("#yr"); if (yr) yr.textContent = new Date().getFullYear();
+
+
+  /* ---- inline icons (24x24, stroke) ---- */
+  var ICONS = {
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    tag: '<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.4"/>',
+    check: '<path d="M4 12l5 5L20 6"/>',
+    equal: '<path d="M5 9h14M5 15h14"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    truck: '<path d="M2 6h12v10H2zM14 9h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+    receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+    bucket: '<path d="M5 8h14l-2 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+    drop: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+    clip: '<path d="M9 4h6v3H9zM7 5H5v16h14V5h-2M8 12h8M8 16h5"/>',
+    box: '<path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9"/>',
+    shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    cross: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
+    battery: '<rect x="2" y="8" width="18" height="8" rx="2"/><path d="M22 11v2M6 11v2M10 11v2"/>',
+    wrench: '<path d="M14.7 6.3a4 4 0 0 1 5 5l-9.5 9.5a2.1 2.1 0 0 1-3-3z"/><path d="M14.7 6.3l3 3"/>',
+    cup: '<path d="M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M17 10h2a2 2 0 0 1 0 4h-2M8 3v2M12 3v2"/>',
+    paw: '<circle cx="6" cy="10" r="1.6"/><circle cx="10" cy="6" r="1.6"/><circle cx="14" cy="6" r="1.6"/><circle cx="18" cy="10" r="1.6"/><path d="M12 12c-3 0-5 3-5 5a2 2 0 0 0 2.5 2c1-.4 1.7-.6 2.5-.6s1.5.2 2.5.6A2 2 0 0 0 17 17c0-2-2-5-5-5z"/>',
+    card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+    users: '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14a5 5 0 0 1 6 5"/>',
+    building: '<path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M4 21h16M8 11h2M14 11h2"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+    send: '<path d="M3 11l18-8-8 18-2-8z"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.1"/>',
+    paper: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/>',
+    list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1"/>',
+    cleaner: '<path d="M7 11h10v10H7z"/><path d="M9 11V7h6v4M15 7l4-2v3l-4 1"/>',
+    pallet: '<path d="M3 8h18v6H3zM3 14v3h18v-3M7 8v6M12 8v6M17 8v6"/>',
+    repeat: '<path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4"/>'
+  };
+  var svgOf = function (k) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[k] || "") + "</svg>";
+  };
+  $$("[data-ic]").forEach(function (e) { e.innerHTML = svgOf(e.getAttribute("data-ic")); });
+
+  /* ---- shop product-line cards ---- */
+  var shopLines = $("#shopLines");
+  if (shopLines) {
+    var pre = shopLines.getAttribute("data-prefix") || "";
+    shopLines.innerHTML = (C.lines || []).map(function (l, i) {
+      return '<a class="lc ' + (i % 2 ? "b" : "r") + '" href="' + pre + esc(l.page) + '"><span class="tile">' + svgOf(l.icon) + "</span><b>" + esc(l.name) + "</b><span>" +
+        esc(l.items.split(", ").slice(0, 5).join(", ")) + "</span></a>";
+    }).join("");
+  }
+  $$("[data-line]").forEach(function (e) {
+    var l = (C.lines || [])[+e.getAttribute("data-line")];
+    if (!l) return;
+    var nm = function (list, c) { var h = (list || []).filter(function (r) { return r[0] === c; })[0]; return h ? h[1] : ""; };
+    e.innerHTML = "<div><h3>PSC codes</h3><ul>" + l.psc.map(function (c) { return "<li><b>" + esc(c) + "</b> " + esc(nm(C.psc, c)) + "</li>"; }).join("") +
+      "</ul></div><div><h3>NAICS codes</h3><ul>" + (l.naics || []).map(function (c) { return "<li><b>" + esc(c) + "</b> " + esc(nm(C.naics, c)) + "</li>"; }).join("") + "</ul></div>";
+  });
+
+  /* ---- mobile menu ---- */
+  var head = $("#head"), menuBtn = $("#menuBtn");
+  if (head && menuBtn) {
+    var openMenu = function (on) {
+      head.classList.toggle("open", on);
+      menuBtn.setAttribute("aria-expanded", on ? "true" : "false");
+      menuBtn.textContent = on ? "Close" : "Menu";
+    };
+    menuBtn.addEventListener("click", function () { openMenu(!head.classList.contains("open")); });
+    $$("#mainnav a").forEach(function (a) { a.addEventListener("click", function () { openMenu(false); }); });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") openMenu(false); });
+  }
+
+  /* ---- ticker ---- */
+  var tk = $("#ticker");
+  if (tk) {
+    var words = ["Toilet tissue", "Paper towels", "Trash liners", "Disinfectant", "Copy paper", "Toner", "Nitrile gloves",
+      "AA batteries", "LED lamps", "Corrugated boxes", "Safety glasses", "Hand soap", "Mop heads",
+      "Hand tools", "Degreaser", "Binders", "Stretch wrap", "Hearing protection", "Packing tape", "Floor cleaner"];
+    var html = words.map(function (w) { return "<span>" + esc(w) + "</span>"; }).join("");
+    tk.innerHTML = html + html;
+  }
+
+  /* ---- product lines ---- */
+  var sch = $("#schedule");
+  if (sch) {
+    sch.innerHTML = (C.lines || []).map(function (l, i) {
+      var no = ("0" + (i + 1)).slice(-2);
+      return "<tr><td class='clin'>" + no + "</td><td class='name'>" + esc(l.name) +
+        (l.onRequest ? "<span class='req'>On request</span>" : "") + "</td><td class='items'>" + esc(l.items) +
+        "</td><td class='codes'>" + l.psc.map(function (p) { return "<span class='chip'>" + esc(p) + "</span>"; }).join("") + "</td></tr>";
+    }).join("");
+  }
+
+  /* ---- codes with filter ---- */
+  var list = $("#codesList"), empty = $("#codesEmpty"), filter = $("#codeFilter"), tab = "psc";
+  function draw() {
+    if (!list) return;
+    var q = (filter.value || "").trim().toLowerCase();
+    var rows = (C[tab] || []).filter(function (r) { return !q || (r[0] + " " + r[1]).toLowerCase().indexOf(q) > -1; });
+    list.innerHTML = rows.map(function (r) {
+      var prim = tab === "naics" && r[0] === C.primaryNaics;
+      return "<li" + (prim ? " class='primary'" : "") + "><b>" + esc(r[0]) + "</b><span>" + esc(r[1]) + "</span></li>";
+    }).join("");
+    list.style.display = rows.length ? "" : "none";
+    empty.style.display = rows.length ? "none" : "block";
+  }
+  if (list) {
+    var tabs = $$(".tab");
+    var pick = function (b, focus) {
+      tab = b.getAttribute("data-tab");
+      tabs.forEach(function (x) {
+        x.setAttribute("aria-selected", x === b ? "true" : "false");
+        x.tabIndex = x === b ? 0 : -1;
+      });
+      list.setAttribute("aria-labelledby", b.id);
+      if (focus) b.focus();
+      draw();
+    };
+    tabs.forEach(function (b, i) {
+      b.addEventListener("click", function () { pick(b); });
+      b.addEventListener("keydown", function (ev) {
+        if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
+          ev.preventDefault();
+          pick(tabs[(i + (ev.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length], true);
+        }
+      });
+    });
+    filter.addEventListener("input", draw);
+    draw();
+  }
+
+  /* ---- RFQ form -> email, with a copy fallback ---- */
+  var form = $("#rfqForm");
+  if (form) {
+    var msg = $("#rfqMsg"), fb = $("#rfqFallback"), txt = $("#rfqText"), copy = $("#rfqCopy");
+    var say = function (t, bad) { msg.textContent = t; msg.classList.toggle("err", !!bad); };
+    var qs = {};
+    (window.location.search || "").replace(/^\?/, "").split("&").forEach(function (kv) {
+      var a = kv.split("="); if (a[0]) { try { qs[a[0]] = decodeURIComponent((a[1] || "").replace(/\+/g, " ")); } catch (e) {} }
+    });
+    if (qs.item && form.elements.items && !form.elements.items.value) form.elements.items.value = qs.item + ": ";
+    if (qs.who && form.elements.who) form.elements.who.value = qs.who;
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var v = function (n) { return (form.elements[n].value || "").trim(); };
+      if (!v("sol") && !v("items")) { say("Add a solicitation number or the items you need, so we know what to quote.", true); form.elements.sol.focus(); return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))) { say("Add your email address so the quote has somewhere to go.", true); form.elements.email.focus(); return; }
+      var subject = "RFQ" + (v("sol") ? " " + v("sol") : "") + (v("agency") ? " - " + v("agency") : "");
+      var body = [
+        "Solicitation / RFQ number: " + v("sol"),
+        "Agency and office: " + v("agency"),
+        "Quote due / need-by date: " + v("due"),
+        "Deliver-to ZIP: " + v("zip"),
+        "I am a: " + v("who"),
+        "Funding: " + v("fund"),
+        "",
+        "Items, part numbers and quantities:",
+        v("items"),
+        "",
+        "Requested by: " + v("name"),
+        "Reply to: " + v("email")
+      ].join("\n");
+      txt.value = "To: " + C.email + "\nSubject: " + subject + "\n\n" + body;
+      fb.hidden = false;
+      say("Opening your email program. If nothing opens, use the copy box below.");
+      window.location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    });
+    if (copy) {
+      copy.addEventListener("click", function () {
+        var done = function () { copy.textContent = "Copied"; setTimeout(function () { copy.textContent = "Copy RFQ text"; }, 2200); };
+        txt.focus(); txt.select();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt.value).then(done, function () { try { document.execCommand("copy"); done(); } catch (e) {} });
+        } else { try { document.execCommand("copy"); done(); } catch (e) {} }
+      });
+    }
+  }
+
+  /* ---- capability statement lists ---- */
+  var nameOf = function (code) {
+    var hit = (C.naics || []).filter(function (r) { return r[0] === code; })[0];
+    return hit ? hit[1] : "";
+  };
+  set("csNaics", function (e) {
+    var pickList = C.csNaics && C.csNaics.length ? C.csNaics : (C.naics || []).map(function (r) { return r[0]; });
+    e.innerHTML = pickList.map(function (code) {
+      var label = esc(nameOf(code).replace(/ Merchant Wholesalers.*$/, ""));
+      return "<div>" + (code === C.primaryNaics ? "<b>" + esc(code) + "*</b>" : "<i>" + esc(code) + "</i>") + " " + label + "</div>";
+    }).join("");
+  });
+  set("csPsc", function (e) { e.innerHTML = (C.psc || []).map(function (r) { return esc(r[0]); }).join(" &middot; "); });
+  set("csLines", function (e) {
+    e.innerHTML = (C.lines || []).filter(function (l) { return !l.onRequest; })
+      .map(function (l) { return "<li><b>" + esc(l.name) + ".</b> " + esc(l.items) + "</li>"; }).join("");
+  });
+  set("csOnRequest", function (e) {
+    var names = (C.lines || []).filter(function (l) { return l.onRequest; }).map(function (l) { return l.name; });
+    if (!names.length) { e.hidden = true; return; }
+    e.innerHTML = "<b>Quoted on request:</b> " + esc(names.join(", ")) + ".";
+  });
+
+  /* ---- reveal on scroll ---- */
+  var rv = $$(".rv");
+  if (!("IntersectionObserver" in window)) { rv.forEach(function (e) { e.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, { threshold: 0.06 });
+  rv.forEach(function (e) { io.observe(e); });
+})();
+
+</script>
+
+
+</body></html>

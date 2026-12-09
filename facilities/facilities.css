@@ -1,0 +1,40 @@
+/* Facilities door: same shop components, bolder industrial palette (dark slate + safety yellow). */
+:root {
+  --navy: #1b2430;
+  --navy-2: #2c3a4b;
+  --blue: #0b6bcb;
+  --blue-deep: #0a4f96;
+  --sky: #fff6d6;
+  --sky-2: #ffe9a0;
+  --red: #8a5a00;
+  --red-soft: #eef2f6;
+  --accent: #ffc21a;
+  --accent-ink: #1b2430;
+}
+.hero { background: linear-gradient(160deg, #141b24 0%, #2c3a4b 100%); }
+.hero::after { background: #ffc21a; opacity: 0.2; border-radius: 0; transform: rotate(18deg); }
+.hero h1 { text-transform: none; }
+.hero h1 em { color: #ffc21a; }
+.btn { box-shadow: 0 4px 0 #b88a00; border-radius: 8px; }
+.btn:hover { box-shadow: 0 6px 0 #b88a00; }
+.btn.blue { background: #1b2430; box-shadow: 0 4px 0 #000; }
+.btn.line, .btn.line.light { box-shadow: none; }
+.card, .tc, .qform { border-radius: 10px; border-top: 4px solid #ffc21a; }
+.tile { border-radius: 8px; background: #fff3c4; color: #1b2430; }
+.tile.r { background: #e5ebf2; color: #1b2430; }
+.kick { color: #8a5a00; letter-spacing: 0.1em; }
+.band, .cta { border-radius: 10px; }
+.steps3 .card::before { background: #1b2430; color: #ffc21a; border-radius: 8px; box-shadow: none; }
+.pill { background: #ffc21a; color: #1b2430; border-color: #ffc21a; }
+.hero-card li .tile { background: #fff3c4; }
+table.sizes { width: 100%; border-collapse: collapse; font-size: 16px; }
+table.sizes th { text-align: left; background: #1b2430; color: #fff; padding: 12px 14px; font-weight: 700; }
+table.sizes th:first-child { border-radius: 8px 0 0 0; }
+table.sizes th:last-child { border-radius: 0 8px 0 0; }
+table.sizes td { padding: 12px 14px; border-top: 1px solid var(--line); }
+table.sizes td:first-child { font-weight: 800; font-family: var(--mono); }
+.head { border-bottom: 4px solid #ffc21a; }
+.logo svg { border-radius: 6px; }
+.note { background: #fff6d6; border-left-color: #ffc21a; }
+.cta { background: #1b2430; }
+.cta .btn { background: #ffc21a; color: #1b2430; box-shadow: 0 4px 0 #b88a00; }
