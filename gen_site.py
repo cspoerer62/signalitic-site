@@ -111,7 +111,7 @@ def tcard(key, title, desc):
 
 # ---------------------------------------------------------------- shop chrome
 def shop_head(root="../", here_name=""):
-    nav = [("index.html#categories", "Shop"), ("paper-products.html", "Paper &amp; dispensers"), ("index.html#card", "Purchase card"),
+    nav = [("index.html#categories", "Shop"), ("paper-products.html", "Paper &amp; dispensers"), ("catalog.html", "Catalog"), ("index.html#card", "Purchase card"),
            ("index.html#how", "How it works"), ("index.html#illinois", "Illinois buyers"), ("index.html#faq", "FAQ")]
     links = "\n      ".join('<a href="%s"%s>%s</a>' % (h, ' data-f="cardOnly"' if "card" in h else "", t) for h, t in nav)
     return ('''<a class="skip" href="#main">Skip to content</a>
@@ -227,7 +227,7 @@ def shop_index():
     <span class="pill">For offices, departments, campuses and buildings</span>
     <h1>Everyday supplies for <em>Illinois offices and campuses</em></h1>
     <p class="lede">Paper towels and tissue that fit the dispensers you already have, cleaning and janitorial supplies, breakroom items, gloves, batteries and packaging. Send a list, get a firm quote the next business day, and have it delivered to your building.</p>
-    <div class="actions"><a class="btn" href="#quote">Get a quote</a><a class="btn line light" href="paper-products.html">Paper towels and tissue</a></div>
+    <div class="actions"><a class="btn" href="#quote">Get a quote</a><a class="btn line light" href="paper-products.html">Paper towels and tissue</a><a class="btn line light" href="catalog.html">Browse the catalog</a></div>
   </div>
   <aside class="hero-card" aria-label="Why order here"><h2>Easy to order, easy to pay</h2>
     <ul>
@@ -306,7 +306,7 @@ def checks(items):
     return '<ul class="checks">%s</ul>' % "".join("<li><span><b>%s</b> %s</span></li>" % (a, b) for a, b in items)
 
 
-def line_page_body(title, lede, groups, spec, idx, item_key, on_request=False, extra="", slug=""):
+def line_page_body(title, lede, groups, spec, idx, item_key, on_request=False, extra="", slug="", cat="", n_items=0):
     g = ""
     for gt, gd, cards in groups:
         g += '<div class="group"><h2>%s</h2><p>%s</p><div class="types">%s</div></div>' % (gt, gd, "".join(tcard(*c) for c in cards))
@@ -316,9 +316,9 @@ def line_page_body(title, lede, groups, spec, idx, item_key, on_request=False, e
 <section class="phero"><div class="wrap">
   <div class="crumbs"><a href="index.html">Shop</a> / %s</div>
   <h1>%s</h1><p>%s</p>
-  <div class="actions"><a class="btn" href="index.html?item=%s#quote">Request a quote</a><a class="btn line light" href="index.html#categories">All categories</a></div>
+  <div class="actions"><a class="btn" href="index.html?item=%s#quote">Request a quote</a><a class="btn line light" href="catalog.html?cat=%s">See every item</a><a class="btn line light" href="index.html#categories">All categories</a></div>
 </div></section>
-<section><div class="wrap">%s%s</div></section>
+<section><div class="wrap">%s%s<p class="note rv"><strong>%d item types listed.</strong> <a href="catalog.html?cat=%s">See every item in this line</a> and build a quote list.</p></div></section>
 %s
 <section class="tint"><div class="wrap">
   <div class="sec-head rv"><span class="kick">What to send us</span><h2>Specs that get you the right first quote</h2><p>Send what you have. A part number, a photo of the old item or a link is enough to start.</p></div>
@@ -330,7 +330,7 @@ def line_page_body(title, lede, groups, spec, idx, item_key, on_request=False, e
 </div></section>
 <section><div class="wrap"><div class="cta rv"><div><h2>Need %s?</h2><p>Send the list. A firm quote comes back within one business day. We are a reseller; quotes name the manufacturer and country of origin.</p></div><a class="btn" href="index.html?item=%s#quote">Request a quote &rarr;</a></div></div></section>
 </main>
-''' % (title, title, lede, item_key, g, req, extra, checks(spec), idx, title.lower(), item_key) + shop_foot()
+''' % (title, title, lede, item_key, cat, g, req, n_items, cat, extra, checks(spec), idx, title.lower(), item_key) + shop_foot()
 
 
 def spec_common(extra):
@@ -417,7 +417,7 @@ def paper_page():
   <div class="crumbs"><a href="index.html">Shop</a> / Paper towels, tissue and dispensers</div>
   <h1>Paper towels, tissue and dispensers</h1>
   <p>Hand towels, toilet tissue, napkins and wipers, organized by type and format. Tell us the dispenser on your wall and we quote the refill that fits it.</p>
-  <div class="actions"><a class="btn" href="index.html?item=Paper+towels%%2C+tissue+and+dispensers#quote">Request a quote</a><a class="btn line light" href="#match">Match my dispenser</a></div>
+  <div class="actions"><a class="btn" href="index.html?item=Paper+towels%%2C+tissue+and+dispensers#quote">Request a quote</a><a class="btn line light" href="#match">Match my dispenser</a><a class="btn line light" href="catalog.html?cat=janitorial&amp;sub=paper-towels">See every item</a></div>
 </div></section>
 <section><div class="wrap">
   %s %s %s %s
@@ -461,12 +461,215 @@ def paper_page():
                 "Paper towels, toilet tissue, napkins, wipers and dispensers by type, with refills matched to the dispenser already on your wall. Recycled content stated per line.", body)
 
 
+# ---------------------------------------------------------------- catalog page
+import json
+
+CATALOG_ICONS = {
+    "paper-towel": '<ellipse cx="9" cy="7.5" rx="5.5" ry="3"/><path d="M3.5 7.5V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3V7.5"/><path d="M14.5 15h5.5v5"/>',
+    "toilet-tissue": '<rect x="4" y="4" width="11" height="13" rx="2"/><ellipse cx="9.5" cy="10.5" rx="1.8" ry="2.6"/><path d="M15 14h5v6H8"/>',
+    "tissue-box": '<path d="M4 11h16v9H4z"/><path d="M8 11c0-3 3-4 4-7 1 3 4 4 4 7"/><path d="M10 16h4"/>',
+    "dispenser": '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 16h6M12 7v5"/>',
+    "trash-bag": '<path d="M6 8h12l-1 12H7z"/><path d="M9 8c0-3 1.5-4 3-4s3 1 3 4M7 13h10"/>',
+    "spray-bottle": '<path d="M8 11h7v10H8zM9 11V8h5v3M14 8l5-1.5v3L14 11"/>',
+    "mop": '<path d="M12 3v10"/><path d="M7 13h10l2 8H5z"/><path d="M9 16v4M12 16v4M15 16v4"/>',
+    "broom": '<path d="M18 3l-6 8"/><path d="M6 14l6-3 4 4-3 6H6z"/><path d="M9 17v3"/>',
+    "vacuum": '<circle cx="9" cy="16" r="5"/><circle cx="9" cy="16" r="1.5"/><path d="M14 16h6M17 4v12M17 4h3"/>',
+    "cart": '<path d="M3 4h3l2 11h10l2-8H7"/><circle cx="9" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/>',
+    "sponge": '<rect x="3" y="8" width="18" height="10" rx="3"/><path d="M8 13h.1M12 13h.1M16 13h.1M7 8V6M12 8V6M17 8V6"/>',
+    "soap": '<path d="M7 11h10v10H7z"/><path d="M12 11V6h4M9 6h3"/><path d="M10 16h4"/>',
+    "toothbrush": '<path d="M3 21L14 10"/><path d="M13 6l5 5M15 4l5 5-3 3-5-5z"/>',
+    "sanitizer": '<path d="M8 10h8v11H8z"/><path d="M10 10V7h4v3M12 7V3h4"/><path d="M12 14v4M10 16h4"/>',
+    "coffee": '<path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h2a2.5 2.5 0 0 1 0 5h-2M8 3v3M12 3v3"/>',
+    "paper-ream": '<rect x="4" y="9" width="16" height="10" rx="1"/><path d="M4 14h16M7 6h10v3"/>',
+    "pen": '<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/>',
+    "folder": '<path d="M3 6h6l2 2h10v11H3z"/><path d="M3 11h18"/>',
+    "binder": '<rect x="6" y="3" width="13" height="18" rx="2"/><path d="M10 3v18M13 8h3M13 12h3"/>',
+    "label": '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/>',
+    "stapler": '<path d="M3 17h18v3H3z"/><path d="M5 17l-1-4 15-6 2 4"/>',
+    "tape": '<circle cx="10" cy="12" r="7"/><circle cx="10" cy="12" r="2.5"/><path d="M16 17h5v3h-8"/>',
+    "notebook": '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/>',
+    "envelope": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+    "toner": '<rect x="3" y="9" width="18" height="9" rx="2"/><path d="M6 9V6h12v3M7 13h10"/>',
+    "desk": '<path d="M3 8h18v3H3zM5 11v9M19 11v9M9 11v5h6v-5"/>',
+    "chair": '<path d="M7 3h10v9H7zM5 12h14v3H5zM12 15v4M7 21h10"/>',
+    "box": '<path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9"/>',
+    "pallet": '<path d="M3 8h18v6H3zM3 14v3h18v-3M7 8v6M12 8v6M17 8v6"/>',
+    "bubble-wrap": '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="10" r="1.8"/><circle cx="14" cy="10" r="1.8"/><circle cx="8" cy="15" r="1.8"/><circle cx="14" cy="15" r="1.8"/>',
+    "poly-bag": '<path d="M6 4h12l1 16H5z"/><path d="M6 4l2 3h8l2-3M9 12h6"/>',
+    "glove": '<path d="M7 21v-8L5 9l2-1 2 3V4h2v6h1V3h2v7h1V5h2v9l2-3 1 1-3 6v4z"/>',
+    "glasses": '<circle cx="7" cy="14" r="4"/><circle cx="17" cy="14" r="4"/><path d="M11 14h2M3 14L2 9M21 14l1-5"/>',
+    "ear": '<path d="M5 14v-2a7 7 0 0 1 14 0v2"/><rect x="3" y="13" width="4" height="7" rx="1.5"/><rect x="17" y="13" width="4" height="7" rx="1.5"/>',
+    "hard-hat": '<path d="M4 16a8 8 0 0 1 16 0z"/><path d="M2 16h20v3H2zM12 5v6"/>',
+    "vest": '<path d="M8 3L4 8l3 2v11h10V10l3-2-4-5-3 3h-2z"/><path d="M7 15h10"/>',
+    "mask": '<path d="M4 8c3-2 13-2 16 0v5c0 3-3 5-8 5s-8-2-8-5z"/><path d="M4 10H2M20 10h2M8 12h8M8 15h8"/>',
+    "first-aid": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M12 10v7M8.5 13.5h7"/>',
+    "bandage": '<rect x="2" y="8" width="20" height="8" rx="4" transform="rotate(-35 12 12)"/><path d="M10 10.5h.1M14 13.5h.1M12 12h.1"/>',
+    "battery": '<rect x="2" y="8" width="18" height="8" rx="2"/><path d="M22 11v2M6 11v2M10 11v2"/>',
+    "bulb": '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.4.4.5.9.5 1.6h6c0-.7.1-1.2.5-1.6A6 6 0 0 0 12 3z"/>',
+    "tube-light": '<rect x="2" y="9" width="20" height="6" rx="3"/><path d="M7 12h10M12 3v3M5 5l2 2M19 5l-2 2"/>',
+    "flashlight": '<path d="M8 3h8v4l-2 2v12h-4V9L8 7z"/><path d="M12 12v3"/>',
+    "plug": '<path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3"/>',
+    "wrench": '<path d="M14.7 6.3a4 4 0 0 1 5 5l-9.5 9.5a2.1 2.1 0 0 1-3-3z"/><path d="M14.7 6.3l3 3"/>',
+    "hammer": '<path d="M4 20l9-9"/><path d="M11 5l4-3 6 6-3 4z"/>',
+    "screwdriver": '<path d="M3 21l7-7M10 14l3 3 7-7a2.1 2.1 0 0 0-3-3z"/>',
+    "pliers": '<path d="M8 3l4 8 4-8M12 11l-5 10M12 11l5 10"/>',
+    "tape-measure": '<rect x="3" y="6" width="16" height="12" rx="3"/><path d="M19 14h2v4M7 6v4M10 6v3M13 6v4"/>',
+    "ladder": '<path d="M7 3v18M17 3v18M7 7h10M7 12h10M7 17h10"/>',
+    "cup": '<path d="M5 5h14l-2 15H7z"/><path d="M6 9h12"/>',
+    "plate": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>',
+    "utensils": '<path d="M7 3v7a2 2 0 0 0 4 0V3M9 3v18M17 3c-2 2-3 5-3 8h3v10"/>',
+    "food": '<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M3 11h18M8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/>',
+    "paw": '<circle cx="6" cy="10" r="1.6"/><circle cx="10" cy="6" r="1.6"/><circle cx="14" cy="6" r="1.6"/><circle cx="18" cy="10" r="1.6"/><path d="M12 12c-3 0-5 3-5 5a2 2 0 0 0 2.5 2c1-.4 1.7-.6 2.5-.6s1.5.2 2.5.6A2 2 0 0 0 17 17c0-2-2-5-5-5z"/>',
+    "bone": '<path d="M7 4a2.5 2.5 0 0 0-2.5 3.5A2.5 2.5 0 0 0 6 11.5l6.5 6.5a2.5 2.5 0 0 0 3.5 1.5 2.5 2.5 0 0 0 3.5-3.5 2.5 2.5 0 0 0-1.5-3.5L11.5 6A2.5 2.5 0 0 0 7 4z"/>',
+    "extinguisher": '<path d="M9 8h6v13H9zM10 8V5h4v3M14 5l4-1v3M12 12v4"/>',
+    "sign": '<path d="M12 3l9 9-9 9-9-9z"/><path d="M12 8v5M12 16v.1"/>',
+    "general": '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8"/>',
+}
+
+CAT_PER_PAGE = 48
+
+
+def load_catalog():
+    return json.load(io.open(os.path.join(here, "catalog", "catalog.json"), encoding="utf-8"))
+
+
+def line_catalog_map():
+    """config.js line page -> catalog category id. Asserts the mapping is complete and every category exists."""
+    cfg = io.open(os.path.join(here, "config.js"), encoding="utf-8").read()
+    pairs = re.findall(r'page:\s*"([\w-]+)\.html",\s*catalog:\s*"([\w-]+)"', cfg)
+    cat_ids = {c["id"] for c in load_catalog()["categories"]}
+    m = dict(pairs)
+    assert len(pairs) == len(m) == 10, "config.js needs 10 lines with a catalog: value, found %d" % len(pairs)
+    assert set(m) == set(LINES), "config.js line pages differ from LINES: %s" % (set(m) ^ set(LINES))
+    assert set(m.values()) <= cat_ids and len(set(m.values())) == 10, "catalog: values must be distinct catalog category ids"
+    return m
+
+
+def catalog_data():
+    """Compact payload the page script reads: only what the page shows or searches."""
+    d = load_catalog()
+    assert set(CATALOG_ICONS) == set(d["icons"]), "icon list and drawings differ: %s" % (set(CATALOG_ICONS) ^ set(d["icons"]))
+    subs = {}
+    cats = []
+    for c in d["categories"]:
+        cats.append({"id": c["id"], "name": c["name"], "icon": c.get("icon", "general"), "req": bool(c.get("on_request")),
+                     "subs": [{"id": s["id"], "name": s["name"], "icon": s.get("icon", "general")} for s in c["subcategories"]]})
+        for s in c["subcategories"]:
+            subs[(c["id"], s["id"])] = s
+    items = []
+    for it in d["items"]:
+        s = subs[(it["category"], it["subcategory"])]
+        row = {"i": it["id"], "n": it["name"], "c": it["category"], "s": it["subcategory"], "ic": s.get("icon", "general"),
+               "sp": it["specs"], "u": it["unit"], "p": it.get("pack") or "", "k": it.get("keywords", [])}
+        for flag, key in (("e", "epa_cpg"), ("a", "abilityone_check"), ("d", "sds")):
+            if it.get(key):
+                row[flag] = 1
+        if it.get("lead_for"):
+            row["l"] = it["lead_for"]
+        items.append(row)
+    return {"total": len(items), "cats": cats, "items": items}
+
+
 def catalog_page():
+    data = catalog_data()
+    payload = json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+    sprite = "".join('<symbol id="ci-%s" viewBox="0 0 24 24">%s</symbol>' % (k, v) for k, v in CATALOG_ICONS.items())
+    total = data["total"]
+    who = [("federal_card", "Federal purchase-card buyers"), ("campus", "Campus buyers"), ("facilities", "Facilities and custodial"), ("state_local", "State and local buyers")]
+    who_opts = "".join('<option value="%s">%s</option>' % w_ for w_ in who)
+    pay_who = ["Office or department buyer", "Purchase card holder", "Facilities or custodial manager", "University buyer", "State or local buyer", "Other"]
+    pay_opts = "".join("<option>%s</option>" % o for o in pay_who)
     body = shop_head() + '''
-<main id="main"><section class="phero"><div class="wrap"><div class="crumbs"><a href="index.html">Shop</a> / Catalog</div><h1>Catalog</h1><p>A searchable catalog is coming. Until then, send a list or a part number and we quote it.</p>
-<div class="actions"><a class="btn" href="index.html#quote">Request a quote</a><a class="btn line light" href="index.html#categories">Browse categories</a></div></div></section></main>
-''' + shop_foot()
-    return page("Catalog | Signalitic Supplies", "Catalog coming soon. Send a part number and we quote it.", body)
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>%s</defs></svg>
+<main id="main">
+<section class="phero cat-hero"><div class="wrap">
+  <div class="crumbs"><a href="index.html">Shop</a> / Catalog</div>
+  <h1>Browse everyday supplies</h1>
+  <p>%d item types across ten product lines. Search, narrow by line, add what you need to a quote list, and send it. We reply with a firm line-item quote within one business day.</p>
+  <form class="cat-search" id="catSearchForm" role="search" action="#" autocomplete="off">
+    <label for="catQ" class="sr">Search the catalog by item, size or keyword</label>
+    <span class="cat-search-field"><span class="cat-search-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
+    <input id="catQ" type="search" name="q" placeholder="Search: towel, nitrile gloves, AA battery, 33 gallon liner..." spellcheck="false"></span>
+    <button class="btn" type="submit">Search</button>
+  </form>
+</div></section>
+
+<section class="cat-main"><div class="wrap">
+  <p class="note cat-note"><strong>Not seeing your item?</strong> We quote almost anything in these lines; add a free-text line. Open your quote list and use "Add a custom line".</p>
+  <noscript><p class="note warn"><strong>This catalog needs JavaScript.</strong> You can still email a list to <a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a> and we quote it.</p></noscript>
+
+  <div class="cat-chips" id="catChips" role="group" aria-label="Product line"></div>
+
+  <div class="cat-layout">
+    <aside class="cat-side" aria-label="Filters">
+      <button class="btn line sm cat-filter-btn" id="filterBtn" type="button" aria-expanded="false" aria-controls="catFilters">Filters <span id="filterBadge" class="cat-badge" hidden></span></button>
+      <div class="cat-filters" id="catFilters">
+        <fieldset class="cat-fs" id="subFs"><legend>Type of item</legend><div id="subList"></div></fieldset>
+        <fieldset class="cat-fs"><legend>Show only</legend>
+          <label class="cat-check"><input type="checkbox" id="fEpa"> <span>Recycled-content option (EPA)</span></label>
+          <label class="cat-check"><input type="checkbox" id="fSds"> <span>Safety Data Sheet available</span></label>
+        </fieldset>
+        <fieldset class="cat-fs"><legend><label for="fWho">Who it's for</label></legend>
+          <select id="fWho"><option value="">Anyone</option>%s</select>
+          <p class="cat-help">Who most often buys the item. Every item can be quoted to any public buyer.</p>
+        </fieldset>
+        <button class="btn line sm" id="clearAll" type="button">Clear all filters</button>
+      </div>
+    </aside>
+
+    <div class="cat-results">
+      <div class="cat-bar"><p class="cat-count" id="catCount" role="status" aria-live="polite">Showing %d of %d items</p></div>
+      <div class="cat-grid" id="catGrid"></div>
+      <div class="cat-empty" id="catEmpty" hidden>
+        <h2>No match in the catalog</h2>
+        <p>We still may be able to quote it. Add it as a custom line and we will source it.</p>
+        <p><button class="btn" type="button" id="emptyCustom">Add this search as a custom line</button> <button class="btn line sm" type="button" id="emptyClear">Clear filters</button></p>
+      </div>
+      <div class="cat-more"><button class="btn blue" id="catMore" type="button" hidden>Show more</button></div>
+    </div>
+  </div>
+  <p class="cat-fine">Item types are listed by what a buyer specifies. We are a reseller; every quote names the manufacturer and country of origin line by line. No prices are shown here; the quote has them.</p>
+</div></section>
+</main>
+
+<button class="qfab" id="qFab" type="button" aria-controls="qPanel" aria-expanded="false">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1"/></svg>
+  <span>Quote list</span><b id="qCount" aria-label="0 lines in your quote list">0</b>
+</button>
+<div class="qscrim" id="qScrim" hidden></div>
+<aside class="qpanel" id="qPanel" role="dialog" aria-modal="true" aria-labelledby="qTitle" hidden tabindex="-1">
+  <div class="qp-head"><h2 id="qTitle">Your quote list</h2><button class="qp-x" id="qClose" type="button" aria-label="Close quote list">&times;</button></div>
+  <div class="qp-body">
+    <p class="qp-empty" id="qEmpty">Nothing here yet. Add items from the catalog, or add a custom line below.</p>
+    <ul class="qlines" id="qLines"></ul>
+
+    <form class="qcustom" id="qCustom" action="#">
+      <label for="qcText">Add a custom line</label>
+      <div class="qc-row"><input id="qcText" placeholder="Describe the item, size and brand if you have one" maxlength="200"><input id="qcQty" type="number" min="1" max="99999" value="1" inputmode="numeric" aria-label="Quantity for the custom line"><button class="btn blue sm" type="submit">Add</button></div>
+    </form>
+
+    <form class="qsend" id="qForm" novalidate>
+      <div class="f"><label for="qf-name">Your name</label><input id="qf-name" name="name" autocomplete="name"></div>
+      <div class="f"><label for="qf-agency">Office or agency</label><input id="qf-agency" name="agency" autocomplete="organization" placeholder="e.g. Facilities and Services"></div>
+      <div class="f"><label for="qf-email">Your email</label><input id="qf-email" name="email" type="email" autocomplete="email"></div>
+      <div class="f"><label for="qf-zip">Deliver-to ZIP</label><input id="qf-zip" name="zip" inputmode="numeric" autocomplete="postal-code" placeholder="61820"></div>
+      <div class="f"><label for="qf-who">I am a</label><select id="qf-who" name="who"><option value="">Select</option>%s</select></div>
+      <div class="f"><label for="qf-pay">How will you pay?</label><select id="qf-pay" name="pay"><option value="">Select</option><option>Purchase card</option><option>Purchase order</option><option>Other</option></select></div>
+      <p class="qp-msg" id="qMsg" role="status">This opens a ready-to-send message in your email program. Nothing is stored on this site, and your list stays in this browser.</p>
+      <div class="qp-actions"><button class="btn" type="submit">Send for a quote &rarr;</button><button class="btn line sm" type="button" id="qClear">Clear list</button></div>
+      <div class="fallback" id="qFallback" hidden>
+        <p><strong>Email program did not open?</strong> Copy the text below and send it to <a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a>.</p>
+        <textarea id="qText" rows="8" readonly aria-label="Quote text to copy"></textarea>
+        <button class="btn blue sm" type="button" id="qCopy">Copy RFQ text</button>
+      </div>
+    </form>
+  </div>
+</aside>
+<script type="application/json" id="catalog-data">%s</script>
+''' % (sprite, total, who_opts, total, total, pay_opts, payload) + shop_foot() + '\n<script src="catalog.js"></script>'
+    return page("Browse everyday supplies | Signalitic Supplies",
+                "Search %d everyday supply item types across janitorial, office, safety, packaging, batteries and more. Build a quote list and send it for a firm line-item quote." % total,
+                body, css=("shop.css", "catalog.css"))
 
 
 # ---------------------------------------------------------------- facilities
@@ -476,7 +679,7 @@ def fac_head():
 <header class="head" id="head"><div class="wrap">
   <a class="logo" href="index.html" aria-label="Signalitic Facilities home">%s<span><strong>Signalitic Facilities</strong><small>Custodial and building supply</small></span></a>
   <nav class="nav" id="mainnav" aria-label="Main">
-      <a href="#what">What we supply</a><a href="#liners">Liners by can</a><a href="#dispensers">Dispenser match</a><a href="#standing">Standing orders</a><a href="#list">Send your list</a>
+      <a href="#what">What we supply</a><a href="../shop/catalog.html">Catalog</a><a href="#liners">Liners by can</a><a href="#dispensers">Dispenser match</a><a href="#standing">Standing orders</a><a href="#list">Send your list</a>
   </nav>
   <div class="head-actions"><a class="btn sm" href="#list">Send your dispenser list</a><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button></div>
 </div></header>
@@ -494,7 +697,7 @@ def fac_page():
     <span class="pill">For facilities, custodial and building-services managers</span>
     <h1>Custodial supplies by the case and the pallet, <em>delivered to the dock</em></h1>
     <p class="lede">Liners by can size, towels and tissue matched to the dispensers you already have, floor care and chemicals with Safety Data Sheets. Set up a standing monthly restock and get one invoice a month on Net 30.</p>
-    <div class="actions"><a class="btn" href="#list">Send us your dispenser list</a><a class="btn line light" href="../shop/paper-products.html">See paper and dispenser types</a></div>
+    <div class="actions"><a class="btn" href="#list">Send us your dispenser list</a><a class="btn line light" href="../shop/paper-products.html">See paper and dispenser types</a><a class="btn line light" href="../shop/catalog.html">Browse the catalog</a></div>
   </div>
   <aside class="hero-card" aria-label="At a glance"><h2>At a glance</h2><ul>
     <li>%s<span><b>Case and pallet quantities</b>Priced the way you buy.</span></li>
@@ -711,9 +914,15 @@ if __name__ == "__main__":
     w("shop/index.html", shop_index())
     w("shop/paper-products.html", paper_page())
     w("shop/catalog.html", catalog_page())
+    CMAP = line_catalog_map()
+    CATS = load_catalog()
+    NCAT = {}
+    for it in CATS["items"]:
+        NCAT[it["category"]] = NCAT.get(it["category"], 0) + 1
     for slug, d in LINES.items():
         w("shop/%s.html" % slug, page("%s | Signalitic Supplies" % d["title"], d["lede"],
-                                       line_page_body(d["title"], d["lede"], d["groups"], spec_common(d["spec"]), d["idx"], d["q"].replace(" ", "+"), d.get("on_request", False))))
+                                       line_page_body(d["title"], d["lede"], d["groups"], spec_common(d["spec"]), d["idx"], d["q"].replace(" ", "+"), d.get("on_request", False),
+                                                      cat=CMAP[slug], n_items=NCAT[CMAP[slug]])))
     w("facilities/index.html", fac_page())
     w("facilities/facilities.css", FAC_CSS)
     w("primes/index.html", primes_page())

@@ -263,6 +263,7 @@ footer .fine { margin-top: 22px; font-size: 13.5px; color: #a9bcdc; }
   <nav class="nav" id="mainnav" aria-label="Main">
       <a href="index.html#categories">Shop</a>
       <a href="paper-products.html">Paper &amp; dispensers</a>
+      <a href="catalog.html">Catalog</a>
       <a href="index.html#card" data-f="cardOnly">Purchase card</a>
       <a href="index.html#how">How it works</a>
       <a href="index.html#illinois">Illinois buyers</a>
@@ -275,9 +276,9 @@ footer .fine { margin-top: 22px; font-size: 13.5px; color: #a9bcdc; }
 <section class="phero"><div class="wrap">
   <div class="crumbs"><a href="index.html">Shop</a> / Medical consumables</div>
   <h1>Medical consumables</h1><p>Non-prescription clinic and first aid consumables, sourced per requirement.</p>
-  <div class="actions"><a class="btn" href="index.html?item=Medical+consumables#quote">Request a quote</a><a class="btn line light" href="index.html#categories">All categories</a></div>
+  <div class="actions"><a class="btn" href="index.html?item=Medical+consumables#quote">Request a quote</a><a class="btn line light" href="catalog.html?cat=medical">See every item</a><a class="btn line light" href="index.html#categories">All categories</a></div>
 </div></section>
-<section><div class="wrap"><div class="group"><h2>By type</h2><p></p><div class="types"><div class="tc rv"><div class="draw"><svg viewBox="0 0 92 66" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 56V30l-6-8 4-3 8 8V10h5v18h4V8h5v20h4V12h5v30l6-10 4 3-8 22z"></path></svg></div><h3>Exam gloves</h3><p>Nitrile exam gloves by size, boxed.</p></div><div class="tc rv"><div class="draw"><svg viewBox="0 0 92 66" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="16" width="72" height="40" rx="6"></rect><path d="M46 26v20M36 36h20M34 16v-6h24v6"></path></svg></div><h3>First aid kits and refills</h3><p>Workplace kits and replacement items.</p></div><div class="tc rv"><div class="draw"><svg viewBox="0 0 92 66" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 36h68v20H12z"></path><path d="M36 36c0-12 6-16 10-26 4 10 10 14 10 26"></path><path d="M42 36c0-6 2-8 4-12"></path></svg></div><h3>Wipes and bandages</h3><p>Bandages, gauze and wipes.</p></div></div></div><p class="note warn rv"><strong>Sourced per requirement.</strong> This line needs sourcing and handling confirmed for each requirement before we quote.</p></div></section>
+<section><div class="wrap"><div class="group"><h2>By type</h2><p></p><div class="types"><div class="tc rv"><div class="draw"><svg viewBox="0 0 92 66" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 56V30l-6-8 4-3 8 8V10h5v18h4V8h5v20h4V12h5v30l6-10 4 3-8 22z"></path></svg></div><h3>Exam gloves</h3><p>Nitrile exam gloves by size, boxed.</p></div><div class="tc rv"><div class="draw"><svg viewBox="0 0 92 66" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="16" width="72" height="40" rx="6"></rect><path d="M46 26v20M36 36h20M34 16v-6h24v6"></path></svg></div><h3>First aid kits and refills</h3><p>Workplace kits and replacement items.</p></div><div class="tc rv"><div class="draw"><svg viewBox="0 0 92 66" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 36h68v20H12z"></path><path d="M36 36c0-12 6-16 10-26 4 10 10 14 10 26"></path><path d="M42 36c0-6 2-8 4-12"></path></svg></div><h3>Wipes and bandages</h3><p>Bandages, gauze and wipes.</p></div></div></div><p class="note warn rv"><strong>Sourced per requirement.</strong> This line needs sourcing and handling confirmed for each requirement before we quote.</p><p class="note rv"><strong>15 item types listed.</strong> <a href="catalog.html?cat=medical">See every item in this line</a> and build a quote list.</p></div></section>
 
 <section class="tint"><div class="wrap">
   <div class="sec-head rv"><span class="kick">What to send us</span><h2>Specs that get you the right first quote</h2><p>Send what you have. A part number, a photo of the old item or a link is enough to start.</p></div>
@@ -325,26 +326,27 @@ window.SIGNALITIC = {
   // the handful of NAICS codes shown on the one-page capability statement
   csNaics: ["424130", "424120", "424690", "423840", "423850", "423610", "423710"],
 
+  // each line's catalog: value is the category id in catalog/catalog.json (used by shop/catalog.html?cat=)
   lines: [
-    { name: "Janitorial & Sanitation", icon: "bucket", page: "janitorial.html", naics: ["424130", "424690", "423850"], psc: ["8540", "7930", "7920", "7910"],
+    { name: "Janitorial & Sanitation", icon: "bucket", page: "janitorial.html", catalog: "janitorial", naics: ["424130", "424690", "423850"], psc: ["8540", "7930", "7920", "7910"],
       items: "Toilet tissue, paper towels, trash liners, disinfectants, degreasers, floor care, mops, brooms, vacuums" },
-    { name: "Personal Hygiene", icon: "drop", page: "hygiene.html", naics: ["424210", "424130"], psc: ["8520", "8530"],
+    { name: "Personal Hygiene", icon: "drop", page: "hygiene.html", catalog: "hygiene", naics: ["424210", "424130"], psc: ["8520", "8530"],
       items: "Hand soap, sanitizer, shaving and dental items, hygiene kits, toiletries" },
-    { name: "Office Supplies & Furniture", icon: "clip", page: "office.html", naics: ["424120", "423210"], psc: ["7510", "7520", "7530", "7110"],
+    { name: "Office Supplies & Furniture", icon: "clip", page: "office.html", catalog: "office", naics: ["424120", "423210"], psc: ["7510", "7520", "7530", "7110"],
       items: "Copy paper, toner, pens, binders, labels, staplers, forms, desks, chairs, filing" },
-    { name: "Packaging & Shipping", icon: "box", page: "packaging.html", naics: ["424130", "423840"], psc: ["8105", "8115"],
+    { name: "Packaging & Shipping", icon: "box", page: "packaging.html", catalog: "packaging", naics: ["424130", "423840"], psc: ["8105", "8115"],
       items: "Poly bags, sacks, corrugated boxes, cartons, crates, tape, stretch wrap" },
-    { name: "Safety & Protective Gear", icon: "shield", page: "safety-ppe.html", naics: ["423840"], psc: ["4240", "8415", "8465"],
+    { name: "Safety & Protective Gear", icon: "shield", page: "safety-ppe.html", catalog: "safety", naics: ["423840"], psc: ["4240", "8415", "8465"],
       items: "Nitrile gloves, eye and ear protection, hi-vis apparel, individual equipment" },
-    { name: "Medical Consumables", icon: "cross", page: "medical.html", naics: ["423450", "424210"], onRequest: true, psc: ["6515", "6545"],
+    { name: "Medical Consumables", icon: "cross", page: "medical.html", catalog: "medical", naics: ["423450", "424210"], onRequest: true, psc: ["6515", "6545"],
       items: "Exam gloves, bandages, wipes, first aid kits and refills, non-prescription clinic supplies" },
-    { name: "Batteries & Lighting", icon: "battery", page: "batteries-lighting.html", naics: ["423610", "423690"], psc: ["6135", "6240"],
+    { name: "Batteries & Lighting", icon: "battery", page: "batteries-lighting.html", catalog: "batteries-lighting", naics: ["423610", "423690"], psc: ["6135", "6240"],
       items: "AA, AAA, C, D, 9V and lithium cells, LED lamps, tubes and bulbs" },
-    { name: "Tools & Hardware", icon: "wrench", page: "tools-hardware.html", naics: ["423710", "423840"], psc: ["5120"],
+    { name: "Tools & Hardware", icon: "wrench", page: "tools-hardware.html", catalog: "tools", naics: ["423710", "423840"], psc: ["5120"],
       items: "Wrenches, pliers, hammers, screwdrivers, tool sets, shop consumables" },
-    { name: "Food Service & Subsistence", icon: "cup", page: "food-service.html", naics: ["424410", "424490"], onRequest: true, psc: ["7350", "7210", "8915", "8940"],
+    { name: "Food Service & Subsistence", icon: "cup", page: "food-service.html", catalog: "foodservice", naics: ["424410", "424490"], onRequest: true, psc: ["7350", "7210", "8915", "8940"],
       items: "Disposable tableware, cups, cutlery, linens, shelf-stable foods, produce, specialty diet items" },
-    { name: "Animal Care & Feed", icon: "paw", page: "animal-care.html", naics: ["424910"], onRequest: true, psc: ["8710"],
+    { name: "Animal Care & Feed", icon: "paw", page: "animal-care.html", catalog: "animal", naics: ["424910"], onRequest: true, psc: ["8710"],
       items: "Working-dog food and treats, forage, feed, kennel supplies" }
   ],
 

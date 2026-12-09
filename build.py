@@ -1,5 +1,6 @@
 """Builds the hosted site into docs/.
-Run:  python build.py
+Run:  python build.py            (everything, about 15 minutes)
+      python build.py shop/catalog.html [more pages]   (just those pages, no PDF)
 
 1. Inlines styles.css, config.js and app.js into each page (self-contained files).
 2. If Chrome or Edge is installed: saves each page with its lists already filled in,
@@ -27,10 +28,13 @@ def inline():
         pre = "../" if "/" in page else ""
         fac = os.path.join(here, "facilities", "facilities.css")
         for ref, text in ((pre + "styles.css", css), ("../shop/shop.css", rd("shop/shop.css")), ("shop.css", rd("shop/shop.css")),
-                          ("facilities.css", io.open(fac, encoding="utf-8").read() if os.path.exists(fac) else "")):
+                          ("facilities.css", io.open(fac, encoding="utf-8").read() if os.path.exists(fac) else ""), ("catalog.css", rd("shop/catalog.css"))):
             h = h.replace('<link rel="stylesheet" href="%s">' % ref, "<style>\n" + text + "\n</style>")
         h = h.replace('<script src="%sconfig.js"></script>' % pre, "<script>\n" + cfg + "\n</script>")
         h = h.replace('<script src="%sapp.js"></script>' % pre, "<script>\n" + app + "\n</script>")
+        if page == "shop/catalog.html":
+            h = h.replace('<script src="catalog.js"></script>', "<script>\n" + rd("shop/catalog.js") + "\n</script>")
+            assert 'src="catalog.js"' not in h, page
         assert 'rel="stylesheet" href="' not in h.replace("fonts.googleapis.com", "") and 'src="%sconfig.js"' % pre not in h and 'src="%sapp.js"' % pre not in h, page
         os.makedirs(os.path.dirname(os.path.join(docs, page)), exist_ok=True)
         io.open(os.path.join(docs, page), "w", encoding="utf-8", newline="\n").write(h)
@@ -51,7 +55,12 @@ def find_browser():
 def headless(browser, profile, *args):
     cmd = [browser, "--headless=new", "--disable-gpu", "--no-first-run", "--disable-extensions",
            "--user-data-dir=" + profile, "--virtual-time-budget=6000"] + list(args)
-    return subprocess.run(cmd, capture_output=True, timeout=120)
+    for attempt in (1, 2):   # a headless Chrome start now and then hangs; one retry is enough
+        try:
+            return subprocess.run(cmd, capture_output=True, timeout=120)
+        except subprocess.TimeoutExpired:
+            print("WARNING: headless browser timed out (attempt %d)" % attempt)
+    return subprocess.CompletedProcess(cmd, 1, b"", b"")
 
 
 def prerender(browser, profile):
@@ -88,6 +97,9 @@ def make_pdf(browser, profile):
 
 
 if __name__ == "__main__":
+    only = [a for a in sys.argv[1:] if a in PAGES]
+    if only:
+        PAGES = tuple(only)
     inline()
     browser = find_browser()
     if not browser:
@@ -96,6 +108,7 @@ if __name__ == "__main__":
     profile = tempfile.mkdtemp(prefix="signalitic-build-")
     try:
         prerender(browser, profile)
-        make_pdf(browser, profile)
+        if not only:
+            make_pdf(browser, profile)
     finally:
         shutil.rmtree(profile, ignore_errors=True)
