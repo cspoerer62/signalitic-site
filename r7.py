@@ -47,7 +47,7 @@ def first_time(sample_href=None, cap_href=None):
     sample = sample_href if sample_href is not None else SAMPLE_URL
     cap = cap_href if cap_href is not None else CAP_URL
     items = [
-        "<b>Firm fixed-price quote.</b> Firm for 30 days.",
+        "<b>Firm fixed-price quote.</b> Valid through the date printed on the quote.",
         "<b>Maker, part number and country of origin</b> on every line where we can confirm it.",
         "<b>FOB destination.</b>",
         "<b>No account and no minimum.</b>",

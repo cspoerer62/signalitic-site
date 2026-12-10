@@ -912,7 +912,7 @@ def primes_page():
   <div class="sec-head"><div class="sec-num">03</div><div><h2>Terms in brief</h2></div></div>
   <dl class="terms">
     <div><dt>Registration</dt><dd data-f="samTerm"><strong>SAM.gov registration submitted December 8, 2026, activation pending.</strong></dd></div>
-    <div><dt>Business size</dt><dd><strong>Small business</strong>, self-certified in our SAM.gov registration.</dd></div>
+    <div><dt>Business size</dt><dd><strong>Small business</strong> (self-assessed). SAM.gov registration pending.</dd></div>
     <div><dt>Role</dt><dd><strong>Supplier.</strong> We quote supply line items. We do not install, assemble or perform services.</dd></div>
     <div><dt>Delivery</dt><dd><strong>FOB destination</strong> within the United States, with a matching packing list. Tracking when the carrier issues it.</dd></div>
     <div><dt>Payment</dt><dd><strong data-f="paymentLong">EFT on your standard payment terms.</strong></dd></div>
