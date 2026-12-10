@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADA mounting heights cheat sheet | Signalitic Restroom Supply</title>
+<meta name="description" content="Grab bar, mirror, dispenser and reach heights from the 2010 ADA Standards, on one wall.">
+<meta name="theme-color" content="#0A2540">
+<script>document.documentElement.className = "js";</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 rx=%2210%22 fill=%22%230A2540%22/%3E%3Cpath d=%22M20 7c5 7 9 11.5 9 16.5a9 9 0 0 1-18 0C11 18.5 15 14 20 7z%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%223.4%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M16 24.5a4 4 0 0 0 4 4%22 fill=%22none%22 stroke=%22%2300B8D9%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Public+Sans:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* SIGNALITIC INC - office and campus shop. Bright, friendly: white, navy, red-orange and bright blue. */
+:root {
+  --navy: #0b1f3f;
+  --navy-2: #12326a;
+  --blue: #1c5fe0;
+  --blue-deep: #1448b0;
+  --sky: #eaf2ff;
+  --sky-2: #d7e6ff;
+  --red: #c93f12;         /* white text passes AA */
+  --red-bright: #ff6a3d;
+  --red-soft: #ffece5;
+  --ink: #0e1a2b;
+  --muted: #44546a;
+  --faint: #5a6b82;
+  --line: #dce4f0;
+  --accent: var(--red);   /* primary button colour */
+  --accent-ink: #fff;
+  --font: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, monospace;
+  --wrap: 1180px;
+  --shadow: 0 6px 22px rgba(11, 31, 63, 0.09);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; color: var(--ink); background: #fff; font-family: var(--font); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+[hidden] { display: none !important; }
+a { color: var(--blue-deep); }
+.wrap { width: min(var(--wrap), 100% - 40px); margin-inline: auto; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 60; background: var(--navy); color: #fff; padding: 12px 16px; border-radius: 8px; }
+.skip:focus { top: 12px; }
+h1, h2, h3 { font-weight: 800; line-height: 1.12; margin: 0; letter-spacing: -0.015em; }
+
+/* top bar + header */
+.topbar { background: var(--navy); color: #cfe0ff; font-size: 13.5px; }
+.topbar .wrap { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; flex-wrap: wrap; }
+.topbar a { color: #fff; font-weight: 600; text-decoration: none; }
+.topbar a:hover { text-decoration: underline; }
+.head { position: sticky; top: 0; z-index: 40; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.head .wrap { display: flex; align-items: center; gap: 22px; height: 70px; }
+.logo { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--navy); }
+.logo svg { width: 38px; height: 38px; flex: none; border-radius: 10px; }
+.logo strong { font-size: 21px; font-weight: 800; letter-spacing: 0.01em; display: block; line-height: 1.05; }
+.logo small { display: block; font-size: 12px; color: var(--faint); font-weight: 600; }
+.nav { display: flex; gap: 20px; margin-left: auto; align-items: center; font-size: 15px; font-weight: 600; }
+.nav a { color: var(--ink); text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
+.nav a:hover { border-color: var(--blue); }
+.head-actions { display: flex; gap: 10px; align-items: center; }
+.menu-btn { display: none; font: inherit; font-weight: 700; font-size: 14px; background: #fff; color: var(--navy); border: 2px solid var(--navy); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-weight: 700; font-size: 16px; text-decoration: none; padding: 13px 22px; border-radius: 12px; border: 2px solid transparent; cursor: pointer; background: var(--accent); color: var(--accent-ink); box-shadow: 0 4px 14px rgba(201, 63, 18, 0.28); transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(201, 63, 18, 0.32); }
+.btn.blue { background: var(--blue); color: #fff; box-shadow: 0 4px 14px rgba(28, 95, 224, 0.3); }
+.btn.line { background: transparent; color: var(--navy); border-color: var(--navy); box-shadow: none; }
+.btn.line.light { color: #fff; border-color: rgba(255, 255, 255, 0.7); }
+.btn.sm { padding: 10px 16px; font-size: 14.5px; }
+
+/* hero */
+.hero { background: radial-gradient(900px 420px at 85% -10%, #2b6be8 0%, rgba(43, 107, 232, 0) 60%), linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff; padding: 76px 0 84px; position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; right: -120px; bottom: -160px; width: 420px; height: 420px; border-radius: 50%; background: var(--red-bright); opacity: 0.16; }
+.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr); gap: 48px; align-items: center; }
+.pill { display: inline-block; font-size: 13.5px; font-weight: 700; color: #fff; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28); padding: 6px 14px; border-radius: 99px; }
+.hero h1 { font-size: clamp(36px, 5vw, 62px); margin: 18px 0 18px; }
+.hero h1 em { font-style: normal; color: #ff9d7c; }
+.hero .lede { font-size: 19px; color: #d6e3fb; max-width: 34em; margin: 0; }
+.hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.hero-card { background: #fff; color: var(--ink); border-radius: 20px; padding: 24px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28); }
+.hero-card h2 { font-size: 20px; margin-bottom: 14px; }
+.hero-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.hero-card li { display: flex; gap: 12px; align-items: flex-start; font-size: 15.5px; color: var(--muted); }
+.hero-card li b { color: var(--ink); display: block; font-size: 16px; }
+.hero-card li .tile { margin-top: 2px; }
+.crumbs { font-size: 14px; color: #bcd0f3; margin-bottom: 6px; }
+.crumbs a { color: #fff; }
+
+/* tiles */
+.tile { flex: none; width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; background: var(--sky); color: var(--blue); }
+.tile svg { width: 25px; height: 25px; }
+.tile.r, .lc.r .tile { background: var(--red-soft); color: var(--red); }
+.lc.b .tile { background: var(--sky); color: var(--blue); }
+[data-ic] { display: inline-grid; place-items: center; }
+
+/* sections */
+section { padding: 78px 0; }
+section.tint { background: linear-gradient(180deg, var(--sky) 0%, #f6f9ff 100%); }
+section.dark { background: var(--navy); color: #fff; }
+.kick { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; }
+.dark .kick { color: #9cc3ff; }
+.sec-head { max-width: 46em; margin-bottom: 36px; }
+.sec-head h2 { font-size: clamp(28px, 3.6vw, 42px); }
+.sec-head p { margin: 12px 0 0; color: var(--muted); font-size: 18px; }
+.dark .sec-head p { color: #cbdcf7; }
+
+.lines { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.lc { display: flex; flex-direction: column; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px; text-decoration: none; color: var(--ink); box-shadow: var(--shadow); transition: transform .15s, border-color .15s; }
+.lc:hover { transform: translateY(-3px); border-color: var(--blue); }
+.lc b { font-size: 18px; line-height: 1.2; }
+.lc > span:last-child { color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+.lc.flag { background: linear-gradient(135deg, var(--red) 0%, #e8541f 100%); color: #fff; border: 0; grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 18px; flex-wrap: wrap; }
+.lc.flag .tile { background: rgba(255, 255, 255, 0.2); color: #fff; width: 56px; height: 56px; }
+.lc.flag b { font-size: 22px; }
+.lc.flag span:last-child { color: #fff; flex: 1 1 260px; font-size: 16px; }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.cards.two { grid-template-columns: repeat(2, 1fr); }
+.cards.four { grid-template-columns: repeat(4, 1fr); }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 24px; box-shadow: var(--shadow); }
+.card h3 { font-size: 19px; margin: 14px 0 6px; }
+.card p { margin: 0; color: var(--muted); font-size: 16px; }
+.card ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 16px; }
+
+.band { background: linear-gradient(135deg, var(--blue-deep), var(--blue)); color: #fff; border-radius: 24px; padding: 40px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 36px; align-items: center; box-shadow: 0 18px 44px rgba(28, 95, 224, 0.3); }
+.band h2 { font-size: clamp(26px, 3vw, 38px); }
+.band p { color: #dbe8ff; margin: 12px 0 0; }
+.band ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; counter-reset: n; }
+.band li { counter-increment: n; display: flex; gap: 14px; background: rgba(255, 255, 255, 0.12); border-radius: 14px; padding: 14px 16px; font-weight: 600; }
+.band li::before { content: counter(n); flex: none; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: var(--blue-deep); display: grid; place-items: center; font-weight: 800; }
+.band li small { display: block; font-weight: 500; color: #dbe8ff; font-size: 14.5px; }
+
+.steps3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: n; }
+.steps3 .card { counter-increment: n; position: relative; padding-top: 34px; }
+.steps3 .card::before { content: counter(n); position: absolute; top: -18px; left: 22px; width: 38px; height: 38px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 800; display: grid; place-items: center; box-shadow: 0 4px 12px rgba(201, 63, 18, 0.35); }
+.steps3 .card h3 { margin-top: 0; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 8px 16px; font-weight: 600; font-size: 15.5px; box-shadow: var(--shadow); }
+.note { margin-top: 22px; padding: 16px 20px; background: var(--sky); border-left: 5px solid var(--blue); border-radius: 12px; color: var(--ink); font-size: 16px; }
+.note.warn { background: var(--red-soft); border-color: var(--red); }
+.note strong { color: var(--navy); }
+
+/* faq */
+.faq { display: grid; gap: 12px; max-width: 52em; }
+.faq details { background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+.faq summary { cursor: pointer; padding: 18px 56px 18px 20px; font-weight: 700; font-size: 17.5px; list-style: none; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%; background: var(--sky); color: var(--blue-deep); display: grid; place-items: center; font-weight: 800; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq p { margin: 0; padding: 0 20px 20px; color: var(--muted); }
+
+/* product-line page */
+.phero { background: linear-gradient(160deg, var(--navy), var(--navy-2)); color: #fff; padding: 52px 0 56px; position: relative; overflow: hidden; }
+.phero::after { content: ""; position: absolute; right: -90px; top: -110px; width: 320px; height: 320px; border-radius: 50%; background: var(--red-bright); opacity: 0.18; }
+.phero .wrap { position: relative; z-index: 1; }
+.phero h1 { font-size: clamp(32px, 4.4vw, 52px); margin: 8px 0 14px; }
+.phero p { color: #d6e3fb; max-width: 40em; font-size: 18.5px; margin: 0; }
+.phero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.types { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.tc { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px; }
+.tc .draw { height: 84px; border-radius: 12px; background: var(--sky); display: grid; place-items: center; color: var(--blue); }
+.tc:nth-child(even) .draw { background: var(--red-soft); color: var(--red); }
+.tc .draw svg { width: 92px; height: 66px; }
+.tc h3 { font-size: 18px; }
+.tc p { margin: 0; color: var(--muted); font-size: 15.5px; }
+.group { margin-top: 44px; }
+.group:first-child { margin-top: 0; }
+.group > h2 { font-size: 26px; margin-bottom: 6px; }
+.group > p { margin: 0 0 18px; color: var(--muted); }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 28px; }
+.checks li { display: flex; gap: 10px; align-items: flex-start; }
+.checks li::before { content: ""; flex: none; width: 22px; height: 22px; margin-top: 2px; border-radius: 50%; background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.checks b { color: var(--navy); }
+.codes2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.codes2 h3 { font-size: 16px; margin-bottom: 8px; }
+.codes2 ul { list-style: none; margin: 0; padding: 0; font-size: 15px; color: var(--muted); display: grid; gap: 4px; }
+.codes2 li b { font-family: var(--mono); color: var(--ink); margin-right: 6px; }
+.cta { background: linear-gradient(135deg, var(--red), #e8541f); color: #fff; border-radius: 24px; padding: 38px; display: flex; gap: 24px; justify-content: space-between; align-items: center; flex-wrap: wrap; box-shadow: 0 16px 40px rgba(201, 63, 18, 0.28); }
+.cta h2 { font-size: clamp(24px, 3vw, 34px); }
+.cta p { margin: 8px 0 0; color: #fff; max-width: 36em; }
+.cta .btn { background: #fff; color: var(--red); box-shadow: none; }
+.other { display: flex; flex-wrap: wrap; gap: 10px; }
+.other a { text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 8px 16px; font-weight: 600; font-size: 15px; color: var(--navy); }
+.other a:hover { border-color: var(--blue); }
+
+/* quote form */
+.qform { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 26px; box-shadow: var(--shadow); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.qform .f.wide, .qform .send, .qform .fallback { grid-column: 1 / -1; }
+.qform label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 5px; color: var(--navy); }
+.qform input, .qform select, .qform textarea { width: 100%; font: inherit; font-size: 16px; padding: 11px 13px; border: 1.5px solid #b7c4d8; border-radius: 10px; background: #fff; color: var(--ink); }
+.qform textarea { resize: vertical; }
+.qform ::placeholder { color: #6b7a90; opacity: 1; }
+.qform .send { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.qform .send small { color: var(--muted); font-size: 14px; max-width: 32em; }
+.qform .send small.err { color: #b3260e; font-weight: 700; }
+.qform .fallback { border-top: 1px solid var(--line); padding-top: 16px; }
+.qform .fallback textarea { font-family: var(--mono); font-size: 13.5px; margin: 8px 0 12px; }
+.qside p { color: var(--muted); }
+.qgrid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 40px; align-items: start; }
+.qside .direct a { font-size: 22px; font-weight: 800; text-decoration: none; color: var(--blue-deep); word-break: break-all; }
+
+/* footer */
+footer { background: var(--navy); color: #c4d3ee; padding: 52px 0 36px; font-size: 15px; }
+footer .cols { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 36px; }
+footer h4 { color: #fff; margin: 0 0 10px; font-size: 15px; }
+footer a { color: #c4d3ee; display: block; padding: 3px 0; text-decoration: none; }
+footer a:hover { color: #fff; text-decoration: underline; }
+footer .big { color: #fff; font-weight: 800; font-size: 24px; margin-bottom: 8px; }
+footer .doors { border-top: 1px solid rgba(255, 255, 255, 0.18); margin-top: 30px; padding-top: 20px; }
+footer .doors b { color: #fff; font-size: 14.5px; margin-right: 10px; }
+footer .doors a { display: inline-block; margin: 4px 14px 4px 0; color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+footer .fine { margin-top: 22px; font-size: 13.5px; color: #a9bcdc; }
+
+/* reveal */
+.js .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; transition-delay: var(--d, 0s); }
+.js .rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+@media (max-width: 1100px) {
+  .menu-btn { display: inline-block; }
+  .head .wrap { position: relative; }
+  .nav { display: none; position: absolute; left: -20px; right: -20px; top: 100%; flex-direction: column; align-items: stretch; gap: 0; background: #fff; padding: 6px 20px 12px; border-bottom: 1px solid var(--line); box-shadow: 0 14px 24px rgba(11, 31, 63, 0.14); margin: 0; }
+  .head.open .nav { display: flex; }
+  .nav a { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .nav a:last-child { border-bottom: 0; }
+  .head-actions { margin-left: auto; }
+}
+@media (max-width: 900px) {
+  .hero .wrap, .band, .qgrid { grid-template-columns: 1fr; }
+  .cards, .cards.four, .steps3 { grid-template-columns: 1fr 1fr; }
+  footer .cols { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  section { padding: 56px 0; }
+  .hero { padding: 48px 0 56px; }
+  .cards, .cards.two, .cards.four, .steps3, .checks, .codes2, .qform { grid-template-columns: 1fr; }
+  .steps3 { gap: 30px; }
+  .band, .cta { padding: 26px; }
+  footer .cols { grid-template-columns: 1fr; }
+  .logo small { display: none; }
+  .logo strong { font-size: 18px; }
+  .head .wrap { gap: 10px; height: 62px; }
+  .head-actions .btn { padding: 9px 12px; font-size: 14px; }
+  .topbar .wrap { font-size: 12.5px; }
+}
+
+/* registration trust strip */
+.regstrip { background: var(--sky); border-bottom: 1px solid var(--line); font-size: 13px; color: var(--ink); }
+.regstrip .wrap { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 7px 0; }
+.regstrip b { font-family: var(--mono); font-weight: 600; }
+.regstrip span:last-child { font-weight: 700; color: var(--blue-deep); }
+
+/* R7 BEGIN (generated by r7.py: edit there, then run python gen_site.py) */
+.respline{background:#fff6d6;border-bottom:1px solid #ecd98f;color:#1b2430;font-size:14px;line-height:1.35}
+.respline .wrap{padding:7px 0;text-align:center}
+.respline a{color:inherit;font-weight:800}
+@media (min-width:641px){.respline span{white-space:nowrap}}
+.hbuy{padding:52px 0;background:#fff}
+.hbuy .hb-head{margin-bottom:20px}
+.hbuy h2{margin:6px 0 0;font-size:clamp(26px,3vw,36px);line-height:1.15}
+.r7-k{display:inline-block;font:700 13px/1 inherit;letter-spacing:.08em;text-transform:uppercase;color:#475467}
+.hb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.hb-card{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid #d7dde6;border-top:4px solid #1b2430;border-radius:12px;padding:20px}
+.hb-card h3{margin:0;font-size:21px}
+.hb-card p{margin:0;flex:1;font-size:16px;line-height:1.5;color:#334155}
+.hb-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.hb-act .btn{flex:1 1 140px;justify-content:center;text-align:center}
+.ftv{padding:34px 0;background:#f3f6fa;border-top:1px solid #d7dde6;border-bottom:1px solid #d7dde6}
+.ftv h2{margin:0 0 14px;font-size:clamp(22px,2.4vw,28px)}
+.ftv ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 26px}
+.ftv li{position:relative;padding-left:26px;font-size:16px;line-height:1.45;color:#1b2430}
+.ftv li::before{content:"";position:absolute;left:3px;top:.45em;width:11px;height:6px;border-left:3px solid #12663b;border-bottom:3px solid #12663b;transform:rotate(-45deg)}
+.ftv a{color:inherit;font-weight:700}
+.ftv .mono{font-family:ui-monospace,Consolas,monospace}
+.ftv-more{margin:16px 0 0;font-size:15.5px}
+.veh{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0;padding:14px 18px;border:1px solid #d7dde6;border-radius:12px;background:#fff;font-size:15.5px}
+.veh b{margin-right:4px}
+.veh span{padding:4px 10px;border-radius:99px;background:#f3f6fa;border:1px solid #d7dde6;color:#1b2430}
+.vehwrap{padding:22px 0;background:#fff}
+.rfq-alt{grid-column:1/-1;margin:14px 0 0;padding-top:12px;border-top:1px dashed #c9d2de}
+.rfq-alt-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rfq-alt-lbl{font-weight:700;font-size:14.5px;color:#475467;margin-right:2px}
+.rfq-alt .btn{min-height:42px;padding:0 14px;font-size:15px;white-space:nowrap}
+.rfq-alt-line{margin:10px 0 0;font-size:15.5px;line-height:1.45}
+.rfq-alt-line a{font-weight:700}
+.mbar{display:none}
+@media (max-width:900px){.hb-grid{grid-template-columns:1fr}.ftv ul{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){
+  .respline{font-size:12.5px}
+  .respline .wrap{padding:6px 0;text-align:left}
+  .hbuy{padding:34px 0}
+  .ftv ul{grid-template-columns:1fr}
+  .veh{padding:12px}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d7dde6}
+  .mbar .btn{min-height:48px;padding:0 8px;font-size:16px;justify-content:center;text-align:center;white-space:normal}
+  body:has(>.mbar){padding-bottom:84px}
+  body .qfab{bottom:88px}
+  .rfq-alt .btn{flex:1 1 auto;justify-content:center}
+}
+/* R7 END */
+
+/* SIGNALITIC INC - catalog page. Extends shop.css (same tokens). */
+.sr { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+body.qopen { overflow: hidden; }
+
+/* hero search */
+.cat-hero { padding: 44px 0 46px; }
+.cat-search { position: relative; display: flex; gap: 10px; margin-top: 24px; max-width: 760px; }
+.cat-search-field { position: relative; flex: 1 1 auto; min-width: 0; display: block; }
+.cat-search input { width: 100%; min-width: 0; font: inherit; font-size: 17px; padding: 14px 16px 14px 48px; border: 2px solid transparent; border-radius: 14px; background: #fff; color: var(--ink); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22); }
+.cat-search input::placeholder { color: #5f6f86; opacity: 1; }
+.cat-search input:focus-visible { outline: 3px solid var(--red-bright); outline-offset: 2px; }
+.cat-search-ic { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; color: var(--blue-deep); pointer-events: none; display: grid; place-items: center; }
+.cat-search-ic svg { width: 22px; height: 22px; }
+.cat-search .btn { flex: none; }
+
+.cat-main { padding: 30px 0 70px; }
+.cat-note { margin: 0 0 18px; }
+
+/* line chips */
+.cat-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.cat-chip { font: inherit; font-size: 14.5px; font-weight: 700; color: var(--navy); background: #fff; border: 1.5px solid var(--line); border-radius: 99px; padding: 8px 14px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; transition: border-color .12s, background .12s; }
+.cat-chip b { font-family: var(--mono); font-size: 12.5px; font-weight: 600; color: var(--blue-deep); background: var(--sky); border-radius: 99px; padding: 1px 8px; }
+.cat-chip:hover { border-color: var(--blue); }
+.cat-chip.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+.cat-chip.on b { background: rgba(255, 255, 255, 0.2); color: #fff; }
+.cat-chip.zero:not(.on) { color: #6c7b90; }
+
+/* layout */
+.cat-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 30px; align-items: start; }
+.cat-side { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow-y: auto; padding-right: 4px; }
+.cat-filter-btn { display: none; }
+.cat-badge { background: var(--red); color: #fff; font-size: 12px; border-radius: 99px; padding: 0 7px; margin-left: 4px; }
+.cat-fs { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px 16px; margin: 0 0 14px; background: #fff; min-width: 0; }
+.cat-fs legend { font-weight: 800; font-size: 14.5px; color: var(--navy); padding: 0 6px; }
+.cat-fs legend label { font-weight: 800; }
+.cat-fs select { width: 100%; font: inherit; font-size: 15.5px; padding: 9px 10px; border: 1.5px solid #b7c4d8; border-radius: 10px; background: #fff; color: var(--ink); }
+.cat-help { margin: 8px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+.cat-check, .cat-radio { display: flex; align-items: flex-start; gap: 9px; padding: 6px 0; font-size: 15px; cursor: pointer; line-height: 1.35; }
+.cat-check input, .cat-radio input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--blue); }
+.cat-radio span { flex: 1 1 auto; }
+.cat-radio b { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--faint); margin-top: 2px; }
+.cat-radio.zero { color: #6c7b90; }
+.cat-side .btn.sm { width: 100%; justify-content: center; }
+
+.cat-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.cat-count { margin: 0; font-weight: 700; color: var(--navy); font-size: 16.5px; }
+
+/* result cards */
+.cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 16px; }
+.ccard { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.cc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.cc-tile { width: 48px; height: 48px; border-radius: 13px; display: grid; place-items: center; background: var(--sky); color: var(--blue); flex: none; }
+.cc-tile.t1 { background: var(--red-soft); color: var(--red); }
+.cc-tile svg { width: 27px; height: 27px; }
+.cc-badges { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
+.cc-badge { font-size: 11.5px; font-weight: 800; letter-spacing: 0.02em; border-radius: 99px; padding: 3px 9px; }
+.cc-badge.epa { background: #e3f4e6; color: #17602b; }
+.cc-badge.sds { background: var(--sky-2); color: var(--blue-deep); }
+.cc-name { font-size: 16px; line-height: 1.3; font-weight: 800; overflow-wrap: anywhere; }
+.cc-pack { margin: 0; font-size: 14px; color: var(--muted); }
+.cc-specs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+.cc-specs li { font-size: 12.5px; background: #f2f6fc; border: 1px solid var(--line); border-radius: 8px; padding: 2px 8px; color: var(--ink); overflow-wrap: anywhere; }
+.cc-specs li span { color: var(--faint); font-weight: 600; }
+.cc-ab { margin: 0; font-size: 13px; color: #7a3410; background: var(--red-soft); border-radius: 8px; padding: 6px 10px; }
+.cc-buy { margin-top: auto; padding-top: 6px; display: flex; gap: 8px; align-items: center; }
+.cc-qty, .ql-qty, #qcQty { width: 72px; flex: none; font: inherit; font-size: 15.5px; padding: 9px 8px; border: 1.5px solid #b7c4d8; border-radius: 10px; text-align: center; background: #fff; color: var(--ink); }
+.cc-add { flex: 1 1 auto; justify-content: center; }
+.cc-add.done { background: #17602b; box-shadow: none; }
+.cat-more { text-align: center; margin-top: 24px; }
+.cat-empty { text-align: center; background: var(--sky); border-radius: 18px; padding: 36px 20px; }
+.cat-empty h2 { font-size: 24px; margin-bottom: 8px; }
+.cat-empty p { color: var(--muted); margin: 8px 0; }
+.cat-fine { margin: 34px 0 0; color: var(--muted); font-size: 14px; max-width: 52em; }
+
+/* floating quote button */
+.qfab { position: fixed; right: 18px; bottom: 18px; z-index: 45; display: inline-flex; align-items: center; gap: 10px; font: inherit; font-weight: 800; font-size: 16px; color: #fff; background: var(--navy); border: 2px solid #fff; border-radius: 99px; padding: 12px 18px 12px 16px; cursor: pointer; box-shadow: 0 10px 28px rgba(11, 31, 63, 0.4); }
+.qfab svg { width: 22px; height: 22px; }
+.qfab b { min-width: 26px; height: 26px; border-radius: 99px; background: #fff; color: var(--navy); display: grid; place-items: center; font-size: 14px; padding: 0 7px; }
+.qfab.has { background: var(--red); }
+.qfab.has b { color: var(--red); }
+.qfab:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+/* quote panel */
+.qscrim { position: fixed; inset: 0; background: rgba(11, 31, 63, 0.55); z-index: 70; }
+.qpanel { position: fixed; top: 0; right: 0; bottom: 0; width: min(460px, 100vw); background: #fff; z-index: 80; display: flex; flex-direction: column; box-shadow: -18px 0 50px rgba(0, 0, 0, 0.3); }
+.qpanel[hidden] { display: none; }
+.qp-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; background: var(--navy); color: #fff; }
+.qp-head h2 { font-size: 20px; }
+.qp-x { font: inherit; font-size: 30px; line-height: 1; width: 42px; height: 42px; border-radius: 10px; border: 2px solid rgba(255, 255, 255, 0.5); background: transparent; color: #fff; cursor: pointer; }
+.qp-x:focus-visible { outline: 3px solid var(--red-bright); outline-offset: 2px; }
+.qp-body { overflow-y: auto; padding: 16px 18px 26px; flex: 1 1 auto; }
+.qp-empty { color: var(--muted); background: var(--sky); border-radius: 12px; padding: 14px 16px; margin: 0 0 14px; }
+.qlines { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 10px; }
+.qline { display: grid; gap: 8px; border: 1px solid var(--line); border-radius: 14px; padding: 12px; background: #fbfdff; }
+.ql-main b { display: block; font-size: 15px; line-height: 1.3; overflow-wrap: anywhere; }
+.ql-main small { color: var(--muted); font-size: 13px; }
+.ql-ctl { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+.ql-rm { font: inherit; font-size: 14px; font-weight: 700; color: var(--red); background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 8px 4px; }
+.ql-rm:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.qcustom { border: 1.5px dashed #9fb4d6; border-radius: 14px; padding: 12px; margin-bottom: 18px; background: #f6f9ff; }
+.qcustom label, .qsend label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 5px; color: var(--navy); }
+.qc-row { display: flex; gap: 8px; align-items: center; }
+.qc-row input:first-child { flex: 1 1 auto; min-width: 0; }
+.qcustom input, .qsend input, .qsend select, .qsend textarea { font: inherit; font-size: 15.5px; padding: 10px 11px; border: 1.5px solid #b7c4d8; border-radius: 10px; background: #fff; color: var(--ink); }
+.qsend .f input, .qsend .f select { width: 100%; }
+.qsend { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; border-top: 1px solid var(--line); padding-top: 16px; }
+.qsend .qp-msg, .qsend .qp-actions, .qsend .fallback { grid-column: 1 / -1; }
+.qp-msg { margin: 0; font-size: 13.5px; color: var(--muted); }
+.qp-msg.err { color: #b3260e; font-weight: 700; }
+.qp-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.qsend .fallback { border-top: 1px solid var(--line); padding-top: 12px; }
+.qsend .fallback p { margin: 0 0 8px; font-size: 14px; }
+.qsend .fallback textarea { width: 100%; font-family: var(--mono); font-size: 12.5px; margin: 0 0 10px; }
+.qpanel input:focus-visible, .qpanel select:focus-visible, .qpanel textarea:focus-visible, .cat-main input:focus-visible, .cat-main select:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+@media (max-width: 900px) {
+  .cat-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .cat-side { position: static; max-height: none; overflow: visible; padding: 0; }
+  .cat-filter-btn { display: inline-flex; width: 100%; justify-content: center; }
+  .cat-filters { display: none; margin-top: 12px; }
+  .cat-filters.open { display: block; }
+}
+@media (max-width: 640px) {
+  .cat-hero { padding: 30px 0 34px; }
+  .cat-search { flex-direction: column; }
+  .cat-search .btn { justify-content: center; }
+  .cat-chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding: 2px 20px 8px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+  .cat-chip { flex: none; scroll-snap-align: start; }
+  .cat-grid { grid-template-columns: minmax(0, 1fr); }
+  .qsend { grid-template-columns: 1fr; }
+  .qfab { right: 12px; bottom: 12px; padding: 11px 14px; }
+}
+
+/* table view */
+.cat-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cat-view { display: inline-flex; border: 2px solid var(--line); border-radius: 10px; overflow: hidden; }
+.cat-view button { border: 0; background: #fff; padding: 8px 14px; font: 700 15px var(--font); color: var(--muted); cursor: pointer; min-height: 40px; }
+.cat-view button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.cat-grid.tableview { display: block; }
+.ctable-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.ctable { width: 100%; border-collapse: collapse; font-size: 15px; }
+.ctable thead th { position: sticky; top: 0; background: var(--sky); color: var(--navy); text-align: left; font-size: 13.5px; text-transform: uppercase; letter-spacing: .03em; padding: 12px 12px; white-space: nowrap; }
+.ctable tbody th { text-align: left; font-weight: 600; padding: 12px; min-width: 260px; line-height: 1.35; }
+.ctable td { padding: 12px; border-top: 1px solid var(--line); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ctable tbody th { border-top: 1px solid var(--line); }
+.ctable tbody tr:hover { background: var(--sky); }
+.ctable .tb { display: flex; gap: 6px; align-items: center; }
+.ctable .cc-qty { width: 72px; }
+.ctable .cc-badge { margin-left: 6px; vertical-align: middle; }
+@media (max-width: 899px) { .cat-view { display: none; } }
+.ctable { font-size: 14.5px; }
+.ctable thead th, .ctable td, .ctable tbody th { padding: 10px 9px; }
+.ctable tbody th { min-width: 210px; }
+.ctable td.nil { color: var(--faint); }
+.ctable .cc-qty { width: 60px; min-height: 40px; padding: 6px; }
+.ctable .cc-add { min-height: 40px; padding: 0 12px; }
+.ctable tbody th { white-space: normal; }
+.ctable td:nth-child(2) { white-space: normal; min-width: 90px; }
+
+
+/* sector sites: group tiles, liner table, shared bits */
+.gtiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.gtile { display: flex; flex-direction: column; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px; text-decoration: none; color: var(--ink); box-shadow: var(--shadow); transition: transform .15s, border-color .15s; min-width: 0; }
+.gtile:hover { transform: translateY(-3px); border-color: var(--blue); }
+.gtile .draw { height: 92px; border-radius: 12px; background: var(--sky); display: grid; place-items: center; color: var(--blue); }
+.gtile:nth-child(even) .draw { background: var(--red-soft); color: var(--red); }
+.gtile .draw svg { width: 100px; height: 72px; }
+.gtile b { font-size: 18px; line-height: 1.2; }
+.gtile .d { color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+.gtile .more { margin-top: auto; padding-top: 4px; font-weight: 700; color: var(--blue-deep); font-size: 14.5px; }
+.cards.two { grid-template-columns: repeat(2, 1fr); }
+table.sizes { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 16px; }
+table.sizes th { text-align: left; background: var(--navy); color: #fff; padding: 12px 14px; font-weight: 700; }
+table.sizes th:first-child { border-radius: 8px 0 0 0; }
+table.sizes th:last-child { border-radius: 0 8px 0 0; }
+table.sizes td { padding: 12px 14px; border-top: 1px solid var(--line); }
+table.sizes td:first-child { font-weight: 800; font-family: var(--mono); }
+.footer-note { color: var(--muted); }
+@media (max-width: 1000px) { .gtiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .gtiles { grid-template-columns: minmax(0, 1fr); } .gtile .draw { height: 80px; } }
+/* ==================================================================
+   SIGNALITIC FAMILY LAYER - shared by the sector sites (paper, restroom, safety).
+   Brief: strategy/design-research/10-design-briefs.md section A.
+   Loaded after shop.css + catalog.css. Each site sets only the five theme tokens
+   (--brand --deep --bright --tint --accent) plus --action/--action-ink and --display.
+   ================================================================== */
+:root{
+  --ink:#0B1220;--slate:#475467;--mist:#F5F7FB;--field:#667085;--line:#DCE3EC;--r:12px;
+  --body:"Public Sans","Segoe UI",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+  /* old shop.css names, mapped onto the family tokens so the catalog and quote panel follow the theme */
+  --navy:var(--deep);--navy-2:var(--deep);--blue:var(--brand);--blue-deep:var(--deep);--sky:var(--tint);--sky-2:var(--tint);
+  --red:var(--brand);--red-bright:var(--bright);--red-soft:var(--tint);--accent:var(--action);--accent-ink:var(--action-ink);
+  --muted:var(--slate);--faint:var(--slate);--font:var(--body);--wrap:1200px;--shadow:0 10px 30px -18px rgba(11,18,32,.35);
+}
+body{font-family:var(--body);font-size:18px;line-height:1.55;color:var(--ink)}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.015em;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:var(--deep)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* buttons: one action colour per site */
+.btn{background:var(--action);color:var(--action-ink);border:2px solid transparent;border-radius:10px;min-height:50px;padding:0 22px;font:700 17px/1 var(--body);
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;box-shadow:none;white-space:nowrap;cursor:pointer;transition:filter .15s,transform .15s}
+.btn:hover{filter:brightness(.94);color:var(--action-ink);box-shadow:none;transform:none}
+.btn.sm{min-height:44px;padding:0 16px;font-size:16px}
+.btn.line,.btn.line.light{background:#fff;color:var(--deep);border-color:var(--deep);box-shadow:none}
+.btn.line:hover{background:var(--tint)}
+.btn.blue{background:var(--brand);color:#fff}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.btn.ghost:hover{background:rgba(255,255,255,.1);color:#fff}
+
+/* one-line strip */
+.fstrip{background:var(--ink);color:#C9D2DE;font-size:14px}
+.fstrip .wrap{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;min-height:38px;flex-wrap:wrap}
+.fstrip .wrap>div{display:flex;gap:6px 20px;flex-wrap:wrap;align-items:center}
+.fstrip b{color:#fff;font-weight:600}
+.fstrip a{color:#fff;font-weight:600;text-decoration:none}
+.fstrip a:hover{text-decoration:underline}
+.fstrip i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bright);margin-right:8px}
+
+/* header: logo, search, links, quote list */
+.fhead{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+.fhead .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;min-height:76px}
+.fhead .wrap>.flogo,.fhead .wrap>.fsearch,.fhead .wrap>.fhead-act{margin:14px 0}
+.flogo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);flex:none}
+.flogo svg{width:42px;height:42px;border-radius:10px}
+.flogo strong{display:block;font:800 19px/1.05 var(--display);letter-spacing:-.01em}
+.flogo small{display:block;font-size:14px;color:var(--slate);margin-top:3px}
+.fsearch{flex:1 1 auto;display:flex;max-width:620px;border:2px solid var(--field);border-radius:12px;overflow:hidden;background:#fff}
+.fsearch:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent)}
+.fsearch input{flex:1;min-width:0;border:0;padding:0 14px;font:16px var(--body);min-height:46px;background:transparent}
+.fsearch input:focus{outline:none}
+.fsearch button{border:0;background:var(--brand);color:#fff;padding:0 16px;font:700 15px var(--body);cursor:pointer}
+.fnav{display:flex;gap:4px;order:5;flex:1 0 100%;border-top:1px solid var(--line);padding:4px 0;margin:0 -10px}
+.fnav a{white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:600;font-size:15.5px;padding:10px 10px;border-radius:8px}
+.fnav a:hover{background:var(--tint);color:var(--deep)}
+.fnav a.tool{color:var(--deep)}
+.fhead-act{display:flex;gap:10px;align-items:center;margin-left:auto}
+.qpill{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:var(--tint);color:var(--deep);font-weight:700;font-size:15px;text-decoration:none;border:2px solid transparent}
+.qpill:hover{border-color:var(--deep)}
+.qpill b{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:999px;background:var(--deep);color:#fff;font-size:13px;padding:0 6px}
+.fmenu{display:none;min-height:44px;padding:0 14px;border:2px solid var(--ink);background:#fff;border-radius:10px;font:700 16px var(--body);cursor:pointer}
+
+/* hero */
+.fhero{padding:0;position:relative;overflow:hidden;background:var(--hero-bg);color:var(--hero-ink)}
+.fhero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;padding:60px 0 68px}
+.fhero .kicker{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;padding:8px 14px;border-radius:999px;background:var(--kicker-bg);color:var(--kicker-ink);margin-bottom:20px}
+.fhero h1{font-size:clamp(36px,4.6vw,58px);font-weight:800;line-height:1.14;color:var(--hero-ink)}
+.fhero h1 mark{background:var(--bright);color:var(--ink);padding:0 .12em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.fhero .lede{margin-top:20px;font-size:20px;color:var(--hero-sub);max-width:36em}
+.fhero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.fhero .art{position:absolute;inset:0;pointer-events:none;opacity:var(--art-op,.5)}
+
+/* trust strip */
+.ftrust{background:#fff;border-bottom:1px solid var(--line)}
+.ftrust ul{list-style:none;margin:0 auto;padding:16px 0;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+.ftrust li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;white-space:nowrap}
+.ftrust li svg{width:22px;height:22px;color:var(--brand);flex:none}
+
+/* sections */
+.fsec{padding:68px 0}
+.fsec.mist{background:var(--mist)}
+.fsec.tint{background:var(--tint)}
+.fsec.dark{background:var(--deep);color:#fff}
+.fsec.slim{padding:44px 0}
+.fsec.slim h2{font-size:clamp(26px,2.8vw,34px)}
+.fsec.dark h2,.fsec.dark h3{color:#fff}
+.fhd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:36px}
+.fhd h2{font-size:clamp(30px,3.4vw,42px);font-weight:800;line-height:1.08}
+.fhd p{font-size:19px;color:var(--slate)}
+.fsec.dark .fhd p{color:rgba(255,255,255,.82)}
+.kick{display:block;font:700 14px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+.fsec.dark .kick{color:var(--bright)}
+
+/* job / type tiles */
+.jtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.jtile{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s,border-color .15s}
+.jtile:hover{transform:translateY(-3px);border-color:var(--deep);box-shadow:0 18px 34px -22px rgba(11,18,32,.5)}
+.jtile .pic{height:132px;display:grid;place-items:center;background:var(--tile-bg,var(--tint));color:var(--tile-ink,var(--deep))}
+.jtile:nth-child(4n+2) .pic{--tile-bg:var(--tile2,var(--tint))}
+.jtile:nth-child(4n+3) .pic{--tile-bg:var(--tile3,var(--tint))}
+.jtile:nth-child(4n+4) .pic{--tile-bg:var(--tile4,var(--tint))}
+.jtile .pic svg{width:116px;height:84px}
+.jtile .tx{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.jtile b{font:800 19px/1.15 var(--display)}
+.jtile span.d{font-size:15px;color:var(--slate);line-height:1.45}
+.jtile .n{margin-top:auto;padding-top:6px;font:700 14px var(--mono);color:var(--deep)}
+
+/* product cards on the home page */
+.pcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pcard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pcard .pic{height:150px;display:grid;place-items:center;background:var(--tint);color:var(--deep);position:relative}
+.pcard .pic svg{width:120px;height:86px}
+.pcard .badge{position:absolute;left:12px;top:12px;font:700 13px/1 var(--body);padding:6px 9px;border-radius:999px;background:#fff;color:var(--deep);border:1px solid var(--line)}
+.pcard .tx{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pcard h3{font:700 17px/1.3 var(--body);letter-spacing:0}
+.pcard .pk{font:600 14px var(--mono);color:var(--slate)}
+.pcard .chips{display:flex;flex-wrap:wrap;gap:6px}
+.pcard:nth-child(4n+2) .pic{background:var(--tile2)}.pcard:nth-child(4n+3) .pic{background:var(--tile3)}.pcard:nth-child(4n+4) .pic{background:var(--tile4)}
+.pcard .chips span{font-size:14px;font-weight:600;background:var(--mist);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.price{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--deep);background:var(--tint);border-radius:10px;padding:8px 10px}
+.price::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand)}
+.pcard .go{margin-top:auto;font-weight:700;text-decoration:none;font-size:16px;padding-top:4px}
+
+/* tool band (finder, selectors) */
+.tool{background:#fff;color:var(--ink);border-radius:20px;box-shadow:0 30px 60px -30px rgba(0,0,0,.55);overflow:hidden}
+.tool-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;background:var(--tint);font-weight:800;font-family:var(--display);font-size:18px;color:var(--deep)}
+.tool-top small{font:600 14px var(--body);color:var(--slate)}
+.tool-body{padding:20px 22px 22px;display:grid;gap:18px}
+.tq{border:0;margin:0;padding:0;display:grid;gap:10px}
+.tq legend{font-weight:700;font-size:16px;margin-bottom:8px;padding:0}
+.tq legend span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--deep);color:#fff;font:700 13px var(--mono);margin-right:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt label{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:12px 8px;border:2px solid var(--line);border-radius:12px;font-weight:700;font-size:14.5px;line-height:1.25;cursor:pointer;background:#fff;min-height:44px}
+.opt label svg{width:56px;height:40px;color:var(--deep)}
+.opt input:checked+label{border-color:var(--deep);background:var(--tint);box-shadow:inset 0 0 0 1px var(--deep)}
+.opt input:focus-visible+label{outline:3px solid var(--brand);outline-offset:2px}
+.opts.row{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+.opts.row label{flex-direction:row;justify-content:center;padding:10px 8px}
+.tres{border-top:1px solid var(--line);padding-top:16px}
+.tres h4{margin:0 0 4px;font:800 20px var(--display)}
+.tres p{font-size:15.5px;color:var(--slate);margin:0}
+.tres ul{list-style:none;margin:12px 0 0;padding:0 4px 0 0;display:grid;gap:8px;max-height:330px;overflow:auto;overscroll-behavior:contain}
+.tres li small{color:var(--slate);font-size:14px}
+.tres li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15.5px}
+.fit{font:700 12.5px/1 var(--body);text-transform:uppercase;letter-spacing:.04em;padding:6px 8px;border-radius:6px;white-space:nowrap}
+.fit.yes{background:#DDF5E7;color:#0E5C33}
+.fit.likely{background:#E6F6EC;color:#14613A;box-shadow:inset 0 0 0 1px #9AD7B1}
+.fit.check{background:#FFF1D6;color:#7A4E08}
+.fit.no{background:#F1F3F6;color:#475467}
+.tres .add{border:0;background:var(--deep);color:#fff;font:700 14px var(--body);padding:9px 12px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.tres .add[disabled]{background:#0E5C33}
+.tfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:14.5px;color:var(--slate)}
+
+/* public buyers panel */
+.pub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.pub-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+.pub-card h3{font-size:22px;margin-bottom:12px}
+.pub-card dl{margin:0;display:grid}
+.pub-card dl div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid var(--line);font-size:16px}
+.pub-card dt{color:var(--slate)}
+.pub-card dd{margin:0;font-weight:700;text-align:right}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ticks li{display:grid;grid-template-columns:26px 1fr;gap:12px;font-size:16px}
+.ticks li::before{content:"";width:24px;height:24px;border-radius:50%;background:#DDF5E7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%230E5C33' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.ticks b{display:block}
+.ticks span{color:var(--slate)}
+.pill2{display:inline-flex;align-items:center;gap:7px;font:600 14px/1 var(--body);padding:6px 10px;border-radius:999px;background:#FFF3D6;color:#7A4E08;white-space:nowrap}
+
+/* shortcut links (certifications, standards) */
+.shorts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.short{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;text-decoration:none;color:var(--ink)}
+.short:hover{border-color:var(--deep)}
+.short .ic{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--tint);color:var(--deep);font:800 15px var(--mono)}
+.short b{display:block;font:800 19px/1.2 var(--display)}
+.short span{display:block;font-size:15.5px;color:var(--slate);margin-top:4px}
+
+/* doors (audiences) */
+.doors3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.door{background:#fff;border:1px solid var(--line);border-top:6px solid var(--brand);border-radius:14px;padding:20px;text-decoration:none;color:var(--ink)}
+.door:nth-child(2){border-top-color:var(--accent)}
+.door:nth-child(3){border-top-color:var(--deep)}
+.door:nth-child(4){border-top-color:var(--bright)}
+.door b{display:block;font:800 18px var(--display)}
+.door span{display:block;font-size:15px;color:var(--slate);margin-top:6px}
+
+/* faq */
+.ffaq{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.ffaq details{background:#fff;border:1px solid var(--line);border-radius:12px}
+.ffaq summary{list-style:none;cursor:pointer;padding:16px 20px;font-weight:700;display:flex;justify-content:space-between;gap:14px}
+.ffaq summary::-webkit-details-marker{display:none}
+.ffaq summary::after{content:"+";font:700 22px/1 var(--display);color:var(--brand)}
+.ffaq details[open] summary::after{content:"\2212"}
+.ffaq details p{padding:0 20px 18px;margin:0;color:var(--slate);font-size:16.5px}
+
+/* footer */
+.ffoot{background:var(--ink);color:#B9C3D0;padding:60px 0 48px;font-size:16px}
+.ffoot .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+.ffoot .big{font:800 24px var(--display);color:#fff}
+.ffoot h4{color:#fff;font-size:15px;margin:0 0 10px}
+.ffoot a{display:block;color:#DCE3EC;padding:4px 0;text-decoration:none}
+.ffoot a:hover{color:#fff;text-decoration:underline}
+.ffoot .id{margin-top:12px;font:14px/1.8 var(--mono)}
+.ffoot .doors{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}
+.ffoot .doors b{color:#fff;margin-right:6px;font-size:15px}
+.ffoot .doors a{text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 14px;font-size:15px}
+.ffoot .fine{grid-column:1/-1;font-size:14px;color:#9AA6B6;line-height:1.6}
+
+/* the shared request step */
+.fq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
+.fq-side h2{font-size:clamp(30px,3.4vw,42px);font-weight:800;line-height:1.08;margin-bottom:14px}
+.fq-side>p{color:var(--slate);font-size:18px;margin-bottom:22px}
+.fq-mail{margin-top:22px;font-weight:600}
+.fq-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 24px 50px -34px rgba(11,18,32,.45)}
+#rfqForm{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+#rfqForm .wide,#rfqForm .req-note{grid-column:1/-1}
+.req-note{font-size:15px;color:var(--slate);margin:0}
+.star{color:#B42318;font-weight:800}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#rfqForm .f{display:flex;flex-direction:column;gap:6px;min-width:0}
+#rfqForm label{font-weight:700;font-size:15.5px}
+#rfqForm input:not([type=checkbox]),#rfqForm select,#rfqForm textarea{width:100%;font:16px var(--body);padding:12px 14px;border:2px solid var(--field);border-radius:10px;background:#fff;color:var(--ink);min-height:48px}
+#rfqForm input:focus,#rfqForm select:focus,#rfqForm textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent)}
+#rfqForm .why{font-size:14px;color:var(--slate)}
+.more{border:1px solid var(--line);border-radius:12px;background:var(--mist)}
+.more>summary{cursor:pointer;padding:14px 16px;font-weight:700;font-size:16px;color:var(--deep);list-style:none}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::before{content:"+ "}
+.more[open]>summary::before{content:"\2212 "}
+.more-in{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;padding:4px 16px 18px}
+.more-in .tick{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.more-in .tick input{width:20px;height:20px;margin-top:3px;accent-color:var(--brand)}
+.hp{position:absolute;left:-9999px}
+#rfqForm .send{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+#rfqForm .send small{font-size:14.5px;color:var(--slate);flex:1 1 220px}
+#rfqForm .send small.err{color:#B42318;font-weight:700}
+.fallback textarea{margin:10px 0;font:14px var(--mono)!important}
+.done h3{font-size:26px;margin:6px 0 10px}
+.done .ref{font-size:24px;font-weight:600;background:var(--tint);color:var(--deep);border-radius:10px;padding:12px 16px;margin:12px 0;display:inline-block}
+
+/* phone action bar */
+.mbar{display:none}
+
+/* catalog on family sites: one AbilityOne banner instead of a box per card; no unproven recycled badge; no audience filter */
+.cc-ab,.cc-badge.epa{display:none!important}
+.cat-fs:has(#fWho){display:none}
+.cat-view button[aria-pressed="true"]{background:var(--deep)}
+.ctable thead th{background:var(--tint);color:var(--deep)}
+.ctable .btn.blue{background:var(--deep)}
+
+/* catalog pages: hero follows the theme */
+.phero{background:var(--hero-bg)!important;color:var(--hero-ink)!important}
+.phero h1{color:var(--hero-ink)}
+.phero p{color:var(--hero-sub)!important}
+.phero .crumbs,.phero .crumbs a{color:var(--hero-sub)!important}
+
+
+/* restroom pieces */
+.hsearch{display:flex;max-width:560px;margin-top:26px;background:#fff;border-radius:14px;padding:6px;box-shadow:0 20px 40px -24px rgba(0,0,0,.6)}
+.hsearch input{flex:1;min-width:0;border:0;font:17px var(--body);padding:0 14px;min-height:52px;background:transparent;color:var(--ink)}
+.hsearch input:focus{outline:none}
+.hchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center;font-size:15px;color:var(--hero-sub)}
+.hchips a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font-weight:600}
+.hchips a:hover{background:rgba(255,255,255,.12)}
+.adamini{display:block;background:#fff;border-radius:20px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 30px 60px -30px rgba(0,0,0,.6);transition:transform .15s}
+.adamini:hover{transform:translateY(-3px)}
+.adamini-top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#DDF7EE;color:#0B6B4F;font-family:var(--display);font-size:18px}
+.adamini-top small{font:700 14px var(--body)}
+.adamini svg,.adabox svg{display:block;width:100%;height:auto}
+.fsec>.wrap:not(.adaband)>.adabox{max-width:980px;margin:0 auto}
+.adabox{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.adaband{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.adaband h2{font-size:clamp(30px,3.4vw,42px);margin-bottom:14px}
+.adaband p{color:rgba(255,255,255,.86)}
+.adanote{font-size:14.5px;color:var(--slate);margin-top:16px}
+.adanote.light{color:rgba(255,255,255,.7)}
+.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.room{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;border-top:6px solid var(--rc)}
+.room h3{font-size:21px;margin-bottom:12px}
+.rchips{display:flex;flex-wrap:wrap;gap:8px}
+.rchips a{font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);background:var(--mist);border:1px solid var(--line);border-radius:999px;padding:7px 12px;min-height:36px;display:inline-flex;align-items:center}
+.rchips a:hover{border-color:var(--rc);color:var(--rc)}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:24px}
+.swatches>b{width:100%;font-size:15px}
+.swatch{display:grid;grid-template-columns:34px auto;column-gap:10px;align-items:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 12px 8px 8px;background:#fff}
+.swatch span{grid-row:span 2;width:34px;height:34px;border-radius:8px;border:1px solid #c9d2dc}
+.swatch b{font-size:15px}
+.swatch small{font-size:13.5px;color:var(--slate)}
+.swatch:hover{border-color:var(--brand)}
+@media (max-width:1100px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}.adaband{grid-template-columns:1fr}}
+@media (max-width:640px){.rooms{grid-template-columns:1fr}.hsearch .btn{padding:0 14px}.adamini{display:none}.hchips span{width:100%}}
+
+@media (max-width:1100px){
+  .fnav{display:none}
+  .fhead.open .fnav{display:flex;margin:0;border-top:0;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#fff;padding:8px 16px 16px;border-bottom:1px solid var(--line);box-shadow:0 20px 30px -20px rgba(0,0,0,.3)}
+  .fhead.open .fnav a{padding:14px 10px;border-bottom:1px solid var(--line);border-radius:0;font-size:17px}
+  .fhead .wrap{position:relative}
+  .fmenu{display:inline-flex;align-items:center}
+  .fhero .wrap{grid-template-columns:1fr;gap:32px}
+  .jtiles,.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .doors3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:820px){
+  .fsearch{display:none}
+  .fhd,.pub,.ffaq,.fq{grid-template-columns:1fr}
+  .shorts{grid-template-columns:1fr}
+  .ffoot .wrap{grid-template-columns:1fr 1fr}
+  .ffoot .wrap>div:first-child{grid-column:1/-1}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .fstrip .wrap{flex-wrap:wrap;font-size:12.5px;gap:2px 12px;padding:4px 0}
+  .fstrip .wrap>div+div,.fstrip .x{display:none}
+  .fstrip .wrap>div{gap:2px 12px}
+  .fhead .wrap{min-height:64px;gap:0 8px;flex-wrap:nowrap}
+  .fhead .wrap>.flogo{min-width:0;flex:1 1 auto;margin:10px 0}
+  .flogo span{min-width:0}
+  .flogo strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .qpill{padding:0 10px}
+  .flogo .bw{display:none}
+  .fhero .kicker{font-size:14px}
+  .fmenu{padding:0 10px}
+  .ftrust li{white-space:normal}
+  .flogo small{display:none}
+  .flogo strong{font-size:17px}
+  .flogo svg{width:38px;height:38px}
+  .qpill span{display:none}
+  .fhero .wrap{padding:28px 0 36px;gap:18px}
+  .fhero .wrap>div:first-child{display:contents}
+  .fhero .kicker{order:1;justify-self:start}
+  .fhero h1{order:2}
+  .fhero .tool{order:3}
+  .fhero .lede{order:4;margin-top:0}
+  .fhero .actions{order:5;margin-top:0}
+  .fhero .hsearch{order:5;margin-top:0}
+  .fhero .hchips{order:6;margin-top:0}
+  .rchips a{font-size:14.5px;padding:5px 10px;min-height:34px}
+  .room{padding:16px}
+  .fhero .lede{font-size:18px}
+  .fhero .actions .btn{flex:1 1 100%}
+  .ftrust ul{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+  .ftrust li{font-size:14.5px;align-items:flex-start}
+  .fsec{padding:56px 0}
+  .jtiles{grid-template-columns:1fr 1fr;gap:10px}
+  .jtile .pic{height:92px}
+  .jtile .pic svg{width:84px;height:60px}
+  .jtile .tx{padding:12px}
+  .jtile b{font-size:16px}
+  .jtile span.d{display:none}
+  .pcards{grid-template-columns:1fr}
+  .pcard:nth-child(n+5){display:none}
+  .ffoot{padding-bottom:110px}
+  .pub-card{padding:20px}
+  .ticks li span>span{font-size:15px}
+  .pcard{flex-direction:row}
+  .pcard .pic{width:110px;height:auto;flex:none}
+  .pcard .pic svg{width:72px}
+  .pcard .badge{display:none}
+  .doors3{grid-template-columns:1fr 1fr}
+  .door span{display:none}
+  .tres li{grid-template-columns:1fr auto}
+  .tres li .fit{grid-column:1/-1;justify-self:start}
+  .ffoot .wrap{grid-template-columns:1fr}
+  #rfqForm,.more-in{grid-template-columns:1fr}
+  .fq-card{padding:18px}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line)}
+  .mbar .btn{min-height:48px;padding:0 8px;font-size:16px}
+  .btn{white-space:normal;text-align:center}
+  .fsec .actions .btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.needby{margin-top:18px;font-size:15.5px;color:var(--hero-sub);border-left:3px solid var(--bright);padding-left:12px}
+.cta{background:var(--deep)!important;box-shadow:0 16px 40px -20px rgba(0,0,0,.5)!important}
+.adascroll{overflow-x:auto}
+@media (max-width:640px){
+  .adascroll svg{min-width:720px}
+  .adaband .adabox{display:none}
+  .adatable thead{display:none}
+  .adatable,.adatable tbody,.adatable tr,.adatable td{display:block;width:100%}
+  .adatable tr{border-bottom:1px solid var(--line);padding:12px 14px}
+  .adatable td{border:0!important;padding:2px 0!important;white-space:normal!important}
+  .fhero .needby{order:5;margin-top:0}
+  .adatable td:nth-child(2){font-size:17px}
+  .adatable td:nth-child(3)::before{content:"Section ";font-family:var(--body);color:var(--slate)}
+  .rooms{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;gap:12px;margin:0 -20px;padding:0 20px 8px}
+  .room{flex:0 0 82%;scroll-snap-align:start}
+}
+
+/* safety pieces */
+.stdcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:20px;overflow:hidden}
+.stdtop{padding:14px 20px;background:#FFD100;color:#14161A;font:900 18px var(--display);letter-spacing:.02em;text-transform:uppercase}
+.stds{display:grid;grid-template-columns:1fr 1fr}
+.stds a{display:grid;gap:3px;padding:16px 20px;color:#fff;text-decoration:none;border-top:1px solid rgba(255,255,255,.12)}
+.stds a:nth-child(odd){border-right:1px solid rgba(255,255,255,.12)}
+.stds a b{font:800 17px var(--display)}
+.stds a span{font-size:14.5px;color:rgba(255,255,255,.72)}
+.stds a:hover{background:rgba(255,209,0,.12)}
+.tools2{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.tools2 .tool{border:1px solid var(--line);box-shadow:0 24px 50px -34px rgba(20,22,26,.5)}
+.tools2 .tool-top{background:#FFD100;color:#14161A}
+.tools2 .tool-top small{color:#3a3d44}
+.opts.wide{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.why{margin:10px 0 0;padding-left:20px;font-size:15px;color:var(--slate);display:grid;gap:4px}
+.tmore{margin-top:12px!important}.tmore a{font-weight:700;color:var(--aqua)}
+.tres li{grid-template-columns:1fr auto}
+.hzs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.hz{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;text-decoration:none;color:var(--ink)}
+.hz .pic{width:52px;height:52px;flex:none;border-radius:10px;background:#FFF4C2;display:grid;place-items:center}
+.hz .pic svg{width:40px;height:40px}
+.hz b{font-size:16.5px}
+.hz:hover{border-color:#14161A}
+.skits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.skit{background:#fff;color:var(--ink);border-radius:16px;padding:20px;display:flex;flex-direction:column;border-top:8px solid #FFD100}
+.fsec.dark .skit h3{font-size:20px;margin-bottom:4px;color:var(--ink)}
+.skit p{font-size:14.5px;color:var(--slate);margin:0 0 10px}
+.skit ul{margin:0 0 16px;padding-left:18px;font-size:14px;display:grid;gap:4px;flex:1}
+.skit .btn{width:100%;justify-content:center}
+.skit .btn[disabled]{background:#0F7A3D;color:#fff}
+@media (max-width:1100px){.tools2{grid-template-columns:1fr}.hzs,.skits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.stds a{padding:12px 14px}.stds a b{font-size:15px}.stds a span{font-size:13px}.opts.wide{grid-template-columns:1fr 1fr}.tools2 .tool-top{flex-wrap:wrap}.hzs{grid-template-columns:1fr 1fr}.hz{padding:10px;gap:10px}.hz .pic{width:40px;height:40px}.hz .pic svg{width:30px;height:30px}.hz b{font-size:15px}
+  .skits{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;margin:0 -20px;padding:0 20px 8px}.skit{flex:0 0 84%;scroll-snap-align:start}
+  .fhero .stdcard{order:7}}
+
+.subh{font:800 22px var(--display);margin:34px 0 16px}
+.tq.qty label{font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px}
+.tq.qty label span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--deep);color:#fff;font:700 13px var(--mono)}
+.tq.qty input{width:120px;min-height:46px;border:1.5px solid var(--line);border-radius:10px;font:700 18px var(--body);padding:0 12px}
+.skd{flex:1;margin-bottom:14px}
+.skd summary{cursor:pointer;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.skd ul{margin:0}
+@media (max-width:640px){.skits{display:grid;grid-template-columns:1fr;overflow:visible;margin:0;padding:0}.skit{flex:none}.hzs .hz:nth-child(n+7){display:none}}
+.kitcheck{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+.kitcheck th,.kitcheck td{border:1px solid #9aa3ad;padding:10px 8px;text-align:left;vertical-align:top}
+.kitcheck td{height:34px}
+@media print{.fstrip,.fhead,.ffoot,.mbar,.cta,.ghero .actions,.noprint{display:none!important}.kitcheck th,.kitcheck td{border-color:#000}body{background:#fff}}
+[hidden]{display:none!important}
+
+/* R7 BEGIN (generated by r7.py: edit there, then run python gen_site.py) */
+.respline{background:#fff6d6;border-bottom:1px solid #ecd98f;color:#1b2430;font-size:14px;line-height:1.35}
+.respline .wrap{padding:7px 0;text-align:center}
+.respline a{color:inherit;font-weight:800}
+@media (min-width:641px){.respline span{white-space:nowrap}}
+.hbuy{padding:52px 0;background:#fff}
+.hbuy .hb-head{margin-bottom:20px}
+.hbuy h2{margin:6px 0 0;font-size:clamp(26px,3vw,36px);line-height:1.15}
+.r7-k{display:inline-block;font:700 13px/1 inherit;letter-spacing:.08em;text-transform:uppercase;color:#475467}
+.hb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.hb-card{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid #d7dde6;border-top:4px solid #1b2430;border-radius:12px;padding:20px}
+.hb-card h3{margin:0;font-size:21px}
+.hb-card p{margin:0;flex:1;font-size:16px;line-height:1.5;color:#334155}
+.hb-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.hb-act .btn{flex:1 1 140px;justify-content:center;text-align:center}
+.ftv{padding:34px 0;background:#f3f6fa;border-top:1px solid #d7dde6;border-bottom:1px solid #d7dde6}
+.ftv h2{margin:0 0 14px;font-size:clamp(22px,2.4vw,28px)}
+.ftv ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 26px}
+.ftv li{position:relative;padding-left:26px;font-size:16px;line-height:1.45;color:#1b2430}
+.ftv li::before{content:"";position:absolute;left:3px;top:.45em;width:11px;height:6px;border-left:3px solid #12663b;border-bottom:3px solid #12663b;transform:rotate(-45deg)}
+.ftv a{color:inherit;font-weight:700}
+.ftv .mono{font-family:ui-monospace,Consolas,monospace}
+.ftv-more{margin:16px 0 0;font-size:15.5px}
+.veh{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0;padding:14px 18px;border:1px solid #d7dde6;border-radius:12px;background:#fff;font-size:15.5px}
+.veh b{margin-right:4px}
+.veh span{padding:4px 10px;border-radius:99px;background:#f3f6fa;border:1px solid #d7dde6;color:#1b2430}
+.vehwrap{padding:22px 0;background:#fff}
+.rfq-alt{grid-column:1/-1;margin:14px 0 0;padding-top:12px;border-top:1px dashed #c9d2de}
+.rfq-alt-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rfq-alt-lbl{font-weight:700;font-size:14.5px;color:#475467;margin-right:2px}
+.rfq-alt .btn{min-height:42px;padding:0 14px;font-size:15px;white-space:nowrap}
+.rfq-alt-line{margin:10px 0 0;font-size:15.5px;line-height:1.45}
+.rfq-alt-line a{font-weight:700}
+.mbar{display:none}
+@media (max-width:900px){.hb-grid{grid-template-columns:1fr}.ftv ul{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){
+  .respline{font-size:12.5px}
+  .respline .wrap{padding:6px 0;text-align:left}
+  .hbuy{padding:34px 0}
+  .ftv ul{grid-template-columns:1fr}
+  .veh{padding:12px}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d7dde6}
+  .mbar .btn{min-height:48px;padding:0 8px;font-size:16px;justify-content:center;text-align:center;white-space:normal}
+  body:has(>.mbar){padding-bottom:84px}
+  body .qfab{bottom:88px}
+  .rfq-alt .btn{flex:1 1 auto;justify-content:center}
+}
+/* R7 END */
+
+/* family theme: Signalitic Restroom Supply */
+:root{--brand:#0B5FD8;--deep:#0A2540;--bright:#00B8D9;--tint:#EAF8FC;--aqua:#007C9E;--action:#0B5FD8;--action-ink:#FFFFFF;
+  --display:"Bricolage Grotesque","Public Sans",system-ui,sans-serif;--hero-bg:radial-gradient(760px 460px at 105% -10%, rgba(0,184,217,.38), transparent 60%), radial-gradient(560px 380px at -10% 120%, rgba(11,95,216,.45), transparent 60%), linear-gradient(160deg,#0A2540 0%,#0D3466 100%);--hero-ink:#fff;--hero-sub:rgba(255,255,255,.86);
+  --kicker-bg:rgba(255,255,255,.12);--kicker-ink:#fff;--tile2:#DDF7EE;--tile3:#FFF1DC;--tile4:#E8EEFF}
+.btn.ghost{border-color:rgba(255,255,255,.55)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="fstrip"><div class="wrap">
+  <div><span><i></i><b>Signalitic Inc</b></span><span data-f="factStrip">UEI X3CHCA59D4G3 · SAM.gov pending · CAGE pending · Small business (self-assessed) · Mahomet, IL</span><span data-f="phoneBlock">Call <a data-f="phoneLink" href="tel:2178413419">217-841-3419</a></span></div>
+  <div><a href="https://signalitic.info/Signalitic-Capability-Statement.pdf">Capability statement (PDF)</a><a href="https://signalitic.info/">Federal contracting officers →</a></div>
+</div></div>
+<div class="respline"><div class="wrap"><span>Owner Carl Spoerer answers <a href="tel:+12178413419">217-841-3419</a> · Quote by the next business day for complete requests in by 3 pm Central</span></div></div>
+<header class="fhead" id="head"><div class="wrap">
+  <a class="flogo" href="index.html" aria-label="Signalitic Restroom Supply home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0A2540"></rect><path d="M20 7c5 7 9 11.5 9 16.5a9 9 0 0 1-18 0C11 18.5 15 14 20 7z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"></path><path d="M16 24.5a4 4 0 0 0 4 4" fill="none" stroke="#00B8D9" stroke-width="3" stroke-linecap="round"></path></svg><span><strong><span class="bw">Signalitic </span>Restroom Supply</strong><small>Fixtures, dispensers and refills</small></span></a>
+  <form class="fsearch" action="catalog.html" method="get" role="search"><label class="sr" for="hq">Search the catalog</label><input id="hq" name="q" type="search" placeholder="Search: grab bar, hand dryer, seat covers..."><button type="submit">Search</button></form>
+  <nav class="fnav" id="mainnav" aria-label="Main">
+      <a href="index.html#rooms">Shop by room</a>
+      <a href="catalog.html">Catalog</a>
+      <a href="ada-mounting-heights.html" class="tool">ADA heights</a>
+      <a href="index.html#finder-sec">Match a refill</a>
+      <a href="index.html#quote">Quick order</a>
+  </nav>
+  <div class="fhead-act"><a class="qpill" href="catalog.html#list" data-qpill=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><circle cx="4.5" cy="6" r="1"></circle><circle cx="4.5" cy="12" r="1"></circle><circle cx="4.5" cy="18" r="1"></circle></svg><span>Quote list</span> <b data-qcount="">0</b></a><button class="fmenu" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button></div>
+</div></header>
+
+<main id="main">
+<section class="phero"><div class="wrap">
+  <div class="crumbs"><a href="index.html">Home</a> / Guides / ADA mounting heights cheat sheet</div>
+  <h1>ADA mounting heights cheat sheet</h1><p>Grab bar, mirror, dispenser and reach heights from the 2010 ADA Standards, on one wall.</p>
+  <div class="actions"><a class="btn" href="catalog.html?cat=grab-bars">Shop grab bars</a><a class="btn line light" href="index.html#quote">Get a quote</a></div>
+</div></section>
+<section class="fsec"><div class="wrap">
+  <div class="adabox adascroll"><svg class="ada" viewBox="0 0 800 470" role="img" aria-labelledby="adaT1 adaD1"><title id="adaT1">Mounting heights at a glance</title><desc id="adaD1">Grab bar top 33 to 36 inches. Toilet paper 7 to 9 inches in front of the toilet, outlet 15 to 48 inches high. Mirror bottom edge 40 inches maximum over a sink, 35 inches elsewhere. Operable parts 15 to 48 inches. Objects with a leading edge 27 to 80 inches high project 4 inches maximum.</desc><defs><pattern id="hatch1" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#FFF1DC"></rect><path d="M0 0v8" stroke="#B45309" stroke-width="2"></path></pattern></defs><rect width="800" height="470" fill="#F7FBFD"></rect><path d="M72 40 V440" stroke="#0A2540" stroke-width="2"></path><path d="M66 365 h12" stroke="#0A2540" stroke-width="2"></path><text x="60" y="370" text-anchor="end" class="n">15 in</text><path d="M66 305 h12" stroke="#0A2540" stroke-width="2"></path><text x="60" y="310" text-anchor="end" class="n">27 in</text><path d="M66 240 h12" stroke="#0A2540" stroke-width="2"></path><text x="60" y="245" text-anchor="end" class="n">40 in</text><path d="M66 200 h12" stroke="#0A2540" stroke-width="2"></path><text x="60" y="205" text-anchor="end" class="n">48 in</text><path d="M66 40 h12" stroke="#0A2540" stroke-width="2"></path><text x="60" y="45" text-anchor="end" class="n">80 in</text><path d="M104 440 v-46 h64 v-14 h16 v14 c0 20-12 32-28 36 v10 z" fill="#fff" stroke="#0A2540" stroke-width="2.5"></path><rect x="96" y="263" width="176" height="9" rx="4.5" fill="#0B5FD8"></rect><text x="96" y="251" class="l">Grab bar top 33–36 in</text><rect x="206" y="330" width="34" height="24" rx="5" fill="#fff" stroke="#0A2540" stroke-width="2.5"></rect><text x="196" y="374" class="s">Toilet paper 7–9 in</text><text x="196" y="390" class="s">in front of the toilet,</text><text x="196" y="406" class="s">outlet 15–48 in</text><rect x="318" y="90" width="112" height="150" rx="4" fill="#EAF8FC" stroke="#0A2540" stroke-width="2.5"></rect><path d="M330 215 l18 -14 M330 170 l34 -26" stroke="#007C9E" stroke-width="2"></path><path d="M306 240 h136" stroke="#B45309" stroke-width="2.5" stroke-dasharray="6 4"></path><path d="M308 270 h132 l-10 18 h-112z" fill="#fff" stroke="#0A2540" stroke-width="2.5"></path><text x="306" y="44" class="l">Mirror bottom edge</text><text x="306" y="61" class="s">40 in max over a sink,</text><text x="306" y="77" class="s">35 in elsewhere</text><rect x="470" y="40" width="24" height="265" fill="url(#hatch1)" stroke="#B45309" stroke-width="1.5"></rect><text x="502" y="44" class="l">4 in max projection</text><text x="502" y="61" class="s">for wall objects with a</text><text x="502" y="77" class="s">leading edge 27–80 in</text><rect x="560" y="200" width="220" height="165" rx="6" fill="#DDF7EE"></rect><rect x="594" y="220" width="40" height="54" rx="6" fill="#fff" stroke="#0A2540" stroke-width="2.5"></rect><rect x="676" y="230" width="62" height="38" rx="9" fill="#fff" stroke="#0A2540" stroke-width="2.5"></rect><text x="572" y="313" class="l" fill="#0B6B4F">Operable parts 15–48 in</text><text x="572" y="329" class="s">soap, towel and dryer controls;</text><text x="572" y="345" class="s">lower when reaching over</text><text x="572" y="360" class="s">an obstruction</text><path d="M0 440 h800" stroke="#0A2540" stroke-width="3"></path><style>.ada text{font-family:"Public Sans",system-ui,sans-serif;fill:#0A2540}.ada .n{font:600 13px "IBM Plex Mono",monospace}.ada .l{font-weight:800;font-size:16px}.ada .s{font-size:14px}</style></svg></div>
+  <div class="ctable-wrap" style="margin-top:28px"><table class="ctable adatable"><thead><tr><th>What</th><th>Dimension</th><th>Section</th></tr></thead><tbody><tr><td data-l="What">Grab bar, top of gripping surface</td><td data-l="Dimension"><b>33–36 in above the floor</b></td><td data-l="Section" class="mono">609.4</td></tr><tr><td data-l="What">Grab bar, outside diameter (round)</td><td data-l="Dimension"><b>1-1/4 to 2 in</b></td><td data-l="Section" class="mono">609.2.1</td></tr><tr><td data-l="What">Grab bar, space to the wall</td><td data-l="Dimension"><b>1-1/2 in</b></td><td data-l="Section" class="mono">609.3</td></tr><tr><td data-l="What">Toilet paper dispenser</td><td data-l="Dimension"><b>Centerline 7–9 in in front of the toilet; outlet 15–48 in above the floor</b></td><td data-l="Section" class="mono">604.7</td></tr><tr><td data-l="What">Mirror over a sink or countertop</td><td data-l="Dimension"><b>Bottom edge of reflecting surface 40 in max</b></td><td data-l="Section" class="mono">603.3</td></tr><tr><td data-l="What">Mirror not over a sink</td><td data-l="Dimension"><b>Bottom edge of reflecting surface 35 in max</b></td><td data-l="Section" class="mono">603.3</td></tr><tr><td data-l="What">Operable parts (soap, towel, dryer controls)</td><td data-l="Dimension"><b>15–48 in, unobstructed reach</b></td><td data-l="Section" class="mono">308.2.1, 308.3.1</td></tr><tr><td data-l="What">Reaching forward over an obstruction</td><td data-l="Dimension"><b>48 in max if the reach is 20 in deep or less; 44 in max if 20–25 in deep</b></td><td data-l="Section" class="mono">308.2.2</td></tr><tr><td data-l="What">Reaching sideways over an obstruction</td><td data-l="Dimension"><b>48 in max if the reach is 10 in deep or less; 46 in max if 10–24 in deep</b></td><td data-l="Section" class="mono">308.3.2</td></tr><tr><td data-l="What">Wall-mounted objects, leading edge 27–80 in high</td><td data-l="Dimension"><b>Project 4 in max into the walkway</b></td><td data-l="Section" class="mono">307.2</td></tr><tr><td data-l="What">Headroom along a walkway</td><td data-l="Dimension"><b>80 in min clear height</b></td><td data-l="Section" class="mono">307.4</td></tr></tbody></table></div>
+  <p class="adanote">Selected dimensions from the 2010 ADA Standards for Accessible Design (sections 308 reach ranges, 307 protruding objects, 603.3 mirrors, 609.4 grab bar height, 609.2 and 609.3 grab bar size and wall space, 604.7 toilet paper dispensers). The standard has exceptions and more rules than fit here; state and local codes may add more. Your architect or building official decides what applies. This is a summary for ordering, not legal advice.</p>
+  <div class="pub" style="margin-top:28px">
+    <div class="pub-card"><h3>What we put on the quote</h3><ul class="ticks">
+      <li><span><b>The maker's dimensions</b><span>Diameter, wall clearance, projection and mounting height range from the manufacturer's sheet, line by line.</span></span></li>
+      <li><span><b>The maker's words, not ours</b><span>If a manufacturer states an item is designed to meet the ADA Standards, the quote quotes them. We do not certify installations.</span></span></li>
+    </ul></div>
+    <div class="pub-card"><h3>What to send us</h3><ul class="ticks">
+      <li><span><b>Wall type and blocking</b><span>Drywall with blocking, masonry or partition, so the quote names the right mounting for your wall.</span></span></li>
+      <li><span><b>Lengths and finish</b><span>Grab bar lengths per stall, finish, and whether flanges show.</span></span></li>
+    </ul></div>
+  </div>
+</div></section>
+<section><div class="wrap"><div class="cta rv"><div><h2>Send the list</h2><p>We aim to send a firm quote by the next business day, with the maker, part number and the maker's stated dimensions on each line.</p></div><a class="btn" href="index.html#quote">Request a quote →</a></div></div></section>
+</main>
+<footer class="ffoot"><div class="wrap">
+  <div><div class="big">Signalitic Restroom Supply</div><p>A Signalitic Inc store. We supply products only, delivered to your building, with a firm line-item quote first.</p>
+    <div class="id">Signalitic Inc<br>477 County Road 2500 North<br>Mahomet, Illinois 61853<br>UEI <span data-f="uei">X3CHCA59D4G3</span> · NAICS 424130<br>SAM.gov: <span data-f="samShort">Submitted December 8, 2026</span></div></div>
+  <div><h4>Shop</h4><a href="index.html#rooms">Shop by room</a><a href="catalog.html">Catalog</a><a href="ada-mounting-heights.html">ADA heights</a><a href="index.html#finder-sec">Match a refill</a><a href="index.html#quote">Quick order</a></div>
+  <div><h4>Contact</h4><a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a><a href="index.html#quote">Request a quote</a><a href="catalog.html#list">Your quote list</a><a href="https://signalitic.info/Signalitic-Capability-Statement.pdf">Capability statement (PDF)</a></div>
+  <div class="doors"><b>Other Signalitic Inc sites</b><a href="https://signalitic.info/">Federal contracting officers</a><a href="https://signalitic.info/#illinois">Illinois buyers</a><a href="https://signalitic.shop/">Office &amp; campus shop</a><a href="https://signalitic.info/facilities/">Facilities &amp; custodial</a></div>
+  <div class="fine"><span data-f="cardOnly">Visa and Mastercard purchase cards accepted on a secure invoice. </span>© <span id="yr">2026</span> Signalitic Inc. Signalitic Restroom Supply is operated by Signalitic Inc, an independent commercial supplier and reseller. This is not a government website, and Signalitic Inc is not affiliated with or endorsed by any government agency, university or manufacturer. Brand names belong to their owners. Last updated <span data-f="updated">December 10, 2026</span>.</div>
+</div></footer>
+<div class="mbar" aria-label="Quick actions"><a class="btn line" href="tel:+12178413419">Call</a><a class="btn" href="index.html#quote">Request a quote</a></div>
+<script>
+/* ------------------------------------------------------------------
+   SIGNALITIC INC - company facts used by every page.
+   Change a value here and both pages update.
+   ------------------------------------------------------------------ */
+window.SIGNALITIC = {
+  legalName: "Signalitic Inc",
+  state: "Illinois",
+  location: "Mahomet, Illinois",
+  city: "Mahomet, Illinois 61853",
+
+  // Fill these in the day SAM.gov issues them. Leave "" until then.
+  uei: "X3CHCA59D4G3",
+  cage: "",
+  samActive: false,          // set true when SAM shows "Active"
+  samSubmitted: "December 8, 2026",   // the day the registration was submitted
+  updated: "December 10, 2026",        // shown in the footer; change it when facts change
+
+  owner: "Carl Spoerer",     // optional: owner's name, shows only when filled
+  ownerRole: "Owner",        // optional: title shown after the name
+  email: "signalitic@gmail.com",
+  phone: "217-841-3419",     // Carl's business line (on his IPG registration, 12-10)
+  // Quote and RFQ forms POST here when set (a form service URL). Empty = the form falls back to a pre-filled email.
+  formEndpoint: "",
+
+  acceptsCards: true,        // Stripe live 2026-12-08 (Government Purchase Card)
+
+  primaryNaics: "424130",
+  // the handful of NAICS codes shown on the one-page capability statement
+  csNaics: ["424130", "424120", "424690", "423840", "423850", "423610", "423710"],
+
+  // each line's catalog: value is the category id in catalog/catalog.json (used by shop/catalog.html?cat=)
+  lines: [
+    { name: "Janitorial & Sanitation", icon: "bucket", page: "janitorial.html", catalog: "janitorial", naics: ["424130", "424690", "423850"], psc: ["8540", "7930", "7920", "7910"],
+      items: "Toilet tissue, paper towels, trash liners, disinfectants, degreasers, floor care, mops, brooms, vacuums" },
+    { name: "Personal Hygiene", icon: "drop", page: "hygiene.html", catalog: "hygiene", naics: ["424210", "424130"], psc: ["8520", "8530"],
+      items: "Hand soap, sanitizer, shaving and dental items, hygiene kits, toiletries" },
+    { name: "Office Supplies & Furniture", icon: "clip", page: "office.html", catalog: "office", naics: ["424120", "423210"], psc: ["7510", "7520", "7530", "7110"],
+      items: "Copy paper, toner, pens, binders, labels, staplers, forms, desks, chairs, filing" },
+    { name: "Packaging & Shipping", icon: "box", page: "packaging.html", catalog: "packaging", naics: ["424130", "423840"], psc: ["8105", "8115"],
+      items: "Poly bags, sacks, corrugated boxes, cartons, crates, tape, stretch wrap" },
+    { name: "Safety & Protective Gear", icon: "shield", page: "safety-ppe.html", catalog: "safety", naics: ["423840"], psc: ["4240", "8415", "8465"],
+      items: "Nitrile gloves, eye and ear protection, hi-vis apparel, individual equipment" },
+    { name: "Medical Consumables", icon: "cross", page: "medical.html", catalog: "medical", naics: ["423450", "424210"], onRequest: true, psc: ["6515", "6545"],
+      items: "Exam gloves, bandages, wipes, first aid kits and refills, non-prescription clinic supplies" },
+    { name: "Batteries & Lighting", icon: "battery", page: "batteries-lighting.html", catalog: "batteries-lighting", naics: ["423610", "423690"], psc: ["6135", "6240"],
+      items: "AA, AAA, C, D, 9V and lithium cells, LED lamps, tubes and bulbs" },
+    { name: "Tools & Hardware", icon: "wrench", page: "tools-hardware.html", catalog: "tools", naics: ["423710", "423840"], psc: ["5120"],
+      items: "Wrenches, pliers, hammers, screwdrivers, tool sets, shop consumables" },
+    { name: "Food Service & Subsistence", icon: "cup", page: "food-service.html", catalog: "foodservice", naics: ["424410", "424490"], onRequest: true, psc: ["7350", "7210", "8915", "8940"],
+      items: "Disposable tableware, cups, cutlery, linens, shelf-stable foods, produce, specialty diet items" },
+    { name: "Animal Care & Feed", icon: "paw", page: "animal-care.html", catalog: "animal", naics: ["424910"], onRequest: true, psc: ["8710"],
+      items: "Working-dog food and treats, forage, feed, kennel supplies" }
+  ],
+
+  psc: [
+    ["8540", "Toiletry Paper Products"],
+    ["8520", "Toilet Soap, Shaving Preparations, and Dentifrices"],
+    ["8530", "Personal Toiletry Articles"],
+    ["7930", "Cleaning and Polishing Compounds and Preparations"],
+    ["7920", "Brooms, Brushes, Mops, and Sponges"],
+    ["7910", "Floor Polishers and Vacuum Cleaning Equipment"],
+    ["7510", "Office Supplies"],
+    ["7520", "Office Devices and Accessories"],
+    ["7530", "Stationery and Record Forms"],
+    ["7110", "Office Furniture"],
+    ["8105", "Bags and Sacks"],
+    ["8115", "Boxes, Cartons, and Crates"],
+    ["4240", "Safety and Rescue Equipment"],
+    ["8415", "Clothing, Special Purpose"],
+    ["8465", "Individual Equipment"],
+    ["6515", "Medical and Surgical Instruments, Equipment, and Supplies"],
+    ["6545", "Replenishable Field Medical Sets, Kits, and Outfits"],
+    ["6135", "Batteries, Nonrechargeable"],
+    ["6240", "Electric Lamps"],
+    ["5120", "Hand Tools, Nonedged, Nonpowered"],
+    ["7350", "Tableware"],
+    ["7210", "Household Furnishings"],
+    ["8915", "Fruits and Vegetables"],
+    ["8940", "Special Dietary Foods and Food Specialty Preparations"],
+    ["8710", "Forage and Feed"]
+  ],
+
+  naics: [
+    ["424130", "Industrial and Personal Service Paper Merchant Wholesalers"],
+    ["424110", "Printing and Writing Paper Merchant Wholesalers"],
+    ["424120", "Stationery and Office Supplies Merchant Wholesalers"],
+    ["424210", "Drugs and Druggists' Sundries Merchant Wholesalers"],
+    ["424310", "Piece Goods, Notions, and Other Dry Goods Merchant Wholesalers"],
+    ["424340", "Footwear Merchant Wholesalers"],
+    ["424350", "Clothing and Clothing Accessories Merchant Wholesalers"],
+    ["424410", "General Line Grocery Merchant Wholesalers"],
+    ["424420", "Packaged Frozen Food Merchant Wholesalers"],
+    ["424430", "Dairy Product (except Dried or Canned) Merchant Wholesalers"],
+    ["424440", "Poultry and Poultry Product Merchant Wholesalers"],
+    ["424450", "Confectionery Merchant Wholesalers"],
+    ["424460", "Fish and Seafood Merchant Wholesalers"],
+    ["424470", "Meat and Meat Product Merchant Wholesalers"],
+    ["424480", "Fresh Fruit and Vegetable Merchant Wholesalers"],
+    ["424490", "Other Grocery and Related Products Merchant Wholesalers"],
+    ["424610", "Plastics Materials and Basic Forms and Shapes Merchant Wholesalers"],
+    ["424690", "Other Chemical and Allied Products Merchant Wholesalers"],
+    ["424720", "Petroleum and Petroleum Products Merchant Wholesalers (except Bulk Stations and Terminals)"],
+    ["424910", "Farm Supplies Merchant Wholesalers"],
+    ["424920", "Book, Periodical, and Newspaper Merchant Wholesalers"],
+    ["424930", "Flower, Nursery Stock, and Florists' Supplies Merchant Wholesalers"],
+    ["424950", "Paint, Varnish, and Supplies Merchant Wholesalers"],
+    ["424990", "Other Miscellaneous Nondurable Goods Merchant Wholesalers"],
+    ["423120", "Motor Vehicle Supplies and New Parts Merchant Wholesalers"],
+    ["423130", "Tire and Tube Merchant Wholesalers"],
+    ["423210", "Furniture Merchant Wholesalers"],
+    ["423220", "Home Furnishing Merchant Wholesalers"],
+    ["423310", "Lumber, Plywood, Millwork, and Wood Panel Merchant Wholesalers"],
+    ["423320", "Brick, Stone, and Related Construction Material Merchant Wholesalers"],
+    ["423330", "Roofing, Siding, and Insulation Material Merchant Wholesalers"],
+    ["423390", "Other Construction Material Merchant Wholesalers"],
+    ["423410", "Photographic Equipment and Supplies Merchant Wholesalers"],
+    ["423420", "Office Equipment Merchant Wholesalers"],
+    ["423430", "Computer and Computer Peripheral Equipment and Software Merchant Wholesalers"],
+    ["423440", "Other Commercial Equipment Merchant Wholesalers"],
+    ["423450", "Medical, Dental, and Hospital Equipment and Supplies Merchant Wholesalers"],
+    ["423460", "Ophthalmic Goods Merchant Wholesalers"],
+    ["423490", "Other Professional Equipment and Supplies Merchant Wholesalers"],
+    ["423510", "Metal Service Centers and Other Metal Merchant Wholesalers"],
+    ["423610", "Electrical Apparatus and Equipment, Wiring Supplies, and Related Equipment Merchant Wholesalers"],
+    ["423620", "Household Appliances, Electric Housewares, and Consumer Electronics Merchant Wholesalers"],
+    ["423690", "Other Electronic Parts and Equipment Merchant Wholesalers"],
+    ["423710", "Hardware Merchant Wholesalers"],
+    ["423720", "Plumbing and Heating Equipment and Supplies (Hydronics) Merchant Wholesalers"],
+    ["423730", "Warm Air Heating and Air-Conditioning Equipment and Supplies Merchant Wholesalers"],
+    ["423740", "Refrigeration Equipment and Supplies Merchant Wholesalers"],
+    ["423810", "Construction and Mining (except Oil Well) Machinery and Equipment Merchant Wholesalers"],
+    ["423820", "Farm and Garden Machinery and Equipment Merchant Wholesalers"],
+    ["423830", "Industrial Machinery and Equipment Merchant Wholesalers"],
+    ["423840", "Industrial Supplies Merchant Wholesalers"],
+    ["423850", "Service Establishment Equipment and Supplies Merchant Wholesalers"],
+    ["423860", "Transportation Equipment and Supplies (except Motor Vehicle) Merchant Wholesalers"],
+    ["423910", "Sporting and Recreational Goods and Supplies Merchant Wholesalers"],
+    ["423920", "Toy and Hobby Goods and Supplies Merchant Wholesalers"],
+    ["423990", "Other Miscellaneous Durable Goods Merchant Wholesalers"]
+  ]
+};
+
+</script>
+<script>
+(function () {
+  var C = window.SIGNALITIC || {};
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var set = function (key, fn) { $$('[data-f="' + key + '"]').forEach(fn); };
+
+  /* ---- company facts ---- */
+  var active = !!C.samActive, cards = !!C.acceptsCards;
+  var pay = cards ? "GPC / card, EFT on your standard payment terms" : "EFT on your standard payment terms";
+  var submitted = C.samSubmitted ? " " + C.samSubmitted : "";
+  set("uei", function (e) { e.textContent = C.uei || "Pending"; });
+  set("cage", function (e) { e.textContent = C.cage || "Pending"; });
+  set("ueiField", function (e) { if (C.uei) e.textContent = C.uei; });
+  set("cageField", function (e) { if (C.cage) e.textContent = C.cage; });
+  set("primaryNaics", function (e) { if (C.primaryNaics) e.textContent = C.primaryNaics; });
+  set("samShort", function (e) { e.textContent = active ? "Active" : "Submitted" + submitted; });
+  set("samShort", function (e) { if (e.classList.contains("pill")) { e.classList.toggle("ok", active); e.classList.toggle("wait", !active); } });
+  set("city", function (e) { if (C.city) e.textContent = C.city; });
+  set("stamp", function (e) {
+    if (active) { e.classList.add("ok"); e.innerHTML = "Active<small>SAM.gov registration</small>"; }
+    else { e.innerHTML = "Submitted<small>SAM.gov registration</small>"; }
+  });
+  set("samTerm", function (e) {
+    e.innerHTML = active
+      ? "<strong>Active registration in SAM.gov.</strong> UEI " + esc(C.uei || "") + (C.cage ? ", CAGE " + esc(C.cage) : "") +
+        ". Representations and certifications are maintained in SAM.gov."
+      : "<strong>SAM.gov registration submitted" + esc(submitted) + ", activation pending.</strong> UEI " + esc(C.uei || "pending") +
+        " is assigned. The CAGE code is posted here the day it is issued. Representations and certifications were completed with the registration.";
+  });
+  set("codesTitle", function (e) { e.textContent = active ? "Codes on file in SAM.gov" : "Codes in our SAM.gov registration"; });
+  set("codesLede", function (e) {
+    e.textContent = active
+      ? "Type a code or a keyword to check that we are registered for your requirement before you send the solicitation."
+      : "Entered with our registration, which is submitted and pending activation. Type a code or a keyword to see whether your requirement fits.";
+  });
+  set("buyLede", function (e) {
+    e.textContent = "Built for micro-purchases and simplified acquisitions: " + (cards ? "Government Purchase Card buys, " : "") +
+      "RFQs and combined synopsis/solicitations for commercial items.";
+  });
+  set("awardStep", function (e) {
+    e.textContent = cards
+      ? "Purchase order or Government Purchase Card. Items ship FOB destination. Tracking when the carrier issues it."
+      : "Purchase order. Items ship FOB destination. Tracking when the carrier issues it. Card payment is not available yet.";
+  });
+  set("csWho", function (e) {
+    e.textContent = "micro-purchases" + (cards ? ", Government Purchase Card orders" : "") + " and simplified acquisitions";
+  });
+  set("payment", function (e) { e.textContent = pay; });
+  set("paymentLong", function (e) {
+    e.textContent = cards ? "Government Purchase Card accepted. EFT on your standard payment terms." : "EFT on your standard payment terms.";
+  });
+  set("location", function (e) { e.textContent = C.location || ""; });
+  set("updated", function (e) { if (C.updated) e.textContent = C.updated; });
+  set("emailLink", function (e) { e.textContent = C.email; e.href = "mailto:" + C.email; });
+  if (C.owner) {
+    var ownerFull = C.owner + (C.ownerRole ? ", " + C.ownerRole : "");
+    set("ownerLine", function (e) { e.hidden = false; e.textContent = " Point of contact: " + ownerFull + "."; });
+    set("ownerBlock", function (e) { e.hidden = false; });
+    set("ownerName", function (e) { e.textContent = ownerFull; });
+  }
+  if (C.phone) set("noPhone", function (e) { e.parentNode.removeChild(e); });
+  if (C.phone) {
+    set("phoneBlock", function (e) { e.hidden = false; });
+    set("phoneLink", function (e) { e.textContent = C.phone; e.href = "tel:" + C.phone.replace(/[^0-9+]/g, ""); });
+  }
+  set("phoneCall", function (e) { if (C.phone) { e.hidden = false; e.textContent = "Call " + C.phone; e.href = "tel:" + C.phone.replace(/[^0-9+]/g, ""); } });
+  set("factStrip", function (e) {
+    var mon = (C.samSubmitted || "").replace(/^([A-Za-z]{3})[a-z]*/, "$1");
+    e.textContent = ["UEI " + (C.uei || "pending"),
+      "SAM.gov " + (active ? "active" : "pending"),
+      "CAGE " + (C.cage || "pending"),
+      "Small business (self-assessed)",
+      "Mahomet, IL"].join(" \u00b7 ");
+  });
+  set("cardOnly", function (e) { if (!cards) e.parentNode.removeChild(e); });
+  set("faqSet", function (e) {
+    e.textContent = "Yes, as a small business. We are self-certified as a small business in our SAM.gov registration. " + (active
+      ? "The registration is active."
+      : "The registration was submitted" + submitted + " and activation is pending, so we answer RFQs now and respond to solicitations that require an active registration as soon as it activates.");
+  });
+  set("faqCards", function (e) {
+    e.textContent = cards
+      ? "Yes. Buys under the $15,000 micro-purchase threshold can go on a Government Purchase Card with no solicitation. Send part numbers and ship-to, get a quote (our target is the next business day), and pay by card on a secure invoice."
+      : "Not yet. We accept purchase orders and EFT on your standard payment terms. Card payment is not available yet.";
+  });
+  set("faqShopCards", function (e) {
+    e.textContent = cards
+      ? "Yes, up to your card's limit. Send the items and ship-to, we aim to quote back by the next business day, and you pay on a secure online invoice. Larger orders go by purchase order."
+      : "Not yet. We accept purchase orders and EFT on your standard payment terms. Card payment is not available yet.";
+  });
+  set("facPay", function (e) {
+    e.textContent = cards ? "One invoice per month, EFT on your standard payment terms. Purchase card also accepted." : "One invoice per month, EFT on your standard payment terms.";
+  });
+  set("facCard", function (e) {
+    if (cards) e.innerHTML = "<strong>Purchase card:</strong> pay by purchase card up to your card's limit.";
+    else e.parentNode.removeChild(e);
+  });
+  var yr = $("#yr"); if (yr) yr.textContent = new Date().getFullYear();
+
+
+  /* ---- inline icons (24x24, stroke) ---- */
+  var ICONS = {
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    tag: '<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.4"/>',
+    check: '<path d="M4 12l5 5L20 6"/>',
+    equal: '<path d="M5 9h14M5 15h14"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    truck: '<path d="M2 6h12v10H2zM14 9h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+    receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+    bucket: '<path d="M5 8h14l-2 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+    drop: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+    clip: '<path d="M9 4h6v3H9zM7 5H5v16h14V5h-2M8 12h8M8 16h5"/>',
+    box: '<path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9"/>',
+    shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    cross: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
+    battery: '<rect x="2" y="8" width="18" height="8" rx="2"/><path d="M22 11v2M6 11v2M10 11v2"/>',
+    wrench: '<path d="M14.7 6.3a4 4 0 0 1 5 5l-9.5 9.5a2.1 2.1 0 0 1-3-3z"/><path d="M14.7 6.3l3 3"/>',
+    cup: '<path d="M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M17 10h2a2 2 0 0 1 0 4h-2M8 3v2M12 3v2"/>',
+    paw: '<circle cx="6" cy="10" r="1.6"/><circle cx="10" cy="6" r="1.6"/><circle cx="14" cy="6" r="1.6"/><circle cx="18" cy="10" r="1.6"/><path d="M12 12c-3 0-5 3-5 5a2 2 0 0 0 2.5 2c1-.4 1.7-.6 2.5-.6s1.5.2 2.5.6A2 2 0 0 0 17 17c0-2-2-5-5-5z"/>',
+    card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+    users: '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14a5 5 0 0 1 6 5"/>',
+    building: '<path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M4 21h16M8 11h2M14 11h2"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+    send: '<path d="M3 11l18-8-8 18-2-8z"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.1"/>',
+    paper: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/>',
+    list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1"/>',
+    cleaner: '<path d="M7 11h10v10H7z"/><path d="M9 11V7h6v4M15 7l4-2v3l-4 1"/>',
+    pallet: '<path d="M3 8h18v6H3zM3 14v3h18v-3M7 8v6M12 8v6M17 8v6"/>',
+    repeat: '<path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4"/>'
+  };
+  var svgOf = function (k) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[k] || "") + "</svg>";
+  };
+  $$("[data-ic]").forEach(function (e) { e.innerHTML = svgOf(e.getAttribute("data-ic")); });
+
+  /* ---- shop product-line cards ---- */
+  var shopLines = $("#shopLines");
+  if (shopLines) {
+    var pre = shopLines.getAttribute("data-prefix") || "";
+    shopLines.innerHTML = (C.lines || []).map(function (l, i) {
+      return '<a class="lc ' + (i % 2 ? "b" : "r") + '" href="' + pre + esc(l.page) + '"><span class="tile">' + svgOf(l.icon) + "</span><b>" + esc(l.name) + "</b><span>" +
+        esc(l.items.split(", ").slice(0, 5).join(", ")) + "</span></a>";
+    }).join("");
+  }
+  $$("[data-line]").forEach(function (e) {
+    var l = (C.lines || [])[+e.getAttribute("data-line")];
+    if (!l) return;
+    var nm = function (list, c) { var h = (list || []).filter(function (r) { return r[0] === c; })[0]; return h ? h[1] : ""; };
+    e.innerHTML = "<div><h3>PSC codes</h3><ul>" + l.psc.map(function (c) { return "<li><b>" + esc(c) + "</b> " + esc(nm(C.psc, c)) + "</li>"; }).join("") +
+      "</ul></div><div><h3>NAICS codes</h3><ul>" + (l.naics || []).map(function (c) { return "<li><b>" + esc(c) + "</b> " + esc(nm(C.naics, c)) + "</li>"; }).join("") + "</ul></div>";
+  });
+
+  /* ---- mobile menu ---- */
+  var head = $("#head"), menuBtn = $("#menuBtn");
+  if (head && menuBtn) {
+    var openMenu = function (on) {
+      head.classList.toggle("open", on);
+      menuBtn.setAttribute("aria-expanded", on ? "true" : "false");
+      menuBtn.textContent = on ? "Close" : "Menu";
+    };
+    menuBtn.addEventListener("click", function () { openMenu(!head.classList.contains("open")); });
+    $$("#mainnav a").forEach(function (a) { a.addEventListener("click", function () { openMenu(false); }); });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") openMenu(false); });
+  }
+
+  /* ---- ticker ---- */
+  var tk = $("#ticker");
+  if (tk) {
+    var words = ["Toilet tissue", "Paper towels", "Trash liners", "Disinfectant", "Copy paper", "Toner", "Nitrile gloves",
+      "AA batteries", "LED lamps", "Corrugated boxes", "Safety glasses", "Hand soap", "Mop heads",
+      "Hand tools", "Degreaser", "Binders", "Stretch wrap", "Hearing protection", "Packing tape", "Floor cleaner"];
+    var html = words.map(function (w) { return "<span>" + esc(w) + "</span>"; }).join("");
+    tk.innerHTML = html + html;
+  }
+
+  /* ---- product lines ---- */
+  var sch = $("#schedule");
+  if (sch) {
+    sch.innerHTML = (C.lines || []).map(function (l, i) {
+      var no = ("0" + (i + 1)).slice(-2);
+      return "<tr><td class='clin'>" + no + "</td><td class='name'>" + esc(l.name) +
+        (l.onRequest ? "<span class='req'>Sourced per order</span>" : "") + "</td><td class='items'>" + esc(l.items) +
+        "</td><td class='codes'>" + l.psc.map(function (p) { return "<span class='chip'>" + esc(p) + "</span>"; }).join("") + "</td></tr>";
+    }).join("");
+  }
+
+  /* ---- codes with filter ---- */
+  var list = $("#codesList"), empty = $("#codesEmpty"), filter = $("#codeFilter"), tab = "psc";
+  function draw() {
+    if (!list) return;
+    var q = (filter.value || "").trim().toLowerCase();
+    var rows = (C[tab] || []).filter(function (r) { return !q || (r[0] + " " + r[1]).toLowerCase().indexOf(q) > -1; });
+    list.innerHTML = rows.map(function (r) {
+      var prim = tab === "naics" && r[0] === C.primaryNaics;
+      return "<li" + (prim ? " class='primary'" : "") + "><b>" + esc(r[0]) + "</b><span>" + esc(r[1]) + "</span></li>";
+    }).join("");
+    list.style.display = rows.length ? "" : "none";
+    empty.style.display = rows.length ? "none" : "block";
+  }
+  if (list) {
+    var tabs = $$(".tab");
+    var pick = function (b, focus) {
+      tab = b.getAttribute("data-tab");
+      tabs.forEach(function (x) {
+        x.setAttribute("aria-selected", x === b ? "true" : "false");
+        x.tabIndex = x === b ? 0 : -1;
+      });
+      list.setAttribute("aria-labelledby", b.id);
+      if (focus) b.focus();
+      draw();
+    };
+    tabs.forEach(function (b, i) {
+      b.addEventListener("click", function () { pick(b); });
+      b.addEventListener("keydown", function (ev) {
+        if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
+          ev.preventDefault();
+          pick(tabs[(i + (ev.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length], true);
+        }
+      });
+    });
+    filter.addEventListener("input", draw);
+    draw();
+  }
+
+  /* ---- shared RFQ fallback (every RFQ form and the catalog quote list on every site): a mailto fails silently for webmail users,
+         so next to the send button we add Copy request text, Open in Gmail, Open in Outlook and a call-or-email line ---- */
+  var SigRfq = window.SigRfq = (function () {
+    var TO = C.email || "signalitic@gmail.com", PH = C.phone || "217-841-3419", enc = encodeURIComponent;
+    var gmail = function (m) { return "https://mail.google.com/mail/?view=cm&fs=1&to=" + enc(TO) + "&su=" + enc(m.subject) + "&body=" + enc(m.body); };
+    var outlook = function (m) { return "https://outlook.office.com/mail/deeplink/compose?to=" + enc(TO) + "&subject=" + enc(m.subject) + "&body=" + enc(m.body); };
+    var text = function (m) { return "To: " + TO + "\nSubject: " + m.subject + "\n\n" + m.body; };
+    var copy = function (t, btn) {
+      var label = btn.textContent;
+      var ok = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = label; }, 2200); };
+      var old = function () {
+        var ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;left:-9999px;top:0";
+        document.body.appendChild(ta); ta.select();
+        try { if (document.execCommand("copy")) ok(); } catch (e) { /* the text is also in the copy box */ }
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, old); else old();
+    };
+    /* after = the element to put the row after; getMsg() returns {subject, body}, or null (after showing its own message) when the form is not ready */
+    var mount = function (after, getMsg) {
+      if (!after || !after.parentNode || after.parentNode.querySelector(".rfq-alt")) return;
+      var box = document.createElement("div");
+      box.className = "rfq-alt";
+      box.innerHTML = '<div class="rfq-alt-row"><span class="rfq-alt-lbl">No email program?</span>' +
+        '<button class="btn line sm" type="button" data-rfq="copy">Copy request text</button>' +
+        '<a class="btn line sm" data-rfq="gmail" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=' + enc(TO) + '">Open in Gmail</a>' +
+        '<a class="btn line sm" data-rfq="outlook" target="_blank" rel="noopener" href="https://outlook.office.com/mail/deeplink/compose?to=' + enc(TO) + '">Open in Outlook</a></div>' +
+        '<p class="rfq-alt-line">Or call <a href="tel:' + PH.replace(/[^0-9+]/g, "") + '">' + esc(PH) + '</a> or email <a href="mailto:' + esc(TO) + '">' + esc(TO) + '</a></p>';
+      after.parentNode.insertBefore(box, after.nextSibling);
+      box.addEventListener("click", function (ev) {
+        var t = ev.target.closest("[data-rfq]"); if (!t) return;
+        var m = getMsg();
+        if (!m) { ev.preventDefault(); return; }
+        var kind = t.getAttribute("data-rfq");
+        if (kind === "copy") copy(text(m), t);
+        else t.href = kind === "gmail" ? gmail(m) : outlook(m);
+      });
+    };
+    return { mount: mount, text: text, gmail: gmail, outlook: outlook, copy: copy };
+  })();
+
+  /* ---- RFQ form: POST to C.formEndpoint when set; otherwise a pre-filled email with a copy box ---- */
+  var form = $("#rfqForm");
+  if (form) {
+    var msg = $("#rfqMsg"), fb = $("#rfqFallback"), txt = $("#rfqText"), copy = $("#rfqCopy"), done = $("#rfqDone");
+    var say = function (t, bad) { msg.textContent = t; msg.classList.toggle("err", !!bad); };
+    var qs = {};
+    (window.location.search || "").replace(/^\?/, "").split("&").forEach(function (kv) {
+      var a = kv.split("="); if (a[0]) { try { qs[a[0]] = decodeURIComponent((a[1] || "").replace(/\+/g, " ")); } catch (e) {} }
+    });
+    if (qs.item && form.elements.items && !form.elements.items.value) form.elements.items.value = qs.item + ": ";
+    if (qs.who && form.elements.who) form.elements.who.value = qs.who;
+    $$("[data-who]").forEach(function (a) {
+      a.addEventListener("click", function () { if (form.elements.who) { form.elements.who.value = a.getAttribute("data-who"); var md = form.querySelector("details.more"); if (md) md.open = true; } });
+    });
+    var sendBtn = form.querySelector("button[type=submit]");
+    if (sendBtn && !C.formEndpoint) {
+      sendBtn.setAttribute("data-mode", "email");
+      say("Opens your email program with the request filled in. Nothing is sent until you press Send there.");
+    }
+    var refNo = function () {
+      var d = new Date(), p = function (n) { return ("0" + n).slice(-2); };
+      return "SIG-" + String(d.getFullYear()).slice(-2) + p(d.getMonth() + 1) + p(d.getDate()) + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+    };
+    var v = function (n) { var el = form.elements[n]; if (!el) return ""; return el.type === "checkbox" ? (el.checked ? "Yes" : "No") : (el.value || "").trim(); };
+    /* only the item list (or a solicitation number) is required; the buyer's email is optional */
+    var compose = function () {
+      if (!v("sol") && !v("items")) { var useSol = form.elements.sol && form.elements.sol.offsetParent && !form.querySelector("#q-from-list"); say(useSol ? "Add a solicitation number or the items you need, so we know what to quote." : "Add the items you need, so we know what to quote.", true); (useSol ? form.elements.sol : form.elements.items).focus(); return null; }
+      var ref = refNo();
+      var subject = "RFQ " + ref + (v("sol") ? " " + v("sol") : "") + (v("agency") ? " - " + v("agency") : "");
+      var rows = [
+        ["Reference", ref],
+        ["Solicitation / RFQ number", v("sol")],
+        ["Agency and office", v("agency")],
+        ["Quote due / need-by date", v("due")],
+        ["Deliver-to ZIP", v("zip")],
+        ["I am a", v("who")],
+        ["Funding", v("fund")],
+        ["Brand name or equal acceptable", v("orEqual")],
+        ["Items, part numbers and quantities", "\n" + v("items")],
+        ["Requested by", v("name")],
+        ["Reply to", v("email") || "(the address this email is sent from)"],
+        ["Phone", v("phone")]
+      ];
+      return { ref: ref, subject: subject, rows: rows, body: rows.map(function (r) { return r[0] + ": " + r[1]; }).join("\n") };
+    };
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (v("website")) { form.hidden = true; if (done) done.hidden = false; return; }   /* honeypot: bots fill it */
+      var m = compose(); if (!m) return;
+      var ref = m.ref, subject = m.subject, rows = m.rows, body = m.body;
+      var showDone = function (how) {
+        var r = $("#rfqRef"); if (r) r.textContent = ref;
+        var h = $("#rfqHow"); if (h) h.textContent = how;
+        form.hidden = true; if (done) { done.hidden = false; done.focus(); }
+      };
+      var toEmail = function () {
+        txt.value = "To: " + C.email + "\nSubject: " + subject + "\n\n" + body;
+        fb.hidden = false;
+        say("Your email is ready. Press Send in your email program; nothing has been sent until you do. If nothing opened, use Copy request text, Open in Gmail or Open in Outlook below, or call " + (C.phone || "217-841-3419") + ".");
+        window.location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      };
+      if (C.formEndpoint && window.fetch) {
+        var data = {}; rows.forEach(function (r) { data[r[0]] = String(r[1]).trim(); }); data._subject = subject; data._replyto = v("email");
+        sendBtn.disabled = true; say("Sending...");
+        fetch(C.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); showDone("Your request was sent to our inbox."); })
+          .catch(function () { sendBtn.disabled = false; say("The form could not reach us. Your email program will open with the request filled in instead.", true); toEmail(); });
+      } else { toEmail(); }
+    });
+    if (sendBtn) SigRfq.mount(sendBtn.closest(".send") || sendBtn.parentNode, function () { var m = compose(); return m ? { subject: m.subject, body: m.body } : null; });
+    if (copy) {
+      copy.addEventListener("click", function () {
+        var ok = function () { copy.textContent = "Copied"; setTimeout(function () { copy.textContent = "Copy RFQ text"; }, 2200); };
+        txt.focus(); txt.select();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt.value).then(ok, function () { try { document.execCommand("copy"); ok(); } catch (e) {} });
+        } else { try { document.execCommand("copy"); ok(); } catch (e) {} }
+      });
+    }
+  }
+
+  var nameOf = function (code) {
+    var hit = (C.naics || []).filter(function (r) { return r[0] === code; })[0];
+    return hit ? hit[1] : "";
+  };
+  set("csNaics", function (e) {
+    var pickList = C.csNaics && C.csNaics.length ? C.csNaics : (C.naics || []).map(function (r) { return r[0]; });
+    e.innerHTML = pickList.map(function (code) {
+      var label = esc(nameOf(code).replace(/ Merchant Wholesalers.*$/, ""));
+      return "<div>" + (code === C.primaryNaics ? "<b>" + esc(code) + "*</b>" : "<i>" + esc(code) + "</i>") + " " + label + "</div>";
+    }).join("");
+  });
+  set("csPsc", function (e) { e.innerHTML = (C.psc || []).map(function (r) { return esc(r[0]); }).join(" &middot; "); });
+  set("csLines", function (e) {
+    e.innerHTML = (C.lines || []).filter(function (l) { return !l.onRequest; })
+      .map(function (l) { return "<li><b>" + esc(l.name) + ".</b> " + esc(l.items) + "</li>"; }).join("");
+  });
+  set("csOnRequest", function (e) {
+    var names = (C.lines || []).filter(function (l) { return l.onRequest; }).map(function (l) { return l.name; });
+    if (!names.length) { e.hidden = true; return; }
+    e.innerHTML = "<b>Quoted on request:</b> " + esc(names.join(", ")) + ".";
+  });
+
+  /* ---- details that start open on desktop and closed on phones ---- */
+  if (window.matchMedia && window.matchMedia("(max-width:640px)").matches) {
+    $$("details[data-phone-closed]").forEach(function (d) { d.open = false; });
+  }
+
+  /* ---- reveal on scroll ---- */
+  var rv = $$(".rv");
+  if (!("IntersectionObserver" in window)) { rv.forEach(function (e) { e.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, { threshold: 0.06 });
+  rv.forEach(function (e) { io.observe(e); });
+})();
+
+/* ---- Requisition line reader: reads pasted lines in the browser, nothing is sent ---- */
+(function () {
+  var box = document.getElementById("rdText");
+  if (!box) return;
+  var out = document.getElementById("rdResult"), empty = document.getElementById("rdEmpty"),
+      list = document.getElementById("rdLines"), sum = document.getElementById("rdSum"), done = document.getElementById("rdDone");
+  var esc = function (s) { return String(s).replace(/[&<>"'`]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;", "`": "&#96;" }[c]; }); };
+  var MAXL = 500;
+
+  /* makers we can name; the reader shows the maker it found, it does not claim a dealer relationship */
+  var MAKERS = ["Acorn", "Whitehall", "Willoughby", "Sloan", "Zurn", "Chicago Faucets", "Chicago Faucet", "Bradley", "Symmons", "T&S", "Febco", "Watts", "Navien",
+    "Moen", "Delta", "Kohler", "American Standard", "Elkay", "Haws", "Powers", "Leonard", "Taco",
+    "A.O. Smith", "AO Smith", "Lochinvar", "Hobart", "Stero", "Pitco", "Southbend", "Vulcan", "Frymaster", "Edlund", "Vollrath", "Cambro", "Bell & Gossett", "Bell and Gossett",
+    "Grundfos", "Honeywell", "Lincoln Electric", "Miller", "Hach", "Simplex", "Master Lock", "Best", "Yale", "Rubbermaid", "3M", "Kimberly-Clark", "Georgia-Pacific",
+    "Tork", "Brady", "Ansell", "Andis", "Wahl", "Brother", "Canon", "HP", "Hammermill", "Quikrete", "Rust-Oleum", "Toro", "John Deere", "Kubota", "Stihl", "Polaris", "Frigidaire", "Clemco"];
+  /* names that are also ordinary words: count only when Capitalised and followed closely by a number */
+  var AMBIG = { Best: 1, Miller: 1, Taco: 1, Yale: 1, Leonard: 1, HP: 1, Brother: 1, Canon: 1, Simplex: 1, Vulcan: 1, Hach: 1, Watts: 1, Brady: 1, Toro: 1, Tork: 1, Wahl: 1,
+    Andis: 1, Sloan: 1, Bradley: 1, Delta: 1, Powers: 1, Haws: 1, Polaris: 1 };
+  var mk = MAKERS.map(function (m) { return { name: m.replace(/^AO Smith$/, "A.O. Smith").replace(/^Chicago Faucet$/, "Chicago Faucets").replace(/^Bell and Gossett$/, "Bell & Gossett"),
+    amb: !!AMBIG[m],
+    re: new RegExp("(?:^|[^A-Za-z])(" + m.replace(/[.&]/g, function (c) { return c === "." ? "\\.?" : "&"; }).replace(/ /g, "[\\s-]*") + ")(?![A-Za-z])", "i") }; });
+
+  var REFS = [
+    { k: "Home Depot", re: /home\s*depot[^0-9]{0,25}(?:\d{1,5}[^0-9]{1,15})?(\d{9}|\d{6,10})/i },
+    { k: "Lowe's", re: /lowe'?s[^0-9]{0,25}(\d{5,8})/i },
+    { k: "Menards", re: /menards?[^0-9]{0,25}(\d{6,8})/i },
+    { k: "Grainger", re: /grainger[^0-9a-z]{0,25}([0-9][a-z0-9]{4,7})/i },
+    { k: "Zoro", re: /\bzoro(?:\s*tools)?[^0-9a-z]{0,25}(?:[a-z]+\s+){0,2}(G\d{6,9}|\d{6,9})\b/i },
+    { k: "McMaster-Carr", re: /mcmaster[^0-9a-z]{0,25}(\d{3,6}[a-z]\d{1,4})/i },
+    { k: "Amazon", re: /\b(B0[A-Z0-9]{8})\b/ }
+  ];
+  var UNITS = { EA: "each", EACH: "each", BX: "box", BOX: "box", BOXES: "box", CS: "case", CASE: "case", CASES: "case", PK: "pack", PKG: "pack", PACK: "pack", PACKS: "pack", PAC: "pack",
+    PR: "pair", PAIR: "pair", PAIRS: "pair", RL: "roll", ROLL: "roll", ROLLS: "roll", DZ: "dozen", DOZEN: "dozen", GAL: "gallon", GALLON: "gallon", GALLONS: "gallon",
+    BG: "bag", BAG: "bag", BAGS: "bag", SET: "set", KIT: "kit" };
+  var EXACT = /\bbrand[\s-]*name[\s-]*only\b|\bno\s+(?:substitut\w*|equivalents?|equals?|alternat\w*)\b|\b(?:equals?|equivalents?|substitut\w*|alternat\w*)\s+(?:will\s+)?not\s+(?:be\s+)?(?:accepted|considered|allowed)\b|\bnot\s+accepted\b|\bexact\s+(?:match|part|make)\b|\boem\s+only\b|\bgenuine\b|\bsole[\s-]*source\b|\bproprietary\b/i;
+  var EQUAL = /\b(?:or|and\/or)\s+(?:an?\s+)?(?:(?:agency\s+)?approved\s+)?(?:equal|equals|equivalent)\b|\bapproved\s+equivalent\b|\blike\s+item\b|\bcomparable\s+to\b|\bsimilar\s+to\b/i;
+
+  function read(line) {
+    var r = { raw: line, tags: [], notes: [] }, m;
+    /* prices out first, so "$ 423 EA" is never read as a quantity or part */
+    var t = line.replace(/\s+/g, " ").trim().replace(/\$\s*\d[\d,]*(?:\.\d+)?(?:\s*(?:\/|per)?\s*(?:EA|EACH)\b\.?)?/gi, " ");
+    /* NSN */
+    if ((m = t.match(/\b(\d{4})[\s-]?(\d{2})[\s-]?(\d{3})[\s-]?(\d{4})\b/)) && /\d{4}-\d{2}-\d{3}-\d{4}|nsn/i.test(t)) r.tags.push(["NSN", m[1] + "-" + m[2] + "-" + m[3] + "-" + m[4]]);
+    /* NIGP */
+    if ((m = t.match(/\bNIGP[^0-9]{0,12}(\d{3}-?\d{2})\b/i))) r.tags.push(["NIGP", m[1]]);
+    else if ((m = t.match(/\bNIGP[^0-9]{0,12}(\d{3})\b/i))) r.tags.push(["NIGP class", m[1]]);
+    /* maker */
+    for (var i = 0; i < mk.length; i++) {
+      var mm = t.match(mk[i].re); if (!mm) continue;
+      var at = mm.index + mm[0].length;
+      if (mk[i].amb) {
+        if (!/^[A-Z]/.test(mm[1])) continue;                                  /* "best", "taco" are words */
+        if (!/^\W*(?:\S+\s+){0,2}\S*\d/.test(t.slice(at))) continue;          /* needs a number close after */
+        if (/^\s*(?:university|buy|time|college)\b/i.test(t.slice(at))) continue;
+        if (mk[i].name === "HP" && /\d\s*$/.test(t.slice(0, mm.index + 1))) continue; /* "3 HP pump" */
+      }
+      r.maker = mk[i].name; r.makerRe = mk[i].re; break;
+    }
+    if (r.maker) r.tags.push(["Maker", r.maker]);
+    /* store references */
+    REFS.forEach(function (x) { var q = t.match(x.re); if (q && (x.k !== "Amazon" || /[A-Z]/.test(q[1].slice(2)))) r.tags.push([x.k, q[1]]); });
+    /* part number: after a keyword, or right after the maker; dates, ZIPs and delivery phrases removed first */
+    var tp = t.replace(/\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}\/\d{1,2}\/\d{2,4}\b/g, " ").replace(/\b(?:IL|Illinois)\s+\d{5}(?:-\d{4})?\b/gi, " ")
+              .replace(/\b(?:need(?:ed)?\s+by|deliver(?:y|ed)?\s+(?:to|by)|ship\s+to)\b[^,;]*/gi, " ");
+    var pn = tp.match(/\b(?:part\s*(?:no\.?|number|#)?|p\/?n|model|mfr\.?\s*(?:#|no\.?)?|cat(?:alog)?\.?\s*(?:#|no\.?))\s*[:#]?\s*([A-Z0-9][A-Z0-9.\/-]{2,}[0-9][A-Z0-9.\/-]*)/i);
+    if (pn && /^\d+$/.test(pn[1]) && pn[1].length < 5 && r.maker) pn = null;
+    if (!pn && r.maker) {
+      var mt = tp.match(r.makerRe), after = mt ? tp.slice(mt.index + mt[0].length) : tp;
+      pn = after.match(/^[\s:#,-]*(?:[A-Za-z]+\s+){0,2}?(\d{5,}[A-Z]{0,3}(?:-\d{1,5})*|[A-Z0-9]{1,6}[-.][A-Z0-9.-]+|[A-Z]{1,4}\d{3,}[A-Z0-9-]*|\d{4})\b/i);
+    }
+    if (pn && (/^\d+(?:\.\d+)?x\d/i.test(pn[1]) || /^\d+\.\d+$/.test(pn[1]))) pn = null;
+    if (pn && /\d/.test(pn[1]) && !r.tags.some(function (x) { return x[1] === pn[1]; })) { r.part = pn[1].replace(/[.,;\/-]+$/, ""); r.tags.push(["Part no.", r.part]); }
+    /* size like 13x53x1 */
+    if ((m = t.match(/\b(\d{1,3}(?:\.\d+)?\s*[x×]\s*\d{1,3}(?:\.\d+)?(?:\s*[x×]\s*\d{1,2}(?:\.\d+)?)?)\b/i))) r.tags.push(["Size", m[1].replace(/\s/g, "")]);
+    /* quantity: keyword first, then "EA 5" column order, then the LAST "n unit" that is not a pack size */
+    var q = t.match(/\b(?:qty|quantity|qnty)\.?(?:\s+(?:required|ordered|requested|needed))?\s*[:=]?\s*(\d[\d,]*)\s*([A-Za-z]{2,7})?/i);
+    if (q && !UNITS[(q[2] || "").toUpperCase()]) q = [q[0], q[1], ""];
+    if (!q) {
+      var re2 = /(?:^|[\s,;(])(\d{1,6}(?:,\d{3})*)\s*(EA|EACH|BX|BOX(?:ES)?|CS|CASES?|PK|PKG|PACKS?|PAC|PR|PAIRS?|RL|ROLLS?|DZ|DOZEN|GAL(?:LONS?)?|BG|BAGS?|SET|KIT)\b/ig, c, last = null;
+      while ((c = re2.exec(t))) {
+        var aft = t.slice(re2.lastIndex, re2.lastIndex + 8), bef = t.slice(Math.max(0, c.index - 9), c.index + 1);
+        if (/^\s*(?:\/|per\b)/i.test(aft) || /(?:\bof|\bper|\bx)\s*$/i.test(bef)) continue;
+        if (r.part && c[1] === r.part) continue;           /* "Willoughby 380133 EA 100": that number is the part */
+        last = c;
+      }
+      q = last || t.match(/\b(?:EA|EACH|BX|CS|PK|PR|RL|DZ|GAL|BG|SET|KIT)\s*[:x@]?\s*(\d{1,5})\b(?![\d.\/-])/i);
+      if (q && q.length === 2) q = [q[0], q[1], (q[0].match(/^[A-Za-z]+/) || [""])[0]];
+    }
+    if (q) { r.qty = q[1].replace(/,/g, ""); var u = (q[2] || "").toUpperCase(); r.unit = UNITS[u] || ""; r.tags.push(["Qty", r.qty + (r.unit ? " " + r.unit : "")]); }
+    else r.notes.push(["ask", "No quantity yet. Add one, or we will ask you."]);
+    /* brand rules: "brand name only" wins over "or equal" on the same line */
+    if (EXACT.test(t)) { r.rule = "exact"; r.notes.push(["exact", "Brand name only: we quote that exact make and part number if we can supply it, or tell you we cannot."]); }
+    else if (EQUAL.test(t)) { r.rule = "equal"; r.notes.push(["equal", "Or equal: we quote the item you named. If we offer an equal, we say so and send the maker's spec sheet."]); }
+    if (!r.maker && !r.part && !r.tags.some(function (x) { return /Home Depot|Lowe|Menards|Grainger|Zoro|McMaster|Amazon|NSN|Size/.test(x[0]); }))
+      r.notes.push(["ask", "No maker, part number or item number found. A size, material or picture helps us match it."]);
+    return r;
+  }
+
+  function lines() { return box.value.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(function (s) { return s.length > 2; }); }
+
+  function render() {
+    var L = lines();
+    if (done) done.textContent = "";
+    if (!L.length) { out.hidden = true; empty.hidden = false; return; }
+    var R = L.slice(0, 60).map(read);
+    var parts = R.filter(function (r) { return r.part || r.maker; }).length, refs = R.filter(function (r) { return r.tags.some(function (x) { return /Home Depot|Lowe|Menards|Grainger|Zoro|McMaster|Amazon/.test(x[0]); }); }).length,
+        noq = R.filter(function (r) { return !r.qty; }).length;
+    sum.innerHTML = "<b>" + R.length + (R.length === 1 ? " line" : " lines") + " read.</b> " + parts + " with a maker or part number, " + refs + " with a store item number" + (noq ? ", " + noq + " need a quantity" : "") + "." + (L.length > 60 ? " Only the first 60 lines are shown here; up to " + MAXL + " are copied into the request." : "");
+    list.innerHTML = R.map(function (r) {
+      return "<li><p class=\"rd-raw\">" + esc(r.raw) + "</p>" +
+        (r.tags.length ? "<div class=\"rd-tags\">" + r.tags.map(function (x) { return "<span><i>" + esc(x[0]) + "</i><b class=\"sr-only\">: </b>" + esc(x[1]) + "</span>"; }).join("") + "</div>" : "") +
+        r.notes.map(function (n) { return "<p class=\"rd-note " + n[0] + "\">" + esc(n[1]) + "</p>"; }).join("") + "</li>";
+    }).join("");
+    out.hidden = false; empty.hidden = true;
+  }
+
+  var tmr; box.addEventListener("input", function () { clearTimeout(tmr); tmr = setTimeout(render, 400); });
+  var ex = box.getAttribute("placeholder");
+  var sb = document.getElementById("rdSample"); if (sb) sb.addEventListener("click", function () { box.value = ex; render(); box.focus(); });
+  var cb = document.getElementById("rdClear"); if (cb) cb.addEventListener("click", function () { box.value = ""; render(); box.focus(); });
+  var go = document.getElementById("rdSend");
+  if (go) go.addEventListener("click", function () {
+    var f = document.getElementById("rfqForm"), it = f && f.elements.items;
+    var all = lines(), L = all.slice(0, MAXL);
+    if (!L.length) { if (done) done.textContent = "Paste at least one item line first."; box.focus(); return; }
+    var rs = L.map(read), nEx = rs.filter(function (r) { return r.rule === "exact"; }).length, eq = f && f.elements.orEqual;
+    if (it) {
+      var txt = rs.map(function (r, i) { return (i + 1) + ". " + (r.rule === "exact" && nEx < rs.length ? "[BRAND NAME ONLY] " : "") + r.raw; }).join("\n");
+      var prev = it.value.trim();
+      it.value = (prev && prev.indexOf(txt) < 0 ? prev + "\n" : "") + txt;
+      if (eq) eq.checked = (nEx === 0);
+    }
+    if (done) done.textContent = L.length + (L.length === 1 ? " line" : " lines") + " copied into the request below. " +
+      (eq ? (eq.checked ? "“Or equal” is ticked." : "“Or equal” is not ticked, because a line says brand name only.") : "") +
+      (all.length > MAXL ? " Only the first " + MAXL + " lines were copied; attach the rest as a file." : "");
+    var rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var rfq = document.getElementById("rfq"); if (rfq) rfq.scrollIntoView({ behavior: rm ? "auto" : "smooth", block: "start" });
+    if (it) setTimeout(function () { it.focus({ preventScroll: true }); }, rm ? 0 : 450);
+  });
+  if (box.value.trim()) render();
+})();
+
+</script>
+<script>
+/* Signalitic family sites: quote-list pill, "Add to quote list" buttons, and the paper dispenser finder.
+   The quote list lives in this browser's localStorage under the same key the catalog uses. No external requests. */
+(function () {
+  "use strict";
+  var STORE = "signalitic.catalog.quote.v1";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+
+  function load() { try { return JSON.parse(localStorage.getItem(STORE) || "[]").filter(function (l) { return l && l.n && l.q > 0; }); } catch (e) { return []; } }
+  var mem = null;
+  function lines() { return mem || load(); }
+  function save(ls) { mem = ls; try { localStorage.setItem(STORE, JSON.stringify(ls)); mem = null; } catch (e) { /* private mode: keep it for this visit */ } }
+  function count() { var n = lines().length; $$("[data-qcount]").forEach(function (e) { e.textContent = n; }); }
+  window.SIG_QCOUNT = count;
+  function add(id, n, p, q) {
+    q = q > 0 ? Math.min(q, 99999) : 1;
+    var ls = lines();
+    for (var i = 0; i < ls.length; i++) if (ls[i].id === id) { ls[i].q = Math.min(ls[i].q + q, 99999); save(ls); count(); return; }
+    ls.push({ id: id, n: n, p: p, q: q }); save(ls); count();
+  }
+  var live = document.createElement("div");
+  live.className = "sr"; live.setAttribute("role", "status"); live.setAttribute("aria-live", "polite"); document.body.appendChild(live);
+  function say(t) { live.textContent = ""; setTimeout(function () { live.textContent = t; }, 30); }
+
+  document.addEventListener("click", function (ev) {
+    var set = ev.target.closest("[data-addset]");
+    if (set) {
+      var L = JSON.parse(set.getAttribute("data-addset"));
+      L.forEach(function (l) { add(l[0], l[1], l[2] || ""); });
+      set.textContent = "Added " + L.length + " lines ✓"; set.disabled = true;
+      say("Added " + L.length + " lines to your quote list.");
+      fillForm(false);
+      return;
+    }
+    var b = ev.target.closest("[data-add]"); if (!b) return;
+    add(b.getAttribute("data-add"), b.getAttribute("data-n"), b.getAttribute("data-p") || "", +b.getAttribute("data-q") || 1);
+    b.textContent = "Added ✓"; b.disabled = true;
+    say("Added to your quote list. " + lines().length + " lines.");
+    fillForm(false);
+  });
+  window.addEventListener("storage", function (ev) { if (ev.key === STORE) count(); });
+  count();
+
+  /* the request form picks up the quote list */
+  var fItems = $("#q-items"), fNote = $("#q-from-list");
+  function fillForm(force) {
+    if (!fItems) return;
+    var ls = lines();
+    if (!ls.length || (fItems.value.trim() && !fItems.getAttribute("data-auto") && !force)) return;
+    fItems.value = ls.map(function (l) { return l.n + (l.p ? " (" + l.p + ")" : "") + ", qty " + l.q; }).join("\n");
+    fItems.setAttribute("data-auto", "1");
+    if (fNote) { fNote.hidden = false; fNote.textContent = ls.length + (ls.length === 1 ? " line" : " lines") + " from your quote list. Edit freely."; }
+  }
+  if (fItems) fItems.addEventListener("input", function () { fItems.removeAttribute("data-auto"); });
+  fillForm(false);
+  window.SIG_FILL = fillForm;
+  window.SIG_ESC = esc;
+
+  /* ---------------- paper finder ---------------- */
+  var box = $("#finder"), dataEl = $("#finder-data");
+  if (!box || !dataEl) return;
+  var D = JSON.parse(dataEl.textContent);
+  var KINDS = {
+    towel: { t: "How does the towel come out?", o: [
+      ["hardwound", "Pull or crank a roll", "hardwound"], ["touchless", "Touchless roll", "touchless"], ["multifold", "Folded, multifold", "multifold"],
+      ["cfold", "Folded, C-fold", "cfold"], ["singlefold", "Folded, singlefold", "singlefold"], ["centerpull", "Center-pull roll", "centerpull"]] },
+    tissue: { t: "What kind of roll?", o: [
+      ["standard", "Standard roll", "tp"], ["jrt", "Jumbo roll (JRT)", "jrt"], ["coreless", "Coreless high-capacity", "coreless"], ["interfold", "Single sheets", "facial"]] },
+    soap: { t: "How is it refilled?", o: [
+      ["pour", "Refillable: you pour it in", "soap"], ["bag", "Sealed bag or pouch", "soap"], ["cart", "Cartridge, often touchless", "touchless"]] },
+    seat: null
+  };
+  var FMT = { hardwound: "hardwound roll", touchless: "hardwound roll", multifold: "multifold", cfold: "C-fold", singlefold: "singlefold", centerpull: "center-pull roll",
+    standard: "standard roll", jrt: "jumbo roll (JRT)", coreless: "coreless high-capacity", interfold: "interfolded sheets" };
+  var FOLDS = ["multifold", "C-fold", "singlefold"];
+  var st = { d: "", k: "", w: "", c: "" };
+  var q2 = $("#fq2"), q2o = $("#fq2o"), q3 = $("#fq3"), res = $("#fres");
+
+  function opt(name, val, label, pic) {
+    var id = name + "-" + val;
+    var img = pic ? (document.querySelector('[data-pic="' + pic + '"]') || {}).innerHTML || "" : "";
+    return '<div class="opt"><input type="radio" name="' + name + '" id="' + id + '" value="' + val + '"><label for="' + id + '">' + img + esc(label) + "</label></div>";
+  }
+  function soapKind(n) {
+    if (/gal/i.test(n)) return "pour";
+    if (/pouch|bag/i.test(n)) return "bag";
+    if (/cartridge|dispenser refill/i.test(n)) return "cart";
+    return "";
+  }
+
+  function judge(it) {
+    if (st.d === "seat") return /seat cover/i.test(it.n) ? ["likely", "Half-fold covers, the common seat-cover format. Quarter-fold dispensers need a different cover."] : null;
+    if (st.d === "soap") {
+      if (it.s !== "soap-sanitizer" || /bar soap|lotion|pump bottle|sanitizer/i.test(it.n)) return null;
+      var k = soapKind(it.n);
+      if (!st.k) return ["check", "Tell us how it is refilled."];
+      if (k === st.k && k === "pour") return ["likely", "Bulk soap for a dispenser you fill by hand. Check that it takes liquid, not foam."];
+      if (k === st.k) return ["check", "Bags and cartridges are usually made for one brand of dispenser. Send the model and we confirm."];
+      return ["no", k === "pour" ? "Bulk refill, for a pour-in dispenser." : "A different refill type from yours."];
+    }
+    if (st.d === "towel" && it.s !== "paper-towels") return null;
+    if (st.d === "tissue" && it.s !== "toilet-tissue") return null;
+    if (st.d === "towel" && /kitchen/.test(it.f)) return null;
+    if (st.d === "tissue" && /household/.test(it.f)) return null;
+    if (!st.k) return ["check", "Pick which kind to narrow this down."];
+    var want = FMT[st.k];
+    if (it.f !== want) {
+      if (FOLDS.indexOf(want) >= 0 && FOLDS.indexOf(it.f) >= 0) return ["check", "A different fold. Some folded-towel cabinets take more than one; check the label."];
+      return ["no", "This is " + it.f + ", not " + want + "."];
+    }
+    if (st.k === "touchless") return ["check", "Touchless roll dispensers often take one brand's roll only. Send the model and we confirm."];
+    if (st.k === "centerpull") return ["check", "Center-pull dispensers vary by brand and roll diameter. Send the model and we confirm."];
+    if (st.k === "hardwound") {
+      if (st.c && it.c && +st.c !== +it.c) return ["no", "Core is " + it.c + " in; yours is " + st.c + " in."];
+      if (st.w && it.w && Math.abs(+st.w - +it.w) > 0.01) return ["check", "Roll is " + it.w + " in wide; you measured " + st.w + " in. Check with us before ordering."];
+      if (!st.w || !st.c) return ["check", "Format matches. Pick the roll width and core above to confirm."];
+      if (/1,000 ft|1000 ft/.test(it.n)) return ["check", "Width and core match, but a 1,000 ft roll is larger across. Confirm your cabinet holds it."];
+      return ["yes", "Format, width and core all match what you entered."];
+    }
+    return ["likely", "Same format as your dispenser. Brand-specific cabinets still need the model to be certain."];
+  }
+
+  function render() {
+    if (!st.d) return;
+    var groups = { yes: [], likely: [], check: [], no: [] };
+    D.forEach(function (it) { var j = judge(it); if (j) groups[j[0]].push([it, j[1]]); });
+    var label = { yes: "Fits", likely: "Likely fits", check: "Check with us", no: "Not a match" };
+    var head = [];
+    if (groups.yes.length) head.push(groups.yes.length + " fit");
+    if (groups.likely.length) head.push(groups.likely.length + " likely");
+    if (groups.check.length) head.push(groups.check.length + " to check");
+    var html = "<h4>" + (head.join(", ") || "Nothing listed matches") + "</h4>" +
+      "<p>" + (st.k === "hardwound" ? "Fits means format, roll width and core all match what you entered." : "Likely fits means the same format. The make and model makes it certain.") + "</p><ul>";
+    ["yes", "likely", "check", "no"].forEach(function (g) {
+      groups[g].slice(0, g === "no" ? 2 : 8).forEach(function (r) {
+        var it = r[0];
+        html += '<li><span class="fit ' + g + '">' + label[g] + "</span><span><b>" + esc(it.n) + "</b><br><small>" + esc(r[1]) + "</small></span>" +
+          (g === "no" ? "<span></span>" : '<button class="add" type="button" data-add="' + esc(it.i) + '" data-n="' + esc(it.n) + '" data-p="' + esc(it.p) + '">Add</button>') + "</li>";
+      });
+    });
+    html += "</ul>";
+    if (!groups.yes.length && !groups.likely.length && !groups.check.length) html = "<h4>No listed refill matches</h4><p>Send the make and model, or a photo of the label. We aim to quote it by the next business day.</p>";
+    res.innerHTML = html;
+  }
+
+  function sizeOpts() {
+    var w = [["", "Width: not sure"], ["8", "8 in"], ["7.875", "7-7/8 in"]], c = [["", "Core: not sure"], ["1.5", "1.5 in core"], ["2", "2 in core"]];
+    $("#fq3w").innerHTML = w.map(function (o) { return opt("fw", o[0] || "x", o[1]); }).join("");
+    $("#fq3c").innerHTML = c.map(function (o) { return opt("fc", o[0] || "x", o[1]); }).join("");
+  }
+
+  box.addEventListener("change", function (ev) {
+    var t = ev.target; if (t.type !== "radio") return;
+    if (t.name === "fd") {
+      st = { d: t.value, k: "", w: "", c: "" };
+      var K = KINDS[t.value];
+      q3.hidden = true;
+      if (K) { $("#fq2t").textContent = K.t; q2o.innerHTML = K.o.map(function (o) { return opt("fk", o[0], o[1], o[2]); }).join(""); q2.hidden = false; }
+      else q2.hidden = true;
+    } else if (t.name === "fk") {
+      st.k = t.value; st.w = ""; st.c = "";
+      if (st.k === "hardwound") { sizeOpts(); q3.hidden = false; } else q3.hidden = true;
+    } else if (t.name === "fw") st.w = t.value === "x" ? "" : t.value;
+    else if (t.name === "fc") st.c = t.value === "x" ? "" : t.value;
+    render();
+  });
+})();
+
+/* ---------------- safety tools: glove selector and first-aid kit finder (numbers from 08-standards-verified.md) ---------------- */
+(function () {
+  var el = document.getElementById("safety-data"); if (!el) return;
+  var D = JSON.parse(el.textContent), esc = window.SIG_ESC;
+  function li(it, why, q) {
+    q = q || 1;
+    return '<li><span><b>' + esc(it.n) + '</b>' + (why ? '<br><small>' + esc(why) + '</small>' : '') + '</span><button class="add" type="button" data-add="' + esc(it.i) +
+      '" data-n="' + esc(it.n) + '" data-p="' + esc(it.p || "") + '" data-q="' + q + '">' + (q > 1 ? "Add " + q : "Add") + '</button></li>';
+  }
+  function why(lines) { return '<ol class="why">' + lines.map(function (l) { return "<li>" + l + "</li>"; }).join("") + "</ol>"; }
+  /* glove */
+  var GR = { A1: 200, A2: 500, A3: 1000, A4: 1500, A5: 2200, A6: 3000, A7: 4000, A8: 5000, A9: 6000 };
+  var BAND = { light: ["A1", "A2", "paper, packaging and light assembly"], medium: ["A3", "A4", "small parts, sheet metal edges and glass handling"],
+    heavy: ["A5", "A6", "sharp metal, stamping and blades"], severe: ["A7", "A9", "heavy sharp metal and glass panes"] };
+  var OTHER = { chem: [/chemical-resistant|neoprene|butyl/i, "Chemical work", "Glove material decides chemical resistance. Send the chemical names or the Safety Data Sheet and we check the maker's chart for each one on the quote."],
+    heat: [/heat-resistant|welding glove/i, "Hot parts and welding", "Heat gloves are rated by the maker for contact temperature; the listing states it."],
+    impact: [/impact-resistant|mechanic/i, "Pinch points and knocks", "Back-of-hand padding takes knocks; these are not cut-rated unless the listing says so."],
+    grip: [/coated work glove|leather|canvas|string-knit/i, "Handling and grip", "For general handling. Not cut-rated or chemical-rated unless the listing says so."],
+    disp: [/disposable glove|exam glove|food-handling/i, "Short, clean tasks", "Sold by thickness in mil and by size; boxes of 100 are common."] };
+  var g = { k: "", b: "" }, gres = document.getElementById("gres"), gq2 = document.getElementById("gq2");
+  function lvl(n) { var m = /\bA(\d)\b/.exec(n); return m ? "A" + m[1] : ""; }
+  function gRender() {
+    if (!g.k) return;
+    var h = "";
+    if (g.k === "cut") {
+      if (!g.b) { gres.innerHTML = "<p>Now pick the kind of edge.</p>"; return; }
+      var B = BAND[g.b], lo = +B[0][1], hi = +B[1][1];
+      var hit = D.gloves.filter(function (it) { var l = lvl(it.n); return l && +l[1] >= lo && +l[1] <= hi; });
+      var up = D.gloves.filter(function (it) { var l = lvl(it.n); return l && +l[1] === hi + 1; });
+      h = "<h4>Look at ANSI cut " + B[0] + " to " + B[1] + "</h4>" + why([
+        "Why: you picked " + B[2] + ". Matching a level to a task is a rule of thumb; your hazard assessment decides.",
+        "What the level means: " + B[0] + " starts at " + GR[B[0]].toLocaleString() + " grams of blade load to cut through" + (B[1] === "A9" ? "; A9 is 6,000 grams and up." : "; " + B[1] + " runs below " + GR["A" + (hi + 1)].toLocaleString() + " grams."),
+        "Edition: ANSI/ISEA 105-2024. Each quote line names the level the maker states.",
+        "A cut level is not a puncture or heat rating. Sizes S to XXL: set the size mix in the quote list."]) + "<ul>";
+      hit.forEach(function (it) { h += li(it, "Cut level " + lvl(it.n)); });
+      up.slice(0, 2).forEach(function (it) { h += li(it, "One level up: " + lvl(it.n)); });
+      h += "</ul>";
+      if (!hit.length) h += "<p>No glove listed at this level yet. Ask and we aim to quote one by the next business day.</p>";
+    } else {
+      var O = OTHER[g.k], L = D.gloves.filter(function (it) { return O[0].test(it.n); }).slice(0, 8);
+      h = "<h4>" + O[1] + ": " + L.length + " gloves listed</h4>" + why([O[2]]) + "<ul>" + L.map(function (it) { return li(it, ""); }).join("") + "</ul>";
+    }
+    gres.innerHTML = h + '<p class="tmore"><a href="catalog.html?cat=gloves">All gloves in the catalog &rarr;</a></p>';
+  }
+  /* first-aid kit */
+  var CLS = { office: ["A", "offices, classrooms and front desks"], vehicle: ["A", "vehicles and crews outdoors"], shop: ["B", "shops, kitchens, warehouses and labs"], remote: ["B", "high-risk work or places far from a clinic"] };
+  var k = { w: "", n: 0, m: "", q: 1 }, kres = document.getElementById("kres");
+  function kRender() {
+    if (!k.w) return;
+    var C = CLS[k.w][0], n = k.n || 10, wantOut = k.m === "out" || k.w === "vehicle";
+    var L = D.kits.filter(function (it) { return it.c === C; });
+    var big = L.filter(function (it) { return it.pp >= n; }).sort(function (a, b) { return a.pp - b.pp; });
+    var score = function (it) { var s = 0; if (/weather/i.test(it.n)) s += wantOut ? -2 : 1; if (k.m === "wall" && /cabinet|wall/i.test(it.n)) s -= 1; if (k.m === "port" && /plastic case/i.test(it.n) && !/wall/i.test(it.n)) s -= 1; return s; };
+    var pick = (big.length ? big : L.slice().sort(function (a, b) { return b.pp - a.pp; })).slice().sort(function (a, b) { return score(a) - score(b) || a.pp - b.pp; });
+    var lines = ["Class " + C + ": you picked " + CLS[k.w][1] + ". " + (C === "A" ? "Class A covers the common injuries of typical workplaces." : "Class B has more supplies and a wider range, for higher-risk or more complex settings.") + " The standard leaves the choice to your hazard assessment; this mapping is our rule of thumb.",
+      "Size: makers label kits by the number of people served. The standard does not size kits by headcount alone, so a busy or spread-out area may need more than one.",
+      "Edition: the current edition is ANSI/ISEA Z308.1-2026 (approved by ANSI September 15, 2026). Kits on the market may be built to an earlier edition; each quote line states the edition the maker gives, and you can ask for 2026 only."];
+    if (!big.length && L.length) lines.push("No single " + C + " kit we list is labelled for " + n + "+ people; plan two or more, or a cabinet plus refills.");
+    var q = k.q;
+    var h = "<h4>" + (q > 1 ? q + " &times; " : "") + "Class " + C + ", labelled for " + n + (n >= 200 ? "+" : " or more") + " people</h4>" + why(lines) + "<ul>";
+    pick.slice(0, 4).forEach(function (it) { h += li(it, it.pp + " people, maker's label; edition on the quote", q); });
+    D.refills.filter(function (it) { return it.c === C; }).forEach(function (it) { h += li(it, "Refill pack, same class", q); });
+    kres.innerHTML = h + '</ul><p class="tmore"><a href="first-aid-guide.html">Class A or Class B, in plain words &rarr;</a></p>';
+  }
+  document.addEventListener("change", function (ev) {
+    var t = ev.target;
+    if (t.name === "gq1") { g.k = t.value; g.b = ""; gq2.hidden = t.value !== "cut"; Array.prototype.forEach.call(gq2.querySelectorAll("input"), function (i) { i.checked = false; }); gRender(); }
+    else if (t.name === "gq2") { g.b = t.value; gRender(); }
+    else if (t.name === "kq1") { k.w = t.value; kRender(); }
+    else if (t.name === "kq2") { k.n = +t.value; kRender(); }
+    else if (t.name === "kq3") { k.m = t.value; kRender(); }
+  });
+  var kq4 = document.getElementById("kq4");
+  if (kq4) kq4.addEventListener("input", function () { k.q = Math.max(1, Math.min(999, parseInt(kq4.value, 10) || 1)); kRender(); });
+  if (window.matchMedia && window.matchMedia("(max-width:640px)").matches) Array.prototype.forEach.call(document.querySelectorAll(".skd"), function (d) { d.removeAttribute("open"); });
+})();
+
+</script><div class="sr" role="status" aria-live="polite"></div>
+
+
+</body></html>

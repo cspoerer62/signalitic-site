@@ -6,6 +6,7 @@ Styles: family.css (shared) + fam_theme_css(site) (five tokens per site). Behavi
 import json, re
 import gen_site as G
 import domains as DOM
+import r7
 
 E = lambda s: s.replace("&", "&amp;")
 
@@ -55,11 +56,12 @@ def fam_head(site, home=False):
     pre = "" if home else "index.html"
     nav = f["nav"](pre)
     links = "\n      ".join('<a href="%s"%s>%s</a>' % (h, ' class="tool"' if tool else "", t) for h, t, tool in nav)
-    return '''<a class="skip" href="#main">Skip to content</a>
+    return ('''<a class="skip" href="#main">Skip to content</a>
 <div class="fstrip"><div class="wrap">
-  <div><span><i></i><b>Signalitic Inc</b></span><span data-f="factStrip">%s</span>%s<span class="x">Quote target: next business day</span></div>
-  <div><span data-f="cardOnly">Visa and Mastercard purchase cards accepted on a secure invoice</span><a href="%s">Federal contracting officers &rarr;</a></div>
+  <div><span><i></i><b>Signalitic Inc</b></span><span data-f="factStrip">%s</span>%s</div>
+  <div><a href="''' + r7.CAP_URL + '''">Capability statement (PDF)</a><a href="%s">Federal contracting officers &rarr;</a></div>
 </div></div>
+''' + r7.RESP + '''
 <header class="fhead" id="head"><div class="wrap">
   <a class="flogo" href="index.html" aria-label="%s home">%s<span><strong>%s</strong><small>%s</small></span></a>
   <form class="fsearch" action="catalog.html" method="get" role="search"><label class="sr" for="hq">Search the catalog</label><input id="hq" name="q" type="search" placeholder="%s"><button type="submit">Search</button></form>
@@ -68,7 +70,7 @@ def fam_head(site, home=False):
   </nav>
   <div class="fhead-act"><a class="qpill" href="catalog.html#list" data-qpill>%s<span>Quote list</span> <b data-qcount>0</b></a><button class="fmenu" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button></div>
 </div></header>
-''' % (G.FACT, G.PHONE, G.MAIN_URL, E(site["name"]), logo(site), E(f["wordmark"]).replace("Signalitic ", '<span class="bw">Signalitic </span>'), E(f["tagline"]), f["search_ph"], links, svg("list"))
+''') % (G.FACT, G.PHONE, G.MAIN_URL, E(site["name"]), logo(site), E(f["wordmark"]).replace("Signalitic ", '<span class="bw">Signalitic </span>'), E(f["tagline"]), f["search_ph"], links, svg("list"))
 
 
 def fam_trust(site):
@@ -82,18 +84,18 @@ def fam_foot(site, extra_js=""):
     f = site["fam"]
     nav = f["nav"]("index.html")
     shop = "".join('<a href="%s">%s</a>' % (h, t) for h, t, _ in nav)
-    return '''<footer class="ffoot"><div class="wrap">
+    return ('''<footer class="ffoot"><div class="wrap">
   <div><div class="big">%s</div><p>A Signalitic Inc store. We supply products only, delivered to your building, with a firm line-item quote first.</p>
     <div class="id">Signalitic Inc<br>477 County Road 2500 North<br>Mahomet, Illinois 61853<br>UEI <span data-f="uei">X3CHCA59D4G3</span> &middot; NAICS 424130<br>SAM.gov: <span data-f="samShort">Submitted December 8, 2026</span></div></div>
   <div><h4>Shop</h4>%s</div>
-  <div><h4>Contact</h4><a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a><a href="index.html#quote">Request a quote</a><a href="catalog.html#list">Your quote list</a></div>
+  <div><h4>Contact</h4><a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a><a href="index.html#quote">Request a quote</a><a href="catalog.html#list">Your quote list</a><a href="''' + r7.CAP_URL + '''">Capability statement (PDF)</a></div>
   %s
   <div class="fine"><span data-f="cardOnly">%s. </span>&copy; <span id="yr">2026</span> Signalitic Inc. %s is operated by Signalitic Inc, an independent commercial supplier and reseller. This is not a government website, and Signalitic Inc is not affiliated with or endorsed by any government agency, university or manufacturer. Brand names belong to their owners. Last updated <span data-f="updated">December 9, 2026</span>.</div>
 </div></footer>
-<div class="mbar"><a class="btn line" data-f="phoneCall" href="#" hidden>Call</a><a class="btn line" data-f="emailLink" href="mailto:signalitic@gmail.com">Email us</a><a class="btn" href="catalog.html#list">Quote list (<span data-qcount>0</span>)</a></div>
+''' + r7.mbar("index.html#quote") + '''
 <script src="config.js"></script>
 <script src="app.js"></script>
-<script src="fam.js"></script>%s''' % (E(site["name"]), shop, doors, G.GPC, E(site["name"]), extra_js)
+<script src="fam.js"></script>%s''') % (E(site["name"]), shop, doors, G.GPC, E(site["name"]), extra_js)
 
 
 # ------------------------------------------------------------------ paper: the "Match my dispenser" finder
@@ -264,7 +266,7 @@ def fam_theme_css(site):
 def fam_quote(site, who=None, items_ph="One per line: item, size or part number, quantity. Or a dispenser make and model."):
     who = who or ["Office or department buyer", "Purchase card holder", "Facilities or custodial manager", "School or university buyer", "State or local buyer", "Federal buyer", "Other"]
     wopts = "".join("<option>%s</option>" % o for o in who)
-    return '''<section class="fsec mist" id="quote"><div class="wrap fq">
+    return (r7.how_to_buy("#quote") + r7.first_time() + '''<section class="fsec mist" id="quote"><div class="wrap fq">
   <div class="fq-side">
     <span class="kick">Request a quote</span>
     <h2>Send the list. Get a firm price.</h2>
@@ -279,7 +281,7 @@ def fam_quote(site, who=None, items_ph="One per line: item, size or part number,
   <div class="fq-card">
     <form id="rfqForm" novalidate>
       <p class="req-note">Fields marked <span class="star" aria-hidden="true">*</span><span class="sr">with a star</span> are needed. Everything else is optional.</p>
-      <div class="f"><label for="q-email">Work email <span class="star" aria-hidden="true">*</span></label><input id="q-email" name="email" type="email" autocomplete="email" required aria-required="true"><span class="why">Where the quote goes.</span></div>
+      <div class="f"><label for="q-email">Work email (optional)</label><input id="q-email" name="email" type="email" autocomplete="email"><span class="why">Where the quote goes. Leave blank if you will send it from your own email.</span></div>
       <div class="f"><label for="q-name">Your name</label><input id="q-name" name="name" autocomplete="name"></div>
       <div class="f wide"><label for="q-items">What you need <span class="star" aria-hidden="true">*</span></label><textarea id="q-items" name="items" rows="5" placeholder="%s"></textarea><span class="why" id="q-from-list" hidden></span></div>
       <div class="f wide"><label for="q-agency">School, agency or office</label><input id="q-agency" name="agency" autocomplete="organization" placeholder="e.g. Facilities and Services"></div>
@@ -307,7 +309,7 @@ def fam_quote(site, who=None, items_ph="One per line: item, size or part number,
       <p>Received by 3 pm Central, you get a firm quote by the end of the next business day. If we cannot meet your date, we tell you the same day.</p>
     </div>
   </div>
-</div></section>''' % (items_ph, wopts)
+</div></section>''' % (items_ph, wopts))
 
 
 # ------------------------------------------------------------------ restroom

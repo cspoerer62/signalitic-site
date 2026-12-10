@@ -7,7 +7,7 @@
 
   /* ---- company facts ---- */
   var active = !!C.samActive, cards = !!C.acceptsCards;
-  var pay = cards ? "GPC / card, EFT, Net 30" : "EFT, Net 30";
+  var pay = cards ? "GPC / card, EFT on your standard payment terms" : "EFT on your standard payment terms";
   var submitted = C.samSubmitted ? " " + C.samSubmitted : "";
   set("uei", function (e) { e.textContent = C.uei || "Pending"; });
   set("cage", function (e) { e.textContent = C.cage || "Pending"; });
@@ -48,7 +48,7 @@
   });
   set("payment", function (e) { e.textContent = pay; });
   set("paymentLong", function (e) {
-    e.textContent = cards ? "Government Purchase Card accepted. EFT, Net 30." : "EFT, Net 30.";
+    e.textContent = cards ? "Government Purchase Card accepted. EFT on your standard payment terms." : "EFT on your standard payment terms.";
   });
   set("location", function (e) { e.textContent = C.location || ""; });
   set("updated", function (e) { if (C.updated) e.textContent = C.updated; });
@@ -68,10 +68,10 @@
   set("factStrip", function (e) {
     var mon = (C.samSubmitted || "").replace(/^([A-Za-z]{3})[a-z]*/, "$1");
     e.textContent = ["UEI " + (C.uei || "pending"),
-      "SAM.gov " + (active ? "active" : "submitted" + (mon ? " " + mon : "") + ", not yet active"),
-      "CAGE " + (C.cage || "not yet issued"),
+      "SAM.gov " + (active ? "active" : "pending"),
+      "CAGE " + (C.cage || "pending"),
       "Small business (self-assessed)",
-      C.location || "Mahomet, Illinois"].join(" \u00b7 ");
+      "Mahomet, IL"].join(" \u00b7 ");
   });
   set("cardOnly", function (e) { if (!cards) e.parentNode.removeChild(e); });
   set("faqSet", function (e) {
@@ -82,15 +82,15 @@
   set("faqCards", function (e) {
     e.textContent = cards
       ? "Yes. Buys under the $15,000 micro-purchase threshold can go on a Government Purchase Card with no solicitation. Send part numbers and ship-to, get a quote (our target is the next business day), and pay by card on a secure invoice."
-      : "Not yet. We accept purchase orders and EFT, Net 30. Card payment is not available yet.";
+      : "Not yet. We accept purchase orders and EFT on your standard payment terms. Card payment is not available yet.";
   });
   set("faqShopCards", function (e) {
     e.textContent = cards
       ? "Yes, up to your card's limit. Send the items and ship-to, we aim to quote back by the next business day, and you pay on a secure online invoice. Larger orders go by purchase order."
-      : "Not yet. We accept purchase orders and EFT, Net 30. Card payment is not available yet.";
+      : "Not yet. We accept purchase orders and EFT on your standard payment terms. Card payment is not available yet.";
   });
   set("facPay", function (e) {
-    e.textContent = cards ? "One invoice per month, EFT, Net 30. Purchase card also accepted." : "One invoice per month, EFT, Net 30.";
+    e.textContent = cards ? "One invoice per month, EFT on your standard payment terms. Purchase card also accepted." : "One invoice per month, EFT on your standard payment terms.";
   });
   set("facCard", function (e) {
     if (cards) e.innerHTML = "<strong>Purchase card:</strong> pay by purchase card up to your card's limit.";
@@ -224,6 +224,47 @@
     draw();
   }
 
+  /* ---- shared RFQ fallback (every RFQ form and the catalog quote list on every site): a mailto fails silently for webmail users,
+         so next to the send button we add Copy request text, Open in Gmail, Open in Outlook and a call-or-email line ---- */
+  var SigRfq = window.SigRfq = (function () {
+    var TO = C.email || "signalitic@gmail.com", PH = C.phone || "217-841-3419", enc = encodeURIComponent;
+    var gmail = function (m) { return "https://mail.google.com/mail/?view=cm&fs=1&to=" + enc(TO) + "&su=" + enc(m.subject) + "&body=" + enc(m.body); };
+    var outlook = function (m) { return "https://outlook.office.com/mail/deeplink/compose?to=" + enc(TO) + "&subject=" + enc(m.subject) + "&body=" + enc(m.body); };
+    var text = function (m) { return "To: " + TO + "\nSubject: " + m.subject + "\n\n" + m.body; };
+    var copy = function (t, btn) {
+      var label = btn.textContent;
+      var ok = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = label; }, 2200); };
+      var old = function () {
+        var ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;left:-9999px;top:0";
+        document.body.appendChild(ta); ta.select();
+        try { if (document.execCommand("copy")) ok(); } catch (e) { /* the text is also in the copy box */ }
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, old); else old();
+    };
+    /* after = the element to put the row after; getMsg() returns {subject, body}, or null (after showing its own message) when the form is not ready */
+    var mount = function (after, getMsg) {
+      if (!after || !after.parentNode || after.parentNode.querySelector(".rfq-alt")) return;
+      var box = document.createElement("div");
+      box.className = "rfq-alt";
+      box.innerHTML = '<div class="rfq-alt-row"><span class="rfq-alt-lbl">No email program?</span>' +
+        '<button class="btn line sm" type="button" data-rfq="copy">Copy request text</button>' +
+        '<a class="btn line sm" data-rfq="gmail" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=' + enc(TO) + '">Open in Gmail</a>' +
+        '<a class="btn line sm" data-rfq="outlook" target="_blank" rel="noopener" href="https://outlook.office.com/mail/deeplink/compose?to=' + enc(TO) + '">Open in Outlook</a></div>' +
+        '<p class="rfq-alt-line">Or call <a href="tel:' + PH.replace(/[^0-9+]/g, "") + '">' + esc(PH) + '</a> or email <a href="mailto:' + esc(TO) + '">' + esc(TO) + '</a></p>';
+      after.parentNode.insertBefore(box, after.nextSibling);
+      box.addEventListener("click", function (ev) {
+        var t = ev.target.closest("[data-rfq]"); if (!t) return;
+        var m = getMsg();
+        if (!m) { ev.preventDefault(); return; }
+        var kind = t.getAttribute("data-rfq");
+        if (kind === "copy") copy(text(m), t);
+        else t.href = kind === "gmail" ? gmail(m) : outlook(m);
+      });
+    };
+    return { mount: mount, text: text, gmail: gmail, outlook: outlook, copy: copy };
+  })();
+
   /* ---- RFQ form: POST to C.formEndpoint when set; otherwise a pre-filled email with a copy box ---- */
   var form = $("#rfqForm");
   if (form) {
@@ -247,12 +288,10 @@
       var d = new Date(), p = function (n) { return ("0" + n).slice(-2); };
       return "SIG-" + String(d.getFullYear()).slice(-2) + p(d.getMonth() + 1) + p(d.getDate()) + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
     };
-    form.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      var v = function (n) { var el = form.elements[n]; if (!el) return ""; return el.type === "checkbox" ? (el.checked ? "Yes" : "No") : (el.value || "").trim(); };
-      if (v("website")) { form.hidden = true; if (done) done.hidden = false; return; }   /* honeypot: bots fill it */
-      if (!v("sol") && !v("items")) { say(form.elements.sol && form.elements.sol.offsetParent && !form.querySelector("#q-from-list") ? "Add a solicitation number or the items you need, so we know what to quote." : "Add the items you need, so we know what to quote.", true); (form.elements.sol && form.elements.sol.offsetParent && !form.querySelector("#q-from-list") ? form.elements.sol : form.elements.items).focus(); return; }
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))) { say("Add your email address so the quote has somewhere to go.", true); form.elements.email.focus(); return; }
+    var v = function (n) { var el = form.elements[n]; if (!el) return ""; return el.type === "checkbox" ? (el.checked ? "Yes" : "No") : (el.value || "").trim(); };
+    /* only the item list (or a solicitation number) is required; the buyer's email is optional */
+    var compose = function () {
+      if (!v("sol") && !v("items")) { var useSol = form.elements.sol && form.elements.sol.offsetParent && !form.querySelector("#q-from-list"); say(useSol ? "Add a solicitation number or the items you need, so we know what to quote." : "Add the items you need, so we know what to quote.", true); (useSol ? form.elements.sol : form.elements.items).focus(); return null; }
       var ref = refNo();
       var subject = "RFQ " + ref + (v("sol") ? " " + v("sol") : "") + (v("agency") ? " - " + v("agency") : "");
       var rows = [
@@ -266,10 +305,16 @@
         ["Brand name or equal acceptable", v("orEqual")],
         ["Items, part numbers and quantities", "\n" + v("items")],
         ["Requested by", v("name")],
-        ["Reply to", v("email")],
+        ["Reply to", v("email") || "(the address this email is sent from)"],
         ["Phone", v("phone")]
       ];
-      var body = rows.map(function (r) { return r[0] + ": " + r[1]; }).join("\n");
+      return { ref: ref, subject: subject, rows: rows, body: rows.map(function (r) { return r[0] + ": " + r[1]; }).join("\n") };
+    };
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (v("website")) { form.hidden = true; if (done) done.hidden = false; return; }   /* honeypot: bots fill it */
+      var m = compose(); if (!m) return;
+      var ref = m.ref, subject = m.subject, rows = m.rows, body = m.body;
       var showDone = function (how) {
         var r = $("#rfqRef"); if (r) r.textContent = ref;
         var h = $("#rfqHow"); if (h) h.textContent = how;
@@ -278,7 +323,7 @@
       var toEmail = function () {
         txt.value = "To: " + C.email + "\nSubject: " + subject + "\n\n" + body;
         fb.hidden = false;
-        say("Your email is ready. Press Send in your email program; nothing has been sent until you do. If nothing opened, copy the text below and email it to us.");
+        say("Your email is ready. Press Send in your email program; nothing has been sent until you do. If nothing opened, use Copy request text, Open in Gmail or Open in Outlook below, or call " + (C.phone || "217-841-3419") + ".");
         window.location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       };
       if (C.formEndpoint && window.fetch) {
@@ -289,6 +334,7 @@
           .catch(function () { sendBtn.disabled = false; say("The form could not reach us. Your email program will open with the request filled in instead.", true); toEmail(); });
       } else { toEmail(); }
     });
+    if (sendBtn) SigRfq.mount(sendBtn.closest(".send") || sendBtn.parentNode, function () { var m = compose(); return m ? { subject: m.subject, body: m.body } : null; });
     if (copy) {
       copy.addEventListener("click", function () {
         var ok = function () { copy.textContent = "Copied"; setTimeout(function () { copy.textContent = "Copy RFQ text"; }, 2200); };

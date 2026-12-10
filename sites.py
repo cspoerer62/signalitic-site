@@ -16,6 +16,7 @@ import io, os, re, shutil
 import gen_site as G
 import domains as DOM
 import family as F
+import r7
 
 here = G.here
 w = G.w
@@ -769,7 +770,7 @@ def catalog_page(site, payload):
         site["search_ph"],
         '<strong>Not seeing your item?</strong> Items outside the catalog in these lines can be quoted too; add a free-text line. Open your quote list and use "Add a custom line".',
         "Item types are listed by what a buyer specifies. We are a reseller; every quote names the manufacturer and country of origin line by line. No prices are shown here; the quote has them. Federal buyers: we check the AbilityOne Procurement List before quoting.") \
-        + foot(site) + '\n<script src="catalog.js"></script>'
+        + r7.first_time() + foot(site) + '\n<script src="catalog.js"></script>'
     if site.get("fam"):
         body = body.replace('id="catalog-data"', 'id="catalog-data" data-view="table"', 1)
     return sector_page(site, "Catalog | " + site["name"], "Search %d item types: %s. Build a quote list and send it for a firm line-item quote." % (payload["total"], ", ".join(g["name"].lower() for g in site["groups"][:5])), body)
@@ -880,5 +881,6 @@ def generate(site):
 
 
 if __name__ == "__main__":
+    r7.sync_css()
     for s in SITES:
         generate(s)

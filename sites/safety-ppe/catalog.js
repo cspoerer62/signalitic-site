@@ -350,14 +350,13 @@
       "Deliver-to ZIP: " + v("zip"),
       "I am a: " + v("who"),
       "How will you pay: " + v("pay"),
-      "Reply to: " + v("email")].concat(D.site ? ["Sent from: " + D.site + ", a Signalitic Inc store"] : []));
+      "Reply to: " + (v("email") || "(the address this email is sent from)")].concat(D.site ? ["Sent from: " + D.site + ", a Signalitic Inc store"] : []));
     return { subject: subject, body: out.join("\n") };
   }
   qForm.addEventListener("submit", function (ev) {
     ev.preventDefault();
     var err = function (t, el) { qMsg.textContent = t; qMsg.classList.add("err"); if (el) el.focus(); };
     if (!lines.length) { err("Add at least one item or custom line first.", $("qcText")); return; }
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((qForm.elements.email.value || "").trim())) { err("Add your email address so the quote has somewhere to go.", qForm.elements.email); return; }
     var m = compose();
     $("qText").value = "To: " + EMAIL + "\nSubject: " + m.subject + "\n\n" + m.body;
     $("qFallback").hidden = false;
@@ -370,6 +369,14 @@
     a.href = url; a.id = "qMailto"; a.className = "sr"; a.tabIndex = -1; a.setAttribute("aria-hidden", "true");
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
   });
+  /* fallback row for webmail users: copy text, Open in Gmail, Open in Outlook, call line (shared code in app.js) */
+  if (window.SigRfq) {
+    window.SigRfq.mount(qForm.querySelector(".qp-actions"), function () {
+      if (!lines.length) { qMsg.textContent = "Add at least one item or custom line first."; qMsg.classList.add("err"); $("qcText").focus(); return null; }
+      qMsg.classList.remove("err");
+      return compose();
+    });
+  }
   $("qCopy").addEventListener("click", function () {
     var btn = $("qCopy"), txt = $("qText");
     var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy RFQ text"; }, 2200); };

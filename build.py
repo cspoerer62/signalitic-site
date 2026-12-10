@@ -21,7 +21,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 docs = os.path.join(here, "docs")
 SITES_SRC = os.path.join(here, "sites")
 SITES_DIST = os.path.join(here, "sites-dist")
-PAGES = ("index.html", "capability-statement.html", "shop/index.html", "shop/paper-products.html", "shop/catalog.html",
+PAGES = ("index.html", "capability-statement.html", "sample-quote.html", "shop/index.html", "shop/paper-products.html", "shop/catalog.html",
          "shop/janitorial.html", "shop/hygiene.html", "shop/office.html", "shop/packaging.html", "shop/safety-ppe.html",
          "shop/medical.html", "shop/batteries-lighting.html", "shop/tools-hardware.html", "shop/food-service.html",
          "shop/animal-care.html", "facilities/index.html", "primes/index.html")
@@ -48,6 +48,9 @@ def inline():
         os.makedirs(os.path.dirname(os.path.join(docs, page)), exist_ok=True)
         io.open(os.path.join(docs, page), "w", encoding="utf-8", newline="\n").write(h)
         print("inlined   ", page, len(h), "bytes")
+    rest = os.path.join(here, "shop", "catalog-rest.json")     # the catalog's later product lines, fetched by catalog.js
+    if "shop/catalog.html" in PAGES and os.path.exists(rest):
+        shutil.copyfile(rest, os.path.join(docs, "shop", "catalog-rest.json"))
     io.open(os.path.join(docs, ".nojekyll"), "w").write("")
 
 

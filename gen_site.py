@@ -32,7 +32,7 @@ def tile(name, cls=""):
 
 
 GPC = "Visa and Mastercard purchase cards accepted on a secure invoice"
-FACT = "UEI X3CHCA59D4G3 &middot; SAM.gov submitted Dec 8, 2026, not yet active &middot; CAGE not yet issued &middot; Small business (self-assessed) &middot; Mahomet, Illinois"
+FACT = "UEI X3CHCA59D4G3 &middot; SAM.gov pending &middot; CAGE pending &middot; Small business (self-assessed) &middot; Mahomet, IL"
 PHONE = '<span data-f="phoneBlock" hidden>Call <a data-f="phoneLink" href="#"></a></span>'
 REG = ('<div class="regstrip"><div class="wrap"><span data-f="factStrip">' + FACT + '</span>' + PHONE +
        '<span data-f="cardOnly">' + GPC + '</span></div></div>')
@@ -40,6 +40,7 @@ REG = ('<div class="regstrip"><div class="wrap"><span data-f="factStrip">' + FAC
 
 # Where every Signalitic site lives: domains.py is the ONE list (edit a domain there, then rerun gen_site.py and sites.py).
 import domains as DOM
+import r7
 MAIN_URL = DOM.url("federal")
 SHOP_URL = DOM.url("shop")
 SECTOR_LINKS = {k: DOM.url(k) for k in DOM.SECTOR_KEYS}
@@ -119,7 +120,8 @@ def shop_head(root="../", here_name=""):
            ("index.html#how", "How it works"), ("index.html#illinois", "Illinois buyers"), ("index.html#faq", "FAQ")]
     links = "\n      ".join('<a href="%s"%s>%s</a>' % (h, ' data-f="cardOnly"' if "card" in h else "", t) for h, t in nav)
     return ('''<a class="skip" href="#main">Skip to content</a>
-<div class="topbar"><div class="wrap"><span>Illinois company in Mahomet. Quote target: next business day.</span><span><a href="%s">Federal contracting officers &rarr;</a> &nbsp; <a href="%sfacilities/">Facilities &amp; custodial &rarr;</a></span></div></div>
+<div class="topbar"><div class="wrap"><span>Illinois company in Mahomet.</span><span><a href="''' + r7.CAP_URL + '''">Capability statement (PDF)</a> &nbsp; <a href="%s">Federal contracting officers &rarr;</a> &nbsp; <a href="%sfacilities/">Facilities &amp; custodial &rarr;</a></span></div></div>
+''' + r7.RESP + '''
 <header class="head" id="head"><div class="wrap">
   <a class="logo" href="index.html" aria-label="Signalitic Inc supplies home">%s<span><strong>Signalitic Supplies</strong><small>Office and campus supplies</small></span></a>
   <nav class="nav" id="mainnav" aria-label="Main">
@@ -130,18 +132,19 @@ def shop_head(root="../", here_name=""):
 ''' + REG) % (root, root, LOGO_SVG, links)
 
 
-def shop_foot(root="../"):
-    return '''<footer><div class="wrap">
+def shop_foot(root="../", quote_href="index.html#quote"):
+    return ('''<footer><div class="wrap">
   <div class="cols">
     <div><div class="big">Signalitic Inc</div><p>Everyday supplies for offices, campuses and buildings.<br><span data-f="location">Illinois, USA</span></p></div>
     <div><h4>Shop</h4><a href="paper-products.html">Paper towels, tissue and dispensers</a><a href="janitorial.html">Janitorial and cleaning</a><a href="index.html#categories">All categories</a><a href="catalog.html">Catalog</a></div>
-    <div><h4>Contact</h4><a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a><a href="index.html#quote">Request a quote</a></div>
+    <div><h4>Contact</h4><a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a><a href="index.html#quote">Request a quote</a><a href="''' + r7.CAP_URL + '''">Capability statement (PDF)</a></div>
   </div>
   %s
   <div class="fine"><span data-f="cardOnly">Visa and Mastercard purchase cards accepted on a secure invoice. </span>&copy; <span id="yr">2026</span> Signalitic Inc. Signalitic Inc is an independent commercial supplier and reseller. This is not a government website and Signalitic Inc is not affiliated with or endorsed by any government agency, university or manufacturer. Last updated <span data-f="updated">December 9, 2026</span>.</div>
 </div></footer>
+''' + r7.mbar(quote_href) + '''
 <script src="../config.js"></script>
-<script src="../app.js"></script>''' % doors(root)
+<script src="../app.js"></script>''') % doors(root)
 
 
 def page(title, desc, body, css=("shop.css",), root_style=False, fonts=None):
@@ -179,7 +182,7 @@ def shop_form(prefill_item="", who_options=None, hint="Fill in what you have. A 
   <div class="f"><label for="q-due">Needed by (optional)</label><input id="q-due" name="due" type="date"></div>
   <div class="f"><label for="q-sol">Reference or PO number (optional)</label><input id="q-sol" name="sol"></div>
   <div class="f"><label for="q-name">Your name and title</label><input id="q-name" name="name" autocomplete="name"></div>
-  <div class="f"><label for="q-email">Your email</label><input id="q-email" name="email" type="email" autocomplete="email"></div>
+  <div class="f"><label for="q-email">Your email (optional)</label><input id="q-email" name="email" type="email" autocomplete="email"></div>
   <div class="send"><small id="rfqMsg" role="status">%s This opens a ready-to-send message in your email program. Nothing is stored on this site.</small>
     <button class="btn" type="submit">Compose quote email &rarr;</button></div>
   <div class="fallback" id="rfqFallback" hidden>
@@ -191,11 +194,12 @@ def shop_form(prefill_item="", who_options=None, hint="Fill in what you have. A 
 
 
 def quote_section(heading="Request a quote", lede="Tell us what you need and where it goes. We send a firm line-item quote, with manufacturer and country of origin on each line."):
-    return '''<section id="quote" class="tint"><div class="wrap qgrid">
+    return ('''<section id="quote" class="tint"><div class="wrap qgrid">
   <div class="qside rv"><span class="kick">Quote</span><h2 style="font-size:clamp(28px,3.4vw,40px)">%s</h2><p>%s</p>
-    <div class="direct"><p style="margin:14px 0 4px;font-weight:700">Or email us directly</p><a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a></div></div>
+    <div class="direct"><p style="margin:14px 0 4px;font-weight:700">Or email us directly</p><a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a></div>
+    <p style="margin:12px 0 0"><a href="''' + r7.SAMPLE_URL + '''">See a sample quote</a></p></div>
   %s
-</div></section>''' % (heading, lede, shop_form())
+</div></section>''') % (heading, lede, shop_form())
 
 
 # ---------------------------------------------------------------- shop index
@@ -299,7 +303,7 @@ def shop_index():
 </main>
 ''' % (ic("clock"), ic("card"), ic("paper"), ic("truck"), tiles, CARD_NOTE,
        tile("building"), tile("building", "r"), tile("building"), tile("building", "r"), tile("building"), tile("receipt", "r"),
-       quote_section()) + shop_foot()
+       r7.how_to_buy("#quote") + r7.first_time() + '<div class="wrap vehwrap">' + r7.vehicles() + '</div>' + quote_section()) + shop_foot()
     return page("Signalitic Supplies | Everyday supplies for Illinois offices and campuses",
                 "Paper towels and tissue matched to your dispensers, cleaning and janitorial supplies, gloves, batteries and packaging for Illinois offices, campuses and public buildings. Quote target: next business day.",
                 body)
@@ -577,7 +581,19 @@ def catalog_data():
     return {"total": len(items), "cats": cats, "items": items}
 
 
-def catalog_inner(data, crumb, h1, lede, placeholder, note, fine):
+def catalog_inner(data, crumb, h1, lede, placeholder, note, fine, lazy=None):
+    """lazy = (file name, product-line ids kept in the page): the other lines' items go to a JSON file (shop/<file>) that catalog.js fetches
+    once the page is idle, or at once when a search or filter needs them. The kept lines must be the first items of the list."""
+    if lazy:
+        fname, keep = lazy
+        kept = [it for it in data["items"] if it["c"] in keep]
+        rest = [it for it in data["items"] if it["c"] not in keep]
+        assert data["items"][:len(kept)] == kept, "lazy catalog: the kept lines must come first"
+        cc = {}
+        for it in data["items"]:
+            cc[it["c"]] = cc.get(it["c"], 0) + 1
+        w("shop/" + fname, json.dumps(rest, separators=(",", ":"), ensure_ascii=False))
+        data = dict(data, items=kept, rest=fname, cc=cc)
     """Catalog markup from the icon sprite through the data script (shared by the shop and the sector sites)."""
     payload = json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
     sprite = "".join('<symbol id="ci-%s" viewBox="0 0 24 24">%s</symbol>' % (k, v) for k, v in CATALOG_ICONS.items())
@@ -657,7 +673,7 @@ def catalog_inner(data, crumb, h1, lede, placeholder, note, fine):
     <form class="qsend" id="qForm" novalidate>
       <div class="f"><label for="qf-name">Your name</label><input id="qf-name" name="name" autocomplete="name"></div>
       <div class="f"><label for="qf-agency">Office or agency</label><input id="qf-agency" name="agency" autocomplete="organization" placeholder="e.g. Facilities and Services"></div>
-      <div class="f"><label for="qf-email">Your email</label><input id="qf-email" name="email" type="email" autocomplete="email"></div>
+      <div class="f"><label for="qf-email">Your email (optional)</label><input id="qf-email" name="email" type="email" autocomplete="email"></div>
       <div class="f"><label for="qf-zip">Deliver-to ZIP</label><input id="qf-zip" name="zip" inputmode="numeric" autocomplete="postal-code" placeholder="61820"></div>
       <div class="f"><label for="qf-who">I am a</label><select id="qf-who" name="who"><option value="">Select</option>%s</select></div>
       <div class="f"><label for="qf-pay">How will you pay?</label><select id="qf-pay" name="pay"><option value="">Select</option><option>Purchase card</option><option>Purchase order</option><option>Other</option></select></div>
@@ -683,8 +699,9 @@ def catalog_page():
         "%d item types across ten product lines. Search, narrow by line, add what you need to a quote list, and send it. We aim to reply with a firm line-item quote by the next business day." % total,
         "Search: towel, nitrile gloves, AA battery, 33 gallon liner...",
         '<strong>Not seeing your item?</strong> Items outside the catalog in these lines can be quoted too; add a free-text line. Open your quote list and use "Add a custom line".',
-        "Item types are listed by what a buyer specifies. We are a reseller; every quote names the manufacturer and country of origin line by line. No prices are shown here; the quote has them. Federal buyers: we check the AbilityOne Procurement List before quoting.") \
-        + shop_foot() + '\n<script src="catalog.js"></script>'
+        "Item types are listed by what a buyer specifies. We are a reseller; every quote names the manufacturer and country of origin line by line. No prices are shown here; the quote has them. Federal buyers: we check the AbilityOne Procurement List before quoting.",
+        lazy=("catalog-rest.json", ("janitorial", "hygiene"))) \
+        + r7.first_time() + shop_foot("../", "#list") + '\n<script src="catalog.js"></script>'
     return page("Browse everyday supplies | Signalitic Supplies",
                 "Search %d everyday supply item types across janitorial, office, safety, packaging, batteries and more. Build a quote list and send it for a firm line-item quote." % total,
                 body, css=("shop.css", "catalog.css"))
@@ -693,7 +710,8 @@ def catalog_page():
 # ---------------------------------------------------------------- facilities
 def fac_head():
     return ('''<a class="skip" href="#main">Skip to content</a>
-<div class="topbar"><div class="wrap"><span>Facilities, custodial and building-services supply. Illinois company, Mahomet.</span><span><a href="../">Federal contracting officers &rarr;</a> &nbsp; <a href="../shop/">Office &amp; campus &rarr;</a></span></div></div>
+<div class="topbar"><div class="wrap"><span>Facilities, custodial and building-services supply. Illinois company, Mahomet.</span><span><a href="''' + r7.CAP_URL + '''">Capability statement (PDF)</a> &nbsp; <a href="../">Federal contracting officers &rarr;</a> &nbsp; <a href="../shop/">Office &amp; campus &rarr;</a></span></div></div>
+''' + r7.RESP + '''
 <header class="head" id="head"><div class="wrap">
   <a class="logo" href="index.html" aria-label="Signalitic Facilities home">%s<span><strong>Signalitic Facilities</strong><small>Custodial and building supply</small></span></a>
   <nav class="nav" id="mainnav" aria-label="Main">
@@ -760,11 +778,13 @@ def fac_page():
   <div class="steps3">
     <div class="card rv"><h3>Set the list</h3><p>We build a standing list from your first order: items, quantities, buildings and docks.</p></div>
     <div class="card rv" style="--d:.06s"><h3>We ship monthly</h3><p>Available on request: deliveries to your receiving dock on a schedule we confirm. Change quantities any month with an email.</p></div>
-    <div class="card rv" style="--d:.12s"><h3>One monthly invoice</h3><p data-f="facPay">One invoice per month, EFT, Net 30.</p></div>
+    <div class="card rv" style="--d:.12s"><h3>One monthly invoice</h3><p data-f="facPay">One invoice per month, EFT on your standard payment terms.</p></div>
   </div>
   <p class="note rv" data-f="facCard"><strong>Purchase card:</strong> pay by purchase card up to your card's limit.</p>
   <p class="note rv"><strong>Federal buildings:</strong> for federal orders we check the AbilityOne Procurement List and do not quote a substitute for a required item. We supply products only: no cleaning service, installation or contract janitorial work.</p>
 </div></section>
+
+%s
 
 <section id="list"><div class="wrap qgrid">
   <div class="qside rv"><span class="kick">Send your dispenser list</span><h2 style="font-size:clamp(28px,3.4vw,40px)">Start with the list you already have</h2><p>Paste your dispenser list, can sizes or last month's order. We aim to quote by the next business day with a firm quote and a proposed standing order.</p>
@@ -774,19 +794,21 @@ def fac_page():
 </main>
 ''' % (ic("pallet"), ic("repeat"), ic("receipt"), ic("truck"),
        tile("pallet"), tile("bucket", "r"), tile("paper"), tile("cleaner", "r"), tile("shield"), tile("battery", "r"), rows,
+       r7.how_to_buy("#list") + r7.first_time(),
        shop_form(who_options=["Facilities or custodial manager", "Building services manager", "University facilities", "State or local building manager", "School district", "Purchase card holder", "Other"],
                  hint="Paste your dispenser list or can sizes.", items_label="Dispenser list, can sizes or items", items_ph="Building / dispenser make and model / count / refill used now")) + \
-        '''<footer><div class="wrap">
+        ('''<footer><div class="wrap">
   <div class="cols">
     <div><div class="big">Signalitic Inc</div><p>Custodial and building supplies.<br><span data-f="location">Illinois, USA</span></p></div>
     <div><h4>Related</h4><a href="../shop/paper-products.html">Paper towels, tissue and dispensers</a><a href="../shop/janitorial.html">Janitorial and cleaning</a></div>
-    <div><h4>Contact</h4><a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a><a href="#list">Send your dispenser list</a></div>
+    <div><h4>Contact</h4><a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a><a href="#list">Send your dispenser list</a><a href="''' + r7.CAP_URL + '''">Capability statement (PDF)</a></div>
   </div>
   %s
   <div class="fine"><span data-f="cardOnly">Visa and Mastercard purchase cards accepted on a secure invoice. </span>&copy; <span id="yr">2026</span> Signalitic Inc. Signalitic Inc is an independent commercial supplier and reseller, not affiliated with or endorsed by any government agency, university or manufacturer. Last updated <span data-f="updated">December 9, 2026</span>.</div>
 </div></footer>
+''' + r7.mbar("#list") + '''
 <script src="../config.js"></script>
-<script src="../app.js"></script>''' % doors("../", "federal")
+<script src="../app.js"></script>''') % doors("../", "federal")
     return page("Signalitic Facilities | Custodial and building-services supply for Illinois",
                 "Trash liners by can size, towels and tissue matched to installed dispensers, floor care and chemicals with SDS. Standing monthly restock and one monthly invoice available, delivered to your receiving dock.",
                 body, css=("../shop/shop.css", "facilities.css"))
@@ -839,7 +861,7 @@ table.sizes td:first-child { font-weight: 800; font-family: var(--mono); }
 def primes_page():
     body = '''<a class="skip" href="#rfq">Skip to request a quote</a>
 <div class="strip"><div class="wrap">
-  <div><span>Supplier to primes and small businesses</span><span data-f="factStrip">UEI X3CHCA59D4G3 &middot; SAM.gov submitted Dec 8, 2026, not yet active &middot; CAGE not yet issued &middot; Small business (self-assessed) &middot; Mahomet, Illinois</span><span data-f="phoneBlock" hidden>Call <a data-f="phoneLink" href="#"></a></span></div>
+  <div><span>Supplier to primes and small businesses</span><span data-f="factStrip">UEI X3CHCA59D4G3 &middot; SAM.gov pending &middot; CAGE pending &middot; Small business (self-assessed) &middot; Mahomet, IL</span><span data-f="phoneBlock" hidden>Call <a data-f="phoneLink" href="#"></a></span></div>
   <div class="strip2"><span data-f="cardOnly">Visa and Mastercard purchase cards accepted on a secure invoice</span></div>
 </div></div>
 <header class="head" id="head"><div class="wrap">
@@ -893,7 +915,7 @@ def primes_page():
     <div><dt>Business size</dt><dd><strong>Small business</strong>, self-certified in our SAM.gov registration.</dd></div>
     <div><dt>Role</dt><dd><strong>Supplier.</strong> We quote supply line items. We do not install, assemble or perform services.</dd></div>
     <div><dt>Delivery</dt><dd><strong>FOB destination</strong> within the United States, with a matching packing list. Tracking when the carrier issues it.</dd></div>
-    <div><dt>Payment</dt><dd><strong data-f="paymentLong">EFT, Net 30.</strong></dd></div>
+    <div><dt>Payment</dt><dd><strong data-f="paymentLong">EFT on your standard payment terms.</strong></dd></div>
     <div><dt>AbilityOne</dt><dd><strong>Checked on federal orders.</strong> If an item is on the Procurement List we tell you and do not quote a substitute for a required item.</dd></div>
   </dl>
 </div></section>
@@ -908,7 +930,7 @@ def primes_page():
     <div class="f"><label for="q-zip">D. Ship-to ZIP</label><input id="q-zip" name="zip" inputmode="numeric" autocomplete="postal-code"></div>
     <div class="f wide"><label for="q-items">E. Line items, part numbers and quantities</label><textarea id="q-items" name="items" rows="5" placeholder="Item / brand and part number or NSN / unit / quantity"></textarea></div>
     <div class="f"><label for="q-name">F. Your name and company</label><input id="q-name" name="name" autocomplete="name"></div>
-    <div class="f"><label for="q-email">G. Your email</label><input id="q-email" name="email" type="email" autocomplete="email"></div>
+    <div class="f"><label for="q-email">G. Your email (optional)</label><input id="q-email" name="email" type="email" autocomplete="email"></div>
     <div class="f"><label for="q-who">H. I am a</label><select id="q-who" name="who"><option value="">Select</option><option>Contracting officer or specialist</option><option>Purchase card holder or program office</option><option selected>Prime contractor or teaming partner</option><option>State or local buyer</option><option>University buyer</option><option>Other</option></select></div>
     <div class="f"><label for="q-fund">I. Funding</label><select id="q-fund" name="fund"><option value="">Select</option><option selected>Purchase order or contract</option><option data-f="cardOnly">Government purchase card</option><option>Not sure yet</option></select></div>
     <div class="send"><small id="rfqMsg" role="status">This opens a ready-to-send message in your email program. Nothing is stored on this site.</small><button class="btn signal" type="submit">Compose RFQ email &rarr;</button></div>
@@ -932,6 +954,8 @@ def primes_page():
 
 if __name__ == "__main__":
     DOM.sync_federal_root()
+    r7.sync_css()
+    r7.sync_root()
     w("shop/index.html", shop_index())
     w("shop/paper-products.html", paper_page())
     w("shop/catalog.html", catalog_page())

@@ -50,7 +50,7 @@
   }
 
   var items = D.items;
-  items.forEach(function (it, ix) {
+  function prepItem(it, ix) {
     it.ix = ix;
     var c = catById[it.c], s = subById[it.c + "/" + it.s];
     it._t = s ? s._t : 0;
@@ -60,7 +60,25 @@
     it._n = it.n.toLowerCase();
     it._k = it.k.join(" ").toLowerCase();
     it._specs = specList(it.sp);
-  });
+  }
+  items.forEach(prepItem);
+
+  /* ---------- lazy product lines: the shop catalog keeps its first lines in this page and loads the rest (D.rest, a JSON file next to the page) ---------- */
+  var restState = D.rest ? "pending" : "done", restWait = [];
+  function loadRest(cb) {
+    if (cb) restWait.push(cb);
+    if (restState === "done" || restState === "failed") { flushRest(); return; }
+    if (restState === "loading") return;
+    restState = "loading";
+    var fail = function () { restState = "failed"; flushRest(); };
+    if (!window.fetch) { fail(); return; }
+    fetch(D.rest).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (more) {
+      more.forEach(function (it) { items.push(it); prepItem(it, items.length - 1); });
+      restState = "done"; flushRest();
+    }).catch(fail);
+  }
+  function flushRest() { var w = restWait; restWait = []; w.forEach(function (f) { f(); }); }
+  function partial() { return restState === "pending" || restState === "loading"; }
 
   /* ---------- state ---------- */
   var state = { q: "", cat: "", sub: "", epa: false, sds: false, who: "", shown: PAGE };
@@ -70,6 +88,7 @@
     clear: $("clearAll")
   };
 
+  function isDefault() { return !state.q && !state.cat && !state.sub && !state.epa && !state.sds && !state.who; }
   function tokens(q) { return q.toLowerCase().split(/[^a-z0-9.\/#+%-]+/).filter(function (t) { return t; }); }
   function hit(h, t) {
     if (h.indexOf(t) >= 0) return true;
@@ -102,9 +121,10 @@
 
   /* ---------- rendering ---------- */
   function renderChips() {
-    var base = filtered("cat"), counts = {};
+    var base = filtered("cat"), counts = {}, total = base.length;
     base.forEach(function (it) { counts[it.c] = (counts[it.c] || 0) + 1; });
-    var h = '<button type="button" class="cat-chip' + (!state.cat ? " on" : "") + '" data-cat="" aria-pressed="' + (!state.cat) + '">All lines <b>' + base.length + "</b></button>";
+    if (partial() && D.cc) { counts = D.cc; total = D.total; }   /* counts for the lines not loaded yet come with the page */
+    var h = '<button type="button" class="cat-chip' + (!state.cat ? " on" : "") + '" data-cat="" aria-pressed="' + (!state.cat) + '">All lines <b>' + total + "</b></button>";
     D.cats.forEach(function (c, i) {
       var n = counts[c.id] || 0, on = state.cat === c.id;
       h += '<button type="button" class="cat-chip c' + (i % 2) + (on ? " on" : "") + (n ? "" : " zero") + '" data-cat="' + esc(c.id) + '" aria-pressed="' + on + '">' + esc(c.name) + " <b>" + n + "</b></button>";
@@ -179,7 +199,8 @@
   function renderResults() {
     matches = filtered();
     var n = matches.length, show = Math.min(state.shown, n);
-    els.count.textContent = "Showing " + n + " of " + D.total + " items";
+    if (partial()) n = D.total;   /* default view only: renderAll waits for the rest before any search or filter */
+    els.count.textContent = "Showing " + n + " of " + D.total + " items" + (restState === "failed" ? ". Part of the catalog could not load: call or email your list and we will quote it." : "");
     Array.prototype.forEach.call(vbar.querySelectorAll("[data-view]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === view)); });
     els.grid.classList.toggle("tableview", view === "table");
     els.grid.innerHTML = view === "table" ? tableHtml(matches.slice(0, show)) : matches.slice(0, show).map(cardHtml).join("");
@@ -189,6 +210,10 @@
     if (show < n) els.more.textContent = "Show " + Math.min(PAGE, n - show) + " more (" + (n - show) + " left)";
   }
   function renderAll() {
+    if (partial() && !isDefault()) {   /* a search or filter needs every line */
+      els.count.textContent = "Loading the full catalog...";
+      loadRest(renderAll); syncUrl(); return;
+    }
     renderChips(); renderSubs(); renderResults();
     var active = (state.epa ? 1 : 0) + (state.sds ? 1 : 0) + (state.who ? 1 : 0) + (state.sub ? 1 : 0);
     els.filterBadge.hidden = !active; els.filterBadge.textContent = active;
@@ -226,7 +251,9 @@
   $("emptyClear").addEventListener("click", clearAll);
   els.more.addEventListener("click", function () {
     var before = els.grid.children.length;
-    state.shown += PAGE; renderResults();
+    state.shown += PAGE;
+    if (partial() && state.shown > matches.length) { loadRest(function () { renderResults(); }); return; }
+    renderResults();
     var next = els.grid.children[before]; if (next) { var f = next.querySelector("input"); if (f) f.focus({ preventScroll: false }); }
   });
   els.filterBtn.addEventListener("click", function () {
@@ -350,14 +377,13 @@
       "Deliver-to ZIP: " + v("zip"),
       "I am a: " + v("who"),
       "How will you pay: " + v("pay"),
-      "Reply to: " + v("email")].concat(D.site ? ["Sent from: " + D.site + ", a Signalitic Inc store"] : []));
+      "Reply to: " + (v("email") || "(the address this email is sent from)")].concat(D.site ? ["Sent from: " + D.site + ", a Signalitic Inc store"] : []));
     return { subject: subject, body: out.join("\n") };
   }
   qForm.addEventListener("submit", function (ev) {
     ev.preventDefault();
     var err = function (t, el) { qMsg.textContent = t; qMsg.classList.add("err"); if (el) el.focus(); };
     if (!lines.length) { err("Add at least one item or custom line first.", $("qcText")); return; }
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((qForm.elements.email.value || "").trim())) { err("Add your email address so the quote has somewhere to go.", qForm.elements.email); return; }
     var m = compose();
     $("qText").value = "To: " + EMAIL + "\nSubject: " + m.subject + "\n\n" + m.body;
     $("qFallback").hidden = false;
@@ -370,6 +396,14 @@
     a.href = url; a.id = "qMailto"; a.className = "sr"; a.tabIndex = -1; a.setAttribute("aria-hidden", "true");
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
   });
+  /* fallback row for webmail users: copy text, Open in Gmail, Open in Outlook, call line (shared code in app.js) */
+  if (window.SigRfq) {
+    window.SigRfq.mount(qForm.querySelector(".qp-actions"), function () {
+      if (!lines.length) { qMsg.textContent = "Add at least one item or custom line first."; qMsg.classList.add("err"); $("qcText").focus(); return null; }
+      qMsg.classList.remove("err");
+      return compose();
+    });
+  }
   $("qCopy").addEventListener("click", function () {
     var btn = $("qCopy"), txt = $("qText");
     var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy RFQ text"; }, 2200); };
@@ -395,6 +429,20 @@
   var wantList = location.hash === "#list";   /* read before renderAll() rewrites the URL */
   renderQuote();
   renderAll();
+  if (restState === "pending" && location.protocol !== "file:") {   /* fetch the rest quietly once the page is idle */
+    var prefetch = function () {
+      loadRest(function () {
+        if (!isDefault()) return;   /* a search or filter already redrew everything when the rest arrived */
+        renderChips();
+        matches = filtered();
+        var n = matches.length, show = Math.min(state.shown, n);   /* update the count and the Show more button without redrawing the cards (a typed quantity must survive) */
+        if (restState === "failed") els.count.textContent = "Showing " + n + " of " + D.total + " items. Part of the catalog could not load: call or email your list and we will quote it.";
+        els.more.hidden = show >= n;
+        if (show < n) els.more.textContent = "Show " + Math.min(PAGE, n - show) + " more (" + (n - show) + " left)";
+      });
+    };
+    if (window.requestIdleCallback) requestIdleCallback(prefetch, { timeout: 2500 }); else setTimeout(prefetch, 1200);
+  }
   /* the family header's quote-list pill links here as catalog.html#list */
   var openFromHash = function () { if ((wantList || location.hash === "#list") && panel.hidden) { wantList = false; openPanel(); } };
   window.addEventListener("hashchange", openFromHash);
