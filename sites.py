@@ -112,6 +112,7 @@ SITES = [
                  h1="Find it, check it fits, <mark>quote it in one day.</mark>",
                  lede="Dispensers, grab bars, hand dryers, mirrors, signs and the refills that load them. Build one quote list for the whole room and get a firm price by the next business day.",
                  css=".btn.ghost{border-color:rgba(255,255,255,.55)}"),
+        guide_cta="A firm quote comes back within one business day, with the maker, part number and the maker's stated dimensions on each line.",
         palette=dict(dark="#2a1740", dark2="#43285f", link="#6a3fa8", linkdeep="#4f2d86", tint="#f4effb", tint2="#e5d9f6",
                      accent="#b02a5b", accent2="#962150", bright="#f08cb0", soft="#fbe8ef", em="#f4b6cf",
                      shadow="42,23,64", acc_rgb="176,42,91", link_rgb="106,63,168", topbar_text="#e6dcf5"),
@@ -202,6 +203,8 @@ def site_payload(site):
 
 # ------------------------------------------------------------------ chrome
 def mark(p, site=None):
+    if site and site.get("fam"):
+        p = dict(p, dark=site["fam"]["deep"], bright=site["fam"]["bright"])
     if site and site.get("shape") == "triangle":
         return ('<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="%s"/><path d="M20 6L35 33H5z" fill="%s"/>'
                 '<rect x="18" y="15" width="4" height="10" fill="%s"/><rect x="18" y="27" width="4" height="4" fill="%s"/></svg>') % (p["dark"], p["bright"], p["dark"], p["dark"])
@@ -211,6 +214,8 @@ def mark(p, site=None):
 
 def favicon(p, site=None):
     c = lambda h: h.replace("#", "%23")
+    if site and site.get("fam"):
+        p = dict(p, dark=site["fam"]["deep"], bright=site["fam"]["bright"])
     if site and site.get("shape") == "triangle":
         return ("data:image/svg+xml,%%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%%3E%%3Crect width='40' height='40' rx='9' fill='%s'/%%3E"
                 "%%3Cpath d='M20 6L35 33H5z' fill='%s'/%%3E%%3Crect x='18' y='15' width='4' height='10' fill='%s'/%%3E%%3Crect x='18' y='27' width='4' height='4' fill='%s'/%%3E%%3C/svg%%3E") % (c(p["dark"]), c(p["bright"]), c(p["dark"]), c(p["dark"]))

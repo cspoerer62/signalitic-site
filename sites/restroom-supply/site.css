@@ -794,6 +794,23 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+.needby{margin-top:18px;font-size:15.5px;color:var(--hero-sub);border-left:3px solid var(--bright);padding-left:12px}
+.cta{background:var(--deep)!important;box-shadow:0 16px 40px -20px rgba(0,0,0,.5)!important}
+.adascroll{overflow-x:auto}
+@media (max-width:640px){
+  .adascroll svg{min-width:720px}
+  .adaband .adabox{display:none}
+  .adatable thead{display:none}
+  .adatable,.adatable tbody,.adatable tr,.adatable td{display:block;width:100%}
+  .adatable tr{border-bottom:1px solid var(--line);padding:12px 14px}
+  .adatable td{border:0!important;padding:2px 0!important;white-space:normal!important}
+  .fhero .needby{order:5;margin-top:0}
+  .adatable td:nth-child(2){font-size:17px}
+  .adatable td:nth-child(3)::before{content:"Section ";font-family:var(--body);color:var(--slate)}
+  .rooms{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;gap:12px;margin:0 -20px;padding:0 20px 8px}
+  .room{flex:0 0 82%;scroll-snap-align:start}
+}
+
 /* family theme: Signalitic Restroom Supply */
 :root{--brand:#0B5FD8;--deep:#0A2540;--bright:#00B8D9;--tint:#EAF8FC;--aqua:#007C9E;--action:#0B5FD8;--action-ink:#FFFFFF;
   --display:"Bricolage Grotesque","Public Sans",system-ui,sans-serif;--hero-bg:radial-gradient(760px 460px at 105% -10%, rgba(0,184,217,.38), transparent 60%), radial-gradient(560px 380px at -10% 120%, rgba(11,95,216,.45), transparent 60%), linear-gradient(160deg,#0A2540 0%,#0D3466 100%);--hero-ink:#fff;--hero-sub:rgba(255,255,255,.86);

@@ -75,7 +75,7 @@ def fam_foot(site, extra_js=""):
   %s
   <div class="fine"><span data-f="cardOnly">%s. </span>&copy; <span id="yr">2026</span> Signalitic Inc. %s is operated by Signalitic Inc, an independent commercial supplier and reseller. This is not a government website, and Signalitic Inc is not affiliated with or endorsed by any government agency, university or manufacturer. Brand names belong to their owners. Last updated <span data-f="updated">December 9, 2026</span>.</div>
 </div></footer>
-<div class="mbar"><a class="btn line" data-f="emailLink" href="mailto:signalitic@gmail.com">Email us</a><a class="btn" href="catalog.html#list">Review and send (<span data-qcount>0</span>)</a></div>
+<div class="mbar"><a class="btn line" data-f="emailLink" href="mailto:signalitic@gmail.com">Email us</a><a class="btn" href="catalog.html#list">Quote list (<span data-qcount>0</span>)</a></div>
 <script src="config.js"></script>
 <script src="app.js"></script>
 <script src="fam.js"></script>%s''' % (E(site["name"]), shop, doors, G.GPC, E(site["name"]), extra_js)
@@ -350,26 +350,29 @@ def ada_svg(compact=False):
 
 
 ADA_NOTE = ("Selected dimensions from the 2010 ADA Standards for Accessible Design (sections 308 reach ranges, 307 protruding objects, 603.3 mirrors, "
-            "604.5 and 609 grab bars, 604.7 dispensers). The standard has exceptions and more rules than fit here; state and local codes may add more. "
+            "609.4 grab bar height, 609.2 and 609.3 grab bar size and wall space, 604.7 toilet paper dispensers). The standard has exceptions and more rules than fit here; state and local codes may add more. "
             "Your architect or building official decides what applies. This is a summary for ordering, not legal advice.")
 
 
 def guide_ada(site):
-    rows = [("Grab bar, top of gripping surface", "33&#8211;36 in above the floor", "604.5"),
+    rows = [("Grab bar, top of gripping surface", "33&#8211;36 in above the floor", "609.4"),
             ("Grab bar, outside diameter (round)", "1-1/4 to 2 in", "609.2.1"),
             ("Grab bar, space to the wall", "1-1/2 in", "609.3"),
             ("Toilet paper dispenser", "Centerline 7&#8211;9 in in front of the toilet; outlet 15&#8211;48 in above the floor", "604.7"),
             ("Mirror over a sink or countertop", "Bottom edge of reflecting surface 40 in max", "603.3"),
             ("Mirror not over a sink", "Bottom edge of reflecting surface 35 in max", "603.3"),
-            ("Operable parts (soap, towel, dryer controls)", "15&#8211;48 in, unobstructed reach; lower over an obstruction", "308"),
-            ("Wall-mounted objects, leading edge 27&#8211;80 in high", "Project 4 in max into the walkway", "307.2")]
-    tbl = "".join("<tr><td>%s</td><td><b>%s</b></td><td class=\"mono\">%s</td></tr>" % r for r in rows)
+            ("Operable parts (soap, towel, dryer controls)", "15&#8211;48 in, unobstructed reach", "308.2.1, 308.3.1"),
+            ("Reaching forward over an obstruction", "48 in max if the reach is 20 in deep or less; 44 in max if 20&#8211;25 in deep", "308.2.2"),
+            ("Reaching sideways over an obstruction", "48 in max if the reach is 10 in deep or less; 46 in max if 10&#8211;24 in deep", "308.3.2"),
+            ("Wall-mounted objects, leading edge 27&#8211;80 in high", "Project 4 in max into the walkway", "307.2"),
+            ("Headroom along a walkway", "80 in min clear height", "307.4")]
+    tbl = "".join("<tr><td data-l=\"What\">%s</td><td data-l=\"Dimension\"><b>%s</b></td><td data-l=\"Section\" class=\"mono\">%s</td></tr>" % r for r in rows)
     return dict(file="ada-mounting-heights.html", title="ADA mounting heights cheat sheet", draw="grabbar",
                 blurb="Grab bar, mirror, dispenser and reach heights from the 2010 ADA Standards, on one wall.",
                 cta=("Shop grab bars", "catalog.html?cat=grab-bars"),
                 body='''<section class="fsec"><div class="wrap">
-  <div class="adabox">%s</div>
-  <div class="ctable-wrap" style="margin-top:28px"><table class="ctable"><thead><tr><th>What</th><th>Dimension</th><th>Section</th></tr></thead><tbody>%s</tbody></table></div>
+  <div class="adabox adascroll">%s</div>
+  <div class="ctable-wrap" style="margin-top:28px"><table class="ctable adatable"><thead><tr><th>What</th><th>Dimension</th><th>Section</th></tr></thead><tbody>%s</tbody></table></div>
   <p class="adanote">%s</p>
   <div class="pub" style="margin-top:28px">
     <div class="pub-card"><h3>What we put on the quote</h3><ul class="ticks">
@@ -377,7 +380,7 @@ def guide_ada(site):
       <li><span><b>The maker's words, not ours</b><span>If a manufacturer states an item is designed to meet the ADA Standards, the quote quotes them. We do not certify installations.</span></span></li>
     </ul></div>
     <div class="pub-card"><h3>What to send us</h3><ul class="ticks">
-      <li><span><b>Wall type and blocking</b><span>Drywall with blocking, masonry or partition, so the right fasteners come with the order.</span></span></li>
+      <li><span><b>Wall type and blocking</b><span>Drywall with blocking, masonry or partition, so the quote names the right mounting for your wall.</span></span></li>
       <li><span><b>Lengths and finish</b><span>Grab bar lengths per stall, finish, and whether flanges show.</span></span></li>
     </ul></div>
   </div>
@@ -421,6 +424,7 @@ def fam_home_restroom(site, payload, guide_objs):
     <span class="kicker">%s</span>
     <h1>%s</h1>
     <p class="lede">%s</p>
+    <p class="needby">Need it by a date? Put it on the request; the quote says what can meet it.</p>
     <form class="hsearch" action="catalog.html" method="get" role="search"><label class="sr" for="hq2">Search restroom supplies</label><input id="hq2" name="q" type="search" placeholder="Try: grab bar 36, hand dryer, seat covers"><button class="btn" type="submit">Search</button></form>
     <div class="hchips"><span>Popular:</span>%s</div>
   </div>
@@ -430,18 +434,18 @@ def fam_home_restroom(site, payload, guide_objs):
 %s
 
 <section class="fsec" id="rooms"><div class="wrap">
-  <div class="fhd"><div><span class="kick">Shop by room</span><h2>Outfit the whole room at once</h2></div><p>Each room lists what usually goes in it. Tap a chip to see those items, then add them to one quote list.</p></div>
+  <div class="fhd"><div><span class="kick">Shop by room</span><h2>What goes in each room</h2></div><p>Each room lists what usually goes in it. Tap a chip to see those items, then add them to one quote list.</p></div>
   <div class="rooms">%s</div>
 </div></section>
 
 <section class="fsec mist" id="categories"><div class="wrap">
-  <div class="fhd"><div><span class="kick">Shop by type</span><h2>%d item types, sorted by what is on the wall</h2></div><p>Open a type to compare sizes, finishes and mounting in a table.</p></div>
+  <div class="fhd"><div><span class="kick">Shop by type</span><h2>%d item types, grouped by what you replace</h2></div><p>Open a type to compare sizes, finishes and mounting in a table.</p></div>
   <div class="jtiles">%s</div>
 </div></section>
 
 <section class="fsec dark" id="ada"><div class="wrap adaband">
   <div><span class="kick">ADA quick check</span><h2>Check the height before you order.</h2>
-  <p>Grab bars, mirrors, dispensers and reach ranges from the 2010 ADA Standards on one wall diagram, with the section numbers. Every grab bar and dispenser quote states the maker's dimensions so you can check it against your plan.</p>
+  <p>Grab bars, mirrors, dispensers and reach ranges from the 2010 ADA Standards on one wall diagram; the cheat sheet adds a table with the section numbers. Every grab bar and dispenser quote states the maker's dimensions so you can check it against your plan.</p>
   <div class="actions" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><a class="btn" href="ada-mounting-heights.html">Open the cheat sheet</a><a class="btn ghost" href="catalog.html?cat=grab-bars">Shop grab bars</a></div>
   <p class="adanote light">A summary for ordering, not legal advice. Your architect or building official decides what applies.</p></div>
   <div class="adabox">%s</div>

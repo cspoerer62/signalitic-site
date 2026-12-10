@@ -794,6 +794,23 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+.needby{margin-top:18px;font-size:15.5px;color:var(--hero-sub);border-left:3px solid var(--bright);padding-left:12px}
+.cta{background:var(--deep)!important;box-shadow:0 16px 40px -20px rgba(0,0,0,.5)!important}
+.adascroll{overflow-x:auto}
+@media (max-width:640px){
+  .adascroll svg{min-width:720px}
+  .adaband .adabox{display:none}
+  .adatable thead{display:none}
+  .adatable,.adatable tbody,.adatable tr,.adatable td{display:block;width:100%}
+  .adatable tr{border-bottom:1px solid var(--line);padding:12px 14px}
+  .adatable td{border:0!important;padding:2px 0!important;white-space:normal!important}
+  .fhero .needby{order:5;margin-top:0}
+  .adatable td:nth-child(2){font-size:17px}
+  .adatable td:nth-child(3)::before{content:"Section ";font-family:var(--body);color:var(--slate)}
+  .rooms{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;gap:12px;margin:0 -20px;padding:0 20px 8px}
+  .room{flex:0 0 82%;scroll-snap-align:start}
+}
+
 /* family theme: Signalitic Paper & Janitorial Supply */
 :root{--brand:#0A7F4F;--deep:#065C39;--bright:#3DDC84;--tint:#E3F8EC;--aqua:#00C2D1;--action:#FFC400;--action-ink:#0B1220;
   --display:"Outfit","Public Sans",system-ui,sans-serif;--hero-bg:radial-gradient(720px 420px at 100% 0%, rgba(61,220,132,.30), transparent 62%), radial-gradient(520px 360px at 0% 110%, rgba(0,194,209,.22), transparent 60%), linear-gradient(135deg,#065C39 0%,#0A7F4F 100%);--hero-ink:#fff;--hero-sub:rgba(255,255,255,.86);
