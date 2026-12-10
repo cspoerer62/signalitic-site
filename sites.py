@@ -415,8 +415,8 @@ def guide_signs(site):
   <p class="note rv"><strong>Pick the word by the worst likely result.</strong> If the hazard can kill, it is DANGER or WARNING. If the worst result is a minor injury, it is CAUTION. If nobody can be hurt, it is NOTICE. Do not use DANGER on everything: signs that cry wolf get ignored.</p>
 </div></section>
 <section class="tint"><div class="wrap">
-  <div class="sec-head rv"><span class="kick">Other sign families</span><h2>Signs that do not use a signal word</h2></div>
-  %s
+  <div class="sec-head rv"><span class="kick">A separate system</span><h2>OSHA's sign classes are not the same thing</h2>
+  <p>OSHA's sign rule (29 CFR 1910.145) uses three classes of its own: Danger, Caution and Safety Instruction. They are not the ANSI Z535 signal words above, and the two should not be mixed on one sign. If your program cites OSHA's classes, tell us and we quote to them. Colors on this page follow ANSI Z535; check them against the edition your program names.</p></div>
 </div></section>
 <section><div class="wrap">
   <div class="sec-head rv"><span class="kick">Before you order</span><h2>What to tell us for a sign quote</h2></div>
@@ -426,21 +426,20 @@ def guide_signs(site):
     <div class="card rv" style="--d:.12s"><h3>Where it goes</h3><p>Wall, door, post or floor stand, indoors or out, and how far away a reader will be. Larger text reads from farther away.</p></div>
   </div>
   %s
-</div></section>''' % (table(["Signal word", "Color", "What it means", "Example messages"], rows),
-                      table(["Family", "Color", "Used for"], other), GENERAL_NOTE))
+</div></section>''' % (table(["Signal word", "Color", "What it means", "Example messages"], rows), GENERAL_NOTE))
 
 
 def guide_first_aid(site):
-    rows = [("Who it is for", "Typical offices, shops and low-hazard workplaces.", "Larger sites, higher-risk work and places where help is farther away."),
+    rows = [("Who it is for", "Typical offices, classrooms and other low-hazard workplaces.", "Higher-risk work, more complex injuries, and places where help is farther away."),
             ("What it covers", "Common minor injuries: cuts, scrapes, minor burns, sprains and strains.", "The same, plus a wider range and more of each item, for more complex injuries."),
             ("Quantity of supplies", "A basic set of each item.", "More of each item, and extra items such as splints and larger dressings."),
             ("Examples of where it fits", "Offices, classrooms, front desks, break rooms, vehicles.", "Warehouses, workshops, kitchens, labs, maintenance shops, construction and other industrial areas."),
-            ("Size to pick", "By the hazards and how many people use the area. Makers label kits by people served.", "The same, plus shifts and how far help is. The standard says headcount alone is not enough.")]
+            ("Size to pick", "By the hazards and how many people use the area. Makers label kits by people served.", "The same, plus shifts and how far help is. The standard does not size kits by headcount alone.")]
     return dict(
         file="first-aid-guide.html", title="First aid kits: ANSI Z308.1 Class A or Class B", blurb="The two kit classes in plain words, how to size a kit, and what to tell us to quote the right one.", draw="firstaid",
         cta=("Browse first aid kits", "catalog.html?cat=first-aid"),
         body='''<section><div class="wrap">
-  <div class="sec-head rv"><span class="kick">Class A and Class B</span><h2>Two classes, one question: how risky is the place?</h2><p>ANSI/ISEA Z308.1 is the American national standard for the minimum contents of a workplace first aid kit. The current edition is Z308.1-2026, approved by ANSI on September 15, 2026; it keeps the two classes. Item counts changed between editions, so the quote names the edition each maker states. Class A is for the common injuries of typical workplaces. Class B has more supplies and a wider range, for places with more people or higher risk.</p></div>
+  <div class="sec-head rv"><span class="kick">Class A and Class B</span><h2>Two classes, one question: how risky is the place?</h2><p>ANSI/ISEA Z308.1 is the American national standard for the minimum contents of a workplace first aid kit. The current edition is Z308.1-2026, approved by ANSI on September 15, 2026; it keeps the two classes. Item counts changed between editions, so the quote names the edition each maker states. Class A is for the common injuries of typical workplaces. Class B has more supplies and a wider range, for higher-risk or more complex settings. The standard leaves the choice to your hazard assessment.</p></div>
   %s
   <p class="note rv"><strong>Rule of thumb:</strong> when two classes could fit, the larger class leaves less to chance. If the hazards are unusual (chemicals, heavy machinery, far from a clinic), ask your safety officer or a first aid trainer what the area needs.</p>
 </div></section>
@@ -469,10 +468,10 @@ def guide_gloves(site):
             ("Latex (disposable)", "Stretchy and sensitive. Some people are allergic to natural rubber latex.", "Only where the whole workplace has agreed to it.", "Many sites ask for latex-free as a rule; tell us if yours does."),
             ("Leather and coated work gloves", "Grip and abrasion protection for handling. Coatings add grip when wet or oily.", "Material handling, maintenance, grounds, warehouse.", "Not cut-rated or chemical-rated unless the listing says so."),
             ("Cut-resistant (knit, coated)", "A knit of high-performance fiber, often with a coated palm. Rated by cut level, A1 to A9.", "Sheet metal, glass, blades, packaging, stamping.", "Cut-resistant is not cut-proof or puncture-proof.")]
-    cut = [("A1", "200 to 499", "Light: paper, packaging, light assembly"), ("A2", "500 to 999", "Light: small parts, light-duty handling"), ("A3", "1,000 to 1,499", "Medium: general handling, glass, sheet metal edges"),
-           ("A4", "1,500 to 2,199", "Medium: sheet metal and glass handling"), ("A5", "2,200 to 2,999", "Heavy: sharp metal edges, blades, stamping"),
-           ("A6", "3,000 to 3,999", "Heavy: larger blades and sharp parts"), ("A7", "4,000 to 4,999", "Very heavy: heavy-duty metal and glass"),
-           ("A8", "5,000 to 5,999", "Very heavy: demanding sharp-edge work"), ("A9", "6,000 and up", "Highest level: the most severe cut hazards")]
+    cut = [("A1", "200", "Light: paper, packaging, light assembly"), ("A2", "500", "Light: small parts, light-duty handling"), ("A3", "1,000", "Medium: general handling, glass, sheet metal edges"),
+           ("A4", "1,500", "Medium: sheet metal and glass handling"), ("A5", "2,200", "Heavy: sharp metal edges, blades, stamping"),
+           ("A6", "3,000", "Heavy: larger blades and sharp parts"), ("A7", "4,000", "Very heavy: heavy-duty metal and glass"),
+           ("A8", "5,000", "Very heavy: demanding sharp-edge work"), ("A9", "6,000", "Highest level: the most severe cut hazards")]
     return dict(
         file="glove-guide.html", title="Glove selection guide", blurb="Nitrile, vinyl or cut-resistant: what each is good for, and what the ANSI cut levels A1 to A9 mean.", draw="glove",
         cta=("Browse gloves", "catalog.html?cat=gloves"),
@@ -482,7 +481,7 @@ def guide_gloves(site):
   <p class="note rv"><strong>Thickness:</strong> disposable gloves are sold by thickness in mil (a thousandth of an inch). About 3 to 4 mil is light and sensitive, 5 to 6 mil is the usual general-purpose weight, and 8 mil and up is heavy duty. Boxes of 100, ten boxes to a case, are common.</p>
 </div></section>
 <section class="tint"><div class="wrap">
-  <div class="sec-head rv"><span class="kick">Cut levels</span><h2>What ANSI cut levels A1 to A9 mean</h2><p>The ANSI/ISEA 105 glove standard (current edition 105-2024) rates cut resistance from A1 (lowest) to A9 (highest). The number comes from a lab test: how much weight, in grams, a blade needs to cut through the glove in one pass. It is a way to compare gloves, not a promise about any one job.</p></div>
+  <div class="sec-head rv"><span class="kick">Cut levels</span><h2>What ANSI cut levels A1 to A9 mean</h2><p>The ANSI/ISEA 105 glove standard (current edition 105-2024) rates cut resistance from A1 (lowest) to A9 (highest). The number comes from a lab test (ASTM F2992): the weight, in grams, a blade needs to cut through the material within 20 mm of blade travel. The 2024 edition adds a pentagon pictogram for cut, abrasion and puncture on the glove. It is a way to compare gloves, not a promise about any one job.</p></div>
   %s
   <p class="note rv"><strong>Match the level to the hazard.</strong> A higher level is not always better: the highest levels can be stiffer and hotter to wear, and hands work better in a glove that fits. If your risk assessment names a level, tell us and we quote to it. Cut-resistant gloves do not protect against punctures, heat or chemicals unless the listing says so.</p>
   %s
@@ -494,10 +493,28 @@ def guide_gloves(site):
     <div class="card rv" style="--d:.06s"><h3>Material and level</h3><p>Nitrile, vinyl, coated or cut-resistant, and the cut level or thickness your program asks for.</p></div>
     <div class="card rv" style="--d:.12s"><h3>Sizes and counts</h3><p>Sizes S to XXL by count, powder-free or not, latex-free if required, and the box or case pack you want.</p></div>
   </div>
-</div></section>''' % (table(["Material", "Strengths", "Good for", "Watch for"], mats), table(["ANSI cut level", "Grams to cut (approx.)", "Typical use (rule of thumb)"], cut), GENERAL_NOTE))
+</div></section>''' % (table(["Material", "Strengths", "Good for", "Watch for"], mats), table(["ANSI cut level", "Starts at (grams)", "Typical use (our shorthand, not part of ISEA 105)"], cut), GENERAL_NOTE))
 
 
 GUIDES.update({"signs": guide_signs, "first-aid": guide_first_aid, "gloves": guide_gloves})
+
+
+def guide_kit_check(site):
+    rows = "".join("<tr><td>%d</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>" % i for i in range(1, 15))
+    return dict(
+        file="first-aid-kit-check.html", title="First aid kit check sheet (printable)", draw="firstaid",
+        blurb="One sheet for a building walk-through: where each kit is, its class, what is low or expired, and who checked it.",
+        cta=("Print this sheet", "javascript:window.print()"),
+        body='''<section><div class="wrap">
+  <div class="sec-head rv"><span class="kick">Walk-through sheet</span><h2>Check every kit, building by building</h2><p>Print one sheet per building. Walk to each kit, open it, and note what is low, used or past its date. Send us the sheet (a phone photo is fine) and we quote the refills by kit, with the class and edition the maker states.</p></div>
+  <p class="noprint"><button class="btn" type="button" onclick="window.print()">Print this sheet</button></p>
+  <p><b>Building:</b> ______________________ &nbsp; <b>Date:</b> ____________ &nbsp; <b>Checked by:</b> ______________________</p>
+  <div style="overflow-x:auto"><table class="kitcheck"><thead><tr><th>#</th><th>Kit location</th><th>Class A or B</th><th>Edition on label</th><th>Low, used or expired items</th><th>Cabinet or case OK?</th><th>Initials</th></tr></thead><tbody>%s</tbody></table></div>
+  <p class="note rv"><strong>Common items to check:</strong> bandages, gauze and trauma pads, antiseptic and burn treatment, gloves, eye wash, cold packs. Items with a printed date should be inside it. Your safety officer decides what each area needs; this sheet only records what is there.</p>
+</div></section>''' % rows)
+
+
+GUIDES["kit-check"] = guide_kit_check
 
 # ------------------------------------------------------------------ site 5: Safety & PPE Supply
 SAFETY = dict(
@@ -515,8 +532,8 @@ SAFETY = dict(
              nav=lambda pre: [(pre + "#tools", "Glove and kit finders", True), ("catalog.html", "Catalog", False), (pre + "#hazards", "Shop by hazard", False),
                               (pre + "#starters", "Starter kits", False), ("sign-guide.html", "Sign guide", False), (pre + "#quote", "Quick order", False)],
              kicker="Safety supply for schools, cities and agencies",
-             h1="Name the standard. <mark>We quote to it.</mark>",
-             lede="First aid kits, gloves by cut level, eye and ear protection, hi-vis, signs, floor marking and spill control. Every quote line names the standard and class the maker states, with a firm price by the next business day.",
+             h1="Kits, gloves, hi-vis and signs, <mark>quoted to the standard.</mark>",
+             lede="Restock first aid kits building by building, outfit a crew, or match a glove to the job. Every quote line names the standard and class the maker states, with a firm price by the next business day.",
              css=(".btn.ghost{border-color:rgba(255,255,255,.55)}"
                   ".fhero{border-bottom:14px solid transparent;border-image:repeating-linear-gradient(-45deg,#FFD100 0 18px,#14161A 18px 36px) 14}"
                   ".fhero h1{font-stretch:85%;font-weight:900;letter-spacing:-.01em}"
@@ -556,7 +573,7 @@ SAFETY = dict(
              ("vest", "Hi-vis", "ANSI Class 2 and Class 3 vests, shirts and rain suits."),
              ("spill", "Spill control", "Spill kits, pads and socks, and eyewash stations.")],
     formats_head=("Common types at a glance", "Pick the shape that matches the job. The catalog lists each one by size, class and pack."),
-    guides=["signs", "first-aid", "gloves"],
+    guides=["first-aid", "kit-check", "gloves", "signs"],
     match_btn="Match my requirement",
     match=dict(kick="Matched to the standard", h2="We quote to the standard your program names",
                lede="Safety buying often starts from a rule, a risk assessment or an insurer's list. Send the standard, class or rating you were given, or a photo of what you use now. We quote an item that meets it, name the standard on the quote, and say plainly when something is an equivalent.",
@@ -577,7 +594,7 @@ SAFETY = dict(
          ("How fast do I get a quote?", None, "Within one business day of a complete request."),
          ("Can you quote to a standard or a class?", None, "Yes. Tell us the standard or class you were given, such as a Class B first aid kit or ANSI cut level A4, and we quote to it and name it on the quote."),
          ("Can you make a sign with our wording?", None, "Send the signal word, the message, the size and the material, and we quote it, or tell you if a stock sign already fits."),
-         ("Do you give safety advice or training?", None, "No. We supply products only. The guides on this site are general information, not compliance advice."),
+         ("Do you give safety advice or training?", None, "We supply the products; your safety officer decides what is required. Bring them the guides here, and send us the standard or class they name: we quote to it and print it on each line."),
          ("Are you the manufacturer?", None, "No. We are a reseller. Every quote names the manufacturer and the country of origin.")],
     guide_cta="A firm quote comes back within one business day, with the standard, manufacturer and country of origin on each line.",
     extra_css='''

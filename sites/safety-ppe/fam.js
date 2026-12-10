@@ -13,10 +13,11 @@
   function save(ls) { mem = ls; try { localStorage.setItem(STORE, JSON.stringify(ls)); mem = null; } catch (e) { /* private mode: keep it for this visit */ } }
   function count() { var n = lines().length; $$("[data-qcount]").forEach(function (e) { e.textContent = n; }); }
   window.SIG_QCOUNT = count;
-  function add(id, n, p) {
+  function add(id, n, p, q) {
+    q = q > 0 ? Math.min(q, 99999) : 1;
     var ls = lines();
-    for (var i = 0; i < ls.length; i++) if (ls[i].id === id) { ls[i].q = Math.min(ls[i].q + 1, 99999); save(ls); count(); return; }
-    ls.push({ id: id, n: n, p: p, q: 1 }); save(ls); count();
+    for (var i = 0; i < ls.length; i++) if (ls[i].id === id) { ls[i].q = Math.min(ls[i].q + q, 99999); save(ls); count(); return; }
+    ls.push({ id: id, n: n, p: p, q: q }); save(ls); count();
   }
   var live = document.createElement("div");
   live.className = "sr"; live.setAttribute("role", "status"); live.setAttribute("aria-live", "polite"); document.body.appendChild(live);
@@ -33,7 +34,7 @@
       return;
     }
     var b = ev.target.closest("[data-add]"); if (!b) return;
-    add(b.getAttribute("data-add"), b.getAttribute("data-n"), b.getAttribute("data-p") || "");
+    add(b.getAttribute("data-add"), b.getAttribute("data-n"), b.getAttribute("data-p") || "", +b.getAttribute("data-q") || 1);
     b.textContent = "Added ✓"; b.disabled = true;
     say("Added to your quote list. " + lines().length + " lines.");
     fillForm(false);
@@ -170,9 +171,10 @@
 (function () {
   var el = document.getElementById("safety-data"); if (!el) return;
   var D = JSON.parse(el.textContent), esc = window.SIG_ESC;
-  function li(it, why) {
+  function li(it, why, q) {
+    q = q || 1;
     return '<li><span><b>' + esc(it.n) + '</b>' + (why ? '<br><small>' + esc(why) + '</small>' : '') + '</span><button class="add" type="button" data-add="' + esc(it.i) +
-      '" data-n="' + esc(it.n) + '" data-p="' + esc(it.p || "") + '">Add</button></li>';
+      '" data-n="' + esc(it.n) + '" data-p="' + esc(it.p || "") + '" data-q="' + q + '">' + (q > 1 ? "Add " + q : "Add") + '</button></li>';
   }
   function why(lines) { return '<ol class="why">' + lines.map(function (l) { return "<li>" + l + "</li>"; }).join("") + "</ol>"; }
   /* glove */
@@ -197,7 +199,8 @@
       h = "<h4>Look at ANSI cut " + B[0] + " to " + B[1] + "</h4>" + why([
         "Why: you picked " + B[2] + ". Matching a level to a task is a rule of thumb; your hazard assessment decides.",
         "What the level means: " + B[0] + " starts at " + GR[B[0]].toLocaleString() + " grams of blade load to cut through" + (B[1] === "A9" ? "; A9 is 6,000 grams and up." : "; " + B[1] + " runs below " + GR["A" + (hi + 1)].toLocaleString() + " grams."),
-        "Edition: ANSI/ISEA 105-2024. Each quote line names the level the maker states."]) + "<ul>";
+        "Edition: ANSI/ISEA 105-2024. Each quote line names the level the maker states.",
+        "A cut level is not a puncture or heat rating. Sizes S to XXL: set the size mix in the quote list."]) + "<ul>";
       hit.forEach(function (it) { h += li(it, "Cut level " + lvl(it.n)); });
       up.slice(0, 2).forEach(function (it) { h += li(it, "One level up: " + lvl(it.n)); });
       h += "</ul>";
@@ -210,21 +213,22 @@
   }
   /* first-aid kit */
   var CLS = { office: ["A", "offices, classrooms and front desks"], vehicle: ["A", "vehicles and crews outdoors"], shop: ["B", "shops, kitchens, warehouses and labs"], remote: ["B", "high-risk work or places far from a clinic"] };
-  var k = { w: "", n: 0, m: "" }, kres = document.getElementById("kres");
+  var k = { w: "", n: 0, m: "", q: 1 }, kres = document.getElementById("kres");
   function kRender() {
     if (!k.w) return;
     var C = CLS[k.w][0], n = k.n || 10, wantOut = k.m === "out" || k.w === "vehicle";
     var L = D.kits.filter(function (it) { return it.c === C; });
     var big = L.filter(function (it) { return it.pp >= n; }).sort(function (a, b) { return a.pp - b.pp; });
-    var score = function (it) { var s = 0; if (wantOut && /weather/i.test(it.n)) s -= 2; if (k.m === "wall" && /cabinet|wall/i.test(it.n)) s -= 1; if (k.m === "port" && /plastic case/i.test(it.n) && !/wall/i.test(it.n)) s -= 1; return s; };
+    var score = function (it) { var s = 0; if (/weather/i.test(it.n)) s += wantOut ? -2 : 1; if (k.m === "wall" && /cabinet|wall/i.test(it.n)) s -= 1; if (k.m === "port" && /plastic case/i.test(it.n) && !/wall/i.test(it.n)) s -= 1; return s; };
     var pick = (big.length ? big : L.slice().sort(function (a, b) { return b.pp - a.pp; })).slice().sort(function (a, b) { return score(a) - score(b) || a.pp - b.pp; });
-    var lines = ["Class " + C + ": you picked " + CLS[k.w][1] + ". " + (C === "A" ? "Class A covers the common injuries of typical workplaces." : "Class B has more supplies and a wider range, for more people or higher risk.") + " This is a rule of thumb, labelled as one.",
-      "Size: kits are labelled by the maker for a number of people. The standard says headcount alone is not enough to size a kit, so a busy or spread-out area may need more than one.",
-      "Edition: ANSI/ISEA Z308.1-2026 (approved by ANSI September 15, 2026) keeps Class A and Class B. The quote names the edition each maker states."];
+    var lines = ["Class " + C + ": you picked " + CLS[k.w][1] + ". " + (C === "A" ? "Class A covers the common injuries of typical workplaces." : "Class B has more supplies and a wider range, for higher-risk or more complex settings.") + " The standard leaves the choice to your hazard assessment; this mapping is our rule of thumb.",
+      "Size: makers label kits by the number of people served. The standard does not size kits by headcount alone, so a busy or spread-out area may need more than one.",
+      "Edition: the current edition is ANSI/ISEA Z308.1-2026 (approved by ANSI September 15, 2026). Kits on the market may be built to an earlier edition; each quote line states the edition the maker gives, and you can ask for 2026 only."];
     if (!big.length && L.length) lines.push("No single " + C + " kit we list is labelled for " + n + "+ people; plan two or more, or a cabinet plus refills.");
-    var h = "<h4>Class " + C + ", labelled for " + n + (n >= 200 ? "+" : " or more") + " people</h4>" + why(lines) + "<ul>";
-    pick.slice(0, 4).forEach(function (it) { h += li(it, it.pp + " people, maker's label"); });
-    D.refills.filter(function (it) { return it.c === C; }).forEach(function (it) { h += li(it, "Refill pack, same class"); });
+    var q = k.q;
+    var h = "<h4>" + (q > 1 ? q + " &times; " : "") + "Class " + C + ", labelled for " + n + (n >= 200 ? "+" : " or more") + " people</h4>" + why(lines) + "<ul>";
+    pick.slice(0, 4).forEach(function (it) { h += li(it, it.pp + " people, maker's label; edition on the quote", q); });
+    D.refills.filter(function (it) { return it.c === C; }).forEach(function (it) { h += li(it, "Refill pack, same class", q); });
     kres.innerHTML = h + '</ul><p class="tmore"><a href="first-aid-guide.html">Class A or Class B, in plain words &rarr;</a></p>';
   }
   document.addEventListener("change", function (ev) {
@@ -235,4 +239,7 @@
     else if (t.name === "kq2") { k.n = +t.value; kRender(); }
     else if (t.name === "kq3") { k.m = t.value; kRender(); }
   });
+  var kq4 = document.getElementById("kq4");
+  if (kq4) kq4.addEventListener("input", function () { k.q = Math.max(1, Math.min(999, parseInt(kq4.value, 10) || 1)); kRender(); });
+  if (window.matchMedia && window.matchMedia("(max-width:640px)").matches) Array.prototype.forEach.call(document.querySelectorAll(".skd"), function (d) { d.removeAttribute("open"); });
 })();

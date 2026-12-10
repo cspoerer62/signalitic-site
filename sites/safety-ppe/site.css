@@ -846,6 +846,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .skits{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;margin:0 -20px;padding:0 20px 8px}.skit{flex:0 0 84%;scroll-snap-align:start}
   .fhero .stdcard{order:7}}
 
+.subh{font:800 22px var(--display);margin:34px 0 16px}
+.tq.qty label{font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px}
+.tq.qty label span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--deep);color:#fff;font:700 13px var(--mono)}
+.tq.qty input{width:120px;min-height:46px;border:1.5px solid var(--line);border-radius:10px;font:700 18px var(--body);padding:0 12px}
+.skd{flex:1;margin-bottom:14px}
+.skd summary{cursor:pointer;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.skd ul{margin:0}
+@media (max-width:640px){.skits{display:grid;grid-template-columns:1fr;overflow:visible;margin:0;padding:0}.skit{flex:none}.hzs .hz:nth-child(n+7){display:none}}
+.kitcheck{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+.kitcheck th,.kitcheck td{border:1px solid #9aa3ad;padding:10px 8px;text-align:left;vertical-align:top}
+.kitcheck td{height:34px}
+@media print{.fstrip,.fhead,.ffoot,.mbar,.cta,.ghero .actions,.noprint{display:none!important}.kitcheck th,.kitcheck td{border-color:#000}body{background:#fff}}
+
 /* family theme: Signalitic Safety & PPE Supply */
 :root{--brand:#14161A;--deep:#14161A;--bright:#FFD100;--tint:#F2F0EA;--aqua:#0B5FA5;--action:#FF5A00;--action-ink:#14161A;
   --display:"Archivo","Public Sans",system-ui,sans-serif;--hero-bg:radial-gradient(720px 440px at 102% -8%, rgba(255,209,0,.20), transparent 62%), linear-gradient(170deg,#14161A 0%,#2B2F36 100%);--hero-ink:#fff;--hero-sub:rgba(255,255,255,.86);

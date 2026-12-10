@@ -560,6 +560,7 @@ def safety_tools(payload):
       <fieldset class="tq"><legend><span>1</span>Where will it live?</legend><div class="opts wide">%s</div></fieldset>
       <fieldset class="tq"><legend><span>2</span>People usually in that area</legend><div class="opts row">%s</div></fieldset>
       <fieldset class="tq"><legend><span>3</span>Mounted how?</legend><div class="opts row">%s</div></fieldset>
+      <div class="tq qty"><label for="kq4"><span>4</span>How many kits (one per building or area)?</label><input id="kq4" type="number" min="1" max="999" value="1" inputmode="numeric"></div>
       <div class="tres" id="kres" aria-live="polite"><p>Three picks. The result shows the class, the reasoning line by line, and the kits we list.</p></div>
     </div>
   </div>
@@ -577,7 +578,7 @@ def fam_home_safety(site, payload, guide_objs):
     for name, blurb, rxs in STARTERS:
         its = [pick(payload, rx) for rx in rxs]
         lines = json.dumps([[it["i"], it["n"], it.get("p", "")] for it in its]).replace('"', "&quot;")
-        kits.append('<div class="skit"><h3>%s</h3><p>%s</p><ul>%s</ul><button class="btn" type="button" data-addset="%s">Add all %d lines</button></div>'
+        kits.append('<div class="skit"><h3>%s</h3><p>%s</p><details class="skd" open><summary>What is in it</summary><ul>%s</ul></details><button class="btn" type="button" data-addset="%s">Add all %d lines</button></div>'
                     % (name, blurb, "".join("<li>%s</li>" % E(it["n"]) for it in its), lines, len(its)))
     doors = "".join('<a class="door" href="#quote" data-who="%s"><b>%s</b><span>%s</span></a>' % w for w in [
         ("School or university buyer", "Schools and campuses", "Science labs, shops, kitchens, custodial and grounds."),
@@ -600,22 +601,19 @@ def fam_home_safety(site, payload, guide_objs):
 %s
 
 <section class="fsec" id="tools"><div class="wrap">
-  <div class="fhd"><div><span class="kick">Pick it right</span><h2>Two tools, reasoning shown</h2></div><p>Each answer says what it is based on, labels the rules of thumb, and names the edition of the standard. Add any line straight to your quote list.</p></div>
+  <div class="fhd"><div><span class="kick">Glove and kit finders</span><h2>The right glove or kit in three picks</h2></div><p>Each answer says why, marks what is a rule of thumb, and names the edition of the standard. Add the lines, with quantities, straight to your quote list.</p></div>
   %s
 </div></section>
 
 <section class="fsec mist" id="hazards"><div class="wrap">
-  <div class="fhd"><div><span class="kick">Shop by hazard</span><h2>Start from what could hurt someone</h2></div><p>Or <a href="sign-guide.html">choose a sign by signal word</a>.</p></div>
+  <div class="fhd"><div><span class="kick">Shop by hazard or product</span><h2>Start from what could hurt someone</h2></div><p>Or open a product type below to compare class, rating, size and pack in a table.</p></div>
   <div class="hzs">%s</div>
-</div></section>
-
-<section class="fsec" id="categories"><div class="wrap">
-  <div class="fhd"><div><span class="kick">Shop by product</span><h2>%d item types</h2></div><p>Open a type to compare class, rating, size and pack in a table.</p></div>
+  <h3 class="subh" id="categories">%d item types by product</h3>
   <div class="jtiles">%s</div>
 </div></section>
 
 <section class="fsec dark" id="starters"><div class="wrap">
-  <div class="fhd"><div><span class="kick">Starter kits by job</span><h2>One click adds every line.</h2></div><p>Quantities start at one; change them in the quote list. Every line is quoted with the standard and class the maker states.</p></div>
+  <div class="fhd"><div><span class="kick">Starter kits by job</span><h2>One click adds every line.</h2></div><p>Each line goes in at a quantity of one. Set counts and sizes in the quote list before you send it.</p></div>
   <div class="skits">%s</div>
 </div></section>
 

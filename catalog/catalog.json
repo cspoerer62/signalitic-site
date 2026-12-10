@@ -18759,7 +18759,7 @@
    "subcategory": "first-aid",
    "name": "First aid kit, ANSI/ISEA Z308.1 Class A, 25 person, plastic case",
    "specs": {
-    "standard": "ANSI/ISEA Z308.1-2021 Class A",
+    "standard": "ANSI/ISEA Z308.1 Class A",
     "persons": 25,
     "case": "plastic"
    },
@@ -18795,7 +18795,7 @@
    "subcategory": "first-aid",
    "name": "First aid kit, ANSI/ISEA Z308.1 Class B, 50 person, metal cabinet",
    "specs": {
-    "standard": "ANSI/ISEA Z308.1-2021 Class B",
+    "standard": "ANSI/ISEA Z308.1 Class B",
     "persons": 50,
     "case": "metal cabinet"
    },
@@ -18866,7 +18866,7 @@
    "subcategory": "first-aid",
    "name": "First aid refill pack, ANSI Class A, 25 person",
    "specs": {
-    "standard": "ANSI/ISEA Z308.1-2021 Class A",
+    "standard": "ANSI/ISEA Z308.1 Class A",
     "persons": 25
    },
    "unit": "KT",

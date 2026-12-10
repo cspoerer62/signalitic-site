@@ -1019,10 +1019,10 @@ for mat, mil, col, pk in [("nitrile", "3.5-4", "blue", "100/box"), ("vinyl", "4-
 
 # ---------------------------------------------------------------- MEDICAL: first aid
 for nm, sp, kw in [
-    ("First aid kit, ANSI/ISEA Z308.1 Class A, 25 person, plastic case", {"standard": "ANSI/ISEA Z308.1-2021 Class A", "persons": 25, "case": "plastic"}, ["KIT,FIRST AID", "first aid kit", "FIRST AID KIT,GENERAL"]),
-    ("First aid kit, ANSI/ISEA Z308.1 Class B, 50 person, metal cabinet", {"standard": "ANSI/ISEA Z308.1-2021 Class B", "persons": 50, "case": "metal cabinet"}, ["KIT,FIRST AID", "first aid cabinet", "first aid station"]),
+    ("First aid kit, ANSI/ISEA Z308.1 Class A, 25 person, plastic case", {"standard": "ANSI/ISEA Z308.1 Class A", "persons": 25, "case": "plastic"}, ["KIT,FIRST AID", "first aid kit", "FIRST AID KIT,GENERAL"]),
+    ("First aid kit, ANSI/ISEA Z308.1 Class B, 50 person, metal cabinet", {"standard": "ANSI/ISEA Z308.1 Class B", "persons": 50, "case": "metal cabinet"}, ["KIT,FIRST AID", "first aid cabinet", "first aid station"]),
     ("First aid kit, personal/vehicle, 10 person, soft case", {"persons": 10, "case": "soft"}, ["KIT,FIRST AID", "vehicle first aid kit", "travel first aid kit"]),
-    ("First aid refill pack, ANSI Class A, 25 person", {"standard": "ANSI/ISEA Z308.1-2021 Class A", "persons": 25}, ["REFILL,FIRST AID", "first aid refill"]),
+    ("First aid refill pack, ANSI Class A, 25 person", {"standard": "ANSI/ISEA Z308.1 Class A", "persons": 25}, ["REFILL,FIRST AID", "first aid refill"]),
     ("Adhesive bandage strips, 1 x 3 in, fabric, 100/box", {"size_in": "1 x 3", "material": "fabric", "box": 100}, ["BANDAGE,ADHESIVE", "band aids", "adhesive bandage", "plasters"]),
     ("Adhesive bandage strips, 3/4 x 3 in, plastic, 100/box", {"size_in": "0.75 x 3", "material": "plastic", "box": 100}, ["BANDAGE,ADHESIVE", "band aids"]),
     ("Gauze pad, sterile, 4 x 4 in, 2/pack, 25 packs/box", {"size_in": "4 x 4", "sterile": True, "ply": 12, "box": 25}, ["GAUZE,PAD", "gauze pad", "gauze sponge"]),
