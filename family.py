@@ -28,10 +28,25 @@ def svg(name, cls=""):
             % (' class="%s"' % cls if cls else "", SVG[name]))
 
 
-def logo(site):
+GLYPH = {
+    # paper roll seen end-on, with the sheet running off it
+    "paper": '<circle cx="17" cy="18" r="9" fill="none" stroke="#fff" stroke-width="3.6"/><circle cx="17" cy="18" r="2.6" fill="%(b)s"/><path d="M26 18v12H12" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round"/>',
+    # water drop
+    "restroom": '<path d="M20 7c5 7 9 11.5 9 16.5a9 9 0 0 1-18 0C11 18.5 15 14 20 7z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/><path d="M16 24.5a4 4 0 0 0 4 4" fill="none" stroke="%(b)s" stroke-width="3" stroke-linecap="round"/>',
+    # warning triangle
+    "safety": '<path d="M20 7l13 23H7z" fill="%(b)s" stroke="%(b)s" stroke-width="2" stroke-linejoin="round"/><rect x="18.3" y="14" width="3.4" height="9" rx="1.2" fill="%(d)s"/><rect x="18.3" y="25" width="3.4" height="3.2" rx="1.2" fill="%(d)s"/>',
+}
+
+
+def logo_svg(site, xmlns=False):
     f = site["fam"]
-    return ('<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="%s"/><rect x="8" y="24" width="8" height="8" fill="%s"/>'
-            '<path d="M8 17a15 15 0 0 1 15 15M8 9a23 23 0 0 1 23 23" fill="none" stroke="#fff" stroke-width="4"/></svg>') % (f["deep"], f["bright"])
+    g = GLYPH[f.get("home") or "paper"] % dict(b=f["bright"], d=f["deep"])
+    return ('<svg %sviewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="%s"/>%s</svg>'
+            % ('xmlns="http://www.w3.org/2000/svg" ' if xmlns else "", f["deep"], g))
+
+
+def logo(site):
+    return logo_svg(site)
 
 
 # ------------------------------------------------------------------ chrome

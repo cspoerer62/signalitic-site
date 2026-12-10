@@ -215,6 +215,9 @@ def mark(p, site=None):
 def favicon(p, site=None):
     c = lambda h: h.replace("#", "%23")
     if site and site.get("fam"):
+        import urllib.parse
+        return "data:image/svg+xml," + urllib.parse.quote(F.logo_svg(site, xmlns=True).replace(' aria-hidden="true"', ""), safe=" =:/'")
+    if site and site.get("fam"):
         p = dict(p, dark=site["fam"]["deep"], bright=site["fam"]["bright"])
     if site and site.get("shape") == "triangle":
         return ("data:image/svg+xml,%%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%%3E%%3Crect width='40' height='40' rx='9' fill='%s'/%%3E"
