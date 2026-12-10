@@ -432,19 +432,19 @@ def guide_first_aid(site):
             ("What it covers", "Common minor injuries: cuts, scrapes, minor burns, sprains and strains.", "The same, plus a wider range and more of each item, for more complex injuries."),
             ("Quantity of supplies", "A basic set of each item.", "More of each item, and extra items such as splints and larger dressings."),
             ("Examples of where it fits", "Offices, classrooms, front desks, break rooms, vehicles.", "Warehouses, workshops, kitchens, labs, maintenance shops, construction and other industrial areas."),
-            ("Size to pick", "By the number of people it should serve (10, 25, 50, 100).", "By the number of people, and the shifts and hazards in that area.")]
+            ("Size to pick", "By the hazards and how many people use the area. Makers label kits by people served.", "The same, plus shifts and how far help is. The standard says headcount alone is not enough.")]
     return dict(
         file="first-aid-guide.html", title="First aid kits: ANSI Z308.1 Class A or Class B", blurb="The two kit classes in plain words, how to size a kit, and what to tell us to quote the right one.", draw="firstaid",
         cta=("Browse first aid kits", "catalog.html?cat=first-aid"),
         body='''<section><div class="wrap">
-  <div class="sec-head rv"><span class="kick">Class A and Class B</span><h2>Two classes, one question: how risky is the place?</h2><p>ANSI/ISEA Z308.1 is the American national standard for the minimum contents of a workplace first aid kit. It names two classes. Class A is for the common injuries of typical workplaces. Class B has more supplies and a wider range, for places with more people or higher risk.</p></div>
+  <div class="sec-head rv"><span class="kick">Class A and Class B</span><h2>Two classes, one question: how risky is the place?</h2><p>ANSI/ISEA Z308.1 is the American national standard for the minimum contents of a workplace first aid kit. The current edition is Z308.1-2026, approved by ANSI on September 15, 2026; it keeps the two classes. Item counts changed between editions, so the quote names the edition each maker states. Class A is for the common injuries of typical workplaces. Class B has more supplies and a wider range, for places with more people or higher risk.</p></div>
   %s
   <p class="note rv"><strong>Rule of thumb:</strong> when two classes could fit, the larger class leaves less to chance. If the hazards are unusual (chemicals, heavy machinery, far from a clinic), ask your safety officer or a first aid trainer what the area needs.</p>
 </div></section>
 <section class="tint"><div class="wrap">
   <div class="sec-head rv"><span class="kick">How to choose</span><h2>Four questions that pick the kit</h2></div>
   <div class="cards">
-    <div class="card rv"><h3>1. How many people?</h3><p>Kits are sized by the number of people they serve. Count the most people on site in that area at one time.</p></div>
+    <div class="card rv"><h3>1. How many people?</h3><p>Makers label kits by the number of people served. Count the most people in that area at one time, then let the hazards and distance decide whether one kit is enough.</p></div>
     <div class="card rv" style="--d:.06s"><h3>2. What hazards?</h3><p>Cuts and burns in a kitchen, cuts and impacts in a shop, falls on a job site. Match the class to the real risk.</p></div>
     <div class="card rv" style="--d:.12s"><h3>3. Where does it live?</h3><p>Wall cabinet for a fixed spot, portable case for moving about, weatherproof case for outdoors and vehicles.</p></div>
     <div class="card rv"><h3>4. Who restocks it?</h3><p>Kits use up their contents and some items expire. Plan refills; we quote refill packs and single items by the box.</p></div>
@@ -479,7 +479,7 @@ def guide_gloves(site):
   <p class="note rv"><strong>Thickness:</strong> disposable gloves are sold by thickness in mil (a thousandth of an inch). About 3 to 4 mil is light and sensitive, 5 to 6 mil is the usual general-purpose weight, and 8 mil and up is heavy duty. Boxes of 100, ten boxes to a case, are common.</p>
 </div></section>
 <section class="tint"><div class="wrap">
-  <div class="sec-head rv"><span class="kick">Cut levels</span><h2>What ANSI cut levels A1 to A9 mean</h2><p>The ANSI/ISEA 105 glove standard rates cut resistance from A1 (lowest) to A9 (highest). The number comes from a lab test: how much weight, in grams, a blade needs to cut through the glove in one pass. It is a way to compare gloves, not a promise about any one job.</p></div>
+  <div class="sec-head rv"><span class="kick">Cut levels</span><h2>What ANSI cut levels A1 to A9 mean</h2><p>The ANSI/ISEA 105 glove standard (current edition 105-2024) rates cut resistance from A1 (lowest) to A9 (highest). The number comes from a lab test: how much weight, in grams, a blade needs to cut through the glove in one pass. It is a way to compare gloves, not a promise about any one job.</p></div>
   %s
   <p class="note rv"><strong>Match the level to the hazard.</strong> A higher level is not always better: the highest levels can be stiffer and hotter to wear, and hands work better in a glove that fits. If your risk assessment names a level, tell us and we quote to it. Cut-resistant gloves do not protect against punctures, heat or chemicals unless the listing says so.</p>
   %s
@@ -491,7 +491,7 @@ def guide_gloves(site):
     <div class="card rv" style="--d:.06s"><h3>Material and level</h3><p>Nitrile, vinyl, coated or cut-resistant, and the cut level or thickness your program asks for.</p></div>
     <div class="card rv" style="--d:.12s"><h3>Sizes and counts</h3><p>Sizes S to XXL by count, powder-free or not, latex-free if required, and the box or case pack you want.</p></div>
   </div>
-</div></section>''' % (table(["Material", "Strengths", "Good for", "Watch for"], mats), table(["ANSI cut level", "Grams to cut (approx.)", "Typical use"], cut), GENERAL_NOTE))
+</div></section>''' % (table(["Material", "Strengths", "Good for", "Watch for"], mats), table(["ANSI cut level", "Grams to cut (approx.)", "Typical use (rule of thumb)"], cut), GENERAL_NOTE))
 
 
 GUIDES.update({"signs": guide_signs, "first-aid": guide_first_aid, "gloves": guide_gloves})
@@ -504,6 +504,22 @@ SAFETY = dict(
     sub="Signs, floor marking, first aid and PPE",
     shape="triangle",
     light_hero=False,
+    fam=dict(brand="#14161A", deep="#14161A", bright="#FFD100", tint="#F2F0EA", aqua="#0B5FA5", action="#FF5A00", action_ink="#14161A",
+             display="Archivo", fonts="Archivo:wdth,wght@75..100,700..900", tile2="#FFF4C2", tile3="#FFE6D6", tile4="#E3EEF8",
+             hero_bg="radial-gradient(720px 440px at 102% -8%, rgba(255,209,0,.20), transparent 62%), linear-gradient(170deg,#14161A 0%,#2B2F36 100%)",
+             wordmark="Signalitic Safety & PPE", tagline="Quoted to the standard you name",
+             search_ph="Item, part number, standard or size: cut A4, Class B kit, NRR 32...", home="safety",
+             nav=lambda pre: [(pre + "#tools", "Glove and kit finders", True), ("catalog.html", "Catalog", False), (pre + "#hazards", "Shop by hazard", False),
+                              (pre + "#starters", "Starter kits", False), ("sign-guide.html", "Sign guide", False), (pre + "#quote", "Quick order", False)],
+             kicker="Safety supply for schools, cities and agencies",
+             h1="Name the standard. <mark>We quote to it.</mark>",
+             lede="First aid kits, gloves by cut level, eye and ear protection, hi-vis, signs, floor marking and spill control. Every quote line names the standard and class the maker states, with a firm price by the next business day.",
+             css=(".btn.ghost{border-color:rgba(255,255,255,.55)}"
+                  ".fhero{border-bottom:14px solid transparent;border-image:repeating-linear-gradient(-45deg,#FFD100 0 18px,#14161A 18px 36px) 14}"
+                  ".fhero h1{font-stretch:85%;font-weight:900;letter-spacing:-.01em}"
+                  ".fsec.dark{border-top:10px solid transparent;border-image:repeating-linear-gradient(-45deg,#FFD100 0 14px,#14161A 14px 28px) 10}"
+                  ".kick{color:#8A5A00}.fsec.dark .kick,.fhero .kick{color:#FFD100}"
+                  ".fnav a.tool{color:var(--deep);background:#FFD100;border-radius:8px;padding:2px 10px;align-self:center}")),
     palette=dict(dark="#1b1b1d", dark2="#2c2c30", link="#0b5fa5", linkdeep="#084a82", tint="#fff8e0", tint2="#ffeaa6",
                  accent="#a85f00", accent2="#8c4e00", bright="#ffc20e", soft="#fff1c4", em="#ffc20e",
                  shadow="27,27,29", acc_rgb="168,95,0", link_rgb="11,95,165", topbar_text="#ffe9a6"),
@@ -646,7 +662,7 @@ def home_page(site, payload):
         faq += '<details><summary>%s</summary><p%s>%s</p></details>\n    ' % (q, ' data-f="%s"' % key if key else "", ans if ans else "Yes, up to your card's limit.")
     total, ngroups = payload["total"], len(site["groups"])
     if site.get("fam"):
-        fn = F.fam_home_restroom if site["fam"].get("home") == "restroom" else F.fam_home_paper
+        fn = {"restroom": F.fam_home_restroom, "safety": F.fam_home_safety}.get(site["fam"].get("home"), F.fam_home_paper)
         return sector_page(site, site["title"], site["desc"], fn(site, payload, guide_objs)), guide_objs
     body = head(site, home=True) + '''
 <main id="main">

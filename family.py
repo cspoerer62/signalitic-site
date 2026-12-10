@@ -476,3 +476,149 @@ def fam_home_restroom(site, payload, guide_objs):
 ''' % (f["kicker"], f["h1"], f["lede"], chips, ada_svg(True), fam_trust(site), rooms, payload["total"], tiles, ada_svg(), "".join(fin), paper_finder(payload), doors, guides, faq,
        fam_quote(site, items_ph="One per line: item, size, finish, quantity. Or a dispenser make and model.")) + fam_foot(site)
     return body
+
+
+# ------------------------------------------------------------------ safety and PPE (brief F)
+STANDARDS = [("ANSI/ISEA Z308.1", "First aid kits, Class A and B", "catalog.html?cat=first-aid"),
+             ("ANSI/ISEA 105", "Glove cut levels A1 to A9", "catalog.html?q=cut"),
+             ("ANSI Z87.1", "Safety glasses, goggles, shields", "catalog.html?q=Z87.1"),
+             ("ANSI Class 2 and 3", "Hi-vis vests and apparel", "catalog.html?q=hi-vis"),
+             ("ANSI Z535", "DANGER, WARNING, CAUTION, NOTICE", "catalog.html?cat=signs"),
+             ("NRR", "Earplugs and earmuffs by rating", "catalog.html?q=NRR")]
+
+HAZARDS = [("Cuts and sharp edges", "catalog.html?q=cut", "glove"), ("Chemicals and splash", "catalog.html?q=chemical", "spill"),
+           ("Eyes and face", "catalog.html?q=Z87.1", "glasses"), ("Noise", "catalog.html?q=NRR", "ear"),
+           ("Being seen", "catalog.html?q=hi-vis", "vest"), ("Slips and trips", "catalog.html?cat=floor", "floorstripe"),
+           ("Injuries and bleeding", "catalog.html?cat=first-aid", "firstaid"), ("Fire and exits", "catalog.html?cat=fire", "extinguisher")]
+
+STARTERS = [("Front office or classroom", "For a front desk, classroom or small office.", [
+                r"^First aid kit, ANSI/ISEA Z308\.1 Class A, 10 person", r"^First aid refill pack, ANSI Class A", r"^First aid refill, adhesive bandage",
+                r"^Nitrile disposable glove, powder-free, industrial, 4 mil, blue, size L", r"^Safety sign, 'First Aid'", r"^Exit sign, photoluminescent"]),
+            ("Custodial closet", "Cleaning chemicals, wet floors and body-fluid cleanup.", [
+                r"^Nitrile disposable glove, powder-free, industrial, 6 mil, black, size L", r"^Chemical-resistant glove, nitrile", r"^Safety goggles, indirect vent",
+                r"^Spill kit, universal, 5 gal", r"^Floor stand safety cone sign", r"^Bloodborne pathogen cleanup kit"]),
+            ("Maintenance shop", "Sharp parts, noise, flying debris and lockout.", [
+                r"^First aid kit, ANSI/ISEA Z308\.1 Class B, 25 person", r"^Cut-resistant glove, 13-gauge HPPE knit, nitrile palm, ANSI cut A4", r"^Safety glasses, clear lens, anti-fog",
+                r"^Foam earplugs, disposable, uncorded", r"^Eyewash bottle station, double", r"^Lockout tag"]),
+            ("Grounds and road crew", "Traffic, sun, rough handling and work far from a building.", [
+                r"^Safety vest, hi-vis, ANSI Class 2, mesh, zipper", r"^Hard hat, Type I Class E, 4-point ratchet suspension, yellow", r"^Traffic cone, 36 in",
+                r"^Safety glasses, gray tinted", r"^Leather palm work glove", r"^First aid kit, ANSI/ISEA Z308\.1 Class A, weatherproof"])]
+
+
+def _safety_data(payload):
+    its = payload["items"]
+    gl = [it for it in its if re.search(r"glove", it["n"], re.I) and not re.search(r"dispenser", it["n"], re.I)]
+    kits, refills = [], []
+    for it in its:
+        st = str((it.get("sp") or {}).get("standard", ""))
+        m = re.search(r"Class ([AB])", st)
+        if not m:
+            continue
+        if it["n"].startswith("First aid kit"):
+            kits.append(dict(i=it["i"], n=it["n"], p=it.get("p", ""), c=m.group(1), pp=int(it["sp"].get("persons") or 0)))
+        elif it["n"].startswith("First aid refill pack"):
+            refills.append(dict(i=it["i"], n=it["n"], p=it.get("p", ""), c=m.group(1)))
+    assert kits and refills and len(gl) > 20, (len(kits), len(refills), len(gl))
+    return dict(gloves=[dict(i=it["i"], n=it["n"], p=it.get("p", "")) for it in gl], kits=kits, refills=refills)
+
+
+def safety_tools(payload):
+    g1 = "".join(opt("gq1", v, l, p) for v, l, p in [("cut", "Sharp edges, blades, glass", None), ("chem", "Chemicals or cleaners", None), ("heat", "Hot parts or welding", None),
+                                                    ("impact", "Pinch points, knocks", None), ("grip", "Handling and grip", None), ("disp", "Short, clean tasks", None)])
+    g2 = "".join(opt("gq2", v, l) for v, l in [("light", "Paper, packaging, light assembly"), ("medium", "Small parts, sheet metal edges, glass"), ("heavy", "Sharp metal, stamping, blades"), ("severe", "Heavy sharp metal, glass panes")])
+    k1 = "".join(opt("kq1", v, l) for v, l in [("office", "Office, classroom, front desk"), ("vehicle", "Vehicle or outdoor crew"), ("shop", "Shop, kitchen, warehouse, lab"), ("remote", "High-risk or far from a clinic")])
+    k2 = "".join(opt("kq2", v, l) for v, l in [("10", "Up to 10"), ("25", "Up to 25"), ("50", "Up to 50"), ("100", "Up to 100"), ("200", "200 or more")])
+    k3 = "".join(opt("kq3", v, l) for v, l in [("wall", "On the wall"), ("port", "Carried around"), ("out", "Outdoors or wet")])
+    data = json.dumps(_safety_data(payload), separators=(",", ":")).replace("</", "<\\/")
+    return '''<div class="tools2">
+  <div class="tool" id="glove-tool" aria-labelledby="gH">
+    <div class="tool-top"><span id="gH">Find my glove</span><small>by ANSI/ISEA 105-2024 cut level</small></div>
+    <div class="tool-body">
+      <fieldset class="tq"><legend><span>1</span>What does the hand touch?</legend><div class="opts wide">%s</div></fieldset>
+      <fieldset class="tq" id="gq2" hidden><legend><span>2</span>What kind of edge?</legend><div class="opts wide">%s</div></fieldset>
+      <div class="tres" id="gres" aria-live="polite"><p>Pick the job. The result shows the level, why, and the gloves we list at it.</p></div>
+    </div>
+  </div>
+  <div class="tool" id="kit-tool" aria-labelledby="kH">
+    <div class="tool-top"><span id="kH">Find my first-aid kit</span><small>ANSI/ISEA Z308.1 Class A or B</small></div>
+    <div class="tool-body">
+      <fieldset class="tq"><legend><span>1</span>Where will it live?</legend><div class="opts wide">%s</div></fieldset>
+      <fieldset class="tq"><legend><span>2</span>People usually in that area</legend><div class="opts row">%s</div></fieldset>
+      <fieldset class="tq"><legend><span>3</span>Mounted how?</legend><div class="opts row">%s</div></fieldset>
+      <div class="tres" id="kres" aria-live="polite"><p>Three picks. The result shows the class, the reasoning line by line, and the kits we list.</p></div>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="safety-data">%s</script>''' % (g1, g2, k1, k2, k3, data)
+
+
+def fam_home_safety(site, payload, guide_objs):
+    f = site["fam"]
+    tiles = "".join('<a class="jtile" href="catalog.html?cat=%s"><span class="pic">%s</span><span class="tx"><b>%s</b><span class="d">%s</span><span class="n">%d item types &rarr;</span></span></a>'
+                    % (g["id"], G.draw(g["draw"]), g.get("job", g["name"]), g["blurb"], g["_n"]) for g in site["groups"])
+    stds = "".join('<a href="%s"><b>%s</b><span>%s</span></a>' % (h, s, d) for s, d, h in STANDARDS)
+    hz = "".join('<a class="hz" href="%s"><span class="pic">%s</span><b>%s</b></a>' % (h, G.draw(p), n) for n, h, p in HAZARDS)
+    kits = []
+    for name, blurb, rxs in STARTERS:
+        its = [pick(payload, rx) for rx in rxs]
+        lines = json.dumps([[it["i"], it["n"], it.get("p", "")] for it in its]).replace('"', "&quot;")
+        kits.append('<div class="skit"><h3>%s</h3><p>%s</p><ul>%s</ul><button class="btn" type="button" data-addset="%s">Add all %d lines</button></div>'
+                    % (name, blurb, "".join("<li>%s</li>" % E(it["n"]) for it in its), lines, len(its)))
+    doors = "".join('<a class="door" href="#quote" data-who="%s"><b>%s</b><span>%s</span></a>' % w for w in [
+        ("School or university buyer", "Schools and campuses", "Science labs, shops, kitchens, custodial and grounds."),
+        ("State or local buyer", "Cities, counties, parks", "Road and grounds crews, water and wastewater, public works."),
+        ("Federal buyer", "Bases and federal offices", "Card buys under the micro-purchase limit, or a PO."),
+        ("Facilities or custodial manager", "Building services", "Restock lists by building, quoted again on request.")])
+    faq = "".join('<details><summary>%s</summary><p%s>%s</p></details>\n    ' % (q, ' data-f="%s"' % key if key else "", ans if ans else "Yes, up to your card's limit.") for q, key, ans in site["faq"])
+    guides = "".join('<a class="short" href="%s"><span class="ic">%s</span><span><b>%s</b><span>%s</span></span></a>' % (g["file"], svg("doc"), g["title"], g["blurb"]) for g in guide_objs)
+    body = fam_head(site, home=True) + '''
+<main id="main">
+<section class="fhero"><div class="wrap">
+  <div>
+    <span class="kicker">%s</span>
+    <h1>%s</h1>
+    <p class="lede">%s</p>
+    <div class="actions"><a class="btn" href="#glove-tool">Find my glove</a><a class="btn" href="#kit-tool">Find my first-aid kit</a><a class="btn ghost" href="#quote">Get a quote</a></div>
+  </div>
+  <div class="stdcard"><div class="stdtop">Shop by standard</div><div class="stds">%s</div></div>
+</div></section>
+%s
+
+<section class="fsec" id="tools"><div class="wrap">
+  <div class="fhd"><div><span class="kick">Pick it right</span><h2>Two tools, reasoning shown</h2></div><p>Each answer says what it is based on, labels the rules of thumb, and names the edition of the standard. Add any line straight to your quote list.</p></div>
+  %s
+</div></section>
+
+<section class="fsec mist" id="hazards"><div class="wrap">
+  <div class="fhd"><div><span class="kick">Shop by hazard</span><h2>Start from what could hurt someone</h2></div><p>Or <a href="sign-guide.html">choose a sign by signal word</a>.</p></div>
+  <div class="hzs">%s</div>
+</div></section>
+
+<section class="fsec" id="categories"><div class="wrap">
+  <div class="fhd"><div><span class="kick">Shop by product</span><h2>%d item types</h2></div><p>Open a type to compare class, rating, size and pack in a table.</p></div>
+  <div class="jtiles">%s</div>
+</div></section>
+
+<section class="fsec dark" id="starters"><div class="wrap">
+  <div class="fhd"><div><span class="kick">Starter kits by job</span><h2>One click adds every line.</h2></div><p>Quantities start at one; change them in the quote list. Every line is quoted with the standard and class the maker states.</p></div>
+  <div class="skits">%s</div>
+</div></section>
+
+<section class="fsec mist" id="public"><div class="wrap">
+  <div class="fhd"><div><span class="kick">Who we supply</span><h2>Public workplaces, every kind</h2></div><p>Pick yours and the request form below opens with it filled in.</p></div>
+  <div class="doors3">%s</div>
+</div></section>
+
+<section class="fsec" id="faq"><div class="wrap">
+  <div class="fhd"><div><span class="kick">Guides and answers</span><h2>Plain words on the standards</h2></div><p>General guidance, not compliance advice. Your safety officer, insurer or the rule itself decides what your workplace needs.</p></div>
+  <div class="shorts" id="guides" style="margin-bottom:22px">%s</div>
+  <div class="ffaq">
+    %s
+  </div>
+</div></section>
+
+%s
+</main>
+''' % (f["kicker"], f["h1"], f["lede"], stds, fam_trust(site), safety_tools(payload), hz, payload["total"], tiles, "".join(kits), doors, guides, faq,
+       fam_quote(site, items_ph="One per line: item, standard or class, size, quantity. For example: Class B kit, 2; cut A4 gloves size L, 12 pairs.")) + fam_foot(site)
+    return body

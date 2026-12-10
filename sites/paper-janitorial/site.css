@@ -811,6 +811,41 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .room{flex:0 0 82%;scroll-snap-align:start}
 }
 
+/* safety pieces */
+.stdcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:20px;overflow:hidden}
+.stdtop{padding:14px 20px;background:#FFD100;color:#14161A;font:900 18px var(--display);letter-spacing:.02em;text-transform:uppercase}
+.stds{display:grid;grid-template-columns:1fr 1fr}
+.stds a{display:grid;gap:3px;padding:16px 20px;color:#fff;text-decoration:none;border-top:1px solid rgba(255,255,255,.12)}
+.stds a:nth-child(odd){border-right:1px solid rgba(255,255,255,.12)}
+.stds a b{font:800 17px var(--display)}
+.stds a span{font-size:14.5px;color:rgba(255,255,255,.72)}
+.stds a:hover{background:rgba(255,209,0,.12)}
+.tools2{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.tools2 .tool{border:1px solid var(--line);box-shadow:0 24px 50px -34px rgba(20,22,26,.5)}
+.tools2 .tool-top{background:#FFD100;color:#14161A}
+.tools2 .tool-top small{color:#3a3d44}
+.opts.wide{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.why{margin:10px 0 0;padding-left:20px;font-size:15px;color:var(--slate);display:grid;gap:4px}
+.tmore{margin-top:12px!important}.tmore a{font-weight:700;color:var(--aqua)}
+.tres li{grid-template-columns:1fr auto}
+.hzs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.hz{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;text-decoration:none;color:var(--ink)}
+.hz .pic{width:52px;height:52px;flex:none;border-radius:10px;background:#FFF4C2;display:grid;place-items:center}
+.hz .pic svg{width:40px;height:40px}
+.hz b{font-size:16.5px}
+.hz:hover{border-color:#14161A}
+.skits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.skit{background:#fff;color:var(--ink);border-radius:16px;padding:20px;display:flex;flex-direction:column;border-top:8px solid #FFD100}
+.fsec.dark .skit h3{font-size:20px;margin-bottom:4px;color:var(--ink)}
+.skit p{font-size:14.5px;color:var(--slate);margin:0 0 10px}
+.skit ul{margin:0 0 16px;padding-left:18px;font-size:14px;display:grid;gap:4px;flex:1}
+.skit .btn{width:100%;justify-content:center}
+.skit .btn[disabled]{background:#0F7A3D;color:#fff}
+@media (max-width:1100px){.tools2{grid-template-columns:1fr}.hzs,.skits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.stds a{padding:12px 14px}.stds a b{font-size:15px}.stds a span{font-size:13px}.opts.wide{grid-template-columns:1fr 1fr}.tools2 .tool-top{flex-wrap:wrap}.hzs{grid-template-columns:1fr 1fr}.hz{padding:10px;gap:10px}.hz .pic{width:40px;height:40px}.hz .pic svg{width:30px;height:30px}.hz b{font-size:15px}
+  .skits{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;margin:0 -20px;padding:0 20px 8px}.skit{flex:0 0 84%;scroll-snap-align:start}
+  .fhero .stdcard{order:7}}
+
 /* family theme: Signalitic Paper & Janitorial Supply */
 :root{--brand:#0A7F4F;--deep:#065C39;--bright:#3DDC84;--tint:#E3F8EC;--aqua:#00C2D1;--action:#FFC400;--action-ink:#0B1220;
   --display:"Outfit","Public Sans",system-ui,sans-serif;--hero-bg:radial-gradient(720px 420px at 100% 0%, rgba(61,220,132,.30), transparent 62%), radial-gradient(520px 360px at 0% 110%, rgba(0,194,209,.22), transparent 60%), linear-gradient(135deg,#065C39 0%,#0A7F4F 100%);--hero-ink:#fff;--hero-sub:rgba(255,255,255,.86);

@@ -23,6 +23,15 @@
   function say(t) { live.textContent = ""; setTimeout(function () { live.textContent = t; }, 30); }
 
   document.addEventListener("click", function (ev) {
+    var set = ev.target.closest("[data-addset]");
+    if (set) {
+      var L = JSON.parse(set.getAttribute("data-addset"));
+      L.forEach(function (l) { add(l[0], l[1], l[2] || ""); });
+      set.textContent = "Added " + L.length + " lines ✓"; set.disabled = true;
+      say("Added " + L.length + " lines to your quote list.");
+      fillForm(false);
+      return;
+    }
     var b = ev.target.closest("[data-add]"); if (!b) return;
     add(b.getAttribute("data-add"), b.getAttribute("data-n"), b.getAttribute("data-p") || "");
     b.textContent = "Added ✓"; b.disabled = true;
@@ -45,6 +54,7 @@
   if (fItems) fItems.addEventListener("input", function () { fItems.removeAttribute("data-auto"); });
   fillForm(false);
   window.SIG_FILL = fillForm;
+  window.SIG_ESC = esc;
 
   /* ---------------- paper finder ---------------- */
   var box = $("#finder"), dataEl = $("#finder-data");
@@ -153,5 +163,76 @@
     } else if (t.name === "fw") st.w = t.value === "x" ? "" : t.value;
     else if (t.name === "fc") st.c = t.value === "x" ? "" : t.value;
     render();
+  });
+})();
+
+/* ---------------- safety tools: glove selector and first-aid kit finder (numbers from 08-standards-verified.md) ---------------- */
+(function () {
+  var el = document.getElementById("safety-data"); if (!el) return;
+  var D = JSON.parse(el.textContent), esc = window.SIG_ESC;
+  function li(it, why) {
+    return '<li><span><b>' + esc(it.n) + '</b>' + (why ? '<br><small>' + esc(why) + '</small>' : '') + '</span><button class="add" type="button" data-add="' + esc(it.i) +
+      '" data-n="' + esc(it.n) + '" data-p="' + esc(it.p || "") + '">Add</button></li>';
+  }
+  function why(lines) { return '<ol class="why">' + lines.map(function (l) { return "<li>" + l + "</li>"; }).join("") + "</ol>"; }
+  /* glove */
+  var GR = { A1: 200, A2: 500, A3: 1000, A4: 1500, A5: 2200, A6: 3000, A7: 4000, A8: 5000, A9: 6000 };
+  var BAND = { light: ["A1", "A2", "paper, packaging and light assembly"], medium: ["A3", "A4", "small parts, sheet metal edges and glass handling"],
+    heavy: ["A5", "A6", "sharp metal, stamping and blades"], severe: ["A7", "A9", "heavy sharp metal and glass panes"] };
+  var OTHER = { chem: [/chemical-resistant|neoprene|butyl/i, "Chemical work", "Glove material decides chemical resistance. Send the chemical names or the Safety Data Sheet and we check the maker's chart for each one on the quote."],
+    heat: [/heat-resistant|welding glove/i, "Hot parts and welding", "Heat gloves are rated by the maker for contact temperature; the listing states it."],
+    impact: [/impact-resistant|mechanic/i, "Pinch points and knocks", "Back-of-hand padding takes knocks; these are not cut-rated unless the listing says so."],
+    grip: [/coated work glove|leather|canvas|string-knit/i, "Handling and grip", "For general handling. Not cut-rated or chemical-rated unless the listing says so."],
+    disp: [/disposable glove|exam glove|food-handling/i, "Short, clean tasks", "Sold by thickness in mil and by size; boxes of 100 are common."] };
+  var g = { k: "", b: "" }, gres = document.getElementById("gres"), gq2 = document.getElementById("gq2");
+  function lvl(n) { var m = /\bA(\d)\b/.exec(n); return m ? "A" + m[1] : ""; }
+  function gRender() {
+    if (!g.k) return;
+    var h = "";
+    if (g.k === "cut") {
+      if (!g.b) { gres.innerHTML = "<p>Now pick the kind of edge.</p>"; return; }
+      var B = BAND[g.b], lo = +B[0][1], hi = +B[1][1];
+      var hit = D.gloves.filter(function (it) { var l = lvl(it.n); return l && +l[1] >= lo && +l[1] <= hi; });
+      var up = D.gloves.filter(function (it) { var l = lvl(it.n); return l && +l[1] === hi + 1; });
+      h = "<h4>Look at ANSI cut " + B[0] + " to " + B[1] + "</h4>" + why([
+        "Why: you picked " + B[2] + ". Matching a level to a task is a rule of thumb; your hazard assessment decides.",
+        "What the level means: " + B[0] + " starts at " + GR[B[0]].toLocaleString() + " grams of blade load to cut through" + (B[1] === "A9" ? "; A9 is 6,000 grams and up." : "; " + B[1] + " runs below " + GR["A" + (hi + 1)].toLocaleString() + " grams."),
+        "Edition: ANSI/ISEA 105-2024. Each quote line names the level the maker states."]) + "<ul>";
+      hit.forEach(function (it) { h += li(it, "Cut level " + lvl(it.n)); });
+      up.slice(0, 2).forEach(function (it) { h += li(it, "One level up: " + lvl(it.n)); });
+      h += "</ul>";
+      if (!hit.length) h += "<p>No glove listed at this level yet. Ask and we quote one within one business day.</p>";
+    } else {
+      var O = OTHER[g.k], L = D.gloves.filter(function (it) { return O[0].test(it.n); }).slice(0, 8);
+      h = "<h4>" + O[1] + ": " + L.length + " gloves listed</h4>" + why([O[2]]) + "<ul>" + L.map(function (it) { return li(it, ""); }).join("") + "</ul>";
+    }
+    gres.innerHTML = h + '<p class="tmore"><a href="catalog.html?cat=gloves">All gloves in the catalog &rarr;</a></p>';
+  }
+  /* first-aid kit */
+  var CLS = { office: ["A", "offices, classrooms and front desks"], vehicle: ["A", "vehicles and crews outdoors"], shop: ["B", "shops, kitchens, warehouses and labs"], remote: ["B", "high-risk work or places far from a clinic"] };
+  var k = { w: "", n: 0, m: "" }, kres = document.getElementById("kres");
+  function kRender() {
+    if (!k.w) return;
+    var C = CLS[k.w][0], n = k.n || 10, wantOut = k.m === "out" || k.w === "vehicle";
+    var L = D.kits.filter(function (it) { return it.c === C; });
+    var big = L.filter(function (it) { return it.pp >= n; }).sort(function (a, b) { return a.pp - b.pp; });
+    var score = function (it) { var s = 0; if (wantOut && /weather/i.test(it.n)) s -= 2; if (k.m === "wall" && /cabinet|wall/i.test(it.n)) s -= 1; if (k.m === "port" && /plastic case/i.test(it.n) && !/wall/i.test(it.n)) s -= 1; return s; };
+    var pick = (big.length ? big : L.slice().sort(function (a, b) { return b.pp - a.pp; })).slice().sort(function (a, b) { return score(a) - score(b) || a.pp - b.pp; });
+    var lines = ["Class " + C + ": you picked " + CLS[k.w][1] + ". " + (C === "A" ? "Class A covers the common injuries of typical workplaces." : "Class B has more supplies and a wider range, for more people or higher risk.") + " This is a rule of thumb, labelled as one.",
+      "Size: kits are labelled by the maker for a number of people. The standard says headcount alone is not enough to size a kit, so a busy or spread-out area may need more than one.",
+      "Edition: ANSI/ISEA Z308.1-2026 (approved by ANSI September 15, 2026) keeps Class A and Class B. The quote names the edition each maker states."];
+    if (!big.length && L.length) lines.push("No single " + C + " kit we list is labelled for " + n + "+ people; plan two or more, or a cabinet plus refills.");
+    var h = "<h4>Class " + C + ", labelled for " + n + (n >= 200 ? "+" : " or more") + " people</h4>" + why(lines) + "<ul>";
+    pick.slice(0, 4).forEach(function (it) { h += li(it, it.pp + " people, maker's label"); });
+    D.refills.filter(function (it) { return it.c === C; }).forEach(function (it) { h += li(it, "Refill pack, same class"); });
+    kres.innerHTML = h + '</ul><p class="tmore"><a href="first-aid-guide.html">Class A or Class B, in plain words &rarr;</a></p>';
+  }
+  document.addEventListener("change", function (ev) {
+    var t = ev.target;
+    if (t.name === "gq1") { g.k = t.value; g.b = ""; gq2.hidden = t.value !== "cut"; Array.prototype.forEach.call(gq2.querySelectorAll("input"), function (i) { i.checked = false; }); gRender(); }
+    else if (t.name === "gq2") { g.b = t.value; gRender(); }
+    else if (t.name === "kq1") { k.w = t.value; kRender(); }
+    else if (t.name === "kq2") { k.n = +t.value; kRender(); }
+    else if (t.name === "kq3") { k.m = t.value; kRender(); }
   });
 })();

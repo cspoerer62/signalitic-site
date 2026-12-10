@@ -5,7 +5,8 @@
 window.SIGNALITIC = {
   legalName: "Signalitic Inc",
   state: "Illinois",
-  location: "Illinois, USA",
+  location: "Mahomet, Illinois",
+  city: "Mahomet, Illinois 61853",
 
   // Fill these in the day SAM.gov issues them. Leave "" until then.
   uei: "X3CHCA59D4G3",
@@ -17,6 +18,8 @@ window.SIGNALITIC = {
   owner: "",                 // optional: owner's name and title, shows only when filled
   email: "signalitic@gmail.com",
   phone: "",                 // optional, shows only when filled
+  // Quote and RFQ forms POST here when set (a form service URL). Empty = the form falls back to a pre-filled email.
+  formEndpoint: "",
 
   acceptsCards: true,        // Stripe live 2026-12-08 (Government Purchase Card)
 
