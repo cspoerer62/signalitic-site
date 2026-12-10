@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Signalitic Inc">
 <meta property="og:title" content="Signalitic Inc | Commercial Supplies for Public Buyers">
-<meta property="og:description" content="Send us the requirement. We send back a firm-fixed-price quote, with manufacturer, part number and country of origin stated for every line. Our quote target is one business day.">
+<meta property="og:description" content="Send us the requirement. We send back a firm-fixed-price quote, with manufacturer, part number and country of origin (or a note that we could not confirm it) on every line. Our quote target is one business day.">
 <script>document.documentElement.className = "js";</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23061B33'/%3E%3Crect x='8' y='24' width='8' height='8' fill='%23C93F12'/%3E%3Cpath d='M8 17a15 15 0 0 1 15 15M8 9a23 23 0 0 1 23 23' fill='none' stroke='%23FFC21A' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,7 +56,7 @@
     <div>
       <span class="kicker"><i></i>Illinois state agencies, public universities and federal buyers</span>
       <h1>Send us the requirement. We send back a <mark>firm&#8209;fixed&#8209;price quote.</mark></h1>
-      <p class="lede"><strong>Signalitic Inc</strong> is an Illinois company that quotes the supplies offices, campuses and buildings use up: paper, janitorial, restroom, safety, office, batteries and packaging. <span class="ph-hide">Send a solicitation number or an item list.</span> A line-item quote with manufacturer, part number and country of origin comes back, with a target of one business day for a complete request received by 3 pm Central.</p>
+      <p class="lede"><strong>Signalitic Inc</strong> is an Illinois company that quotes the supplies offices, campuses and buildings use up: paper, janitorial, restroom, safety, office, batteries and packaging. <span class="ph-hide">Send a solicitation number or an item list.</span> A line-item quote with manufacturer, part number and country of origin (where we can confirm it) comes back, with a target of one business day for a complete request received by 3 pm Central.</p>
       <div class="actions">
         <a class="btn act" href="#rfq">Send an RFQ &rarr;</a>
         <a class="btn yel" href="#illinois">Illinois agency or university</a>
@@ -101,6 +101,7 @@
       <div class="illi-cta">
         <a class="btn act" href="#rfq" data-who="State or local buyer">State agency request</a>
         <a class="btn yel" href="#rfq" data-who="University buyer">University department request</a>
+        <a class="btn ghost" href="#reader">Paste your item list</a>
       </div>
     </div>
     <div class="works">
@@ -123,7 +124,51 @@
       <li><b>Paperwork</b><span>We send our W-9 with the quote on request, and complete your institution's vendor form when your purchasing office asks.</span></li>
     </ol>
     </details>
+    <p class="illi-note"><b>Repair parts too.</b> Facilities, kitchen and maintenance shops can send the maker and part number exactly as printed on the old part or the requisition, for example a plumbing fixture part, a kitchen equipment part, a pump, or an HVAC filter by size. We are not an authorized dealer or distributor for any maker. We quote the part you name, or tell you we cannot. <a href="#reader">Paste the lines below</a>.</p>
     <p class="illi-note"><b>For a purchase order:</b> if your purchasing office needs an approved Illinois Procurement Gateway registration first, check back with us when it clears; a card purchase does not depend on it. We make no set-aside claim. <a href="https://pathway2procurement.illinois.gov/" rel="noopener">Illinois Procurement Gateway information &#8599;</a></p>
+  </div>
+</section>
+
+<section id="reader" class="reader-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Paste it the way you wrote it</span><h2>Paste your item list. Check what we understood, then send it.</h2></div>
+      <p>Paste lines from a requisition, an RFQ, an email or the label on an old part. This page shows what it found on each line: maker, part number, quantity, store item number, and whether the line says &ldquo;brand name only&rdquo; or &ldquo;or equal&rdquo;. Nothing is sent to us until you press Send on the request form.</p>
+    </div>
+    <div class="reader">
+      <div class="reader-in">
+        <label for="rdText" class="reader-lbl">Item lines, one per line</label>
+        <textarea id="rdText" rows="8" spellcheck="false" maxlength="50000" aria-describedby="rdHelp" placeholder="ACORN 2579-001-001 Hot and Cold Metering Retro-Air Assembly, qty 1&#10;Willoughby 0.66 GPM flow control, part 380133, 100 EA&#10;Like item: Home Depot #304934041 garden hose 5/8 in x 10 ft, 1 EA&#10;Hobart 00-270856 knife shaft&#10;13x53x1 pleated MERV 8 air filter, 12 EA&#10;Nitrile exam gloves, large, 10 boxes of 100, brand name or equal"></textarea>
+        <div class="reader-btns">
+          <button class="btn line sm" type="button" id="rdSample">Show an example</button>
+          <button class="btn line sm" type="button" id="rdClear">Clear</button>
+        </div>
+        <p class="reader-note" id="rdHelp">Reads part numbers, NSNs (0000-00-000-0000), NIGP codes, item numbers from Home Depot, Lowe's, Menards, Grainger, Zoro, McMaster-Carr and Amazon, and units such as EA, BX, CS and PK. It can miss things, so check each line. Seeing a maker's name here does not mean we are its authorized dealer.</p>
+      </div>
+      <div class="reader-out">
+        <div class="reader-empty" id="rdEmpty">
+          <b>What you get back for each line</b>
+          <ul>
+            <li>A written quote that gives, line by line, a price or the reason we cannot quote it</li>
+            <li>Prices good through the date printed on the quote</li>
+            <li>Maker and part number as we read them, so you can check us; country of origin where the maker states it</li>
+            <li>Brand name only: we quote that exact part, or tell you we cannot</li>
+            <li>Or equal: the item you named, plus any equal we offer, with the maker's spec sheet</li>
+            <li>Your vendor form completed and returned when your office asks for it</li>
+            <li>Our target: a quote by the end of the next business day for complete requests received by 3 pm Central</li>
+          </ul>
+        </div>
+        <div id="rdResult" hidden>
+          <div class="reader-sum" id="rdSum" role="status" aria-live="polite" aria-atomic="true"></div>
+          <ol class="reader-lines" id="rdLines" tabindex="0" aria-label="Your lines as read"></ol>
+          <div class="reader-go">
+            <button class="btn act" type="button" id="rdSend">Put these lines in the request &rarr;</button>
+            <small>This copies your lines into the request form below. You add your email and press Send there. Nothing is sent to us before that.</small>
+            <p class="reader-done" id="rdDone" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -217,7 +262,7 @@
         <div><span class="k">Path</span><h3>Subcontract to a prime</h3></div>
         <div><span class="k">Dollar range</span><div class="amt">Any<small>as the prime's supplier</small></div></div>
         <div><span class="k">What it takes</span><p>The prime's request with solicitation number, end customer and ship-to.</p></div>
-        <div><span class="k">How we handle it</span><p>Firm price per line, validity date, manufacturer and country of origin, ready to carry into the proposal.</p></div>
+        <div><span class="k">How we handle it</span><p>Firm price per line, validity date, manufacturer, and country of origin or a note that we could not confirm it, ready to carry into the proposal.</p></div>
       </div>
     </div>
     </details>
