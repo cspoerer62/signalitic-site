@@ -308,6 +308,11 @@
     e.innerHTML = "<b>Quoted on request:</b> " + esc(names.join(", ")) + ".";
   });
 
+  /* ---- details that start open on desktop and closed on phones ---- */
+  if (window.matchMedia && window.matchMedia("(max-width:640px)").matches) {
+    $$("details[data-phone-closed]").forEach(function (d) { d.open = false; });
+  }
+
   /* ---- reveal on scroll ---- */
   var rv = $$(".rv");
   if (!("IntersectionObserver" in window)) { rv.forEach(function (e) { e.classList.add("in"); }); return; }

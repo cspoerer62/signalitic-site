@@ -36,7 +36,7 @@ def inline():
         h = rd(page)
         pre = "../" if "/" in page else ""
         fac = os.path.join(here, "facilities", "facilities.css")
-        for ref, text in ((pre + "styles.css", css), ("../shop/shop.css", rd("shop/shop.css")), ("shop.css", rd("shop/shop.css")),
+        for ref, text in ((pre + "styles.css", css), ("fed.css", rd("fed.css")), ("../shop/shop.css", rd("shop/shop.css")), ("shop.css", rd("shop/shop.css")),
                           ("facilities.css", io.open(fac, encoding="utf-8").read() if os.path.exists(fac) else ""), ("catalog.css", rd("shop/catalog.css"))):
             h = h.replace('<link rel="stylesheet" href="%s">' % ref, "<style>\n" + text + "\n</style>")
         h = h.replace('<script src="%sconfig.js"></script>' % pre, "<script>\n" + cfg + "\n</script>")
