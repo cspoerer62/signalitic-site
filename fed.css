@@ -548,3 +548,45 @@ footer .id{margin-top:14px;font-family:var(--mono);font-size:14px;line-height:1.
   .qt tr.samprow td{display:block}
   .rfq-side .direct[data-f=noPhone]{display:none}
 }
+
+/* round 4 */
+.facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.works{margin-top:28px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:18px 22px}
+.works h3{font:800 20px/1.2 var(--display);color:#fff;margin:0 0 8px}
+.works table{width:100%;border-collapse:collapse;font-size:16px;color:#DDE4FF}
+.works th{text-align:left;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--marker);padding:4px 0 6px}
+.works td{padding:8px 12px 8px 0;border-top:1px solid rgba(255,255,255,.18);vertical-align:top}
+.works td:last-child{padding-right:0}
+.works b.y{color:#7BE0A0}.works b.n{color:var(--marker)}
+.fold>summary{display:none}
+.illi .fold{margin-top:28px}
+.illi .fold .illi-steps{margin-top:0}
+@media (max-width:640px){
+  .facts{grid-template-columns:1fr 1fr}
+  .facts div:nth-child(3){display:none}
+  .works{margin-top:18px;padding:14px 16px}
+  .works td{padding:6px 8px 6px 0;font-size:15px}
+  .fold>summary{display:flex;cursor:pointer;list-style:none;padding:14px 16px;font-weight:700;background:#fff;color:var(--ink,#0B1B2E);border:1px solid var(--line);border-radius:var(--r);justify-content:space-between;align-items:center}
+  .fold>summary::-webkit-details-marker{display:none}
+  .fold>summary::after{content:"+";font:700 22px/1 var(--display);color:var(--brand)}
+  .fold[open]>summary::after{content:"\2212"}
+  .fold[open]>summary{margin-bottom:12px}
+  .illi .fold{margin-top:16px}
+}
+.checks.x{}
+@media (max-width:640px){
+  .ph-hide{display:none}
+  .facts{display:none}
+  .illi-top p{display:none}
+  #supplies .note{display:none}
+  .comp .fold{margin-top:0}
+  .protect h3{display:none}
+  .fold>.protect{margin-top:0}
+  .fold>.faq{margin-top:0}
+}
+@media (max-width:640px){
+  #supplies .band{display:none}
+  .doors{padding-top:10px}.doors b{display:block;margin-bottom:4px}
+  .doors a{padding:3px 8px;font-size:13px}
+  footer .wrap{gap:16px}
+}
