@@ -18,8 +18,8 @@ OUT = os.path.join(here, "_preview", "sites")
 PY = sys.executable
 
 
-# words the sites must never carry: prices, stock claims, a phone number, owner-status claims, past performance
-COPY_RULES = re.compile(r"\$\s?\d|\bin stock\b|\bavailable now\b|\bships today\b|\(\d{3}\)\s?\d{3}-\d{4}|\b\d{3}[-.]\d{3}[-.]\d{4}\b|\bveteran[- ]owned|\bminority[- ]owned|\bwoman[- ]owned|\bwomen[- ]owned|\bservice[- ]disabled|\bpast performance\b|\btrusted by\b|\bour customers include\b", re.I)
+# words the sites must never carry: prices, stock claims, a phone number other than the owner's published 217-841-3419, owner-status claims, past performance
+COPY_RULES = re.compile(r"\$\s?\d|\bin stock\b|\bavailable now\b|\bships today\b|\(\d{3}\)\s?\d{3}-\d{4}|\b(?!217-841-3419\b)\d{3}[-.]\d{3}[-.]\d{4}\b|\bveteran[- ]owned|\bminority[- ]owned|\bwoman[- ]owned|\bwomen[- ]owned|\bservice[- ]disabled|\bpast performance\b|\btrusted by\b|\bour customers include\b", re.I)
 
 
 def free_port():
@@ -215,8 +215,9 @@ def check_site(slug, browser, report):
         t = page.js("document.getElementById('rfqText').value") or ""
         ok("home RFQ form composes mail to signalitic@gmail.com", t.startswith("To: signalitic@gmail.com") and "2 cases hardwound towel" in t, t[:80].replace("\n", " / "))
         # --- company facts filled from config.js
-        facts = page.js("JSON.stringify({uei:document.querySelector('[data-f=uei]').textContent, sam:(document.querySelector('[data-f=samShort]')||{}).textContent||(document.body.innerText.match(/Submitted[^\\n]*/)||[''])[0], email:document.querySelector('[data-f=emailLink]').textContent})")
-        ok("registration strip filled from config.js", "X3CHCA59D4G3" in facts and "Submitted" in facts, facts)
+        facts = page.js("JSON.stringify({strip:(document.querySelector('[data-f=factStrip]')||{}).textContent||'', phone:(document.querySelector('[data-f=phoneLink]')||{}).textContent||'', email:document.querySelector('[data-f=emailLink]').textContent})")
+        ok("fact strip filled from config.js (UEI, SAM submitted, CAGE not yet issued, self-assessed, Mahomet)", all(x in facts for x in ("X3CHCA59D4G3", "submitted Dec 8, 2026, not yet active", "CAGE not yet issued", "Small business (self-assessed)", "Mahomet, Illinois")), facts)
+        ok("phone shown from config.js", "217-841-3419" in facts, facts)
         # --- screenshots
         for name, f in (("home", "index.html"), ("catalog", "catalog.html")):
             for width, mob in ((1280, False), (390, True)):

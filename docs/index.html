@@ -348,7 +348,8 @@ footer .id{margin-top:14px;font-family:var(--mono);font-size:14px;line-height:1.
 }
 @media (max-width:640px){
   .wrap{padding:0 18px}
-  .strip .wrap{justify-content:flex-start;min-height:36px;flex-wrap:nowrap;overflow:hidden}
+  .strip .wrap{justify-content:flex-start;min-height:36px;flex-wrap:wrap;padding:4px 0;font-size:12.5px}
+  .strip span{white-space:normal}
   .strip .x{display:none}
   .head .wrap{min-height:64px}
   .logo small{display:none}
@@ -360,7 +361,6 @@ footer .id{margin-top:14px;font-family:var(--mono);font-size:14px;line-height:1.
   .facts{grid-template-columns:1fr 1fr;row-gap:8px}
   .fld{padding:11px 14px}
   .val{font-size:16px}
-  .strip .wrap>div+div{display:none}
   .who .card ul{display:none}
   .who .card{padding:22px}
   .sched .items{display:none}
@@ -657,8 +657,8 @@ footer .id{margin-top:14px;font-family:var(--mono);font-size:14px;line-height:1.
 
 <div class="strip">
   <div class="wrap">
-    <div><span><i class="dot"></i>Illinois company, Mahomet</span><span class="x">Firm-fixed-price; freight terms stated on each quote</span><span class="x">Country of origin stated on every quote</span></div>
-    <div><span data-f="phoneBlock" hidden="">Call <a data-f="phoneLink" href="#"></a></span><span data-f="noPhone">No phone line yet. Email is read every business day.</span></div>
+    <div><span><i class="dot"></i><span data-f="factStrip">UEI X3CHCA59D4G3 · SAM.gov submitted Dec 8, 2026, not yet active · CAGE not yet issued · Small business (self-assessed) · Mahomet, Illinois</span></span><span class="x">Firm-fixed-price; freight terms stated on each quote</span></div>
+    <div><span data-f="phoneBlock">Call <a data-f="phoneLink" href="tel:2178413419">217-841-3419</a></span></div>
   </div>
 </div>
 
@@ -853,7 +853,7 @@ Nitrile exam gloves, large, 10 boxes of 100, brand name or equal"></textarea>
       <tbody id="schedule"><tr><td class="clin">01</td><td class="name">Janitorial &amp; Sanitation</td><td class="items">Toilet tissue, paper towels, trash liners, disinfectants, degreasers, floor care, mops, brooms, vacuums</td><td class="codes"><span class="chip">8540</span><span class="chip">7930</span><span class="chip">7920</span><span class="chip">7910</span></td></tr><tr><td class="clin">02</td><td class="name">Personal Hygiene</td><td class="items">Hand soap, sanitizer, shaving and dental items, hygiene kits, toiletries</td><td class="codes"><span class="chip">8520</span><span class="chip">8530</span></td></tr><tr><td class="clin">03</td><td class="name">Office Supplies &amp; Furniture</td><td class="items">Copy paper, toner, pens, binders, labels, staplers, forms, desks, chairs, filing</td><td class="codes"><span class="chip">7510</span><span class="chip">7520</span><span class="chip">7530</span><span class="chip">7110</span></td></tr><tr><td class="clin">04</td><td class="name">Packaging &amp; Shipping</td><td class="items">Poly bags, sacks, corrugated boxes, cartons, crates, tape, stretch wrap</td><td class="codes"><span class="chip">8105</span><span class="chip">8115</span></td></tr><tr><td class="clin">05</td><td class="name">Safety &amp; Protective Gear</td><td class="items">Nitrile gloves, eye and ear protection, hi-vis apparel, individual equipment</td><td class="codes"><span class="chip">4240</span><span class="chip">8415</span><span class="chip">8465</span></td></tr><tr><td class="clin">06</td><td class="name">Medical Consumables<span class="req">Sourced per order</span></td><td class="items">Exam gloves, bandages, wipes, first aid kits and refills, non-prescription clinic supplies</td><td class="codes"><span class="chip">6515</span><span class="chip">6545</span></td></tr><tr><td class="clin">07</td><td class="name">Batteries &amp; Lighting</td><td class="items">AA, AAA, C, D, 9V and lithium cells, LED lamps, tubes and bulbs</td><td class="codes"><span class="chip">6135</span><span class="chip">6240</span></td></tr><tr><td class="clin">08</td><td class="name">Tools &amp; Hardware</td><td class="items">Wrenches, pliers, hammers, screwdrivers, tool sets, shop consumables</td><td class="codes"><span class="chip">5120</span></td></tr><tr><td class="clin">09</td><td class="name">Food Service &amp; Subsistence<span class="req">Sourced per order</span></td><td class="items">Disposable tableware, cups, cutlery, linens, shelf-stable foods, produce, specialty diet items</td><td class="codes"><span class="chip">7350</span><span class="chip">7210</span><span class="chip">8915</span><span class="chip">8940</span></td></tr><tr><td class="clin">10</td><td class="name">Animal Care &amp; Feed<span class="req">Sourced per order</span></td><td class="items">Working-dog food and treats, forage, feed, kennel supplies</td><td class="codes"><span class="chip">8710</span></td></tr></tbody>
     </table>
     </details>
-    <p class="note">Lines marked sourced per order are confirmed for each requirement before we quote. To see items with sizes and packs, browse our catalog sites, all run by Signalitic Inc: the <a data-dom="shop" href="https://signalitic.shop/">office and campus shop</a>, <a data-dom="paper-janitorial" href="https://bulkpapersupply.com/">paper and janitorial</a>, <a data-dom="restroom-supply" href="https://restroomsupplydirect.com/">restroom supply</a> or <a data-dom="safety-ppe" href="https://workplacesafetysupply.com/">safety and PPE</a> catalogs.</p>
+    <p class="note">Lines marked sourced per order are confirmed for each requirement before we quote. <!--catlinks-->To see items with sizes and packs, browse the <a data-dom="shop" href="https://signalitic.shop/">office and campus shop</a> catalog.<!--/catlinks--></p>
     <div class="band">
       <div><b>Have a solicitation number?</b><span>Send just the number. We pull the requirement and quote it.</span></div>
       <a class="btn act" href="#rfq">Send it now →</a>
@@ -951,7 +951,7 @@ Nitrile exam gloves, large, 10 boxes of 100, brand name or equal"></textarea>
           <a href="capability-statement.html">Capability statement</a>
           <a href="Signalitic-Capability-Statement.pdf">PDF</a>
         </div>
-        <p class="rev">Last reviewed <span data-f="updated">December 9, 2026</span>.</p>
+        <p class="rev">Last reviewed <span data-f="updated">December 10, 2026</span>.</p>
       </div>
       <details class="fold" data-phone-closed="" open=""><summary>Origin, Section 889, safety data sheets</summary>
       <div class="checks">
@@ -1011,8 +1011,7 @@ Nitrile exam gloves, large, 10 boxes of 100, brand name or equal"></textarea>
         <div class="promise"><b>Quote target: next business day</b><span>For a complete request received by 3 pm Central. If we cannot meet your response date, we tell you the same day.</span></div>
         <div class="direct" data-f="ownerBlock">Point of contact<b data-f="ownerName">Carl Spoerer, Owner</b></div>
         <div class="direct">Or email the RFQ directly<a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a></div>
-        <div class="direct" data-f="phoneBlock" hidden="">Phone<a data-f="phoneLink" href="#"></a></div>
-        <div class="direct" data-f="noPhone">Phone<b>No phone line yet. Email is read every business day.</b></div>
+        <div class="direct" data-f="phoneBlock">Phone<a data-f="phoneLink" href="tel:2178413419">217-841-3419</a></div>
       </div>
       <form class="blank" id="rfqForm" novalidate="">
         <p class="req-note">Fields marked <span aria-hidden="true">*</span><span class="sr">with a star</span> are needed. Everything else is optional.</p>
@@ -1102,8 +1101,8 @@ Nitrile exam gloves, large, 10 boxes of 100, brand name or equal"></textarea>
       <a href="facilities/">Facilities and custodial buyers</a>
       <a href="primes/">Primes and teaming</a>
     </div>
-    <!--doors--><div class="doors"><b>Other ways to buy</b><a href="./">Federal contracting officers</a><a href="https://signalitic.shop/">Office &amp; campus</a><a href="facilities/">Facilities &amp; custodial</a><a href="primes/">Primes &amp; teaming</a><a href="https://bulkpapersupply.com/">Paper &amp; janitorial supply</a><a href="https://restroomsupplydirect.com/">Restroom supply</a><a href="https://workplacesafetysupply.com/">Safety &amp; PPE supply</a></div><!--/doors--><p class="catnote">The catalog sites above are product catalogs run by the same company, Signalitic Inc, Mahomet, Illinois.</p>
-    <div class="fine"><span data-f="cardOnly">Government purchase cards (GSA SmartPay Visa and Mastercard) accepted. </span>© <span id="yr">2026</span> Signalitic Inc. An independent commercial supplier. This is not a government website, and Signalitic Inc is not affiliated with or endorsed by any government agency. Last updated <span data-f="updated">December 9, 2026</span>.</div>
+    <!--doors--><div class="doors"><b>Other ways to buy</b><a href="./">Federal contracting officers</a><a href="https://signalitic.shop/">Office &amp; campus</a><a href="facilities/">Facilities &amp; custodial</a><a href="primes/">Primes &amp; teaming</a></div><!--/doors-->
+    <div class="fine"><span data-f="cardOnly">Visa and Mastercard purchase cards accepted on a secure invoice. </span>© <span id="yr">2026</span> Signalitic Inc. An independent commercial supplier. This is not a government website, and Signalitic Inc is not affiliated with or endorsed by any government agency. Last updated <span data-f="updated">December 10, 2026</span>.</div>
   </div>
 </footer>
 
@@ -1128,12 +1127,12 @@ window.SIGNALITIC = {
   cage: "",
   samActive: false,          // set true when SAM shows "Active"
   samSubmitted: "December 8, 2026",   // the day the registration was submitted
-  updated: "December 9, 2026",        // shown in the footer; change it when facts change
+  updated: "December 10, 2026",        // shown in the footer; change it when facts change
 
   owner: "Carl Spoerer",     // optional: owner's name, shows only when filled
   ownerRole: "Owner",        // optional: title shown after the name
   email: "signalitic@gmail.com",
-  phone: "",                 // optional, shows only when filled
+  phone: "217-841-3419",     // Carl's business line (on his IPG registration, 12-10)
   // Quote and RFQ forms POST here when set (a form service URL). Empty = the form falls back to a pre-filled email.
   formEndpoint: "",
 
@@ -1299,8 +1298,8 @@ window.SIGNALITIC = {
   });
   set("awardStep", function (e) {
     e.textContent = cards
-      ? "Purchase order or Government Purchase Card. Items ship FOB Destination with tracking to your point of contact."
-      : "Purchase order. Items ship FOB Destination with tracking to your point of contact. Card payment is not available yet.";
+      ? "Purchase order or Government Purchase Card. Items ship FOB destination. Tracking when the carrier issues it."
+      : "Purchase order. Items ship FOB destination. Tracking when the carrier issues it. Card payment is not available yet.";
   });
   set("csWho", function (e) {
     e.textContent = "micro-purchases" + (cards ? ", Government Purchase Card orders" : "") + " and simplified acquisitions";
@@ -1323,6 +1322,15 @@ window.SIGNALITIC = {
     set("phoneBlock", function (e) { e.hidden = false; });
     set("phoneLink", function (e) { e.textContent = C.phone; e.href = "tel:" + C.phone.replace(/[^0-9+]/g, ""); });
   }
+  set("phoneCall", function (e) { if (C.phone) { e.hidden = false; e.textContent = "Call " + C.phone; e.href = "tel:" + C.phone.replace(/[^0-9+]/g, ""); } });
+  set("factStrip", function (e) {
+    var mon = (C.samSubmitted || "").replace(/^([A-Za-z]{3})[a-z]*/, "$1");
+    e.textContent = ["UEI " + (C.uei || "pending"),
+      "SAM.gov " + (active ? "active" : "submitted" + (mon ? " " + mon : "") + ", not yet active"),
+      "CAGE " + (C.cage || "not yet issued"),
+      "Small business (self-assessed)",
+      C.location || "Mahomet, Illinois"].join(" \u00b7 ");
+  });
   set("cardOnly", function (e) { if (!cards) e.parentNode.removeChild(e); });
   set("faqSet", function (e) {
     e.textContent = "Yes, as a small business. We are self-certified as a small business in our SAM.gov registration. " + (active
@@ -1331,12 +1339,12 @@ window.SIGNALITIC = {
   });
   set("faqCards", function (e) {
     e.textContent = cards
-      ? "Yes. Buys under the $15,000 micro-purchase threshold can go on a Government Purchase Card with no solicitation. Send part numbers and ship-to, get a quote in one business day, and pay by card on a secure invoice."
+      ? "Yes. Buys under the $15,000 micro-purchase threshold can go on a Government Purchase Card with no solicitation. Send part numbers and ship-to, get a quote (our target is the next business day), and pay by card on a secure invoice."
       : "Not yet. We accept purchase orders and EFT, Net 30. Card payment is not available yet.";
   });
   set("faqShopCards", function (e) {
     e.textContent = cards
-      ? "Yes, up to your card's limit. Send the items and ship-to, we quote back in one business day, and you pay on a secure online invoice. Larger orders go by purchase order."
+      ? "Yes, up to your card's limit. Send the items and ship-to, we aim to quote back by the next business day, and you pay on a secure online invoice. Larger orders go by purchase order."
       : "Not yet. We accept purchase orders and EFT, Net 30. Card payment is not available yet.";
   });
   set("facPay", function (e) {

@@ -57,8 +57,8 @@ def fam_head(site, home=False):
     links = "\n      ".join('<a href="%s"%s>%s</a>' % (h, ' class="tool"' if tool else "", t) for h, t, tool in nav)
     return '''<a class="skip" href="#main">Skip to content</a>
 <div class="fstrip"><div class="wrap">
-  <div><span><i></i><b>Signalitic Inc</b>, Mahomet, Illinois</span><span class="x">Small business</span><span class="x">Quotes in one business day</span></div>
-  <div><span data-f="cardOnly">Government purchase cards accepted</span><a href="%s">Federal contracting officers &rarr;</a></div>
+  <div><span><i></i><b>Signalitic Inc</b></span><span data-f="factStrip">%s</span>%s<span class="x">Quote target: next business day</span></div>
+  <div><span data-f="cardOnly">Visa and Mastercard purchase cards accepted on a secure invoice</span><a href="%s">Federal contracting officers &rarr;</a></div>
 </div></div>
 <header class="fhead" id="head"><div class="wrap">
   <a class="flogo" href="index.html" aria-label="%s home">%s<span><strong>%s</strong><small>%s</small></span></a>
@@ -68,11 +68,11 @@ def fam_head(site, home=False):
   </nav>
   <div class="fhead-act"><a class="qpill" href="catalog.html#list" data-qpill>%s<span>Quote list</span> <b data-qcount>0</b></a><button class="fmenu" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button></div>
 </div></header>
-''' % (G.MAIN_URL, E(site["name"]), logo(site), E(f["wordmark"]).replace("Signalitic ", '<span class="bw">Signalitic </span>'), E(f["tagline"]), f["search_ph"], links, svg("list"))
+''' % (G.FACT, G.PHONE, G.MAIN_URL, E(site["name"]), logo(site), E(f["wordmark"]).replace("Signalitic ", '<span class="bw">Signalitic </span>'), E(f["tagline"]), f["search_ph"], links, svg("list"))
 
 
 def fam_trust(site):
-    items = [("clock", "Firm quote in 1 business day"), ("card", "Purchase card or PO, Net 30"), ("truck", "FOB destination, to your door"),
+    items = [("clock", "Quote target: next business day"), ("card", "Card now; PO once we are your vendor"), ("truck", "FOB destination. Tracking when the carrier issues it."),
              ("doc", "Maker and origin named on each quote line")]
     return '<div class="ftrust"><div class="wrap"><ul>%s</ul></div></div>' % "".join("<li>%s%s</li>" % (svg(i), t) for i, t in items)
 
@@ -90,7 +90,7 @@ def fam_foot(site, extra_js=""):
   %s
   <div class="fine"><span data-f="cardOnly">%s. </span>&copy; <span id="yr">2026</span> Signalitic Inc. %s is operated by Signalitic Inc, an independent commercial supplier and reseller. This is not a government website, and Signalitic Inc is not affiliated with or endorsed by any government agency, university or manufacturer. Brand names belong to their owners. Last updated <span data-f="updated">December 9, 2026</span>.</div>
 </div></footer>
-<div class="mbar"><a class="btn line" data-f="emailLink" href="mailto:signalitic@gmail.com">Email us</a><a class="btn" href="catalog.html#list">Quote list (<span data-qcount>0</span>)</a></div>
+<div class="mbar"><a class="btn line" data-f="phoneCall" href="#" hidden>Call</a><a class="btn line" data-f="emailLink" href="mailto:signalitic@gmail.com">Email us</a><a class="btn" href="catalog.html#list">Quote list (<span data-qcount>0</span>)</a></div>
 <script src="config.js"></script>
 <script src="app.js"></script>
 <script src="fam.js"></script>%s''' % (E(site["name"]), shop, doors, G.GPC, E(site["name"]), extra_js)
@@ -154,7 +154,7 @@ def chips(it):
 
 def pcard(it, pic, badge=""):
     return ('<article class="pcard"><div class="pic">%s%s</div><div class="tx"><h3>%s</h3><div class="pk">%s</div><div class="chips">%s</div>'
-            '<div class="price">Firm price in 1 business day</div>'
+            '<div class="price">Quote target: next business day</div>'
             '<button class="btn sm line" type="button" data-add="%s" data-n="%s" data-p="%s">Add to quote list</button></div></article>'
             % ('<span class="badge">%s</span>' % badge if badge else "", G.draw(pic), E(it["n"]), E(it.get("p", "")), chips(it),
                it["i"], E(it["n"]).replace('"', "&quot;"), E(it.get("p", "")).replace('"', "&quot;")))
@@ -164,9 +164,9 @@ def fam_home_paper(site, payload, guide_objs):
     f = site["fam"]
     tiles = "".join('<a class="jtile" href="catalog.html?cat=%s"><span class="pic">%s</span><span class="tx"><b>%s</b><span class="d">%s</span><span class="n">%d item types &rarr;</span></span></a>'
                     % (g["id"], G.draw(g["draw"]), g["job"], g["blurb"], g["_n"]) for g in site["groups"])
-    best = [(r"^Hardwound roll towel, 8 in x 800 ft, white", "hardwound", "Recycled option"), (r"^Multifold towel, 9.2 in x 9.4 in, white, 250", "multifold", ""),
+    best = [(r"^Hardwound roll towel, 8 in x 800 ft, white", "hardwound", ""), (r"^Multifold towel, 9.2 in x 9.4 in, white, 250", "multifold", ""),
             (r"^Jumbo roll \(JRT\) bath tissue, 2-ply, 3.5 in x 1,000", "jrt", ""), (r"^Coreless high-capacity bath tissue, 2-ply, 1,000", "coreless", ""),
-            (r"^Center-pull towel", "centerpull", ""), (r"^Standard bath tissue, 2-ply, 500", "tp", "Recycled option"),
+            (r"^Center-pull towel", "centerpull", ""), (r"^Standard bath tissue, 2-ply, 500", "tp", ""),
             (r"^Trash liner, 40 x 46", "liner", ""), (r"^Foam hand soap, 1,200 mL cartridge", "soap", "")]
     cards = ""
     for rx, pic, badge in best:
@@ -200,7 +200,7 @@ def fam_home_paper(site, payload, guide_objs):
 </div></section>
 
 <section class="fsec mist" id="formats"><div class="wrap">
-  <div class="fhd"><div><span class="kick">Common formats</span><h2>The refills most buildings run on</h2></div><p>Each card shows the size, ply and case pack. Sizes are checked against your dispenser before we quote, and the firm price comes back within one business day.</p></div>
+  <div class="fhd"><div><span class="kick">Common formats</span><h2>The refills most buildings run on</h2></div><p>Each card shows the size, ply and case pack. Sizes are checked against your dispenser before we quote, and we aim to send the firm price by the next business day.</p></div>
   <div class="pcards">%s</div>
   <p style="margin-top:22px"><a class="btn line" href="catalog.html">See all %d item types &rarr;</a></p>
 </div></section>
@@ -219,9 +219,9 @@ def fam_home_paper(site, payload, guide_objs):
       <div><dt>Address</dt><dd>Mahomet, Illinois 61853</dd></div>
       <div><dt>UEI</dt><dd class="mono" data-f="uei">X3CHCA59D4G3</dd></div>
       <div><dt>NAICS</dt><dd class="mono">424130 &middot; 424690</dd></div>
-      <div><dt>Size</dt><dd>Small business</dd></div>
+      <div><dt>Size</dt><dd>Small business (self-assessed, not yet certified)</dd></div>
       <div><dt>SAM.gov</dt><dd><span class="pill2">Submitted Dec 8, 2026</span></dd></div>
-      <div><dt>Delivery</dt><dd>FOB destination</dd></div>
+      <div><dt>Delivery</dt><dd>FOB destination. Tracking when the carrier issues it.</dd></div>
     </dl></div>
     <div class="pub-card"><h3>What we do on every order</h3><ul class="ticks">
       <li><span><b>Recycled content stated</b><span>Federal buyers must buy recycled-content paper under the EPA Comprehensive Procurement Guideline. Each quote line states the recycled content of what we offer.</span></span></li>
@@ -272,7 +272,7 @@ def fam_quote(site, who=None, items_ph="One per line: item, size or part number,
     <ul class="ticks">
       <li><span><b>By the next business day</b><span>Received by 3 pm Central, quoted by the end of the next business day.</span></span></li>
       <li><span><b>Every line spelled out</b><span>Maker, part number, country of origin, price and valid-through date.</span></span></li>
-      <li><span><b>Nothing to pay until you approve</b><span>Purchase order, Net 30, or a card invoice for exactly the quoted amount.</span></span></li>
+      <li><span><b>Nothing to pay until you approve</b><span>A purchase order once we are set up as your vendor, or a card invoice for exactly the quoted amount.</span></span></li>
     </ul>
     <p class="fq-mail">Or email <a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a></p>
   </div>
@@ -293,7 +293,7 @@ def fam_quote(site, who=None, items_ph="One per line: item, size or part number,
         <label class="tick"><input type="checkbox" name="orEqual" checked> An equal brand is fine (always labeled as an equal on the quote)</label>
       </div></details>
       <div class="hp" aria-hidden="true"><label for="q-website">Leave this empty</label><input id="q-website" name="website" tabindex="-1" autocomplete="off"></div>
-      <div class="send wide"><button class="btn" type="submit">Send my request &rarr;</button><small id="rfqMsg" role="status">We reply within one business day. Nothing is charged until you approve a quote.</small></div>
+      <div class="send wide"><button class="btn" type="submit">Prepare my request email &rarr;</button><small id="rfqMsg" role="status">We aim to quote by the next business day. Nothing is charged until you approve a quote.</small></div>
       <div class="fallback wide" id="rfqFallback" hidden>
         <p><strong>Email program did not open?</strong> Copy the text below and send it to <a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a>.</p>
         <textarea id="rfqText" rows="8" readonly aria-label="Request text to copy"></textarea>

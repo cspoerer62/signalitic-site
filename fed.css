@@ -331,7 +331,8 @@ footer .id{margin-top:14px;font-family:var(--mono);font-size:14px;line-height:1.
 }
 @media (max-width:640px){
   .wrap{padding:0 18px}
-  .strip .wrap{justify-content:flex-start;min-height:36px;flex-wrap:nowrap;overflow:hidden}
+  .strip .wrap{justify-content:flex-start;min-height:36px;flex-wrap:wrap;padding:4px 0;font-size:12.5px}
+  .strip span{white-space:normal}
   .strip .x{display:none}
   .head .wrap{min-height:64px}
   .logo small{display:none}
@@ -343,7 +344,6 @@ footer .id{margin-top:14px;font-family:var(--mono);font-size:14px;line-height:1.
   .facts{grid-template-columns:1fr 1fr;row-gap:8px}
   .fld{padding:11px 14px}
   .val{font-size:16px}
-  .strip .wrap>div+div{display:none}
   .who .card ul{display:none}
   .who .card{padding:22px}
   .sched .items{display:none}

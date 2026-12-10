@@ -7,7 +7,8 @@ To change a domain (for example when a candidate is bought, or a different one i
     4. python build.py sites    and  python build.py <changed pages>   (inline and prerender)
 
 Status: federal and shop are owned. signalitic.store and signalitic.online are owned and unused: they will redirect to the shop.
-The three sector domains are candidates and are not bought yet.
+The three sector domains are candidates and are not bought yet: no page links to a domain with owned=False.
+Set owned=True the day one is bought and the links come back on the next rebuild.
 """
 import io, os, re
 
@@ -45,23 +46,35 @@ def doors(p="", site="federal"):
     else:   # shop
         fed, fac, pri, shop = url("federal"), url("federal", "facilities/"), url("federal", "primes/"), "./"
     links = [(fed, DOMAINS["federal"]["label"]), (shop, DOMAINS["shop"]["label"]), (fac, "Facilities & custodial"), (pri, "Primes & teaming")]
-    links += [(url(k), DOMAINS[k]["label"]) for k in SECTOR_KEYS]
+    links += [(url(k), DOMAINS[k]["label"]) for k in SECTOR_KEYS if DOMAINS[k]["owned"]]     # never link a domain we do not own
     return '<div class="doors"><b>Other ways to buy</b>' + "".join('<a href="%s">%s</a>' % (h, esc(t)) for h, t in links) + "</div>"
 
 
 def sector_doors(slug):
-    """Footer row of a sector site: every other Signalitic site, by domain."""
-    links = [(url("federal"), DOMAINS["federal"]["label"]), (url("shop"), "Office &amp; campus shop")]
-    links += [(url(k), DOMAINS[k]["label"]) for k in SECTOR_KEYS if k != slug]
+    """Footer row of a sector site: the owned Signalitic sites only (federal root, its Illinois buyer path, the shop, Facilities),
+    plus any other sector site whose domain is owned."""
+    links = [(url("federal"), DOMAINS["federal"]["label"]), (url("federal", "#illinois"), "Illinois buyers"),
+             (url("shop"), "Office &amp; campus shop"), (url("federal", "facilities/"), "Facilities &amp; custodial")]
+    links += [(url(k), DOMAINS[k]["label"]) for k in SECTOR_KEYS if k != slug and DOMAINS[k]["owned"]]
     return '<div class="doors"><b>Other Signalitic Inc sites</b>' + "".join('<a href="%s">%s</a>' % (h, t if "&amp;" in t else esc(t)) for h, t in links) + "</div>"
+
+
+def catalog_sentence():
+    """Federal root: where to see items with sizes and packs. Lists the shop plus every sector site whose domain is owned."""
+    ls = ['<a data-dom="shop" href="%s">office and campus shop</a>' % url("shop")]
+    ls += ['<a data-dom="%s" href="%s">%s</a>' % (k, url(k), DOMAINS[k]["label"].lower().replace(" supply", "")) for k in SECTOR_KEYS if DOMAINS[k]["owned"]]
+    j = ls[0] if len(ls) == 1 else ", ".join(ls[:-1]) + " or " + ls[-1]
+    return "To see items with sizes and packs, browse the %s catalog%s." % (j, "" if len(ls) == 1 else "s")
 
 
 def apply_marked(path, site="federal", p=""):
     """Rewrite, in a hand-written page, (a) <a data-dom="KEY" href="..."> to the current domain of KEY, and
-    (b) the block between <!--doors--> and <!--/doors--> to the current 'Other ways to buy' row."""
+    (b) the block between <!--doors--> and <!--/doors--> to the current 'Other ways to buy' row, and
+    (c) the <!--catlinks--> sentence. Only domains with owned=True are ever linked."""
     full = os.path.join(here, path)
     h = io.open(full, encoding="utf-8").read()
     h2 = re.sub(r'(<a data-dom="([\w-]+)" href=")[^"]*(")', lambda m: m.group(1) + url(m.group(2)) + m.group(3), h)
+    h2 = re.sub(r"<!--catlinks-->.*?<!--/catlinks-->", lambda m: "<!--catlinks-->" + catalog_sentence() + "<!--/catlinks-->", h2, flags=re.S)
     h2 = re.sub(r"<!--doors-->.*?<!--/doors-->", lambda m: "<!--doors-->" + doors(p, site) + "<!--/doors-->", h2, flags=re.S)
     if h2 != h:
         io.open(full, "w", encoding="utf-8", newline="\n").write(h2)

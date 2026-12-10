@@ -451,7 +451,7 @@ footer .doors a { display: inline; color: #fff; text-decoration: underline; padd
         <li><b>Line-item, firm-fixed-price quotes.</b> Unit, quantity, extended price and delivery on every line, with the date the quote is valid through. No charges added after award.</li>
         <li><b>Exact match or documented equal.</b> Requested brand and part number quoted first. Equals come with spec sheets.</li>
         <li><b>Manufacturer and origin stated.</b> Each quote names the manufacturer and part number for every line and states the country of origin, or says we could not confirm it, so Buy American and Trade Agreements determinations rest on facts.</li>
-        <li><b>FOB Destination with tracking.</b> Packing lists match the order line items. Safety Data Sheets supplied by the manufacturer where one exists.</li>
+        <li><b>FOB destination.</b> Tracking when the carrier issues it. Packing lists match the order line items. Safety Data Sheets supplied by the manufacturer where one exists.</li>
         <li><b>Invoicing.</b> Invoice matched to the order, EFT payment. We use your agency's invoicing system once we are set up in it.</li>
       </ul>
 
@@ -470,7 +470,7 @@ footer .doors a { display: inline; color: #fff; text-decoration: underline; padd
         <dt>Type</dt><dd>Reseller</dd>
         <dt>Structure</dt><dd>Illinois corporation</dd>
         <dt>Payment</dt><dd data-f="payment">GPC / card, EFT, Net 30</dd>
-        <dt>Delivery</dt><dd>FOB Destination</dd>
+        <dt>Delivery</dt><dd>FOB destination. Tracking when the carrier issues it.</dd>
       </dl>
 
       <h3>NAICS codes</h3>
@@ -486,13 +486,13 @@ footer .doors a { display: inline; color: #fff; text-decoration: underline; padd
         <dt>Web</dt><dd>signalitic.net</dd>
       </dl>
       <div data-f="ownerBlock"><dl class="kv"><dt>Contact</dt><dd data-f="ownerName">Carl Spoerer, Owner</dd></dl></div>
-      <div data-f="phoneBlock" hidden=""><dl class="kv"><dt>Phone</dt><dd><a data-f="phoneLink" href="#"></a></dd></dl></div>
+      <div data-f="phoneBlock"><dl class="kv"><dt>Phone</dt><dd><a data-f="phoneLink" href="tel:2178413419">217-841-3419</a></dd></dl></div>
     </div>
   </div>
 
   <div class="cs-foot">
     <span>Signalitic Inc is an independent commercial supplier, not a government agency.</span>
-    <span>Updated <span data-f="updated">December 9, 2026</span></span>
+    <span>Updated <span data-f="updated">December 10, 2026</span></span>
   </div>
 </article>
 
@@ -512,12 +512,12 @@ window.SIGNALITIC = {
   cage: "",
   samActive: false,          // set true when SAM shows "Active"
   samSubmitted: "December 8, 2026",   // the day the registration was submitted
-  updated: "December 9, 2026",        // shown in the footer; change it when facts change
+  updated: "December 10, 2026",        // shown in the footer; change it when facts change
 
   owner: "Carl Spoerer",     // optional: owner's name, shows only when filled
   ownerRole: "Owner",        // optional: title shown after the name
   email: "signalitic@gmail.com",
-  phone: "",                 // optional, shows only when filled
+  phone: "217-841-3419",     // Carl's business line (on his IPG registration, 12-10)
   // Quote and RFQ forms POST here when set (a form service URL). Empty = the form falls back to a pre-filled email.
   formEndpoint: "",
 
@@ -683,8 +683,8 @@ window.SIGNALITIC = {
   });
   set("awardStep", function (e) {
     e.textContent = cards
-      ? "Purchase order or Government Purchase Card. Items ship FOB Destination with tracking to your point of contact."
-      : "Purchase order. Items ship FOB Destination with tracking to your point of contact. Card payment is not available yet.";
+      ? "Purchase order or Government Purchase Card. Items ship FOB destination. Tracking when the carrier issues it."
+      : "Purchase order. Items ship FOB destination. Tracking when the carrier issues it. Card payment is not available yet.";
   });
   set("csWho", function (e) {
     e.textContent = "micro-purchases" + (cards ? ", Government Purchase Card orders" : "") + " and simplified acquisitions";
@@ -707,6 +707,15 @@ window.SIGNALITIC = {
     set("phoneBlock", function (e) { e.hidden = false; });
     set("phoneLink", function (e) { e.textContent = C.phone; e.href = "tel:" + C.phone.replace(/[^0-9+]/g, ""); });
   }
+  set("phoneCall", function (e) { if (C.phone) { e.hidden = false; e.textContent = "Call " + C.phone; e.href = "tel:" + C.phone.replace(/[^0-9+]/g, ""); } });
+  set("factStrip", function (e) {
+    var mon = (C.samSubmitted || "").replace(/^([A-Za-z]{3})[a-z]*/, "$1");
+    e.textContent = ["UEI " + (C.uei || "pending"),
+      "SAM.gov " + (active ? "active" : "submitted" + (mon ? " " + mon : "") + ", not yet active"),
+      "CAGE " + (C.cage || "not yet issued"),
+      "Small business (self-assessed)",
+      C.location || "Mahomet, Illinois"].join(" \u00b7 ");
+  });
   set("cardOnly", function (e) { if (!cards) e.parentNode.removeChild(e); });
   set("faqSet", function (e) {
     e.textContent = "Yes, as a small business. We are self-certified as a small business in our SAM.gov registration. " + (active
@@ -715,12 +724,12 @@ window.SIGNALITIC = {
   });
   set("faqCards", function (e) {
     e.textContent = cards
-      ? "Yes. Buys under the $15,000 micro-purchase threshold can go on a Government Purchase Card with no solicitation. Send part numbers and ship-to, get a quote in one business day, and pay by card on a secure invoice."
+      ? "Yes. Buys under the $15,000 micro-purchase threshold can go on a Government Purchase Card with no solicitation. Send part numbers and ship-to, get a quote (our target is the next business day), and pay by card on a secure invoice."
       : "Not yet. We accept purchase orders and EFT, Net 30. Card payment is not available yet.";
   });
   set("faqShopCards", function (e) {
     e.textContent = cards
-      ? "Yes, up to your card's limit. Send the items and ship-to, we quote back in one business day, and you pay on a secure online invoice. Larger orders go by purchase order."
+      ? "Yes, up to your card's limit. Send the items and ship-to, we aim to quote back by the next business day, and you pay on a secure online invoice. Larger orders go by purchase order."
       : "Not yet. We accept purchase orders and EFT, Net 30. Card payment is not available yet.";
   });
   set("facPay", function (e) {

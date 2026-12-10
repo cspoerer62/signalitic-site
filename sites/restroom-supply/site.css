@@ -734,8 +734,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 }
 @media (max-width:640px){
   body{font-size:17px}
-  .fstrip .wrap{flex-wrap:nowrap;overflow:hidden}
+  .fstrip .wrap{flex-wrap:wrap;font-size:12.5px;gap:2px 12px;padding:4px 0}
   .fstrip .wrap>div+div,.fstrip .x{display:none}
+  .fstrip .wrap>div{gap:2px 12px}
   .fhead .wrap{min-height:64px;gap:0 8px;flex-wrap:nowrap}
   .fhead .wrap>.flogo{min-width:0;flex:1 1 auto;margin:10px 0}
   .flogo span{min-width:0}
@@ -858,6 +859,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .kitcheck th,.kitcheck td{border:1px solid #9aa3ad;padding:10px 8px;text-align:left;vertical-align:top}
 .kitcheck td{height:34px}
 @media print{.fstrip,.fhead,.ffoot,.mbar,.cta,.ghero .actions,.noprint{display:none!important}.kitcheck th,.kitcheck td{border-color:#000}body{background:#fff}}
+[hidden]{display:none!important}
 
 /* family theme: Signalitic Restroom Supply */
 :root{--brand:#0B5FD8;--deep:#0A2540;--bright:#00B8D9;--tint:#EAF8FC;--aqua:#007C9E;--action:#0B5FD8;--action-ink:#FFFFFF;

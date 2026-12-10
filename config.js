@@ -13,12 +13,12 @@ window.SIGNALITIC = {
   cage: "",
   samActive: false,          // set true when SAM shows "Active"
   samSubmitted: "December 8, 2026",   // the day the registration was submitted
-  updated: "December 9, 2026",        // shown in the footer; change it when facts change
+  updated: "December 10, 2026",        // shown in the footer; change it when facts change
 
   owner: "Carl Spoerer",     // optional: owner's name, shows only when filled
   ownerRole: "Owner",        // optional: title shown after the name
   email: "signalitic@gmail.com",
-  phone: "",                 // optional, shows only when filled
+  phone: "217-841-3419",     // Carl's business line (on his IPG registration, 12-10)
   // Quote and RFQ forms POST here when set (a form service URL). Empty = the form falls back to a pre-filled email.
   formEndpoint: "",
 

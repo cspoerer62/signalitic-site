@@ -80,7 +80,9 @@ def inline_sites(slugs):
             io.open(out, "w", encoding="utf-8", newline="\n").write(h)
             built.append(out)
             print("inlined   ", "sites-dist/%s/%s" % (slug, name), len(h), "bytes")
-        shutil.copyfile(os.path.join(src, "CNAME.example"), os.path.join(dst, "CNAME.example"))
+        import domains as DOM      # a domain we do not own is named nowhere in the built output; CNAME.example ships only once owned=True
+        if DOM.DOMAINS.get(slug, {}).get("owned"):
+            shutil.copyfile(os.path.join(src, "CNAME.example"), os.path.join(dst, "CNAME.example"))
         io.open(os.path.join(dst, ".nojekyll"), "w").write("")
     return built
 

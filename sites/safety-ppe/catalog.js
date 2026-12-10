@@ -128,7 +128,6 @@
   }
   function cardHtml(it) {
     var badges = "";
-    if (it.e) badges += '<span class="cc-badge epa">Recycled option</span>';
     if (it.d) badges += '<span class="cc-badge sds">SDS</span>';
     var pack = it.p ? esc(it.p) + " &middot; " : "";
     var unit = UNIT[it.u] ? "Unit: " + UNIT[it.u] : "Unit: " + esc(it.u);
@@ -139,7 +138,6 @@
       '<h3 class="cc-name">' + esc(it.n) + "</h3>" +
       '<p class="cc-pack">' + pack + unit + "</p>" +
       (specs ? '<ul class="cc-specs">' + specs + "</ul>" : "") +
-      (it.a ? '<p class="cc-ab">Federal buyers: we check the AbilityOne list first.</p>' : "") +
       '<div class="cc-buy"><label class="sr" for="qty-' + it.ix + '">Quantity for ' + esc(it.n) + '</label>' +
       '<input class="cc-qty" id="qty-' + it.ix + '" type="number" min="1" max="99999" value="1" inputmode="numeric">' +
       '<button class="btn blue sm cc-add" type="button" data-add="' + it.ix + '">Add to quote list</button></div></article>';
@@ -194,7 +192,7 @@
     renderChips(); renderSubs(); renderResults();
     var active = (state.epa ? 1 : 0) + (state.sds ? 1 : 0) + (state.who ? 1 : 0) + (state.sub ? 1 : 0);
     els.filterBadge.hidden = !active; els.filterBadge.textContent = active;
-    els.epa.checked = state.epa; els.sds.checked = state.sds; els.who.value = state.who;
+    if (els.epa) els.epa.checked = state.epa; els.sds.checked = state.sds; els.who.value = state.who;
     syncUrl();
   }
   function syncUrl() {
@@ -220,7 +218,7 @@
     setState({ cat: b.getAttribute("data-cat"), sub: "" });
   });
   els.subList.addEventListener("change", function (ev) { if (ev.target.name === "sub") setState({ sub: ev.target.value }); });
-  els.epa.addEventListener("change", function () { setState({ epa: els.epa.checked }); });
+  if (els.epa) els.epa.addEventListener("change", function () { setState({ epa: els.epa.checked }); });
   els.sds.addEventListener("change", function () { setState({ sds: els.sds.checked }); });
   els.who.addEventListener("change", function () { setState({ who: els.who.value }); });
   function clearAll() { els.q.value = ""; setState({ q: "", cat: "", sub: "", epa: false, sds: false, who: "" }); }

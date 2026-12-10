@@ -140,7 +140,7 @@
       });
     });
     html += "</ul>";
-    if (!groups.yes.length && !groups.likely.length && !groups.check.length) html = "<h4>No listed refill matches</h4><p>Send the make and model, or a photo of the label. We quote it within one business day.</p>";
+    if (!groups.yes.length && !groups.likely.length && !groups.check.length) html = "<h4>No listed refill matches</h4><p>Send the make and model, or a photo of the label. We aim to quote it by the next business day.</p>";
     res.innerHTML = html;
   }
 
@@ -204,7 +204,7 @@
       hit.forEach(function (it) { h += li(it, "Cut level " + lvl(it.n)); });
       up.slice(0, 2).forEach(function (it) { h += li(it, "One level up: " + lvl(it.n)); });
       h += "</ul>";
-      if (!hit.length) h += "<p>No glove listed at this level yet. Ask and we quote one within one business day.</p>";
+      if (!hit.length) h += "<p>No glove listed at this level yet. Ask and we aim to quote one by the next business day.</p>";
     } else {
       var O = OTHER[g.k], L = D.gloves.filter(function (it) { return O[0].test(it.n); }).slice(0, 8);
       h = "<h4>" + O[1] + ": " + L.length + " gloves listed</h4>" + why([O[2]]) + "<ul>" + L.map(function (it) { return li(it, ""); }).join("") + "</ul>";

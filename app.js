@@ -40,8 +40,8 @@
   });
   set("awardStep", function (e) {
     e.textContent = cards
-      ? "Purchase order or Government Purchase Card. Items ship FOB Destination with tracking to your point of contact."
-      : "Purchase order. Items ship FOB Destination with tracking to your point of contact. Card payment is not available yet.";
+      ? "Purchase order or Government Purchase Card. Items ship FOB destination. Tracking when the carrier issues it."
+      : "Purchase order. Items ship FOB destination. Tracking when the carrier issues it. Card payment is not available yet.";
   });
   set("csWho", function (e) {
     e.textContent = "micro-purchases" + (cards ? ", Government Purchase Card orders" : "") + " and simplified acquisitions";
@@ -64,6 +64,15 @@
     set("phoneBlock", function (e) { e.hidden = false; });
     set("phoneLink", function (e) { e.textContent = C.phone; e.href = "tel:" + C.phone.replace(/[^0-9+]/g, ""); });
   }
+  set("phoneCall", function (e) { if (C.phone) { e.hidden = false; e.textContent = "Call " + C.phone; e.href = "tel:" + C.phone.replace(/[^0-9+]/g, ""); } });
+  set("factStrip", function (e) {
+    var mon = (C.samSubmitted || "").replace(/^([A-Za-z]{3})[a-z]*/, "$1");
+    e.textContent = ["UEI " + (C.uei || "pending"),
+      "SAM.gov " + (active ? "active" : "submitted" + (mon ? " " + mon : "") + ", not yet active"),
+      "CAGE " + (C.cage || "not yet issued"),
+      "Small business (self-assessed)",
+      C.location || "Mahomet, Illinois"].join(" \u00b7 ");
+  });
   set("cardOnly", function (e) { if (!cards) e.parentNode.removeChild(e); });
   set("faqSet", function (e) {
     e.textContent = "Yes, as a small business. We are self-certified as a small business in our SAM.gov registration. " + (active
@@ -72,12 +81,12 @@
   });
   set("faqCards", function (e) {
     e.textContent = cards
-      ? "Yes. Buys under the $15,000 micro-purchase threshold can go on a Government Purchase Card with no solicitation. Send part numbers and ship-to, get a quote in one business day, and pay by card on a secure invoice."
+      ? "Yes. Buys under the $15,000 micro-purchase threshold can go on a Government Purchase Card with no solicitation. Send part numbers and ship-to, get a quote (our target is the next business day), and pay by card on a secure invoice."
       : "Not yet. We accept purchase orders and EFT, Net 30. Card payment is not available yet.";
   });
   set("faqShopCards", function (e) {
     e.textContent = cards
-      ? "Yes, up to your card's limit. Send the items and ship-to, we quote back in one business day, and you pay on a secure online invoice. Larger orders go by purchase order."
+      ? "Yes, up to your card's limit. Send the items and ship-to, we aim to quote back by the next business day, and you pay on a secure online invoice. Larger orders go by purchase order."
       : "Not yet. We accept purchase orders and EFT, Net 30. Card payment is not available yet.";
   });
   set("facPay", function (e) {
