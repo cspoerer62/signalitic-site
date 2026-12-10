@@ -504,7 +504,7 @@ def guide_kit_check(site):
     return dict(
         file="first-aid-kit-check.html", title="First aid kit check sheet (printable)", draw="firstaid",
         blurb="One sheet for a building walk-through: where each kit is, its class, what is low or expired, and who checked it.",
-        cta=("Print this sheet", "javascript:window.print()"),
+        cta=("Find the right kit", "index.html#kit-tool"),
         body='''<section><div class="wrap">
   <div class="sec-head rv"><span class="kick">Walk-through sheet</span><h2>Check every kit, building by building</h2><p>Print one sheet per building. Walk to each kit, open it, and note what is low, used or past its date. Send us the sheet (a phone photo is fine) and we quote the refills by kit, with the class and edition the maker states.</p></div>
   <p class="noprint"><button class="btn" type="button" onclick="window.print()">Print this sheet</button></p>
