@@ -237,7 +237,7 @@
       ev.preventDefault();
       var v = function (n) { var el = form.elements[n]; if (!el) return ""; return el.type === "checkbox" ? (el.checked ? "Yes" : "No") : (el.value || "").trim(); };
       if (v("website")) { form.hidden = true; if (done) done.hidden = false; return; }   /* honeypot: bots fill it */
-      if (!v("sol") && !v("items")) { say("Add a solicitation number or the items you need, so we know what to quote.", true); form.elements.sol.focus(); return; }
+      if (!v("sol") && !v("items")) { say(form.elements.sol && form.elements.sol.offsetParent && !form.querySelector("#q-from-list") ? "Add a solicitation number or the items you need, so we know what to quote." : "Add the items you need, so we know what to quote.", true); (form.elements.sol && form.elements.sol.offsetParent && !form.querySelector("#q-from-list") ? form.elements.sol : form.elements.items).focus(); return; }
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))) { say("Add your email address so the quote has somewhere to go.", true); form.elements.email.focus(); return; }
       var ref = refNo();
       var subject = "RFQ " + ref + (v("sol") ? " " + v("sol") : "") + (v("agency") ? " - " + v("agency") : "");

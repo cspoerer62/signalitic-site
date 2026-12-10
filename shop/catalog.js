@@ -214,6 +214,7 @@
   function save() { try { localStorage.setItem(STORE, JSON.stringify(lines)); } catch (e) { /* private mode: list lasts for this visit */ } }
   function renderQuote() {
     qCount.textContent = lines.length;
+    if (window.SIG_QCOUNT) window.SIG_QCOUNT();
     qCount.setAttribute("aria-label", lines.length + (lines.length === 1 ? " line" : " lines") + " in your quote list");
     fab.classList.toggle("has", lines.length > 0);
     qEmpty.hidden = lines.length > 0;
@@ -358,6 +359,15 @@
     if (qs.q) { state.q = qs.q.trim().slice(0, 120); els.q.value = state.q; }
   })();
 
+  var wantList = location.hash === "#list";   /* read before renderAll() rewrites the URL */
   renderQuote();
   renderAll();
+  /* the family header's quote-list pill links here as catalog.html#list */
+  var openFromHash = function () { if ((wantList || location.hash === "#list") && panel.hidden) { wantList = false; openPanel(); } };
+  window.addEventListener("hashchange", openFromHash);
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest("[data-qpill], .mbar a[href$='#list']"); if (!a) return;
+    ev.preventDefault(); if (panel.hidden) openPanel();
+  });
+  openFromHash();
 })();

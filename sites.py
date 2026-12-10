@@ -15,6 +15,7 @@ are absolute and come from domains.py, the one list of domains (edit it, then re
 import io, os, re, shutil
 import gen_site as G
 import domains as DOM
+import family as F
 
 here = G.here
 w = G.w
@@ -45,6 +46,17 @@ SITES = [
         short="Paper & Janitorial Supply",
         sub="Towels, tissue, liners and cleaning supplies",
         light_hero=True,
+        fam=dict(brand="#0A7F4F", deep="#065C39", bright="#3DDC84", tint="#E3F8EC", aqua="#00C2D1", action="#FFC400", action_ink="#0B1220",
+                 display="Outfit", fonts="Outfit:wght@600;700;800", tile2="#DDF6F8", tile3="#FFF4CC", tile4="#E8F0FF",
+                 hero_bg="radial-gradient(720px 420px at 100% 0%, rgba(61,220,132,.30), transparent 62%), radial-gradient(520px 360px at 0% 110%, rgba(0,194,209,.22), transparent 60%), linear-gradient(135deg,#065C39 0%,#0A7F4F 100%)",
+                 wordmark="Signalitic Paper & Janitorial", tagline="Towels, tissue, liners, cleaning",
+                 search_ph="Search: hardwound towel, JRT tissue, 33 gal liner...",
+                 nav=lambda pre: [(pre + "#finder", "Dispenser finder", True), ("catalog.html", "Catalog", False), (pre + "#public", "Public buyers", False),
+                                  (pre + "#guides", "Guides", False), (pre + "#quote", "Quick order", False)],
+                 kicker="Paper and janitorial supply for public buildings",
+                 h1="The right refill for the dispenser <mark>already on your wall.</mark>",
+                 lede="Towels, tissue, liners, cleaners and soap for schools, offices and agencies. Match your dispenser in three picks, build one quote list, and get a firm price within one business day.",
+                 css=""),
         palette=dict(dark="#0b3a42", dark2="#0f5560", link="#0a7486", linkdeep="#065a69", tint="#e8f7f9", tint2="#cdeef3",
                      accent="#2b7a2f", accent2="#1f6a28", bright="#7ccf45", soft="#e9f6e6", em="#0a7486",
                      shadow="11,58,66", acc_rgb="43,122,47", link_rgb="10,116,134", topbar_text="#d3eef2"),
@@ -60,14 +72,14 @@ SITES = [
                  ("paper", "Matched to your dispensers", "Tell us the make and model; we quote the right refill.", False),
                  ("truck", "Delivered to your building", "FOB Destination, tracked, with a packing list.", False)],
         groups=[
-            dict(id="towels", name="Paper towels", draw="hardwound", subs=[("paper-towels", None)], blurb="Hardwound, multifold, C-fold and center-pull towels in the formats your dispensers take."),
-            dict(id="tissue", name="Tissue and napkins", draw="tp", subs=[("toilet-tissue", None), ("facial-napkins", None)], blurb="Standard, jumbo and coreless bath tissue, facial tissue, napkins and seat covers."),
-            dict(id="dispensers", name="Dispensers", draw="manual", subs=[("dispensers", None)], blurb="Wall-mount towel, tissue, seat-cover and soap dispensers, manual and touchless."),
-            dict(id="liners", name="Trash liners", draw="liner", subs=[("trash-liners", None)], blurb="By can size, gallon, mil and color. See the can-size guide."),
-            dict(id="chemicals", name="Cleaning chemicals", draw="spray", subs=[("chemicals", None)], blurb="Floor cleaners, disinfectants, degreasers and restroom cleaners. Safety Data Sheets with the quote."),
-            dict(id="floor-care", name="Floor care", draw="vac", subs=[("floor-care", None)], blurb="Vacuums, floor pads, mats and caution signs."),
-            dict(id="mops-tools", name="Mops and tools", draw="mop", subs=[("mops-brooms", None), ("cloths-sponges", None), ("carts-containers", None)], blurb="Mop heads, brooms, brushes, cloths, sponges, carts, buckets and cans."),
-            dict(id="soap-sanitizer", name="Hand soap and sanitizer", draw="soap", subs=[("hygiene/soap-sanitizer", None)], blurb="Liquid and foam soap, sanitizer refills and wipes, matched to the dispenser."),
+            dict(id="towels", job="Hand drying", name="Paper towels", draw="hardwound", subs=[("paper-towels", None)], blurb="Hardwound, multifold, C-fold and center-pull towels in the formats your dispensers take."),
+            dict(id="tissue", job="Toilet tissue and napkins", name="Tissue and napkins", draw="tp", subs=[("toilet-tissue", None), ("facial-napkins", None)], blurb="Standard, jumbo and coreless bath tissue, facial tissue, napkins and seat covers."),
+            dict(id="dispensers", job="Dispensers", name="Dispensers", draw="manual", subs=[("dispensers", None)], blurb="Wall-mount towel, tissue, seat-cover and soap dispensers, manual and touchless."),
+            dict(id="liners", job="Trash liners", name="Trash liners", draw="liner", subs=[("trash-liners", None)], blurb="By can size, gallon, mil and color. See the can-size guide."),
+            dict(id="chemicals", job="Cleaning chemicals", name="Cleaning chemicals", draw="spray", subs=[("chemicals", None)], blurb="Floor cleaners, disinfectants, degreasers and restroom cleaners. Safety Data Sheets with the quote."),
+            dict(id="floor-care", job="Floor care", name="Floor care", draw="vac", subs=[("floor-care", None)], blurb="Vacuums, floor pads, mats and caution signs."),
+            dict(id="mops-tools", job="Mops and tools", name="Mops and tools", draw="mop", subs=[("mops-brooms", None), ("cloths-sponges", None), ("carts-containers", None)], blurb="Mop heads, brooms, brushes, cloths, sponges, carts, buckets and cans."),
+            dict(id="soap-sanitizer", job="Soap and sanitizer", name="Hand soap and sanitizer", draw="soap", subs=[("hygiene/soap-sanitizer", None)], blurb="Liquid and foam soap, sanitizer refills and wipes, matched to the dispenser."),
         ],
         formats=[PAPER_ALL["hardwound"], PAPER_ALL["multifold"], PAPER_ALL["cfold"], PAPER_ALL["tp"], PAPER_ALL["jrt"],
                  ("liner", "Trash liners", "Fit the can: gallon size, mil, color and case count."), PAPER_ALL["manual"], PAPER_ALL["touchless"]],
@@ -192,6 +204,9 @@ def favicon(p, site=None):
 
 
 def fonts_link(site):
+    if site.get("fam"):
+        return ('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+                '<link href="https://fonts.googleapis.com/css2?family=%s&family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">') % site["fam"]["fonts"]
     fam, spec, extra = site["fonts"]
     q = "family=%s&family=IBM+Plex+Mono:wght@500;600" % spec.replace(" ", "+")
     if extra:
@@ -219,7 +234,7 @@ def sector_page(site, title, desc, body):
 %s
 </body>
 </html>
-''' % (title.replace("&", "&amp;"), desc.replace("&", "&amp;").replace('"', "&quot;"), p["dark"], favicon(p, site), fonts_link(site), body)
+''' % (title.replace("&", "&amp;"), desc.replace("&", "&amp;").replace('"', "&quot;"), site["fam"]["deep"] if site.get("fam") else p["dark"], favicon(p, site), fonts_link(site), body)
 
 
 def esc(s):
@@ -235,6 +250,8 @@ def nav_links(site, home):
 
 
 def head(site, home=False):
+    if site.get("fam"):
+        return F.fam_head(site, home)
     p = site["palette"]
     pre = "" if home else "index.html"
     return ('''<a class="skip" href="#main">Skip to content</a>
@@ -250,6 +267,8 @@ def head(site, home=False):
 
 
 def foot(site, scripts=True):
+    if site.get("fam"):
+        return F.fam_foot(site)
     doors = DOM.sector_doors(site["slug"])
     return '''<footer><div class="wrap">
   <div class="cols">
@@ -606,6 +625,8 @@ def home_page(site, payload):
     for q, key, ans in site["faq"]:
         faq += '<details><summary>%s</summary><p%s>%s</p></details>\n    ' % (q, ' data-f="%s"' % key if key else "", ans if ans else "Yes, up to your card's limit.")
     total, ngroups = payload["total"], len(site["groups"])
+    if site.get("fam"):
+        return sector_page(site, site["title"], site["desc"], F.fam_home_paper(site, payload, guide_objs)), guide_objs
     body = head(site, home=True) + '''
 <main id="main">
 <section class="hero"><div class="wrap">
@@ -777,6 +798,8 @@ def theme_css(site):
 
 def site_css(site):
     rd = lambda n: io.open(os.path.join(here, n), encoding="utf-8").read()
+    if site.get("fam"):
+        return rd("shop/shop.css") + "\n" + rd("shop/catalog.css") + "\n" + SECTOR_CSS + rd("family.css") + F.fam_theme_css(site)
     return rd("shop/shop.css") + "\n" + rd("shop/catalog.css") + "\n" + SECTOR_CSS + theme_css(site)
 
 
@@ -790,7 +813,7 @@ def generate(site):
     for g in guide_objs:
         w(d + g["file"], guide_page(site, g))
     w(d + "site.css", site_css(site))
-    for f in ("config.js", "app.js"):
+    for f in ("config.js", "app.js", "fam.js"):
         shutil.copyfile(os.path.join(here, f), os.path.join(here, d, f))
     shutil.copyfile(os.path.join(here, "shop", "catalog.js"), os.path.join(here, d, "catalog.js"))
     w(d + "CNAME.example", "%s\n" % site["domain"])
