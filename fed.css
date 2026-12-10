@@ -382,3 +382,29 @@ footer .id{margin-top:14px;font-family:var(--mono);font-size:14px;line-height:1.
   .mbar .btn{min-height:48px;padding:0 10px;font-size:16px}
 }
 @media print{.strip,.head,.mbar,.hero::before{display:none}.hero{background:#fff;color:#000}}
+
+/* review round 1 additions */
+.req-note{grid-column:1/-1;font-size:15px;color:var(--slate)}
+.star{color:#B42318;font-weight:800}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.more{border:1px solid var(--line);border-radius:12px;background:var(--mist)}
+.more>summary{cursor:pointer;padding:14px 16px;font-weight:700;font-size:16px;color:var(--navy-700);list-style:none}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::before{content:"+ "}
+.more[open]>summary::before{content:"\2212 "}
+.more-in{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;padding:4px 16px 18px}
+.more-in .tick{grid-column:1/-1}
+.band{margin-top:28px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;padding:26px 30px;border-radius:16px;color:#fff;
+  background:radial-gradient(500px 200px at 90% 0%,rgba(255,194,26,.28),transparent 60%),linear-gradient(120deg,var(--brand),#142A94)}
+.band b{display:block;font:800 26px/1.15 var(--display)}
+.band span{display:block;color:#DDE4FF;margin-top:4px}
+.protect{margin-top:20px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--marker);border-radius:16px;padding:24px 28px}
+.protect h3{font-size:22px;margin-bottom:12px}
+.protect ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;font-size:16.5px}
+.protect li b{display:block}
+.who .card .ic{color:#fff;background:var(--brand)}
+.who .card:nth-child(2) .ic{background:var(--action)}
+.who .card:nth-child(3) .ic{background:var(--navy-900)}
+#who{background:linear-gradient(180deg,var(--tint),#fff 70%)}
+@media (max-width:900px){.protect ul{grid-template-columns:1fr}}
+@media (max-width:640px){.idbar{display:none}.sheet{display:none}.more-in{grid-template-columns:1fr}.band{padding:22px}.band .btn{width:100%}}

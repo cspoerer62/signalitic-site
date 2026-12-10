@@ -170,7 +170,7 @@
     sch.innerHTML = (C.lines || []).map(function (l, i) {
       var no = ("0" + (i + 1)).slice(-2);
       return "<tr><td class='clin'>" + no + "</td><td class='name'>" + esc(l.name) +
-        (l.onRequest ? "<span class='req'>On request</span>" : "") + "</td><td class='items'>" + esc(l.items) +
+        (l.onRequest ? "<span class='req'>Sourced per order</span>" : "") + "</td><td class='items'>" + esc(l.items) +
         "</td><td class='codes'>" + l.psc.map(function (p) { return "<span class='chip'>" + esc(p) + "</span>"; }).join("") + "</td></tr>";
     }).join("");
   }
@@ -225,7 +225,7 @@
     if (qs.item && form.elements.items && !form.elements.items.value) form.elements.items.value = qs.item + ": ";
     if (qs.who && form.elements.who) form.elements.who.value = qs.who;
     $$("[data-who]").forEach(function (a) {
-      a.addEventListener("click", function () { if (form.elements.who) form.elements.who.value = a.getAttribute("data-who"); });
+      a.addEventListener("click", function () { if (form.elements.who) { form.elements.who.value = a.getAttribute("data-who"); var md = form.querySelector("details.more"); if (md) md.open = true; } });
     });
     var sendBtn = form.querySelector("button[type=submit]");
     if (sendBtn && !C.formEndpoint) sendBtn.setAttribute("data-mode", "email");
