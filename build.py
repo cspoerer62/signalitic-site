@@ -67,7 +67,7 @@ def inline_sites(slugs):
             shutil.rmtree(dst)
         os.makedirs(dst)
         css = io.open(os.path.join(src, "site.css"), encoding="utf-8").read()
-        js = {n: io.open(os.path.join(src, n), encoding="utf-8").read() for n in ("config.js", "app.js", "catalog.js")}
+        js = {n: io.open(os.path.join(src, n), encoding="utf-8").read() for n in ("config.js", "app.js", "catalog.js", "fam.js") if os.path.exists(os.path.join(src, n))}
         for name in sorted(os.listdir(src)):
             if not name.endswith(".html"):
                 continue
@@ -75,7 +75,7 @@ def inline_sites(slugs):
             h = h.replace('<link rel="stylesheet" href="site.css">', "<style>\n" + css + "\n</style>")
             for n, text in js.items():
                 h = h.replace('<script src="%s"></script>' % n, "<script>\n" + text + "\n</script>")
-            assert 'href="site.css"' not in h and not re.search(r'<script src="(config|app|catalog)\.js">', h), name
+            assert 'href="site.css"' not in h and not re.search(r'<script src="(config|app|catalog|fam)\.js">', h), name
             out = os.path.join(dst, name)
             io.open(out, "w", encoding="utf-8", newline="\n").write(h)
             built.append(out)

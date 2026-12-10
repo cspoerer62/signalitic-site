@@ -58,7 +58,7 @@ def fam_head(site, home=False):
 
 def fam_trust(site):
     items = [("clock", "Firm quote in 1 business day"), ("card", "Purchase card or PO, Net 30"), ("truck", "FOB destination, to your door"),
-             ("doc", "Maker and origin on every line")]
+             ("doc", "Maker and origin named on each quote line")]
     return '<div class="ftrust"><div class="wrap"><ul>%s</ul></div></div>' % "".join("<li>%s%s</li>" % (svg(i), t) for i, t in items)
 
 
@@ -75,7 +75,7 @@ def fam_foot(site, extra_js=""):
   %s
   <div class="fine"><span data-f="cardOnly">%s. </span>&copy; <span id="yr">2026</span> Signalitic Inc. %s is operated by Signalitic Inc, an independent commercial supplier and reseller. This is not a government website, and Signalitic Inc is not affiliated with or endorsed by any government agency, university or manufacturer. Brand names belong to their owners. Last updated <span data-f="updated">December 9, 2026</span>.</div>
 </div></footer>
-<div class="mbar"><a class="btn line" data-f="emailLink" href="mailto:signalitic@gmail.com">Email us</a><a class="btn" href="catalog.html#list">Quote list (<span data-qcount>0</span>)</a></div>
+<div class="mbar"><a class="btn line" data-f="emailLink" href="mailto:signalitic@gmail.com">Email us</a><a class="btn" href="catalog.html#list">Review and send (<span data-qcount>0</span>)</a></div>
 <script src="config.js"></script>
 <script src="app.js"></script>
 <script src="fam.js"></script>%s''' % (E(site["name"]), shop, doors, G.GPC, E(site["name"]), extra_js)
@@ -159,7 +159,7 @@ def fam_home_paper(site, payload, guide_objs):
             it = pick(payload, rx)
         except AssertionError:
             continue
-        cards += pcard(it, pic, badge if it.get("e") else "")
+        cards += pcard(it, pic)
     guides = "".join('<a class="short" href="%s"><span class="ic">%s</span><span><b>%s</b><span>%s</span></span></a>'
                      % (g["file"], svg("doc"), g["title"], g["blurb"]) for g in guide_objs)
     faq = ""
@@ -185,13 +185,13 @@ def fam_home_paper(site, payload, guide_objs):
 </div></section>
 
 <section class="fsec mist" id="formats"><div class="wrap">
-  <div class="fhd"><div><span class="kick">Common formats</span><h2>The refills most buildings run on</h2></div><p>Each card shows the size, ply and case pack. Prices come back on a firm quote within one business day; nothing here is a guess.</p></div>
+  <div class="fhd"><div><span class="kick">Common formats</span><h2>The refills most buildings run on</h2></div><p>Each card shows the size, ply and case pack. Sizes are checked against your dispenser before we quote, and the firm price comes back within one business day.</p></div>
   <div class="pcards">%s</div>
   <p style="margin-top:22px"><a class="btn line" href="catalog.html">See all %d item types &rarr;</a></p>
 </div></section>
 
-<section class="fsec dark" id="photo"><div class="wrap">
-  <div class="fhd" style="margin-bottom:0"><div><span class="kick">Proprietary dispenser?</span><h2>Send a photo of the label. We find the refill.</h2></div>
+<section class="fsec dark slim" id="photo"><div class="wrap">
+  <div class="fhd" style="margin-bottom:0"><div><span class="kick">Brand-locked dispenser?</span><h2>Send a photo of the label. We find the refill.</h2></div>
   <div><p>Many dispensers take only their own brand's refill. Photograph the label inside the cover, or type the make and model, and we quote the correct refill or a compatible one. A compatible refill is always labeled as compatible, never as the original brand.</p>
   <div class="actions" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px"><a class="btn" href="#quote">Send the make and model</a><a class="btn ghost" href="#finder">Use the finder</a></div></div></div>
 </div></section>
@@ -209,7 +209,7 @@ def fam_home_paper(site, payload, guide_objs):
       <div><dt>Delivery</dt><dd>FOB destination</dd></div>
     </dl></div>
     <div class="pub-card"><h3>What we do on every order</h3><ul class="ticks">
-      <li><span><b>Recycled content stated</b><span>Federal buyers must buy recycled-content paper under the EPA Comprehensive Procurement Guideline. Each line shows the recycled content.</span></span></li>
+      <li><span><b>Recycled content stated</b><span>Federal buyers must buy recycled-content paper under the EPA Comprehensive Procurement Guideline. Each quote line states the recycled content of what we offer.</span></span></li>
       <li><span><b>AbilityOne checked first</b><span>For federal orders, if an item is on the AbilityOne Procurement List we tell you before we quote it.</span></span></li>
       <li><span><b>Safety Data Sheets with chemicals</b><span>Sent with the quote for every cleaning chemical.</span></span></li>
       <li data-f="cardOnly"><span><b>Purchase card friendly</b><span>Pay a secure invoice for exactly the quoted amount, within your card's own limit.</span></span></li>
@@ -217,13 +217,9 @@ def fam_home_paper(site, payload, guide_objs):
   </div>
 </div></section>
 
-<section class="fsec mist" id="guides"><div class="wrap">
-  <div class="fhd"><div><span class="kick">Guides</span><h2>Short guides that prevent a wrong order</h2></div><p>Can sizes for liners, and which refill goes in which dispenser.</p></div>
-  <div class="shorts">%s<a class="short" href="catalog.html?q=recycled"><span class="ic">%s</span><span><b>Recycled-content paper</b><span>Towel and tissue options with recycled content, for EPA CPG buys.</span></span></a></div>
-</div></section>
-
-<section class="fsec" id="faq"><div class="wrap">
-  <div class="fhd"><div><span class="kick">Questions</span><h2>Quick answers</h2></div><p>Anything else: one email, answered the same business day.</p></div>
+<section class="fsec mist" id="faq"><div class="wrap">
+  <div class="fhd"><div><span class="kick">Guides and answers</span><h2>Get it right the first time</h2></div><p>Liner sizes, which refill goes in which dispenser, and the questions buyers ask most.</p></div>
+  <div class="shorts" id="guides" style="margin-bottom:22px">%s<a class="short" href="catalog.html?q=recycled"><span class="ic">%s</span><span><b>Recycled-content paper</b><span>Towel and tissue options with recycled content, for EPA CPG buys.</span></span></a></div>
   <div class="ffaq">
     %s
   </div>

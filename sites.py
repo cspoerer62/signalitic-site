@@ -713,6 +713,9 @@ def catalog_page(site, payload):
         '<strong>Not seeing your item?</strong> We quote almost anything in these lines; add a free-text line. Open your quote list and use "Add a custom line".',
         "Item types are listed by what a buyer specifies. We are a reseller; every quote names the manufacturer and country of origin line by line. No prices are shown here; the quote has them.") \
         + foot(site) + '\n<script src="catalog.js"></script>'
+    if site.get("fam"):
+        body = body.replace('id="catalog-data"', 'id="catalog-data" data-view="table"', 1)
+        body = body.replace("No prices are shown here; the quote has them.", "No prices are shown here; the quote has them. Federal buyers: we check the AbilityOne Procurement List before quoting any item.", 1)
     return sector_page(site, "Catalog | " + site["name"], "Search %d item types: %s. Build a quote list and send it for a firm line-item quote." % (payload["total"], ", ".join(g["name"].lower() for g in site["groups"][:5])), body)
 
 

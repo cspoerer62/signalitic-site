@@ -66,6 +66,10 @@ SUBS = [
     ("cloths-sponges", "janitorial", "Cloths, Sponges & Wipers", "Microfiber, sponges, scouring pads and industrial wipers.", "sponge", "7920", "423850"),
     ("restroom-receptacles", "janitorial", "Restroom & Waste Receptacles", "Step-on, open-top, swing-top and recycling receptacles for restrooms, halls and offices.", "trash-bag", "7240", "423850"),
     ("restroom-accessories", "janitorial", "Restroom Accessories", "Toilet brushes, plungers, baby changing stations, air-freshener systems and urinal care.", "toilet-tissue", "7240", "423850"),
+    ("grab-bars", "janitorial", "Grab Bars", "Stainless steel grab bars by length, diameter, finish and shape, with concealed or exposed flanges.", "general", "4510", "423720"),
+    ("hand-dryers", "janitorial", "Hand Dryers", "High-speed, standard and low-profile electric hand dryers, by voltage and finish, and recess kits.", "plug", "4510", "423720"),
+    ("mirrors-hardware", "janitorial", "Mirrors, Shelves & Partition Hardware", "Framed restroom mirrors, shelves, hooks, and toilet partition latches, hinges and stops.", "general", "4510", "423720"),
+    ("restroom-signs", "janitorial", "Restroom & Room Signs", "Restroom identification signs with raised characters and Grade 2 braille, and room signs.", "sign", "9905", "423990"),
     ("sanitizer-stations", "janitorial", "Sanitizer & Wipe Stations", "Floor-standing and wall-mount sanitizer stations, drip trays and wipe stations.", "sanitizer", "8520", "423850"),
     ("feminine-hygiene", "janitorial", "Feminine Hygiene Units", "Sanitary napkin receptacles, liners, bags and dispenser-ready product.", "tissue-box", "8530", "423850"),
 
@@ -1415,6 +1419,56 @@ for nm, sp, kw, sds in [
 ]:
     I("restroom-accessories", nm, sp, "EA" if "case" not in nm and "pail" not in nm else "CS" if "case" in nm else "EA", "1 each" if "/case" not in nm else nm.split(",")[-1].strip(), kw, sds=sds)
 
+SS = "stainless steel"
+for L in (18, 24, 30, 36, 42, 48):
+    I("grab-bars", "Grab bar, %d in, 1-1/2 in diameter, stainless steel, satin finish, concealed flange" % L,
+      {"length_in": L, "diameter_in": "1-1/2", "wall_clearance_in": "1-1/2", "material": SS, "finish": "satin", "flange": "concealed"}, "EA", "1 each",
+      ["BAR,GRAB", "grab bar", "safety grab bar", "%d inch grab bar" % L, "stainless grab bar"])
+for nm, sp, kw in [
+    ("Grab bar, 36 in, 1-1/4 in diameter, stainless steel, peened grip, concealed flange", {"length_in": 36, "diameter_in": "1-1/4", "wall_clearance_in": "1-1/2", "material": SS, "finish": "peened (textured)", "flange": "concealed"}, ["BAR,GRAB", "peened grab bar", "textured grab bar"]),
+    ("Grab bar, 42 in, 1-1/2 in diameter, stainless steel, matte black finish", {"length_in": 42, "diameter_in": "1-1/2", "wall_clearance_in": "1-1/2", "material": SS, "finish": "matte black", "flange": "concealed"}, ["BAR,GRAB", "black grab bar", "matte black grab bar"]),
+    ("Grab bar, two-wall L-shape, 30 x 54 in, 1-1/2 in diameter, stainless steel, satin finish", {"shape": "two-wall L", "size_in": "30 x 54", "diameter_in": "1-1/2", "material": SS, "finish": "satin"}, ["BAR,GRAB", "L-shaped grab bar", "corner grab bar", "shower grab bar"]),
+    ("Grab bar, swing-up, 30 in, 1-1/4 in diameter, stainless steel, wall-mount", {"shape": "swing-up", "length_in": 30, "diameter_in": "1-1/4", "material": SS}, ["BAR,GRAB", "swing up grab bar", "folding grab bar"]),
+]:
+    I("grab-bars", nm, sp, "EA", "1 each", kw)
+for nm, sp, kw in [
+    ("Hand dryer, high-speed, surface-mount, 120 V, white cover", {"type": "high-speed", "mount": "surface", "voltage": "120 V", "finish": "white", "operation": "sensor"}, ["DRYER,HAND", "hand dryer", "high speed hand dryer", "electric hand dryer"]),
+    ("Hand dryer, high-speed, surface-mount, 208-277 V, brushed stainless steel cover", {"type": "high-speed", "mount": "surface", "voltage": "208-277 V", "finish": "brushed stainless steel", "operation": "sensor"}, ["DRYER,HAND", "stainless hand dryer", "high speed hand dryer"]),
+    ("Hand dryer, low-profile, projects 4 in or less, surface-mount, 120 V, stainless steel", {"type": "low-profile", "projection_in": "4 or less", "mount": "surface", "voltage": "120 V", "finish": SS, "operation": "sensor"}, ["DRYER,HAND", "low profile hand dryer", "slim hand dryer"]),
+    ("Hand dryer, standard, cast-iron cover, surface-mount, 120 V, white", {"type": "standard", "mount": "surface", "voltage": "120 V", "finish": "white enamel", "operation": "sensor"}, ["DRYER,HAND", "standard hand dryer", "cast iron hand dryer"]),
+    ("Hand dryer recess kit, stainless steel, for high-speed dryers", {"type": "recess kit", "material": SS}, ["KIT,RECESS", "hand dryer recess kit", "dryer recess"]),
+    ("Hand dryer wall guard, stainless steel, below-dryer splash panel", {"type": "wall guard", "material": SS}, ["GUARD,WALL", "hand dryer wall guard", "splash guard"]),
+]:
+    I("hand-dryers", nm, sp, "EA", "1 each", kw)
+for nm, sp, kw in [
+    ("Restroom mirror, 18 x 24 in, stainless steel channel frame", {"size_in": "18 x 24", "frame": "stainless steel channel", "glass": "1/4 in tempered or plate"}, ["MIRROR,GLASS", "restroom mirror", "framed mirror"]),
+    ("Restroom mirror, 18 x 36 in, stainless steel channel frame", {"size_in": "18 x 36", "frame": "stainless steel channel"}, ["MIRROR,GLASS", "restroom mirror", "tall mirror"]),
+    ("Restroom mirror, 24 x 36 in, stainless steel channel frame", {"size_in": "24 x 36", "frame": "stainless steel channel"}, ["MIRROR,GLASS", "restroom mirror", "large mirror"]),
+    ("Restroom mirror with shelf, 18 x 24 in, stainless steel frame and 5 in shelf", {"size_in": "18 x 24", "frame": "stainless steel", "shelf_in": 5}, ["MIRROR,GLASS", "mirror with shelf"]),
+    ("Tilt mirror, 18 x 30 in, stainless steel frame, fixed forward tilt", {"size_in": "18 x 30", "frame": "stainless steel", "type": "fixed tilt"}, ["MIRROR,GLASS", "tilt mirror", "angled mirror"]),
+    ("Utility shelf, 18 in, stainless steel, wall-mount", {"length_in": 18, "material": SS, "mount": "wall"}, ["SHELF", "restroom shelf", "stainless shelf"]),
+    ("Double robe hook, stainless steel, satin finish, wall or partition mount", {"material": SS, "finish": "satin", "mount": "wall or partition"}, ["HOOK,ROBE", "double hook", "coat hook"]),
+    ("Toilet partition door latch, slide bolt, surface-mount, stainless steel", {"part": "door latch", "type": "slide bolt", "material": SS}, ["LATCH,DOOR", "partition latch", "stall latch", "toilet partition hardware"]),
+    ("Toilet partition hinge set, wrap-around, self-closing, stainless steel", {"part": "hinge set", "type": "wrap-around, self-closing", "material": SS}, ["HINGE,DOOR", "partition hinge", "stall hinge"]),
+    ("Toilet partition door stop and keeper, stainless steel", {"part": "stop and keeper", "material": SS}, ["STOP,DOOR", "partition keeper", "stall door stop"]),
+    ("Toilet partition hook and bumper, stainless steel", {"part": "hook and bumper", "material": SS}, ["HOOK,COAT", "stall hook", "door bumper"]),
+]:
+    I("mirrors-hardware", nm, sp, "EA", "1 each", kw)
+for nm, sp, kw in [
+    ("Restroom sign, men, raised characters and Grade 2 braille, 6 x 8 in, acrylic", {"text": "Men", "tactile": "raised characters, Grade 2 braille", "size_in": "6 x 8", "material": "acrylic"}, ["SIGN,RESTROOM", "men restroom sign", "braille sign"]),
+    ("Restroom sign, women, raised characters and Grade 2 braille, 6 x 8 in, acrylic", {"text": "Women", "tactile": "raised characters, Grade 2 braille", "size_in": "6 x 8", "material": "acrylic"}, ["SIGN,RESTROOM", "women restroom sign", "braille sign"]),
+    ("Restroom sign, all-gender, raised characters and Grade 2 braille, 6 x 8 in, acrylic", {"text": "All-gender restroom", "tactile": "raised characters, Grade 2 braille", "size_in": "6 x 8", "material": "acrylic"}, ["SIGN,RESTROOM", "all gender restroom sign", "unisex sign"]),
+    ("Restroom sign, family restroom, raised characters and Grade 2 braille, 6 x 8 in, acrylic", {"text": "Family restroom", "tactile": "raised characters, Grade 2 braille", "size_in": "6 x 8", "material": "acrylic"}, ["SIGN,RESTROOM", "family restroom sign"]),
+    ("Restroom sign, International Symbol of Accessibility, raised characters and Grade 2 braille, 6 x 8 in", {"text": "Accessible restroom", "symbol": "International Symbol of Accessibility", "tactile": "raised characters, Grade 2 braille", "size_in": "6 x 8"}, ["SIGN,RESTROOM", "accessible restroom sign", "wheelchair symbol sign"]),
+    ("Room number sign, raised numerals and Grade 2 braille, 6 x 6 in, custom number", {"text": "room number (custom)", "tactile": "raised numerals, Grade 2 braille", "size_in": "6 x 6"}, ["SIGN,ROOM", "room number sign", "door sign"]),
+]:
+    I("restroom-signs", nm, sp, "EA", "1 each", kw)
+for nm, sp, kw in [
+    ("Baby changing station, vertical, wall-mount, plastic", {"orientation": "vertical", "mount": "wall", "material": "plastic"}, ["BABY CHANGING STATION", "vertical changing station"]),
+    ("Baby changing station, horizontal, recessed, stainless steel", {"orientation": "horizontal", "mount": "recessed", "material": SS}, ["BABY CHANGING STATION", "stainless changing station", "recessed changing station"]),
+]:
+    I("restroom-accessories", nm, sp, "EA", "1 each", kw)
+
 for nm, sp, kw, sds in [
     ("Hand sanitizer station, floor-standing, manual pump, powder-coated steel, for 1,000 mL cartridge", {"mount": "floor", "operation": "manual pump", "material": "powder-coated steel", "capacity": "1000 mL"}, ["SANITIZER STATION", "sanitizer stand", "hand hygiene station"], False),
     ("Hand sanitizer station, floor-standing, touchless, with drip tray and 1,000 mL dispenser", {"mount": "floor", "operation": "touchless", "capacity": "1000 mL", "drip_tray": True}, ["SANITIZER STATION", "touchless sanitizer stand"], False),
@@ -1605,7 +1659,8 @@ LEAD = {
     "mops-brooms": ["facilities", "federal_card"], "floor-care": ["facilities", "campus"],
     "carts-containers": ["facilities", "campus"], "cloths-sponges": ["facilities", "federal_card"],
     "restroom-receptacles": ["facilities", "campus", "state_local"], "restroom-accessories": ["facilities", "campus", "state_local"],
-    "sanitizer-stations": ["facilities", "campus", "state_local"], "feminine-hygiene": ["facilities", "campus", "state_local"],
+    "sanitizer-stations": ["facilities", "campus", "state_local"], "grab-bars": ["facilities", "campus", "state_local"],
+    "hand-dryers": ["facilities", "campus", "state_local"], "mirrors-hardware": ["facilities", "campus", "state_local"], "restroom-signs": ALL4, "feminine-hygiene": ["facilities", "campus", "state_local"],
     "soap-sanitizer": ["facilities", "campus", "federal_card"], "personal-care": ["federal_card", "state_local"],
     "breakroom": ALL4,
     "copy-paper": [], "writing": [], "toner": [],

@@ -31,7 +31,7 @@ def tile(name, cls=""):
     return '<span class="tile %s" data-ic="%s"></span>' % (cls, name)
 
 
-GPC = "Government purchase cards (GSA SmartPay Visa and Mastercard) accepted"
+GPC = "Government purchase cards (Visa and Mastercard) accepted on a secure invoice"
 REG = ('<div class="regstrip"><div class="wrap"><span>UEI <b data-f="uei">X3CHCA59D4G3</b></span><span>CAGE <b data-f="cage">Pending</b></span>'
        '<span>SAM.gov: <b data-f="samShort">Submitted December 8, 2026</b></span><span>Small business</span><span>Illinois, USA</span>'
        '<span data-f="cardOnly">' + GPC + '</span></div></div>')

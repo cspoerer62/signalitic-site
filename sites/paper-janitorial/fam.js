@@ -79,12 +79,12 @@
   }
 
   function judge(it) {
-    if (st.d === "seat") return /seat cover/i.test(it.n) ? ["yes", "Half-fold covers, the common seat-cover dispenser format."] : null;
+    if (st.d === "seat") return /seat cover/i.test(it.n) ? ["likely", "Half-fold covers, the common seat-cover format. Quarter-fold dispensers need a different cover."] : null;
     if (st.d === "soap") {
-      if (it.s !== "soap-sanitizer" || /bar soap|lotion|pump bottle/i.test(it.n)) return null;
+      if (it.s !== "soap-sanitizer" || /bar soap|lotion|pump bottle|sanitizer/i.test(it.n)) return null;
       var k = soapKind(it.n);
       if (!st.k) return ["check", "Tell us how it is refilled."];
-      if (k === st.k && k === "pour") return ["yes", "Bulk refill for a dispenser you fill by hand."];
+      if (k === st.k && k === "pour") return ["likely", "Bulk soap for a dispenser you fill by hand. Check that it takes liquid, not foam."];
       if (k === st.k) return ["check", "Bags and cartridges are usually made for one brand of dispenser. Send the model and we confirm."];
       return ["no", k === "pour" ? "Bulk refill, for a pour-in dispenser." : "A different refill type from yours."];
     }
@@ -99,23 +99,29 @@
       return ["no", "This is " + it.f + ", not " + want + "."];
     }
     if (st.k === "touchless") return ["check", "Touchless roll dispensers often take one brand's roll only. Send the model and we confirm."];
+    if (st.k === "centerpull") return ["check", "Center-pull dispensers vary by brand and roll diameter. Send the model and we confirm."];
     if (st.k === "hardwound") {
       if (st.c && it.c && +st.c !== +it.c) return ["no", "Core is " + it.c + " in; yours is " + st.c + " in."];
       if (st.w && it.w && Math.abs(+st.w - +it.w) > 0.01) return ["check", "Roll is " + it.w + " in wide; you measured " + st.w + " in. Check with us before ordering."];
-      if (!st.w || !st.c) return ["yes", "Format matches. Add the roll width and core to be sure."];
+      if (!st.w || !st.c) return ["check", "Format matches. Pick the roll width and core above to confirm."];
+      if (/1,000 ft|1000 ft/.test(it.n)) return ["check", "Width and core match, but a 1,000 ft roll is larger across. Confirm your cabinet holds it."];
       return ["yes", "Format, width and core all match what you entered."];
     }
-    return ["yes", "Same format as your dispenser."];
+    return ["likely", "Same format as your dispenser. Brand-specific cabinets still need the model to be certain."];
   }
 
   function render() {
     if (!st.d) return;
-    var groups = { yes: [], check: [], no: [] };
+    var groups = { yes: [], likely: [], check: [], no: [] };
     D.forEach(function (it) { var j = judge(it); if (j) groups[j[0]].push([it, j[1]]); });
-    var label = { yes: "Fits", check: "Check with us", no: "Not a match" };
-    var html = "<h4>" + groups.yes.length + " fit, " + groups.check.length + " to check</h4>" +
-      "<p>Fits means the format" + (st.k === "hardwound" ? ", width and core" : "") + " match what you picked. Brand-specific dispensers still need the model to be certain.</p><ul>";
-    ["yes", "check", "no"].forEach(function (g) {
+    var label = { yes: "Fits", likely: "Likely fits", check: "Check with us", no: "Not a match" };
+    var head = [];
+    if (groups.yes.length) head.push(groups.yes.length + " fit");
+    if (groups.likely.length) head.push(groups.likely.length + " likely");
+    if (groups.check.length) head.push(groups.check.length + " to check");
+    var html = "<h4>" + (head.join(", ") || "Nothing listed matches") + "</h4>" +
+      "<p>" + (st.k === "hardwound" ? "Fits means format, roll width and core all match what you entered." : "Likely fits means the same format. The make and model makes it certain.") + "</p><ul>";
+    ["yes", "likely", "check", "no"].forEach(function (g) {
       groups[g].slice(0, g === "no" ? 2 : 8).forEach(function (r) {
         var it = r[0];
         html += '<li><span class="fit ' + g + '">' + label[g] + "</span><span><b>" + esc(it.n) + "</b><br><small>" + esc(r[1]) + "</small></span>" +
@@ -123,7 +129,7 @@
       });
     });
     html += "</ul>";
-    if (!groups.yes.length && !groups.check.length) html = "<h4>No listed refill matches</h4><p>Send the make and model, or a photo of the label. We quote it within one business day.</p>";
+    if (!groups.yes.length && !groups.likely.length && !groups.check.length) html = "<h4>No listed refill matches</h4><p>Send the make and model, or a photo of the label. We quote it within one business day.</p>";
     res.innerHTML = html;
   }
 

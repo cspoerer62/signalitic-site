@@ -83,6 +83,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .fsec.mist{background:var(--mist)}
 .fsec.tint{background:var(--tint)}
 .fsec.dark{background:var(--deep);color:#fff}
+.fsec.slim{padding:44px 0}
+.fsec.slim h2{font-size:clamp(26px,2.8vw,34px)}
 .fsec.dark h2,.fsec.dark h3{color:#fff}
 .fhd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:36px}
 .fhd h2{font-size:clamp(30px,3.4vw,42px);font-weight:800;line-height:1.08}
@@ -146,6 +148,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .tres li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15.5px}
 .fit{font:700 12.5px/1 var(--body);text-transform:uppercase;letter-spacing:.04em;padding:6px 8px;border-radius:6px;white-space:nowrap}
 .fit.yes{background:#DDF5E7;color:#0E5C33}
+.fit.likely{background:#E6F6EC;color:#14613A;box-shadow:inset 0 0 0 1px #9AD7B1}
 .fit.check{background:#FFF1D6;color:#7A4E08}
 .fit.no{background:#F1F3F6;color:#475467}
 .tres .add{border:0;background:var(--deep);color:#fff;font:700 14px var(--body);padding:9px 12px;border-radius:8px;cursor:pointer;white-space:nowrap}
@@ -241,6 +244,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* phone action bar */
 .mbar{display:none}
 
+/* catalog on family sites: one AbilityOne banner instead of a box per card; no unproven recycled badge; no audience filter */
+.cc-ab,.cc-badge.epa{display:none!important}
+.cat-fs:has(#fWho){display:none}
+.cat-view button[aria-pressed="true"]{background:var(--deep)}
+.ctable thead th{background:var(--tint);color:var(--deep)}
+.ctable .btn.blue{background:var(--deep)}
+
 /* catalog pages: hero follows the theme */
 .phero{background:var(--hero-bg)!important;color:var(--hero-ink)!important}
 .phero h1{color:var(--hero-ink)}
@@ -281,7 +291,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .flogo strong{font-size:17px}
   .flogo svg{width:38px;height:38px}
   .qpill span{display:none}
-  .fhero .wrap{padding:36px 0 44px}
+  .fhero .wrap{padding:28px 0 36px;gap:18px}
+  .fhero .wrap>div:first-child{display:contents}
+  .fhero .kicker{order:1;justify-self:start}
+  .fhero h1{order:2}
+  .fhero .tool{order:3}
+  .fhero .lede{order:4;margin-top:0}
+  .fhero .actions{order:5;margin-top:0}
   .fhero .lede{font-size:18px}
   .fhero .actions .btn{flex:1 1 100%}
   .ftrust ul{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
@@ -311,5 +327,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .fq-card{padding:18px}
   .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line)}
   .mbar .btn{min-height:48px;padding:0 8px;font-size:16px}
+  .btn{white-space:normal;text-align:center}
+  .fsec .actions .btn{flex:1 1 100%}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

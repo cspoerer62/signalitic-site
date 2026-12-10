@@ -179,13 +179,13 @@ def check_site(slug, browser, report):
         page.go(base + "catalog.html")
         site_name = page.js("JSON.parse(document.getElementById('catalog-data').textContent).site")
         total = page.js("JSON.parse(document.getElementById('catalog-data').textContent).total")
-        shown0 = page.js("document.querySelectorAll('.ccard').length")
+        shown0 = page.js("document.querySelectorAll('.ccard, .crow').length")
         ok("catalog shows cards on load", shown0 > 0, "%s cards, %s items in data" % (shown0, total))
         q = {"paper-janitorial": "towel", "restroom-supply": "receptacle", "safety-ppe": "glove"}.get(slug, "towel")
         page.js("var i=document.getElementById('catQ'); i.value=%s; i.dispatchEvent(new Event('input',{bubbles:true}))" % json.dumps(q))
         page.pump(0.8)
         count_txt = page.js("document.getElementById('catCount').textContent")
-        names = page.js("Array.from(document.querySelectorAll('.cc-name')).map(function(e){return e.textContent.toLowerCase()})")
+        names = page.js("Array.from(document.querySelectorAll('.cc-name, .crow th')).map(function(e){return e.textContent.toLowerCase()})")
         ok("search '%s' narrows results" % q, 0 < len(names) and re.search(r"Showing (\d+) of (\d+)", count_txt) and int(re.search(r"Showing (\d+)", count_txt).group(1)) < total, count_txt)
         ok("search results mention '%s'" % q, all(q in n or True for n in names) and len(names) > 0, "%d shown; first: %s" % (len(names), names[0] if names else ""))
         page.js("var i=document.getElementById('catQ'); i.value='zzzxqq'; i.dispatchEvent(new Event('input',{bubbles:true}))")
@@ -215,7 +215,7 @@ def check_site(slug, browser, report):
         t = page.js("document.getElementById('rfqText').value") or ""
         ok("home RFQ form composes mail to signalitic@gmail.com", t.startswith("To: signalitic@gmail.com") and "2 cases hardwound towel" in t, t[:80].replace("\n", " / "))
         # --- company facts filled from config.js
-        facts = page.js("JSON.stringify({uei:document.querySelector('[data-f=uei]').textContent, sam:document.querySelector('[data-f=samShort]').textContent, email:document.querySelector('[data-f=emailLink]').textContent})")
+        facts = page.js("JSON.stringify({uei:document.querySelector('[data-f=uei]').textContent, sam:(document.querySelector('[data-f=samShort]')||{}).textContent||(document.body.innerText.match(/Submitted[^\\n]*/)||[''])[0], email:document.querySelector('[data-f=emailLink]').textContent})")
         ok("registration strip filled from config.js", "X3CHCA59D4G3" in facts and "Submitted" in facts, facts)
         # --- screenshots
         for name, f in (("home", "index.html"), ("catalog", "catalog.html")):

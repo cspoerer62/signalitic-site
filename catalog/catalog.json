@@ -72,12 +72,14 @@
     "7930",
     "7920",
     "7910",
+    "4510",
     "6530",
     "7240",
     "7350",
     "8105",
     "8520",
-    "8530"
+    "8530",
+    "9905"
    ],
    "naics": [
     "424130",
@@ -158,6 +160,30 @@
      "name": "Restroom Accessories",
      "blurb": "Toilet brushes, plungers, baby changing stations, air-freshener systems and urinal care.",
      "icon": "toilet-tissue"
+    },
+    {
+     "id": "grab-bars",
+     "name": "Grab Bars",
+     "blurb": "Stainless steel grab bars by length, diameter, finish and shape, with concealed or exposed flanges.",
+     "icon": "general"
+    },
+    {
+     "id": "hand-dryers",
+     "name": "Hand Dryers",
+     "blurb": "High-speed, standard and low-profile electric hand dryers, by voltage and finish, and recess kits.",
+     "icon": "plug"
+    },
+    {
+     "id": "mirrors-hardware",
+     "name": "Mirrors, Shelves & Partition Hardware",
+     "blurb": "Framed restroom mirrors, shelves, hooks, and toilet partition latches, hinges and stops.",
+     "icon": "general"
+    },
+    {
+     "id": "restroom-signs",
+     "name": "Restroom & Room Signs",
+     "blurb": "Restroom identification signs with raised characters and Grade 2 braille, and room signs.",
+     "icon": "sign"
     },
     {
      "id": "sanitizer-stations",
@@ -5547,6 +5573,1109 @@
    "lead_for": [
     "facilities",
     "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "baby-changing-station-vertical-wall-mount-plastic",
+   "category": "janitorial",
+   "subcategory": "restroom-accessories",
+   "name": "Baby changing station, vertical, wall-mount, plastic",
+   "specs": {
+    "orientation": "vertical",
+    "mount": "wall",
+    "material": "plastic"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "BABY CHANGING STATION",
+    "vertical changing station"
+   ],
+   "psc": "7240",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "baby-changing-station-horizontal-recessed-stainless-steel",
+   "category": "janitorial",
+   "subcategory": "restroom-accessories",
+   "name": "Baby changing station, horizontal, recessed, stainless steel",
+   "specs": {
+    "orientation": "horizontal",
+    "mount": "recessed",
+    "material": "stainless steel"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "BABY CHANGING STATION",
+    "stainless changing station",
+    "recessed changing station"
+   ],
+   "psc": "7240",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "grab-bar-18-in-1-1-2-in-diameter-stainless-steel-satin-finish-concealed-flange",
+   "category": "janitorial",
+   "subcategory": "grab-bars",
+   "name": "Grab bar, 18 in, 1-1/2 in diameter, stainless steel, satin finish, concealed flange",
+   "specs": {
+    "length_in": 18,
+    "diameter_in": "1-1/2",
+    "wall_clearance_in": "1-1/2",
+    "material": "stainless steel",
+    "finish": "satin",
+    "flange": "concealed"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "BAR,GRAB",
+    "grab bar",
+    "safety grab bar",
+    "18 inch grab bar",
+    "stainless grab bar"
+   ],
+   "psc": "4510",
+   "naics": "423720",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "grab-bar-24-in-1-1-2-in-diameter-stainless-steel-satin-finish-concealed-flange",
+   "category": "janitorial",
+   "subcategory": "grab-bars",
+   "name": "Grab bar, 24 in, 1-1/2 in diameter, stainless steel, satin finish, concealed flange",
+   "specs": {
+    "length_in": 24,
+    "diameter_in": "1-1/2",
+    "wall_clearance_in": "1-1/2",
+    "material": "stainless steel",
+    "finish": "satin",
+    "flange": "concealed"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "BAR,GRAB",
+    "grab bar",
+    "safety grab bar",
+    "24 inch grab bar",
+    "stainless grab bar"
+   ],
+   "psc": "4510",
+   "naics": "423720",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "grab-bar-30-in-1-1-2-in-diameter-stainless-steel-satin-finish-concealed-flange",
+   "category": "janitorial",
+   "subcategory": "grab-bars",
+   "name": "Grab bar, 30 in, 1-1/2 in diameter, stainless steel, satin finish, concealed flange",
+   "specs": {
+    "length_in": 30,
+    "diameter_in": "1-1/2",
+    "wall_clearance_in": "1-1/2",
+    "material": "stainless steel",
+    "finish": "satin",
+    "flange": "concealed"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "BAR,GRAB",
+    "grab bar",
+    "safety grab bar",
+    "30 inch grab bar",
+    "stainless grab bar"
+   ],
+   "psc": "4510",
+   "naics": "423720",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "grab-bar-36-in-1-1-2-in-diameter-stainless-steel-satin-finish-concealed-flange",
+   "category": "janitorial",
+   "subcategory": "grab-bars",
+   "name": "Grab bar, 36 in, 1-1/2 in diameter, stainless steel, satin finish, concealed flange",
+   "specs": {
+    "length_in": 36,
+    "diameter_in": "1-1/2",
+    "wall_clearance_in": "1-1/2",
+    "material": "stainless steel",
+    "finish": "satin",
+    "flange": "concealed"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "BAR,GRAB",
+    "grab bar",
+    "safety grab bar",
+    "36 inch grab bar",
+    "stainless grab bar"
+   ],
+   "psc": "4510",
+   "naics": "423720",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "grab-bar-42-in-1-1-2-in-diameter-stainless-steel-satin-finish-concealed-flange",
+   "category": "janitorial",
+   "subcategory": "grab-bars",
+   "name": "Grab bar, 42 in, 1-1/2 in diameter, stainless steel, satin finish, concealed flange",
+   "specs": {
+    "length_in": 42,
+    "diameter_in": "1-1/2",
+    "wall_clearance_in": "1-1/2",
+    "material": "stainless steel",
+    "finish": "satin",
+    "flange": "concealed"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "BAR,GRAB",
+    "grab bar",
+    "safety grab bar",
+    "42 inch grab bar",
+    "stainless grab bar"
+   ],
+   "psc": "4510",
+   "naics": "423720",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "grab-bar-48-in-1-1-2-in-diameter-stainless-steel-satin-finish-concealed-flange",
+   "category": "janitorial",
+   "subcategory": "grab-bars",
+   "name": "Grab bar, 48 in, 1-1/2 in diameter, stainless steel, satin finish, concealed flange",
+   "specs": {
+    "length_in": 48,
+    "diameter_in": "1-1/2",
+    "wall_clearance_in": "1-1/2",
+    "material": "stainless steel",
+    "finish": "satin",
+    "flange": "concealed"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "BAR,GRAB",
+    "grab bar",
+    "safety grab bar",
+    "48 inch grab bar",
+    "stainless grab bar"
+   ],
+   "psc": "4510",
+   "naics": "423720",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "grab-bar-36-in-1-1-4-in-diameter-stainless-steel-peened-grip-concealed-flange",
+   "category": "janitorial",
+   "subcategory": "grab-bars",
+   "name": "Grab bar, 36 in, 1-1/4 in diameter, stainless steel, peened grip, concealed flange",
+   "specs": {
+    "length_in": 36,
+    "diameter_in": "1-1/4",
+    "wall_clearance_in": "1-1/2",
+    "material": "stainless steel",
+    "finish": "peened (textured)",
+    "flange": "concealed"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "BAR,GRAB",
+    "peened grab bar",
+    "textured grab bar"
+   ],
+   "psc": "4510",
+   "naics": "423720",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "grab-bar-42-in-1-1-2-in-diameter-stainless-steel-matte-black-finish",
+   "category": "janitorial",
+   "subcategory": "grab-bars",
+   "name": "Grab bar, 42 in, 1-1/2 in diameter, stainless steel, matte black finish",
+   "specs": {
+    "length_in": 42,
+    "diameter_in": "1-1/2",
+    "wall_clearance_in": "1-1/2",
+    "material": "stainless steel",
+    "finish": "matte black",
+    "flange": "concealed"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "BAR,GRAB",
+    "black grab bar",
+    "matte black grab bar"
+   ],
+   "psc": "4510",
+   "naics": "423720",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "grab-bar-two-wall-l-shape-30-x-54-in-1-1-2-in-diameter-stainless-steel-satin-finish",
+   "category": "janitorial",
+   "subcategory": "grab-bars",
+   "name": "Grab bar, two-wall L-shape, 30 x 54 in, 1-1/2 in diameter, stainless steel, satin finish",
+   "specs": {
+    "shape": "two-wall L",
+    "size_in": "30 x 54",
+    "diameter_in": "1-1/2",
+    "material": "stainless steel",
+    "finish": "satin"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "BAR,GRAB",
+    "L-shaped grab bar",
+    "corner grab bar",
+    "shower grab bar"
+   ],
+   "psc": "4510",
+   "naics": "423720",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "grab-bar-swing-up-30-in-1-1-4-in-diameter-stainless-steel-wall-mount",
+   "category": "janitorial",
+   "subcategory": "grab-bars",
+   "name": "Grab bar, swing-up, 30 in, 1-1/4 in diameter, stainless steel, wall-mount",
+   "specs": {
+    "shape": "swing-up",
+    "length_in": 30,
+    "diameter_in": "1-1/4",
+    "material": "stainless steel"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "BAR,GRAB",
+    "swing up grab bar",
+    "folding grab bar"
+   ],
+   "psc": "4510",
+   "naics": "423720",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "hand-dryer-high-speed-surface-mount-120-v-white-cover",
+   "category": "janitorial",
+   "subcategory": "hand-dryers",
+   "name": "Hand dryer, high-speed, surface-mount, 120 V, white cover",
+   "specs": {
+    "type": "high-speed",
+    "mount": "surface",
+    "voltage": "120 V",
+    "finish": "white",
+    "operation": "sensor"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "DRYER,HAND",
+    "hand dryer",
+    "high speed hand dryer",
+    "electric hand dryer"
+   ],
+   "psc": "4510",
+   "naics": "423720",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "hand-dryer-high-speed-surface-mount-208-277-v-brushed-stainless-steel-cover",
+   "category": "janitorial",
+   "subcategory": "hand-dryers",
+   "name": "Hand dryer, high-speed, surface-mount, 208-277 V, brushed stainless steel cover",
+   "specs": {
+    "type": "high-speed",
+    "mount": "surface",
+    "voltage": "208-277 V",
+    "finish": "brushed stainless steel",
+    "operation": "sensor"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "DRYER,HAND",
+    "stainless hand dryer",
+    "high speed hand dryer"
+   ],
+   "psc": "4510",
+   "naics": "423720",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "hand-dryer-low-profile-projects-4-in-or-less-surface-mount-120-v-stainless-steel",
+   "category": "janitorial",
+   "subcategory": "hand-dryers",
+   "name": "Hand dryer, low-profile, projects 4 in or less, surface-mount, 120 V, stainless steel",
+   "specs": {
+    "type": "low-profile",
+    "projection_in": "4 or less",
+    "mount": "surface",
+    "voltage": "120 V",
+    "finish": "stainless steel",
+    "operation": "sensor"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "DRYER,HAND",
+    "low profile hand dryer",
+    "slim hand dryer"
+   ],
+   "psc": "4510",
+   "naics": "423720",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "hand-dryer-standard-cast-iron-cover-surface-mount-120-v-white",
+   "category": "janitorial",
+   "subcategory": "hand-dryers",
+   "name": "Hand dryer, standard, cast-iron cover, surface-mount, 120 V, white",
+   "specs": {
+    "type": "standard",
+    "mount": "surface",
+    "voltage": "120 V",
+    "finish": "white enamel",
+    "operation": "sensor"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "DRYER,HAND",
+    "standard hand dryer",
+    "cast iron hand dryer"
+   ],
+   "psc": "4510",
+   "naics": "423720",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "hand-dryer-recess-kit-stainless-steel-for-high-speed-dryers",
+   "category": "janitorial",
+   "subcategory": "hand-dryers",
+   "name": "Hand dryer recess kit, stainless steel, for high-speed dryers",
+   "specs": {
+    "type": "recess kit",
+    "material": "stainless steel"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "KIT,RECESS",
+    "hand dryer recess kit",
+    "dryer recess"
+   ],
+   "psc": "4510",
+   "naics": "423720",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "hand-dryer-wall-guard-stainless-steel-below-dryer-splash-panel",
+   "category": "janitorial",
+   "subcategory": "hand-dryers",
+   "name": "Hand dryer wall guard, stainless steel, below-dryer splash panel",
+   "specs": {
+    "type": "wall guard",
+    "material": "stainless steel"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "GUARD,WALL",
+    "hand dryer wall guard",
+    "splash guard"
+   ],
+   "psc": "4510",
+   "naics": "423720",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "restroom-mirror-18-x-24-in-stainless-steel-channel-frame",
+   "category": "janitorial",
+   "subcategory": "mirrors-hardware",
+   "name": "Restroom mirror, 18 x 24 in, stainless steel channel frame",
+   "specs": {
+    "size_in": "18 x 24",
+    "frame": "stainless steel channel",
+    "glass": "1/4 in tempered or plate"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "MIRROR,GLASS",
+    "restroom mirror",
+    "framed mirror"
+   ],
+   "psc": "4510",
+   "naics": "423720",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "restroom-mirror-18-x-36-in-stainless-steel-channel-frame",
+   "category": "janitorial",
+   "subcategory": "mirrors-hardware",
+   "name": "Restroom mirror, 18 x 36 in, stainless steel channel frame",
+   "specs": {
+    "size_in": "18 x 36",
+    "frame": "stainless steel channel"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "MIRROR,GLASS",
+    "restroom mirror",
+    "tall mirror"
+   ],
+   "psc": "4510",
+   "naics": "423720",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "restroom-mirror-24-x-36-in-stainless-steel-channel-frame",
+   "category": "janitorial",
+   "subcategory": "mirrors-hardware",
+   "name": "Restroom mirror, 24 x 36 in, stainless steel channel frame",
+   "specs": {
+    "size_in": "24 x 36",
+    "frame": "stainless steel channel"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "MIRROR,GLASS",
+    "restroom mirror",
+    "large mirror"
+   ],
+   "psc": "4510",
+   "naics": "423720",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "restroom-mirror-with-shelf-18-x-24-in-stainless-steel-frame-and-5-in-shelf",
+   "category": "janitorial",
+   "subcategory": "mirrors-hardware",
+   "name": "Restroom mirror with shelf, 18 x 24 in, stainless steel frame and 5 in shelf",
+   "specs": {
+    "size_in": "18 x 24",
+    "frame": "stainless steel",
+    "shelf_in": 5
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "MIRROR,GLASS",
+    "mirror with shelf"
+   ],
+   "psc": "4510",
+   "naics": "423720",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "tilt-mirror-18-x-30-in-stainless-steel-frame-fixed-forward-tilt",
+   "category": "janitorial",
+   "subcategory": "mirrors-hardware",
+   "name": "Tilt mirror, 18 x 30 in, stainless steel frame, fixed forward tilt",
+   "specs": {
+    "size_in": "18 x 30",
+    "frame": "stainless steel",
+    "type": "fixed tilt"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "MIRROR,GLASS",
+    "tilt mirror",
+    "angled mirror"
+   ],
+   "psc": "4510",
+   "naics": "423720",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "utility-shelf-18-in-stainless-steel-wall-mount",
+   "category": "janitorial",
+   "subcategory": "mirrors-hardware",
+   "name": "Utility shelf, 18 in, stainless steel, wall-mount",
+   "specs": {
+    "length_in": 18,
+    "material": "stainless steel",
+    "mount": "wall"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SHELF",
+    "restroom shelf",
+    "stainless shelf"
+   ],
+   "psc": "4510",
+   "naics": "423720",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "double-robe-hook-stainless-steel-satin-finish-wall-or-partition-mount",
+   "category": "janitorial",
+   "subcategory": "mirrors-hardware",
+   "name": "Double robe hook, stainless steel, satin finish, wall or partition mount",
+   "specs": {
+    "material": "stainless steel",
+    "finish": "satin",
+    "mount": "wall or partition"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "HOOK,ROBE",
+    "double hook",
+    "coat hook"
+   ],
+   "psc": "4510",
+   "naics": "423720",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "toilet-partition-door-latch-slide-bolt-surface-mount-stainless-steel",
+   "category": "janitorial",
+   "subcategory": "mirrors-hardware",
+   "name": "Toilet partition door latch, slide bolt, surface-mount, stainless steel",
+   "specs": {
+    "part": "door latch",
+    "type": "slide bolt",
+    "material": "stainless steel"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "LATCH,DOOR",
+    "partition latch",
+    "stall latch",
+    "toilet partition hardware"
+   ],
+   "psc": "4510",
+   "naics": "423720",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "toilet-partition-hinge-set-wrap-around-self-closing-stainless-steel",
+   "category": "janitorial",
+   "subcategory": "mirrors-hardware",
+   "name": "Toilet partition hinge set, wrap-around, self-closing, stainless steel",
+   "specs": {
+    "part": "hinge set",
+    "type": "wrap-around, self-closing",
+    "material": "stainless steel"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "HINGE,DOOR",
+    "partition hinge",
+    "stall hinge"
+   ],
+   "psc": "4510",
+   "naics": "423720",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "toilet-partition-door-stop-and-keeper-stainless-steel",
+   "category": "janitorial",
+   "subcategory": "mirrors-hardware",
+   "name": "Toilet partition door stop and keeper, stainless steel",
+   "specs": {
+    "part": "stop and keeper",
+    "material": "stainless steel"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "STOP,DOOR",
+    "partition keeper",
+    "stall door stop"
+   ],
+   "psc": "4510",
+   "naics": "423720",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "toilet-partition-hook-and-bumper-stainless-steel",
+   "category": "janitorial",
+   "subcategory": "mirrors-hardware",
+   "name": "Toilet partition hook and bumper, stainless steel",
+   "specs": {
+    "part": "hook and bumper",
+    "material": "stainless steel"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "HOOK,COAT",
+    "stall hook",
+    "door bumper"
+   ],
+   "psc": "4510",
+   "naics": "423720",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus",
+    "state_local"
+   ]
+  },
+  {
+   "id": "restroom-sign-men-raised-characters-and-grade-2-braille-6-x-8-in-acrylic",
+   "category": "janitorial",
+   "subcategory": "restroom-signs",
+   "name": "Restroom sign, men, raised characters and Grade 2 braille, 6 x 8 in, acrylic",
+   "specs": {
+    "text": "Men",
+    "tactile": "raised characters, Grade 2 braille",
+    "size_in": "6 x 8",
+    "material": "acrylic"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,RESTROOM",
+    "men restroom sign",
+    "braille sign"
+   ],
+   "psc": "9905",
+   "naics": "423990",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "restroom-sign-women-raised-characters-and-grade-2-braille-6-x-8-in-acrylic",
+   "category": "janitorial",
+   "subcategory": "restroom-signs",
+   "name": "Restroom sign, women, raised characters and Grade 2 braille, 6 x 8 in, acrylic",
+   "specs": {
+    "text": "Women",
+    "tactile": "raised characters, Grade 2 braille",
+    "size_in": "6 x 8",
+    "material": "acrylic"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,RESTROOM",
+    "women restroom sign",
+    "braille sign"
+   ],
+   "psc": "9905",
+   "naics": "423990",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "restroom-sign-all-gender-raised-characters-and-grade-2-braille-6-x-8-in-acrylic",
+   "category": "janitorial",
+   "subcategory": "restroom-signs",
+   "name": "Restroom sign, all-gender, raised characters and Grade 2 braille, 6 x 8 in, acrylic",
+   "specs": {
+    "text": "All-gender restroom",
+    "tactile": "raised characters, Grade 2 braille",
+    "size_in": "6 x 8",
+    "material": "acrylic"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,RESTROOM",
+    "all gender restroom sign",
+    "unisex sign"
+   ],
+   "psc": "9905",
+   "naics": "423990",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "restroom-sign-family-restroom-raised-characters-and-grade-2-braille-6-x-8-in-acrylic",
+   "category": "janitorial",
+   "subcategory": "restroom-signs",
+   "name": "Restroom sign, family restroom, raised characters and Grade 2 braille, 6 x 8 in, acrylic",
+   "specs": {
+    "text": "Family restroom",
+    "tactile": "raised characters, Grade 2 braille",
+    "size_in": "6 x 8",
+    "material": "acrylic"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,RESTROOM",
+    "family restroom sign"
+   ],
+   "psc": "9905",
+   "naics": "423990",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "restroom-sign-international-symbol-of-accessibility-raised-characters-and-grade-2-braille-",
+   "category": "janitorial",
+   "subcategory": "restroom-signs",
+   "name": "Restroom sign, International Symbol of Accessibility, raised characters and Grade 2 braille, 6 x 8 in",
+   "specs": {
+    "text": "Accessible restroom",
+    "symbol": "International Symbol of Accessibility",
+    "tactile": "raised characters, Grade 2 braille",
+    "size_in": "6 x 8"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,RESTROOM",
+    "accessible restroom sign",
+    "wheelchair symbol sign"
+   ],
+   "psc": "9905",
+   "naics": "423990",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
+    "state_local"
+   ]
+  },
+  {
+   "id": "room-number-sign-raised-numerals-and-grade-2-braille-6-x-6-in-custom-number",
+   "category": "janitorial",
+   "subcategory": "restroom-signs",
+   "name": "Room number sign, raised numerals and Grade 2 braille, 6 x 6 in, custom number",
+   "specs": {
+    "text": "room number (custom)",
+    "tactile": "raised numerals, Grade 2 braille",
+    "size_in": "6 x 6"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SIGN,ROOM",
+    "room number sign",
+    "door sign"
+   ],
+   "psc": "9905",
+   "naics": "423990",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "campus",
+    "facilities",
     "state_local"
    ]
   },
