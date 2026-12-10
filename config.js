@@ -15,7 +15,8 @@ window.SIGNALITIC = {
   samSubmitted: "December 8, 2026",   // the day the registration was submitted
   updated: "December 9, 2026",        // shown in the footer; change it when facts change
 
-  owner: "",                 // optional: owner's name and title, shows only when filled
+  owner: "Carl Spoerer",     // optional: owner's name, shows only when filled
+  ownerRole: "Owner",        // optional: title shown after the name
   email: "signalitic@gmail.com",
   phone: "",                 // optional, shows only when filled
   // Quote and RFQ forms POST here when set (a form service URL). Empty = the form falls back to a pre-filled email.

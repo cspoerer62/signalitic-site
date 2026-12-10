@@ -3,12 +3,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Signalitic Inc | Commercial Supplies for Federal, Illinois State and University Buyers</title>
-<meta name="description" content="Signalitic Inc is an Illinois small business that quotes commercial paper, janitorial, restroom, safety and office supplies for contracting officers, purchase-card holders, primes, Illinois state agencies and university departments. Firm-fixed-price, line-item quotes within one business day.">
+<meta name="description" content="Signalitic Inc is an Illinois company that quotes commercial paper, janitorial, restroom, safety and office supplies for contracting officers, purchase-card holders, primes, Illinois state agencies and university departments. Firm-fixed-price, line-item quotes; our target is one business day.">
 <meta name="theme-color" content="#061B33">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Signalitic Inc">
 <meta property="og:title" content="Signalitic Inc | Commercial Supplies for Public Buyers">
-<meta property="og:description" content="Send us the requirement. We send back a firm-fixed-price quote, with manufacturer, part number and country of origin on every line, within one business day.">
+<meta property="og:description" content="Send us the requirement. We send back a firm-fixed-price quote, with manufacturer, part number and country of origin stated for every line. Our quote target is one business day.">
 <script>document.documentElement.className = "js";</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23061B33'/%3E%3Crect x='8' y='24' width='8' height='8' fill='%23C93F12'/%3E%3Cpath d='M8 17a15 15 0 0 1 15 15M8 9a23 23 0 0 1 23 23' fill='none' stroke='%23FFC21A' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -542,9 +542,33 @@ footer .id{margin-top:14px;font-family:var(--mono);font-size:14px;line-height:1.
 }
 @media (max-width:640px){.reg .pill{white-space:normal;text-align:right;line-height:1.25}.reg dd{max-width:60%}}
 
+/* round 3 */
+.hero .verify b{color:#fff}
+.hero .verify.chk{margin-top:8px;font-size:15px}
+.hero .verify .mono{font-family:var(--mono);color:#fff}
+.val small.sub{display:block;font:500 14px/1.35 var(--body);color:var(--slate);margin-top:2px}
+.sheet-more>summary{display:none}
+.qt tr.samprow td{background:var(--wait-bg);color:var(--wait);font:700 14px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:10px 16px}
+.samcap{padding:10px 26px;font-size:14px;color:var(--slate);border-top:1px solid var(--line)}
+.contact{grid-column:1/-1;font-size:15px;color:var(--slate);margin:0}
+.contact b{color:var(--ink)}
+.catnote{grid-column:1/-1;font-size:14px;color:#9FB2C8;line-height:1.5}
+.direct b{display:block;color:#fff;font-size:16px;margin-top:2px}
+@media (max-width:640px){
+  .fine{font-size:14px}
+  .hero .verify.chk{font-size:14px}
+  .sheet-more>summary{display:flex;cursor:pointer;list-style:none;padding:12px 14px;font-weight:700;border-top:1px solid var(--line);justify-content:space-between}
+  .sheet-more>summary::-webkit-details-marker{display:none}
+  .sheet-more>summary::after{content:"+";font:700 22px/1 var(--display);color:var(--brand)}
+  .sheet-more[open]>summary::after{content:"\2212"}
+  .qt tr.samprow{padding:0}
+  .qt tr.samprow td{display:block}
+  .rfq-side .direct[data-f=noPhone]{display:none}
+}
+
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"Signalitic Inc","description":"Illinois small business supplying commercial off-the-shelf products to federal, state and local buyers.","email":"signalitic@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Mahomet","addressRegion":"IL","postalCode":"61853","addressCountry":"US"}}
+{"@context":"https://schema.org","@type":"Organization","name":"Signalitic Inc","description":"New Illinois company supplying commercial off-the-shelf products to federal, state and local buyers.","email":"signalitic@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Mahomet","addressRegion":"IL","postalCode":"61853","addressCountry":"US"}}
 </script>
 </head>
 <body>
@@ -552,8 +576,8 @@ footer .id{margin-top:14px;font-family:var(--mono);font-size:14px;line-height:1.
 
 <div class="strip">
   <div class="wrap">
-    <div><span><i class="dot"></i>Illinois small business</span><span class="x">Firm-fixed-price, FOB destination</span><span class="x">Country of origin on every line</span></div>
-    <div><span data-f="phoneBlock" hidden="">Call <a data-f="phoneLink" href="#"></a></span><span>Reply within <b>one business day</b></span></div>
+    <div><span><i class="dot"></i>Illinois company, Mahomet</span><span class="x">Firm-fixed-price, FOB destination</span><span class="x">Country of origin stated on every quote</span></div>
+    <div><span data-f="phoneBlock" hidden="">Call <a data-f="phoneLink" href="#"></a></span><span data-f="noPhone">No phone line yet. Email is read every business day.</span></div>
   </div>
 </div>
 
@@ -564,8 +588,8 @@ footer .id{margin-top:14px;font-family:var(--mono);font-size:14px;line-height:1.
       <span><strong>SIGNALITIC INC</strong><small>Commercial supplies for public buyers</small></span>
     </a>
     <nav class="nav" id="mainnav" aria-label="Main">
-      <a href="#who">Buyer paths</a>
       <a href="#illinois">Illinois buyers</a>
+      <a href="#who">Federal paths</a>
       <a href="#supplies">What we quote</a>
       <a href="#compliance">Verify us</a>
       <a href="capability-statement.html">Capability statement</a>
@@ -581,71 +605,42 @@ footer .id{margin-top:14px;font-family:var(--mono);font-size:14px;line-height:1.
 <div class="hero">
   <div class="wrap">
     <div>
-      <span class="kicker"><i></i>Federal, Illinois state and university buyers</span>
+      <span class="kicker"><i></i>Illinois state agencies, public universities and federal buyers</span>
       <h1>Send us the requirement. We send back a <mark>firm‑fixed‑price quote.</mark></h1>
-      <p class="lede"><strong>Signalitic Inc</strong> is an Illinois small business that quotes the supplies offices, campuses and buildings use up: paper, janitorial, restroom, safety, office, batteries and packaging. Send a solicitation number or an item list. A line-item quote with manufacturer, part number and country of origin comes back within one business day.</p>
+      <p class="lede"><strong>Signalitic Inc</strong> is an Illinois company that quotes the supplies offices, campuses and buildings use up: paper, janitorial, restroom, safety, office, batteries and packaging. Send a solicitation number or an item list. A line-item quote with manufacturer, part number and country of origin comes back, with a target of one business day for a complete request received by 3 pm Central. If we cannot meet your date, we tell you the same day.</p>
       <div class="actions">
         <a class="btn act" href="#rfq">Send an RFQ →</a>
-        <a class="btn ghost" href="#illinois">Illinois agency or university?</a>
+        <a class="btn yel" href="#illinois">Illinois agency or university</a>
       </div>
-      <p class="verify">SAM.gov registration submitted December 8, 2026 and pending. Quotes and card buys now; federal awards once it is active.</p>
+      <p class="verify"><b>Signalitic Inc is a new company:</b> our SAM.gov and Illinois Procurement Gateway registrations were submitted in December 2026 and are pending, and we have no CAGE code and no certifications yet. Quotes and card payment now; state purchase orders and federal awards once the registrations are approved.</p>
+      <p class="verify chk">Check us: UEI <span class="mono">X3CHCA59D4G3</span> · <a href="https://apps.ilsos.gov/businessentitysearch/" rel="noopener">Illinois corporation lookup ↗</a> · <a href="Signalitic-Capability-Statement.pdf">Capability statement (PDF)</a></p>
       <div class="facts">
-        <div><b>1 day</b>Firm quote</div>
-        <div><b>$15,000</b>Card buys, micro-purchase</div>
-        <div><b>Origin</b>Named on every line</div>
-        <div><b>Net 30</b>EFT or purchase card</div>
+        <div><b>1 day</b>Quote target, complete requests</div>
+        <div><b>$15,000</b>Federal micro-purchase limit</div>
+        <div><b>Origin</b>Stated on every quote line</div>
+        <div><b>Net 30</b>Purchase order terms; card pays at quote</div>
       </div>
     </div>
 
     <aside class="sheet" aria-label="Company data sheet">
       <div class="sheet-top"><b>Company data sheet</b><span>REV 12/2026</span></div>
+      <details class="sheet-more" data-phone-closed="" open=""><summary>Data sheet fields</summary>
       <div class="fields">
         <div class="fld wide"><span class="lbl">Legal business name</span><div class="val big">SIGNALITIC INC</div></div>
         <div class="fld"><span class="lbl">Unique Entity ID</span><div class="val mono" data-f="ueiField">X3CHCA59D4G3</div></div>
         <div class="fld"><span class="lbl">Primary NAICS</span><div class="val mono" data-f="primaryNaics">424130</div></div>
-        <div class="fld"><span class="lbl">Business size</span><div class="val">Small business</div></div>
+        <div class="fld"><span class="lbl">Business size</span><div class="val">Small business <small class="sub">self-assessed, not yet certified</small></div></div>
         <div class="fld"><span class="lbl">Supplier type</span><div class="val">Reseller, commercial items</div></div>
         <div class="fld"><span class="lbl">Located in</span><div class="val" data-f="location">Mahomet, Illinois</div></div>
         <div class="fld"><span class="lbl">Delivery</span><div class="val">FOB destination</div></div>
-        <div class="fld wide"><span class="lbl">Registrations</span><div class="val reg-line">SAM.gov: submitted Dec 8, 2026<br>Illinois Procurement Gateway: submitted Dec 9, 2026</div></div>
+        <div class="fld wide" data-f="ownerBlock"><span class="lbl">Point of contact</span><div class="val" data-f="ownerName">Carl Spoerer, Owner</div></div>
         <div class="fld wide"><span class="lbl">Payment</span><div class="val" data-f="payment">GPC / card, EFT, Net 30</div></div>
         <div class="fld wide"><span class="lbl">Quotes and RFQs</span><div class="val"><a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a></div></div>
       </div>
+      </details>
     </aside>
   </div>
 </div>
-
-<section id="who">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><span class="eyebrow">Who we quote for</span><h2>Pick the door that matches how you buy.</h2></div>
-      <p>The form opens with your role already filled in. Illinois state agencies and universities have their own path just below.</p>
-    </div>
-    <div class="who">
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6M8 13h8M8 17h5"></path></svg></div>
-        <h3>Contracting officers</h3>
-        <p>RFQs, combined synopsis/solicitations and simplified acquisitions for commercial items.</p>
-        <ul><li>Brand name or documented equal, spec sheet attached</li><li>Country of origin on every line</li><li>Quote on your form or ours</li></ul>
-        <a class="go" href="#rfq" data-who="Contracting officer or specialist">Send a solicitation</a>
-      </div>
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg></div>
-        <h3>Purchase-card holders</h3>
-        <p>Buys under the $15,000 micro-purchase threshold, with no solicitation needed. Your own card limit rules.</p>
-        <ul><li>Firm written quote to attach to your file</li><li>Pay by card online</li><li>Ships FOB destination with tracking</li></ul>
-        <a class="go" href="#rfq" data-who="Purchase card holder or program office">Send a card order</a>
-      </div>
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"></circle><circle cx="16" cy="16" r="3"></circle><path d="M10.5 10.5l3 3M16 8h4M4 16h4"></path></svg></div>
-        <h3>Primes and teaming partners</h3>
-        <p>Supply lines behind your bid, quoted firm with a validity date you can carry into your proposal.</p>
-        <ul><li>Solicitation and end customer disclosed both ways</li><li>Part number and origin per line</li></ul>
-        <a class="go" href="#rfq" data-who="Prime contractor or teaming partner">Quote a supply line</a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section id="illinois" class="illi">
   <div class="wrap">
@@ -653,7 +648,7 @@ footer .id{margin-top:14px;font-family:var(--mono);font-size:14px;line-height:1.
       <div>
         <span class="eyebrow">Illinois state agencies and universities</span>
         <h2>Buying for a department? Here is the whole process.</h2>
-        <p>We are in Mahomet, Illinois. A department buyer, a requisitioner or a purchasing office can use us for small purchases without an account, a login or a minimum order.</p>
+        <p>We are in Mahomet, Illinois. A department buyer, a requisitioner or a purchasing office can use us for small purchases. Card purchases need no account, login or minimum order.</p>
       </div>
       <div class="illi-cta">
         <a class="btn act" href="#rfq" data-who="State or local buyer">State agency request</a>
@@ -662,11 +657,43 @@ footer .id{margin-top:14px;font-family:var(--mono);font-size:14px;line-height:1.
     </div>
     <ol class="illi-steps">
       <li><b>Send the items</b><span>Item list or part numbers, quantity, ship-to and need-by date.</span></li>
-      <li><b>Get a written quote</b><span>Firm price, delivered, with a valid-through date. Attach it to your requisition, or use it as one of the quotes your rules require.</span></li>
-      <li><b>Pay your way</b><span>Purchase card: pay online, no vendor setup. Purchase order: we invoice, Net 30.</span></li>
+      <li><b>Get a written quote</b><span>Firm price, delivered, with a valid-through date. Attach it to your requisition, or use it as one of the quotes your rules require; your institution's own quote count and dollar limits apply.</span></li>
+      <li><b>Pay your way</b><span>Purchase card: we send a secure online payment link for the quoted amount, and your card rules decide whether anything more is needed. Purchase order: we invoice, Net 30.</span></li>
       <li><b>Paperwork</b><span>We send our W-9 with the quote on request, and complete your institution's vendor form when your purchasing office asks.</span></li>
     </ol>
-    <p class="illi-note"><b>Where we stand today.</b> Our Illinois Procurement Gateway registration was submitted December 9, 2026 and is pending approval. We hold no state certification and make no small-business set-aside claim. Your institution's own quote count and dollar limits apply, and your purchasing office decides what it needs from us. <a href="https://pathway2procurement.illinois.gov/" rel="noopener">Illinois Procurement Gateway information ↗</a></p>
+    <p class="illi-note"><b>For a purchase order:</b> if your purchasing office needs an approved Illinois Procurement Gateway registration first, check back with us when it clears; a card purchase does not depend on it. We make no set-aside claim, and your purchasing office decides what it needs from us. <a href="https://pathway2procurement.illinois.gov/" rel="noopener">Illinois Procurement Gateway information ↗</a></p>
+  </div>
+</section>
+
+<section id="who">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Federal and prime buyers</span><h2>Federal buyers: pick the door that matches how you buy.</h2></div>
+      <p>The form opens with your role already filled in. Illinois state agencies and universities have their own path above.</p>
+    </div>
+    <div class="who">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6M8 13h8M8 17h5"></path></svg></div>
+        <h3>Contracting officers</h3>
+        <p>RFQs, combined synopsis/solicitations and simplified acquisitions for commercial items.</p>
+        <ul><li>Brand name or documented equal, spec sheet attached</li><li>Country of origin stated per line</li><li>Quote on your form or ours</li></ul>
+        <a class="go" href="#rfq" data-who="Contracting officer or specialist">Send a solicitation</a>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg></div>
+        <h3>Purchase-card holders</h3>
+        <p>Buys under the $15,000 micro-purchase threshold, with no solicitation needed. Your own card limit rules.</p>
+        <ul><li>Firm written quote to attach to your file</li><li>Pay by card online</li><li>Ships FOB destination with tracking to your point of contact</li></ul>
+        <a class="go" href="#rfq" data-who="Purchase card holder or program office">Send a card order</a>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"></circle><circle cx="16" cy="16" r="3"></circle><path d="M10.5 10.5l3 3M16 8h4M4 16h4"></path></svg></div>
+        <h3>Primes and teaming partners</h3>
+        <p>Supply lines behind your bid, quoted firm with a validity date. Validity follows the manufacturer's price at quote time, and we confirm it before you submit.</p>
+        <ul><li>Solicitation and end customer disclosed both ways</li><li>Part number and origin per line</li></ul>
+        <a class="go" href="#rfq" data-who="Prime contractor or teaming partner">Quote a supply line</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -676,11 +703,13 @@ footer .id{margin-top:14px;font-family:var(--mono);font-size:14px;line-height:1.
       <div><span class="eyebrow">What we quote</span><h2>Ten product lines, three sourced per order.</h2></div>
       <p>New items in manufacturer packaging, sourced through distributors and manufacturers. Do not see it? Send the description, part number or NSN.</p>
     </div>
+    <details class="more-proof" data-phone-closed="" open=""><summary>Product lines and typical items</summary>
     <table class="sched">
       <thead><tr><th>No.</th><th>Product line</th><th>Typical items</th><th>PSC</th></tr></thead>
       <tbody id="schedule"><tr><td class="clin">01</td><td class="name">Janitorial &amp; Sanitation</td><td class="items">Toilet tissue, paper towels, trash liners, disinfectants, degreasers, floor care, mops, brooms, vacuums</td><td class="codes"><span class="chip">8540</span><span class="chip">7930</span><span class="chip">7920</span><span class="chip">7910</span></td></tr><tr><td class="clin">02</td><td class="name">Personal Hygiene</td><td class="items">Hand soap, sanitizer, shaving and dental items, hygiene kits, toiletries</td><td class="codes"><span class="chip">8520</span><span class="chip">8530</span></td></tr><tr><td class="clin">03</td><td class="name">Office Supplies &amp; Furniture</td><td class="items">Copy paper, toner, pens, binders, labels, staplers, forms, desks, chairs, filing</td><td class="codes"><span class="chip">7510</span><span class="chip">7520</span><span class="chip">7530</span><span class="chip">7110</span></td></tr><tr><td class="clin">04</td><td class="name">Packaging &amp; Shipping</td><td class="items">Poly bags, sacks, corrugated boxes, cartons, crates, tape, stretch wrap</td><td class="codes"><span class="chip">8105</span><span class="chip">8115</span></td></tr><tr><td class="clin">05</td><td class="name">Safety &amp; Protective Gear</td><td class="items">Nitrile gloves, eye and ear protection, hi-vis apparel, individual equipment</td><td class="codes"><span class="chip">4240</span><span class="chip">8415</span><span class="chip">8465</span></td></tr><tr><td class="clin">06</td><td class="name">Medical Consumables<span class="req">Sourced per order</span></td><td class="items">Exam gloves, bandages, wipes, first aid kits and refills, non-prescription clinic supplies</td><td class="codes"><span class="chip">6515</span><span class="chip">6545</span></td></tr><tr><td class="clin">07</td><td class="name">Batteries &amp; Lighting</td><td class="items">AA, AAA, C, D, 9V and lithium cells, LED lamps, tubes and bulbs</td><td class="codes"><span class="chip">6135</span><span class="chip">6240</span></td></tr><tr><td class="clin">08</td><td class="name">Tools &amp; Hardware</td><td class="items">Wrenches, pliers, hammers, screwdrivers, tool sets, shop consumables</td><td class="codes"><span class="chip">5120</span></td></tr><tr><td class="clin">09</td><td class="name">Food Service &amp; Subsistence<span class="req">Sourced per order</span></td><td class="items">Disposable tableware, cups, cutlery, linens, shelf-stable foods, produce, specialty diet items</td><td class="codes"><span class="chip">7350</span><span class="chip">7210</span><span class="chip">8915</span><span class="chip">8940</span></td></tr><tr><td class="clin">10</td><td class="name">Animal Care &amp; Feed<span class="req">Sourced per order</span></td><td class="items">Working-dog food and treats, forage, feed, kennel supplies</td><td class="codes"><span class="chip">8710</span></td></tr></tbody>
     </table>
-    <p class="note">Lines marked sourced per order are confirmed for each requirement before we quote. To see items with sizes and packs, browse the <a data-dom="shop" href="https://signalitic.shop/">office and campus shop</a>, <a data-dom="paper-janitorial" href="https://bulkpapersupply.com/">paper and janitorial</a>, <a data-dom="restroom-supply" href="https://restroomsupplydirect.com/">restroom supply</a> or <a data-dom="safety-ppe" href="https://workplacesafetysupply.com/">safety and PPE</a> catalogs.</p>
+    </details>
+    <p class="note">Lines marked sourced per order are confirmed for each requirement before we quote. To see items with sizes and packs, browse our catalog sites, all run by Signalitic Inc: the <a data-dom="shop" href="https://signalitic.shop/">office and campus shop</a>, <a data-dom="paper-janitorial" href="https://bulkpapersupply.com/">paper and janitorial</a>, <a data-dom="restroom-supply" href="https://restroomsupplydirect.com/">restroom supply</a> or <a data-dom="safety-ppe" href="https://workplacesafetysupply.com/">safety and PPE</a> catalogs.</p>
     <div class="band">
       <div><b>Have a solicitation number?</b><span>Send just the number. We pull the requirement and quote it.</span></div>
       <a class="btn act" href="#rfq">Send it now →</a>
@@ -713,7 +742,7 @@ footer .id{margin-top:14px;font-family:var(--mono);font-size:14px;line-height:1.
         <div><span class="k">Path</span><h3>Government purchase card</h3></div>
         <div><span class="k">Dollar range</span><div class="amt">Up to $15,000<small>micro-purchase threshold, FAR 2.101</small></div></div>
         <div><span class="k">What it takes</span><p>No solicitation. The card holder picks a fair and reasonable price. Your agency's own card limit applies.</p></div>
-        <div><span class="k">How we handle it</span><p>Firm quote in one business day, then online card payment. Ships with tracking.</p></div>
+        <div><span class="k">How we handle it</span><p>Written quote, then online card payment. Ships with tracking.</p></div>
       </div>
       <div class="path">
         <div><span class="k">Path</span><h3>Simplified acquisition</h3></div>
@@ -733,7 +762,7 @@ footer .id{margin-top:14px;font-family:var(--mono);font-size:14px;line-height:1.
       <div class="step"><h3>We confirm the spec</h3><p>Part numbers, units of issue, brand name or equal, clauses that affect sourcing.</p></div>
       <div class="step"><h3>You get a firm quote</h3><p>Line prices, manufacturer, origin, delivery days and the valid-through date.</p></div>
       <div class="step"><h3>Award and ship</h3><p data-f="awardStep">Purchase order or Government Purchase Card. Items ship FOB Destination with tracking to your point of contact.</p></div>
-      <div class="step"><h3>Invoice and close</h3><p>Invoice matched to the order, in the system your agency requires.</p></div>
+      <div class="step"><h3>Invoice and close</h3><p>Invoice matched to the order. We use your agency's invoicing system once we are set up in it.</p></div>
     </div>
   </div>
 </section>
@@ -742,76 +771,80 @@ footer .id{margin-top:14px;font-family:var(--mono);font-size:14px;line-height:1.
   <div class="wrap">
     <div class="sec-head">
       <div><span class="eyebrow">Verify us</span><h2>The facts a contract file needs, in one place.</h2></div>
-      <p>Each line is something you can check. Where a status is pending, it says so and gives the date.</p>
+      <p>Each line is something you can check.</p>
     </div>
+    <div class="protect">
+      <h3>New supplier? Here is what protects you.</h3>
+      <ul>
+        <li><b>The price is firm.</b> The quote is the price, delivered, until its valid-through date.</li>
+        <li><b>Pay on your terms.</b> Purchase order: Net 30 after delivery. Card: exactly the quoted amount.</li>
+        <li><b>New, in the maker's packaging.</b> Manufacturer warranty terms pass through to you.</li>
+        <li><b>No surprises on dates.</b> If we cannot meet a date, you hear it the same day.</li>
+      </ul>
+    </div>
+
     <div class="comp">
       <div class="reg">
         <h3>Registrations and verification</h3>
-        <p class="sub">As submitted December 2026. Active status will be posted here the day it clears.</p>
+        <p class="sub">Active status will be posted here the day it clears.</p>
         <dl>
           <div><dt>Legal name</dt><dd>Signalitic Inc</dd></div>
           <div><dt>UEI</dt><dd class="mono" data-f="uei">X3CHCA59D4G3</dd></div>
           <div><dt>SAM.gov</dt><dd><span class="pill wait" data-f="samShort">Submitted December 8, 2026</span></dd></div>
           <div><dt>Illinois Procurement Gateway</dt><dd><span class="pill wait">Submitted December 9, 2026</span></dd></div>
           <div><dt>CAGE</dt><dd><span class="pill wait">Posted the day it is issued</span></dd></div>
-          <div><dt>Size</dt><dd>Small business</dd></div>
-          <div><dt>Corporation</dt><dd>Illinois, Mahomet</dd></div>
+          <div><dt>Size</dt><dd>Small business, self-certified in our pending SAM registration</dd></div>
+          <div><dt>Corporation</dt><dd>Illinois corporation, Mahomet</dd></div>
         </dl>
         <div class="links">
           <a href="https://apps.ilsos.gov/businessentitysearch/" rel="noopener">Illinois corporation lookup ↗</a>
           <a href="https://sam.gov/search/?index=ei&amp;q=X3CHCA59D4G3" rel="noopener">SAM.gov (once active) ↗</a>
           <a href="capability-statement.html">Capability statement</a>
+          <a href="Signalitic-Capability-Statement.pdf">PDF</a>
         </div>
         <p class="rev">Last reviewed <span data-f="updated">December 9, 2026</span>.</p>
       </div>
       <div class="checks">
-        <div><i></i><p><b>Country of origin on every line</b><span>If a solicitation needs domestic or TAA product, we quote only compliant items or say none is available.</span></p></div>
-        <div><i></i><p><b>No covered telecom (Section 889)</b><span>We do not offer covered telecommunications or video surveillance equipment or services. The formal representation is made in the SAM.gov registration, which is pending.</span></p></div>
-        <div><i></i><p><b>Safety Data Sheets on request</b><span>For cleaning chemicals, batteries and other regulated products.</span></p></div>
+        <div><i></i><p><b>Country of origin on our quotes</b><span>Every quote line states the country of origin, or says we could not confirm it. If a solicitation needs domestic or TAA product, we quote compliant items where we can source them, or say none is available.</span></p></div>
+        <div><i></i><p><b>No covered telecom (Section 889)</b><span>We do not offer covered telecommunications or video surveillance equipment or services. The formal representation is made in the SAM.gov registration.</span></p></div>
+        <div><i></i><p><b>Safety Data Sheets</b><span>From the manufacturer, where one exists, for cleaning chemicals, batteries and other regulated products.</span></p></div>
         <div><i></i><p><b>Commercial items only</b><span>New, in manufacturer packaging, manufacturer warranty passed through. No installation or services.</span></p></div>
       </div>
     </div>
 
-    <div class="protect">
-      <h3>New supplier? Here is what protects you.</h3>
-      <ul>
-        <li><b>The price is firm.</b> The quote is the price, delivered, until its valid-through date.</li>
-        <li><b>Pay on your terms.</b> Purchase order: Net 30 after delivery. Card: exactly the quoted amount.</li>
-        <li><b>New, in the maker's packaging.</b> The manufacturer's warranty passes through to you.</li>
-        <li><b>No surprises on dates.</b> If we cannot meet a date, you hear it the same day.</li>
-      </ul>
-    </div>
 
     <details class="more-proof" data-phone-closed="" open="">
       <summary>Sample quote and full terms</summary>
       <div class="sample">
         <div class="sample-head">
-          <div><h3>What a quote looks like</h3><p>A real quote has the same columns. The lines below are an example with made-up prices, so you know what comes back.</p></div>
+          <div><h3>What a quote looks like</h3><p>A real quote has the same columns. The lines below are an example with made-up manufacturers, prices and lead times, so you know what comes back.</p></div>
           <span class="stamp" aria-label="Sample only">SAMPLE</span>
         </div>
         <table class="qt">
           <thead><tr><th>Line</th><th>Item and part number</th><th>Manufacturer and origin</th><th>Unit</th><th class="n">Qty</th><th class="n">Unit price</th><th class="n">Extended</th></tr></thead>
           <tbody>
+            <tr class="samprow"><td colspan="7">SAMPLE ONLY: example prices, not an offer</td></tr>
             <tr><td data-l="Line">0001</td><td>Hardwound roll towel, 8 in x 800 ft, natural<small>Mfr part 26XXX-800N</small></td><td data-l="Origin">Manufacturer A, USA</td><td data-l="Unit">CS of 6</td><td class="n" data-l="Qty">24</td><td class="n" data-l="Unit price">$41.20</td><td class="n" data-l="Extended">$988.80</td></tr>
             <tr><td data-l="Line">0002</td><td>Nitrile exam glove, powder-free, large<small>Mfr part NG-4L-100</small></td><td data-l="Origin">Manufacturer B, Malaysia</td><td data-l="Unit">BX of 100</td><td class="n" data-l="Qty">40</td><td class="n" data-l="Unit price">$7.85</td><td class="n" data-l="Extended">$314.00</td></tr>
             <tr><td data-l="Line">0003</td><td>Alkaline battery, AA, 1.5 V<small>Mfr part AA-24-IND</small></td><td data-l="Origin">Manufacturer C, USA</td><td data-l="Unit">PK of 24</td><td class="n" data-l="Qty">10</td><td class="n" data-l="Unit price">$12.60</td><td class="n" data-l="Extended">$126.00</td></tr>
           </tbody>
           <tfoot><tr><td colspan="6">Total, delivered FOB destination</td><td class="n">$1,428.80</td></tr></tfoot>
         </table>
+        <p class="samcap">Sample (not a quote). Real manufacturers, prices and delivery days appear only on a quote we send you.</p>
         <div class="qt-foot">
           <div><b>Valid through</b>30 days from quote date</div>
-          <div><b>Delivery</b>7 business days ARO</div>
+          <div><b>Delivery</b>7 business days ARO (sample)</div>
           <div><b>Terms</b>Net 30 EFT or GPC</div>
           <div><b>Reference</b><span class="mono">UEI X3CHCA59D4G3</span></div>
         </div>
       </div>
       <dl class="terms">
-        <div><dt>Pricing</dt><dd><strong>Firm-fixed-price</strong>Delivery included unless the solicitation asks for freight broken out. Each quote states its valid-through date.</dd></div>
+        <div><dt>Pricing</dt><dd><strong>Firm-fixed-price</strong>Delivery included unless the solicitation asks for freight broken out. Each quote states its valid-through date and delivery days.</dd></div>
         <div><dt>Payment</dt><dd><strong data-f="paymentLong">Government Purchase Card accepted. EFT, Net 30.</strong>Invoice matched to the order.</dd></div>
         <div><dt>Delivery</dt><dd><strong>FOB destination</strong>Within the United States, with tracking to your point of contact. Other destinations on request.</dd></div>
-        <div><dt>Business size</dt><dd><strong>Small business</strong>No 8(a), HUBZone, WOSB, SDVOSB or state certification claim.</dd></div>
-        <div><dt>Past performance</dt><dd><strong>First orders welcome</strong>No federal awards yet. A micro-purchase or small RFQ is a low-risk first order: firm price, one invoice.</dd></div>
-        <div><dt>Where we respond</dt><dd><strong>Direct requests</strong>Contracting officers, card holders, Illinois buyers and primes. SAM.gov solicitations once active.</dd></div>
+        <div><dt>Business size</dt><dd><strong>Self-certified</strong>No 8(a), HUBZone, WOSB, SDVOSB or state certification claim.</dd></div>
+        <div><dt>Past performance</dt><dd><strong>First orders welcome</strong>A micro-purchase or small RFQ is a low-risk first order: firm price, one invoice.</dd></div>
+        <div><dt>Where we respond</dt><dd><strong>Direct requests</strong>Contracting officers, card holders, Illinois buyers and primes. SAM.gov solicitations after approval.</dd></div>
       </dl>
     </details>
   </div>
@@ -824,10 +857,11 @@ footer .id{margin-top:14px;font-family:var(--mono);font-size:14px;line-height:1.
         <span class="eyebrow" style="color:#FFC21A">Request a quote</span>
         <h2>Send the requirement.</h2>
         <p>A solicitation number alone is enough. We pull the requirement and send a firm line-item quote.</p>
-        <div class="promise"><b>By the next business day</b><span>Requests received by 3 pm Central are quoted by the end of the next business day. If we cannot meet your response date, we tell you the same day.</span></div>
-        <div class="direct" data-f="ownerBlock" hidden="">Point of contact<b data-f="ownerName"></b></div>
+        <div class="promise"><b>Quote target: next business day</b><span>For a complete request received by 3 pm Central. If we cannot meet your response date, we tell you the same day.</span></div>
+        <div class="direct" data-f="ownerBlock">Point of contact<b data-f="ownerName">Carl Spoerer, Owner</b></div>
         <div class="direct">Or email the RFQ directly<a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a></div>
         <div class="direct" data-f="phoneBlock" hidden="">Phone<a data-f="phoneLink" href="#"></a></div>
+        <div class="direct" data-f="noPhone">Phone<b>No phone line yet. Email is read every business day.</b></div>
       </div>
       <form class="blank" id="rfqForm" novalidate="">
         <p class="req-note">Fields marked <span aria-hidden="true">*</span><span class="sr">with a star</span> are needed. Everything else is optional.</p>
@@ -849,9 +883,10 @@ footer .id{margin-top:14px;font-family:var(--mono);font-size:14px;line-height:1.
         </details>
         <div class="hp" aria-hidden="true"><label for="q-web">Website</label><input id="q-web" name="website" tabindex="-1" autocomplete="off"></div>
         <div class="send">
-          <small id="rfqMsg" role="status">Nothing is sold or shared. Your request is used only to quote it.</small>
+          <small id="rfqMsg" role="status">Opens your email program with the request filled in. Nothing is sent until you press Send there.</small>
           <button class="btn act" type="submit" data-mode="email">Send the RFQ →</button>
         </div>
+        <p class="contact" data-f="ownerBlock">Your request goes to <b data-f="ownerName">Carl Spoerer, Owner</b>, Signalitic Inc, Mahomet, Illinois. You are writing to a person, not a queue.</p>
         <div class="fallback" id="rfqFallback" hidden="">
           <p><strong>Email program did not open?</strong> Copy this text and send it to <a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a>.</p>
           <textarea id="rfqText" rows="9" readonly="" aria-label="RFQ text to copy"></textarea>
@@ -861,9 +896,9 @@ footer .id{margin-top:14px;font-family:var(--mono);font-size:14px;line-height:1.
       <div class="done" id="rfqDone" tabindex="-1" hidden="">
         <span class="eyebrow">Received</span>
         <h2>Thank you. Your request is in.</h2>
-        <p><span id="rfqHow">Your request reached our inbox.</span> Keep this reference number:</p>
+        <p><span id="rfqHow">Your request was sent.</span> Keep this reference number and quote it in any email about this request:</p>
         <div class="ref" id="rfqRef">SIG-</div>
-        <p>Received by 3 pm Central, you get a firm quote by the end of the next business day. If we cannot meet your date, we tell you the same day.</p>
+        <p>Our target is a firm quote by the end of the next business day for requests received by 3 pm Central. If we cannot meet your date, we tell you the same day.</p>
       </div>
     </div>
   </div>
@@ -876,13 +911,13 @@ footer .id{margin-top:14px;font-family:var(--mono);font-size:14px;line-height:1.
       <p>If yours is not here, put it in the request form or email it.</p>
     </div>
     <div class="faq">
-      <details><summary>How fast is a quote?</summary><p>Within one business day of a complete request. If a response date is tighter than we can meet, we tell you the same day.</p></details>
-      <details><summary>Do you take Government Purchase Cards?</summary><p>Yes. Buys under the $15,000 micro-purchase threshold can go on a Government Purchase Card with no solicitation. Send part numbers and ship-to, get a quote in one business day, and pay by card online.</p></details>
-      <details><summary>How does an Illinois agency or university department buy?</summary><p>Send the items and ship-to. You get a written, firm quote you can attach to a requisition. Pay by purchase card with no setup, or by purchase order, Net 30. We send a W-9 on request and complete your vendor form when your purchasing office asks.</p></details>
-      <details><summary>Are you registered with Illinois?</summary><p>Our Illinois Procurement Gateway registration was submitted December 9, 2026 and is pending approval. We hold no state certification. If your purchasing office requires an approved registration for a purchase order, a card purchase can go ahead in the meantime.</p></details>
+      <details><summary>How fast is a quote?</summary><p>Our target is one business day for a complete request received by 3 pm Central. Large or unusual requests may take longer; if a response date is tighter than we can meet, we tell you the same day.</p></details>
+      <details><summary>Do you take Government Purchase Cards?</summary><p>Yes. Buys under the $15,000 micro-purchase threshold can go on a Government Purchase Card with no solicitation. Send part numbers and ship-to, get a written quote, and pay by card online. Your agency's card limit and rules apply.</p></details>
+      <details><summary>How does an Illinois agency or university department buy?</summary><p>Send the items and ship-to. You get a written, firm quote you can attach to a requisition. Pay by purchase card (your card rules apply) or by purchase order, Net 30. We send a W-9 on request and complete your vendor form when your purchasing office asks.</p></details>
+      <details><summary>Are you registered with Illinois?</summary><p>Submitted and pending, as stated at the top of this page. We hold no state certification. If your purchasing office requires an approved registration for a purchase order, a card purchase can go ahead in the meantime, depending on your own rules.</p></details>
       <details><summary>Can you quote for a prime contractor?</summary><p>Yes. Send the solicitation number, end customer and ship-to with the lines, and we quote each with a firm price, validity date and country of origin.</p></details>
-      <details><summary>Are you the manufacturer?</summary><p>No. We are a reseller. Every quote names the manufacturer, part number and country of origin for each line.</p></details>
-      <details><summary>Are you eligible for small-business set-asides?</summary><p>We are a small business. Our size is stated in our registration, which is pending, and is not certified by the SBA or the state. We hold no GSA schedule and no 8(a), HUBZone, WOSB or SDVOSB status, so set-asides that need those do not apply to us.</p></details>
+      <details><summary>Are you the manufacturer?</summary><p>No. We are a reseller. Every quote names the manufacturer and part number for each line, and states the country of origin or says we could not confirm it.</p></details>
+      <details><summary>Are you eligible for small-business set-asides?</summary><p>We represent ourselves as a small business. That is self-assessed, not certified by the SBA or the state. We hold no GSA schedule and no 8(a), HUBZone, WOSB or SDVOSB status, so set-asides that need those do not apply to us.</p></details>
       <details><summary>What do you not do?</summary><p>We supply products only. We do not install, manufacture or perform services.</p></details>
     </div>
   </div>
@@ -893,9 +928,9 @@ footer .id{margin-top:14px;font-family:var(--mono);font-size:14px;line-height:1.
   <div class="wrap">
     <div>
       <div class="big">SIGNALITIC INC</div>
-      <p>Commercial supplies for federal, state and local buyers.</p>
+      <p>Commercial supplies for Illinois, federal and local public buyers.</p>
       <p class="id">UEI <span data-f="uei">X3CHCA59D4G3</span> · NAICS <span data-f="primaryNaics">424130</span><br><span data-f="city">Mahomet, Illinois 61853</span></p>
-      <p class="owner-line" data-f="ownerLine" hidden=""></p>
+      <p class="owner-line" data-f="ownerLine"> Point of contact: Carl Spoerer, Owner.</p>
     </div>
     <div>
       <h4>This site</h4>
@@ -914,7 +949,7 @@ footer .id{margin-top:14px;font-family:var(--mono);font-size:14px;line-height:1.
       <a href="facilities/">Facilities and custodial buyers</a>
       <a href="primes/">Primes and teaming</a>
     </div>
-    <!--doors--><div class="doors"><b>Other ways to buy</b><a href="./">Federal contracting officers</a><a href="https://signalitic.shop/">Office &amp; campus</a><a href="facilities/">Facilities &amp; custodial</a><a href="primes/">Primes &amp; teaming</a><a href="https://bulkpapersupply.com/">Paper &amp; janitorial supply</a><a href="https://restroomsupplydirect.com/">Restroom supply</a><a href="https://workplacesafetysupply.com/">Safety &amp; PPE supply</a></div><!--/doors-->
+    <!--doors--><div class="doors"><b>Other ways to buy</b><a href="./">Federal contracting officers</a><a href="https://signalitic.shop/">Office &amp; campus</a><a href="facilities/">Facilities &amp; custodial</a><a href="primes/">Primes &amp; teaming</a><a href="https://bulkpapersupply.com/">Paper &amp; janitorial supply</a><a href="https://restroomsupplydirect.com/">Restroom supply</a><a href="https://workplacesafetysupply.com/">Safety &amp; PPE supply</a></div><!--/doors--><p class="catnote">The catalog sites above are product catalogs run by the same company, Signalitic Inc, Mahomet, Illinois.</p>
     <div class="fine"><span data-f="cardOnly">Government purchase cards (GSA SmartPay Visa and Mastercard) accepted. </span>© <span id="yr">2026</span> Signalitic Inc. An independent commercial supplier. This is not a government website, and Signalitic Inc is not affiliated with or endorsed by any government agency. Last updated <span data-f="updated">December 9, 2026</span>.</div>
   </div>
 </footer>
@@ -942,7 +977,8 @@ window.SIGNALITIC = {
   samSubmitted: "December 8, 2026",   // the day the registration was submitted
   updated: "December 9, 2026",        // shown in the footer; change it when facts change
 
-  owner: "",                 // optional: owner's name and title, shows only when filled
+  owner: "Carl Spoerer",     // optional: owner's name, shows only when filled
+  ownerRole: "Owner",        // optional: title shown after the name
   email: "signalitic@gmail.com",
   phone: "",                 // optional, shows only when filled
   // Quote and RFQ forms POST here when set (a form service URL). Empty = the form falls back to a pre-filled email.
@@ -1124,10 +1160,12 @@ window.SIGNALITIC = {
   set("updated", function (e) { if (C.updated) e.textContent = C.updated; });
   set("emailLink", function (e) { e.textContent = C.email; e.href = "mailto:" + C.email; });
   if (C.owner) {
-    set("ownerLine", function (e) { e.hidden = false; e.textContent = " Point of contact: " + C.owner + "."; });
+    var ownerFull = C.owner + (C.ownerRole ? ", " + C.ownerRole : "");
+    set("ownerLine", function (e) { e.hidden = false; e.textContent = " Point of contact: " + ownerFull + "."; });
     set("ownerBlock", function (e) { e.hidden = false; });
-    set("ownerName", function (e) { e.textContent = C.owner; });
+    set("ownerName", function (e) { e.textContent = ownerFull; });
   }
+  if (C.phone) set("noPhone", function (e) { e.parentNode.removeChild(e); });
   if (C.phone) {
     set("phoneBlock", function (e) { e.hidden = false; });
     set("phoneLink", function (e) { e.textContent = C.phone; e.href = "tel:" + C.phone.replace(/[^0-9+]/g, ""); });
@@ -1298,7 +1336,10 @@ window.SIGNALITIC = {
       a.addEventListener("click", function () { if (form.elements.who) { form.elements.who.value = a.getAttribute("data-who"); var md = form.querySelector("details.more"); if (md) md.open = true; } });
     });
     var sendBtn = form.querySelector("button[type=submit]");
-    if (sendBtn && !C.formEndpoint) sendBtn.setAttribute("data-mode", "email");
+    if (sendBtn && !C.formEndpoint) {
+      sendBtn.setAttribute("data-mode", "email");
+      say("Opens your email program with the request filled in. Nothing is sent until you press Send there.");
+    }
     var refNo = function () {
       var d = new Date(), p = function (n) { return ("0" + n).slice(-2); };
       return "SIG-" + String(d.getFullYear()).slice(-2) + p(d.getMonth() + 1) + p(d.getDate()) + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
@@ -1334,14 +1375,14 @@ window.SIGNALITIC = {
       var toEmail = function () {
         txt.value = "To: " + C.email + "\nSubject: " + subject + "\n\n" + body;
         fb.hidden = false;
-        say("Opening your email program with the request filled in. If nothing opens, copy the text below.");
+        say("Your email is ready. Press Send in your email program; nothing has been sent until you do. If nothing opened, copy the text below and email it to us.");
         window.location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       };
       if (C.formEndpoint && window.fetch) {
         var data = {}; rows.forEach(function (r) { data[r[0]] = String(r[1]).trim(); }); data._subject = subject; data._replyto = v("email");
         sendBtn.disabled = true; say("Sending...");
         fetch(C.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
-          .then(function (r) { if (!r.ok) throw new Error(r.status); showDone("Your request reached our inbox."); })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); showDone("Your request was sent to our inbox."); })
           .catch(function () { sendBtn.disabled = false; say("The form could not reach us. Your email program will open with the request filled in instead.", true); toEmail(); });
       } else { toEmail(); }
     });

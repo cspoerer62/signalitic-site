@@ -54,10 +54,12 @@
   set("updated", function (e) { if (C.updated) e.textContent = C.updated; });
   set("emailLink", function (e) { e.textContent = C.email; e.href = "mailto:" + C.email; });
   if (C.owner) {
-    set("ownerLine", function (e) { e.hidden = false; e.textContent = " Point of contact: " + C.owner + "."; });
+    var ownerFull = C.owner + (C.ownerRole ? ", " + C.ownerRole : "");
+    set("ownerLine", function (e) { e.hidden = false; e.textContent = " Point of contact: " + ownerFull + "."; });
     set("ownerBlock", function (e) { e.hidden = false; });
-    set("ownerName", function (e) { e.textContent = C.owner; });
+    set("ownerName", function (e) { e.textContent = ownerFull; });
   }
+  if (C.phone) set("noPhone", function (e) { e.parentNode.removeChild(e); });
   if (C.phone) {
     set("phoneBlock", function (e) { e.hidden = false; });
     set("phoneLink", function (e) { e.textContent = C.phone; e.href = "tel:" + C.phone.replace(/[^0-9+]/g, ""); });
@@ -228,7 +230,10 @@
       a.addEventListener("click", function () { if (form.elements.who) { form.elements.who.value = a.getAttribute("data-who"); var md = form.querySelector("details.more"); if (md) md.open = true; } });
     });
     var sendBtn = form.querySelector("button[type=submit]");
-    if (sendBtn && !C.formEndpoint) sendBtn.setAttribute("data-mode", "email");
+    if (sendBtn && !C.formEndpoint) {
+      sendBtn.setAttribute("data-mode", "email");
+      say("Opens your email program with the request filled in. Nothing is sent until you press Send there.");
+    }
     var refNo = function () {
       var d = new Date(), p = function (n) { return ("0" + n).slice(-2); };
       return "SIG-" + String(d.getFullYear()).slice(-2) + p(d.getMonth() + 1) + p(d.getDate()) + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
@@ -264,14 +269,14 @@
       var toEmail = function () {
         txt.value = "To: " + C.email + "\nSubject: " + subject + "\n\n" + body;
         fb.hidden = false;
-        say("Opening your email program with the request filled in. If nothing opens, copy the text below.");
+        say("Your email is ready. Press Send in your email program; nothing has been sent until you do. If nothing opened, copy the text below and email it to us.");
         window.location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       };
       if (C.formEndpoint && window.fetch) {
         var data = {}; rows.forEach(function (r) { data[r[0]] = String(r[1]).trim(); }); data._subject = subject; data._replyto = v("email");
         sendBtn.disabled = true; say("Sending...");
         fetch(C.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
-          .then(function (r) { if (!r.ok) throw new Error(r.status); showDone("Your request reached our inbox."); })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); showDone("Your request was sent to our inbox."); })
           .catch(function () { sendBtn.disabled = false; say("The form could not reach us. Your email program will open with the request filled in instead.", true); toEmail(); });
       } else { toEmail(); }
     });
