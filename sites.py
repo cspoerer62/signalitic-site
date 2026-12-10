@@ -101,6 +101,17 @@ SITES = [
         short="Restroom Supply",
         sub="Dispensers, receptacles and restroom refills",
         light_hero=False,
+        fam=dict(brand="#0B5FD8", deep="#0A2540", bright="#00B8D9", tint="#EAF8FC", aqua="#007C9E", action="#0B5FD8", action_ink="#FFFFFF",
+                 display="Bricolage Grotesque", fonts="Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800", tile2="#DDF7EE", tile3="#FFF1DC", tile4="#E8EEFF",
+                 hero_bg="radial-gradient(760px 460px at 105% -10%, rgba(0,184,217,.38), transparent 60%), radial-gradient(560px 380px at -10% 120%, rgba(11,95,216,.45), transparent 60%), linear-gradient(160deg,#0A2540 0%,#0D3466 100%)",
+                 wordmark="Signalitic Restroom Supply", tagline="Fixtures, dispensers and refills",
+                 search_ph="Search: grab bar, hand dryer, seat covers...", home="restroom",
+                 nav=lambda pre: [(pre + "#rooms", "Shop by room", False), ("catalog.html", "Catalog", False), ("ada-mounting-heights.html", "ADA heights", True),
+                                  (pre + "#finder-sec", "Match a refill", False), (pre + "#quote", "Quick order", False)],
+                 kicker="Restroom supply for schools, cities and agencies",
+                 h1="Find it, check it fits, <mark>quote it in one day.</mark>",
+                 lede="Dispensers, grab bars, hand dryers, mirrors, signs and the refills that load them. Build one quote list for the whole room and get a firm price by the next business day.",
+                 css=".btn.ghost{border-color:rgba(255,255,255,.55)}"),
         palette=dict(dark="#2a1740", dark2="#43285f", link="#6a3fa8", linkdeep="#4f2d86", tint="#f4effb", tint2="#e5d9f6",
                      accent="#b02a5b", accent2="#962150", bright="#f08cb0", soft="#fbe8ef", em="#f4b6cf",
                      shadow="42,23,64", acc_rgb="176,42,91", link_rgb="106,63,168", topbar_text="#e6dcf5"),
@@ -109,26 +120,30 @@ SITES = [
         pill="For facilities, schools, parks and public buildings",
         h1="Restroom dispensers, receptacles and refills, <em>sorted by what is on your wall</em>",
         lede="Towel, tissue, soap and seat-cover dispensers, waste and sanitary receptacles, liners and restroom accessories. Find the type, add it to a quote list, and get a firm line-item quote within one business day.",
-        title="Signalitic Restroom Supply | Dispensers, receptacles, liners and restroom accessories",
-        desc="Restroom towel, tissue, soap and seat-cover dispensers, waste and sanitary receptacles, liners, accessories and sanitizer stations. Search the catalog, build a quote list and get a firm quote in one business day.",
+        title="Signalitic Restroom Supply | Dispensers, grab bars, hand dryers and restroom refills",
+        desc="Restroom dispensers, grab bars, hand dryers, mirrors, partition hardware, restroom signs, receptacles and refills, with an ADA mounting-height cheat sheet. Build a quote list and get a firm quote in one business day.",
         bullets=[("clock", "Quote in one business day", "Firm prices by line, delivery included.", False),
                  ("card", "Purchase card friendly", "Pay by card on a secure invoice, up to your card's limit.", True),
                  ("paper", "Refills that fit", "Send the dispenser make and model; we quote the matching refill.", False),
                  ("truck", "Delivered to your building", "FOB Destination, tracked, with a packing list.", False)],
         groups=[
-            dict(id="dispensers", name="Dispensers", draw="manual", subs=[("dispensers", None)], blurb="Towel, tissue, soap and seat-cover dispensers, wall-mount, manual and touchless."),
-            dict(id="receptacles", name="Waste receptacles and cans", draw="bin", subs=[("restroom-receptacles", None), ("carts-containers", r"^(Trash can|Slim trash|Step-on|Desk-side)")], blurb="Step-on, open-top, swing-top, towel-waste and recycling receptacles."),
-            dict(id="liners", name="Liners", draw="liner", subs=[("trash-liners", None)], blurb="By can size, gallon, mil and color. See the can-size guide."),
-            dict(id="accessories", name="Restroom accessories", draw="brush", subs=[("restroom-accessories", None), ("mops-brooms", r"^Toilet bowl brush")], blurb="Toilet brushes, plungers, baby changing stations, air-freshener systems and urinal care."),
-            dict(id="sanitizer", name="Sanitizer stations", draw="station", subs=[("sanitizer-stations", None), ("hygiene/soap-sanitizer", None)], blurb="Floor-standing and wall-mount stations, drip trays, soap and sanitizer refills."),
-            dict(id="feminine", name="Feminine hygiene units", draw="sanitary", subs=[("feminine-hygiene", None)], blurb="Sanitary napkin receptacles, liners, bags and dispenser-ready product."),
-            dict(id="refills", name="Towel, tissue and seat-cover refills", draw="cfold", subs=[("paper-towels", None), ("toilet-tissue", None), ("facial-napkins", None)], blurb="The rolls, folds and covers that load into the dispensers above."),
-            dict(id="cleaners", name="Restroom cleaning", draw="spray", subs=[("chemicals", r"^(Restroom cleaner|Disinfect|Tub and tile|All-purpose|Air freshener|Drain opener|Glass cleaner|Liquid bleach)")], blurb="Restroom cleaner, disinfectants and all-purpose cleaners. Safety Data Sheets with the quote."),
+            dict(id="dispensers", job="Dispensers", name="Dispensers", draw="manual", subs=[("dispensers", None)], blurb="Towel, tissue, soap and seat-cover dispensers, manual and touchless."),
+            dict(id="hand-dryers", job="Hand dryers", name="Hand dryers", draw="dryer", subs=[("hand-dryers", None)], blurb="High-speed, standard and low-profile dryers by voltage and finish."),
+            dict(id="grab-bars", job="Grab bars", name="Grab bars", draw="grabbar", subs=[("grab-bars", None)], blurb="By length, diameter, finish and shape, with the maker's dimensions on the quote."),
+            dict(id="mirrors", job="Mirrors and partition hardware", name="Mirrors and hardware", draw="mirror", subs=[("mirrors-hardware", None)], blurb="Framed and tilt mirrors, shelves, hooks, stall latches and hinges."),
+            dict(id="receptacles", job="Waste receptacles", name="Waste receptacles", draw="bin", subs=[("restroom-receptacles", None), ("carts-containers", r"^(Trash can|Slim trash|Step-on|Desk-side)")], blurb="Step-on, open-top, swing-top, towel-waste and recycling."),
+            dict(id="signs", job="Restroom signs", name="Restroom signs", draw="rsign", subs=[("restroom-signs", None)], blurb="Raised characters and Grade 2 braille: men, women, all-gender, family."),
+            dict(id="accessories", job="Baby changing and accessories", name="Accessories", draw="brush", subs=[("restroom-accessories", None), ("mops-brooms", r"^Toilet bowl brush")], blurb="Baby changing stations, brushes, plungers, urinal care, odor control."),
+            dict(id="feminine", job="Feminine hygiene units", name="Feminine hygiene", draw="sanitary", subs=[("feminine-hygiene", None)], blurb="Sanitary napkin receptacles, liners, bags and product."),
+            dict(id="sanitizer", job="Soap and sanitizer", name="Soap and sanitizer", draw="station", subs=[("sanitizer-stations", None), ("hygiene/soap-sanitizer", None)], blurb="Stations, drip trays, soap and sanitizer refills."),
+            dict(id="refills", job="Towel, tissue and seat covers", name="Towel and tissue refills", draw="cfold", subs=[("paper-towels", None), ("toilet-tissue", None), ("facial-napkins", None)], blurb="The rolls, folds and covers that load the dispensers."),
+            dict(id="liners", job="Liners", name="Liners", draw="liner", subs=[("trash-liners", None)], blurb="By can size, gallon, mil and color."),
+            dict(id="cleaners", job="Restroom cleaning", name="Restroom cleaning", draw="spray", subs=[("chemicals", r"^(Restroom cleaner|Disinfect|Tub and tile|All-purpose|Air freshener|Drain opener|Glass cleaner|Liquid bleach)")], blurb="Restroom cleaner and disinfectants, Safety Data Sheets with the quote."),
         ],
         formats=[PAPER_ALL["manual"], PAPER_ALL["touchless"], PAPER_ALL["keylock"], GRP_SOAP, PAPER_ALL["seat"], GRP_BIN,
                  ("sanitary", "Sanitary napkin receptacles", "Foot-pedal and swing-lid units with liners or disposal bags."), ("station", "Sanitizer stations", "Floor-standing and wall-mount units with drip trays.")],
         formats_head=("Common types at a glance", "Pick the shape that matches the space. The catalog lists each one by size, material and pack."),
-        guides=["restroom-checklist", "dispensers", "liners"],
+        guides=["ada", "restroom-checklist", "dispensers", "liners"],
         search_ph="Search: step-on receptacle, touchless towel dispenser, sanitary napkin, seat cover...",
         checklist=[("Dispenser make and model:", "or a photo of the label inside the cover."), ("What it holds:", "towel format, tissue roll, soap cartridge or seat covers."),
                    ("Operation:", "manual, touchless, or key-lock."), ("Mounting:", "surface wall-mount or recessed."), ("Material and finish:", "plastic or stainless steel, and the color."),
@@ -357,7 +372,7 @@ def guide_restroom_checklist(site):
 </div></section>''' % cards)
 
 
-GUIDES = {"liners": guide_liners, "dispensers": guide_dispensers, "restroom-checklist": guide_restroom_checklist}
+GUIDES = {"liners": guide_liners, "dispensers": guide_dispensers, "restroom-checklist": guide_restroom_checklist, "ada": F.guide_ada}
 
 
 # ------------------------------------------------------------------ safety site guides (general guidance, not compliance advice)
@@ -626,7 +641,8 @@ def home_page(site, payload):
         faq += '<details><summary>%s</summary><p%s>%s</p></details>\n    ' % (q, ' data-f="%s"' % key if key else "", ans if ans else "Yes, up to your card's limit.")
     total, ngroups = payload["total"], len(site["groups"])
     if site.get("fam"):
-        return sector_page(site, site["title"], site["desc"], F.fam_home_paper(site, payload, guide_objs)), guide_objs
+        fn = F.fam_home_restroom if site["fam"].get("home") == "restroom" else F.fam_home_paper
+        return sector_page(site, site["title"], site["desc"], fn(site, payload, guide_objs)), guide_objs
     body = head(site, home=True) + '''
 <main id="main">
 <section class="hero"><div class="wrap">

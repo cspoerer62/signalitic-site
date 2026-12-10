@@ -15,6 +15,8 @@
   set("cageField", function (e) { if (C.cage) e.textContent = C.cage; });
   set("primaryNaics", function (e) { if (C.primaryNaics) e.textContent = C.primaryNaics; });
   set("samShort", function (e) { e.textContent = active ? "Active" : "Submitted" + submitted; });
+  set("samShort", function (e) { if (e.classList.contains("pill")) { e.classList.toggle("ok", active); e.classList.toggle("wait", !active); } });
+  set("city", function (e) { if (C.city) e.textContent = C.city; });
   set("stamp", function (e) {
     if (active) { e.classList.add("ok"); e.innerHTML = "Active<small>SAM.gov registration</small>"; }
     else { e.innerHTML = "Submitted<small>SAM.gov registration</small>"; }
@@ -168,7 +170,7 @@
     sch.innerHTML = (C.lines || []).map(function (l, i) {
       var no = ("0" + (i + 1)).slice(-2);
       return "<tr><td class='clin'>" + no + "</td><td class='name'>" + esc(l.name) +
-        (l.onRequest ? "<span class='req'>On request</span>" : "") + "</td><td class='items'>" + esc(l.items) +
+        (l.onRequest ? "<span class='req'>Sourced per order</span>" : "") + "</td><td class='items'>" + esc(l.items) +
         "</td><td class='codes'>" + l.psc.map(function (p) { return "<span class='chip'>" + esc(p) + "</span>"; }).join("") + "</td></tr>";
     }).join("");
   }
@@ -211,10 +213,10 @@
     draw();
   }
 
-  /* ---- RFQ form -> email, with a copy fallback ---- */
+  /* ---- RFQ form: POST to C.formEndpoint when set; otherwise a pre-filled email with a copy box ---- */
   var form = $("#rfqForm");
   if (form) {
-    var msg = $("#rfqMsg"), fb = $("#rfqFallback"), txt = $("#rfqText"), copy = $("#rfqCopy");
+    var msg = $("#rfqMsg"), fb = $("#rfqFallback"), txt = $("#rfqText"), copy = $("#rfqCopy"), done = $("#rfqDone");
     var say = function (t, bad) { msg.textContent = t; msg.classList.toggle("err", !!bad); };
     var qs = {};
     (window.location.search || "").replace(/^\?/, "").split("&").forEach(function (kv) {
@@ -222,43 +224,68 @@
     });
     if (qs.item && form.elements.items && !form.elements.items.value) form.elements.items.value = qs.item + ": ";
     if (qs.who && form.elements.who) form.elements.who.value = qs.who;
+    $$("[data-who]").forEach(function (a) {
+      a.addEventListener("click", function () { if (form.elements.who) { form.elements.who.value = a.getAttribute("data-who"); var md = form.querySelector("details.more"); if (md) md.open = true; } });
+    });
+    var sendBtn = form.querySelector("button[type=submit]");
+    if (sendBtn && !C.formEndpoint) sendBtn.setAttribute("data-mode", "email");
+    var refNo = function () {
+      var d = new Date(), p = function (n) { return ("0" + n).slice(-2); };
+      return "SIG-" + String(d.getFullYear()).slice(-2) + p(d.getMonth() + 1) + p(d.getDate()) + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+    };
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
-      var v = function (n) { return (form.elements[n].value || "").trim(); };
-      if (!v("sol") && !v("items")) { say("Add a solicitation number or the items you need, so we know what to quote.", true); form.elements.sol.focus(); return; }
+      var v = function (n) { var el = form.elements[n]; if (!el) return ""; return el.type === "checkbox" ? (el.checked ? "Yes" : "No") : (el.value || "").trim(); };
+      if (v("website")) { form.hidden = true; if (done) done.hidden = false; return; }   /* honeypot: bots fill it */
+      if (!v("sol") && !v("items")) { say(form.elements.sol && form.elements.sol.offsetParent && !form.querySelector("#q-from-list") ? "Add a solicitation number or the items you need, so we know what to quote." : "Add the items you need, so we know what to quote.", true); (form.elements.sol && form.elements.sol.offsetParent && !form.querySelector("#q-from-list") ? form.elements.sol : form.elements.items).focus(); return; }
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))) { say("Add your email address so the quote has somewhere to go.", true); form.elements.email.focus(); return; }
-      var subject = "RFQ" + (v("sol") ? " " + v("sol") : "") + (v("agency") ? " - " + v("agency") : "");
-      var body = [
-        "Solicitation / RFQ number: " + v("sol"),
-        "Agency and office: " + v("agency"),
-        "Quote due / need-by date: " + v("due"),
-        "Deliver-to ZIP: " + v("zip"),
-        "I am a: " + v("who"),
-        "Funding: " + v("fund"),
-        "",
-        "Items, part numbers and quantities:",
-        v("items"),
-        "",
-        "Requested by: " + v("name"),
-        "Reply to: " + v("email")
-      ].join("\n");
-      txt.value = "To: " + C.email + "\nSubject: " + subject + "\n\n" + body;
-      fb.hidden = false;
-      say("Opening your email program. If nothing opens, use the copy box below.");
-      window.location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      var ref = refNo();
+      var subject = "RFQ " + ref + (v("sol") ? " " + v("sol") : "") + (v("agency") ? " - " + v("agency") : "");
+      var rows = [
+        ["Reference", ref],
+        ["Solicitation / RFQ number", v("sol")],
+        ["Agency and office", v("agency")],
+        ["Quote due / need-by date", v("due")],
+        ["Deliver-to ZIP", v("zip")],
+        ["I am a", v("who")],
+        ["Funding", v("fund")],
+        ["Brand name or equal acceptable", v("orEqual")],
+        ["Items, part numbers and quantities", "\n" + v("items")],
+        ["Requested by", v("name")],
+        ["Reply to", v("email")],
+        ["Phone", v("phone")]
+      ];
+      var body = rows.map(function (r) { return r[0] + ": " + r[1]; }).join("\n");
+      var showDone = function (how) {
+        var r = $("#rfqRef"); if (r) r.textContent = ref;
+        var h = $("#rfqHow"); if (h) h.textContent = how;
+        form.hidden = true; if (done) { done.hidden = false; done.focus(); }
+      };
+      var toEmail = function () {
+        txt.value = "To: " + C.email + "\nSubject: " + subject + "\n\n" + body;
+        fb.hidden = false;
+        say("Opening your email program with the request filled in. If nothing opens, copy the text below.");
+        window.location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      };
+      if (C.formEndpoint && window.fetch) {
+        var data = {}; rows.forEach(function (r) { data[r[0]] = String(r[1]).trim(); }); data._subject = subject; data._replyto = v("email");
+        sendBtn.disabled = true; say("Sending...");
+        fetch(C.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); showDone("Your request reached our inbox."); })
+          .catch(function () { sendBtn.disabled = false; say("The form could not reach us. Your email program will open with the request filled in instead.", true); toEmail(); });
+      } else { toEmail(); }
     });
     if (copy) {
       copy.addEventListener("click", function () {
-        var done = function () { copy.textContent = "Copied"; setTimeout(function () { copy.textContent = "Copy RFQ text"; }, 2200); };
+        var ok = function () { copy.textContent = "Copied"; setTimeout(function () { copy.textContent = "Copy RFQ text"; }, 2200); };
         txt.focus(); txt.select();
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt.value).then(done, function () { try { document.execCommand("copy"); done(); } catch (e) {} });
-        } else { try { document.execCommand("copy"); done(); } catch (e) {} }
+          navigator.clipboard.writeText(txt.value).then(ok, function () { try { document.execCommand("copy"); ok(); } catch (e) {} });
+        } else { try { document.execCommand("copy"); ok(); } catch (e) {} }
       });
     }
   }
 
-  /* ---- capability statement lists ---- */
   var nameOf = function (code) {
     var hit = (C.naics || []).filter(function (r) { return r[0] === code; })[0];
     return hit ? hit[1] : "";

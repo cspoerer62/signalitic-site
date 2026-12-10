@@ -69,7 +69,7 @@ def fam_foot(site, extra_js=""):
     shop = "".join('<a href="%s">%s</a>' % (h, t) for h, t, _ in nav)
     return '''<footer class="ffoot"><div class="wrap">
   <div><div class="big">%s</div><p>A Signalitic Inc store. We supply products only, delivered to your building, with a firm line-item quote first.</p>
-    <div class="id">Signalitic Inc<br>477 County Road 2500 North<br>Mahomet, Illinois 61853<br>UEI <span data-f="uei">X3CHCA59D4G3</span> &middot; NAICS 424130</div></div>
+    <div class="id">Signalitic Inc<br>477 County Road 2500 North<br>Mahomet, Illinois 61853<br>UEI <span data-f="uei">X3CHCA59D4G3</span> &middot; NAICS 424130<br>SAM.gov: <span data-f="samShort">Submitted December 8, 2026</span></div></div>
   <div><h4>Shop</h4>%s</div>
   <div><h4>Contact</h4><a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a><a href="index.html#quote">Request a quote</a><a href="catalog.html#list">Your quote list</a></div>
   %s
@@ -293,3 +293,182 @@ def fam_quote(site, who=None, items_ph="One per line: item, size or part number,
     </div>
   </div>
 </div></section>''' % (items_ph, wopts)
+
+
+# ------------------------------------------------------------------ restroom
+G.D["grabbar"] = '<path d="M16 34h60"/><rect x="8" y="25" width="9" height="18" rx="2"/><rect x="75" y="25" width="9" height="18" rx="2"/><path d="M8 52h76" stroke-dasharray="3 4"/>'
+G.D["dryer"] = '<rect x="22" y="8" width="48" height="34" rx="9"/><path d="M34 21h24"/><path d="M38 47v5M46 47v8M54 47v5"/>'
+G.D["mirror"] = '<rect x="24" y="5" width="44" height="56" rx="3"/><path d="M33 22l11-9M33 35l22-18"/>'
+G.D["rsign"] = '<rect x="20" y="8" width="52" height="50" rx="5"/><circle cx="46" cy="21" r="4"/><path d="M46 27v12M39 31h14M41 49l5-10 5 10"/><circle cx="30" cy="50" r="1.4"/><circle cx="34" cy="50" r="1.4"/><circle cx="58" cy="50" r="1.4"/><circle cx="62" cy="50" r="1.4"/>'
+G.D["hinge"] = '<rect x="30" y="8" width="14" height="50" rx="2"/><rect x="48" y="8" width="14" height="50" rx="2"/><path d="M44 18h4M44 33h4M44 48h4"/>'
+
+
+_ADA_N = [0]
+
+
+def ada_svg(compact=False):
+    """Wall elevation, 1 in = 5 px, floor at y=440. Numbers only from 08-standards-verified.md (2010 ADA Standards)."""
+    F0 = 440
+    y = lambda h: F0 - h * 5
+    _ADA_N[0] += 1
+    u = str(_ADA_N[0])
+    t = []
+    t.append('<svg class="ada" viewBox="0 0 800 470" role="img" aria-labelledby="adaT%s adaD%s"><title id="adaT%s">Mounting heights at a glance</title>'
+             '<desc id="adaD%s">Grab bar top 33 to 36 inches. Toilet paper 7 to 9 inches in front of the toilet, outlet 15 to 48 inches high. '
+             'Mirror bottom edge 40 inches maximum over a sink, 35 inches elsewhere. Operable parts 15 to 48 inches. '
+             'Objects with a leading edge 27 to 80 inches high project 4 inches maximum.</desc>' % (u, u, u, u))
+    t.append('<defs><pattern id="hatch%s" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#FFF1DC"/>'
+             '<path d="M0 0v8" stroke="#B45309" stroke-width="2"/></pattern></defs>' % u)
+    t.append('<rect width="800" height="470" fill="#F7FBFD"/>')
+    # scale
+    t.append('<path d="M72 %d V%d" stroke="#0A2540" stroke-width="2"/>' % (y(80), F0))
+    for h in (15, 27, 40, 48, 80):
+        t.append('<path d="M66 %d h12" stroke="#0A2540" stroke-width="2"/><text x="60" y="%d" text-anchor="end" class="n">%d in</text>' % (y(h), y(h) + 5, h))
+    # zone 1: toilet, grab bar, toilet paper
+    t.append('<path d="M104 %d v-46 h64 v-14 h16 v14 c0 20-12 32-28 36 v10 z" fill="#fff" stroke="#0A2540" stroke-width="2.5"/>' % F0)
+    t.append('<rect x="96" y="%d" width="176" height="9" rx="4.5" fill="#0B5FD8"/>' % (y(34.5) - 4))
+    t.append('<text x="96" y="%d" class="l">Grab bar top 33&#8211;36 in</text>' % (y(34.5) - 16))
+    t.append('<rect x="206" y="%d" width="34" height="24" rx="5" fill="#fff" stroke="#0A2540" stroke-width="2.5"/>' % y(22))
+    t.append('<text x="196" y="%d" class="s">Toilet paper 7&#8211;9 in</text><text x="196" y="%d" class="s">in front of the toilet,</text><text x="196" y="%d" class="s">outlet 15&#8211;48 in</text>' % (y(22) + 44, y(22) + 60, y(22) + 76))
+    # zone 2: sink and mirror
+    t.append('<rect x="318" y="%d" width="112" height="%d" rx="4" fill="#EAF8FC" stroke="#0A2540" stroke-width="2.5"/>' % (y(70), y(40) - y(70)))
+    t.append('<path d="M330 %d l18 -14 M330 %d l34 -26" stroke="#007C9E" stroke-width="2"/>' % (y(45), y(54)))
+    t.append('<path d="M306 %d h136" stroke="#B45309" stroke-width="2.5" stroke-dasharray="6 4"/>' % y(40))
+    t.append('<path d="M308 %d h132 l-10 18 h-112z" fill="#fff" stroke="#0A2540" stroke-width="2.5"/>' % y(34))
+    t.append('<text x="306" y="%d" class="l">Mirror bottom edge</text><text x="306" y="%d" class="s">40 in max over a sink,</text><text x="306" y="%d" class="s">35 in elsewhere</text>' % (y(80) + 4, y(80) + 21, y(80) + 37))
+    # zone 3: protruding objects
+    t.append('<rect x="470" y="%d" width="24" height="%d" fill="url(#hatch%s)" stroke="#B45309" stroke-width="1.5"/>' % (y(80), y(27) - y(80), u))
+    t.append('<text x="502" y="%d" class="l">4 in max projection</text><text x="502" y="%d" class="s">for wall objects with a</text><text x="502" y="%d" class="s">leading edge 27&#8211;80 in</text>' % (y(80) + 4, y(80) + 21, y(80) + 37))
+    # zone 4: reach range
+    t.append('<rect x="560" y="%d" width="220" height="%d" rx="6" fill="#DDF7EE"/>' % (y(48), y(15) - y(48)))
+    t.append('<rect x="594" y="%d" width="40" height="54" rx="6" fill="#fff" stroke="#0A2540" stroke-width="2.5"/>' % y(44))
+    t.append('<rect x="676" y="%d" width="62" height="38" rx="9" fill="#fff" stroke="#0A2540" stroke-width="2.5"/>' % y(42))
+    t.append('<text x="572" y="%d" class="l" fill="#0B6B4F">Operable parts 15&#8211;48 in</text><text x="572" y="%d" class="s">soap, towel and dryer controls;</text><text x="572" y="%d" class="s">lower when reaching over</text><text x="572" y="%d" class="s">an obstruction</text>' % (y(15) - 52, y(15) - 36, y(15) - 20, y(15) - 5))
+    t.append('<path d="M0 %d h800" stroke="#0A2540" stroke-width="3"/>' % F0)
+    t.append('<style>.ada text{font-family:"Public Sans",system-ui,sans-serif;fill:#0A2540}.ada .n{font:600 13px "IBM Plex Mono",monospace}.ada .l{font-weight:800;font-size:16px}.ada .s{font-size:14px}</style></svg>')
+    return "".join(t)
+
+
+ADA_NOTE = ("Selected dimensions from the 2010 ADA Standards for Accessible Design (sections 308 reach ranges, 307 protruding objects, 603.3 mirrors, "
+            "604.5 and 609 grab bars, 604.7 dispensers). The standard has exceptions and more rules than fit here; state and local codes may add more. "
+            "Your architect or building official decides what applies. This is a summary for ordering, not legal advice.")
+
+
+def guide_ada(site):
+    rows = [("Grab bar, top of gripping surface", "33&#8211;36 in above the floor", "604.5"),
+            ("Grab bar, outside diameter (round)", "1-1/4 to 2 in", "609.2.1"),
+            ("Grab bar, space to the wall", "1-1/2 in", "609.3"),
+            ("Toilet paper dispenser", "Centerline 7&#8211;9 in in front of the toilet; outlet 15&#8211;48 in above the floor", "604.7"),
+            ("Mirror over a sink or countertop", "Bottom edge of reflecting surface 40 in max", "603.3"),
+            ("Mirror not over a sink", "Bottom edge of reflecting surface 35 in max", "603.3"),
+            ("Operable parts (soap, towel, dryer controls)", "15&#8211;48 in, unobstructed reach; lower over an obstruction", "308"),
+            ("Wall-mounted objects, leading edge 27&#8211;80 in high", "Project 4 in max into the walkway", "307.2")]
+    tbl = "".join("<tr><td>%s</td><td><b>%s</b></td><td class=\"mono\">%s</td></tr>" % r for r in rows)
+    return dict(file="ada-mounting-heights.html", title="ADA mounting heights cheat sheet", draw="grabbar",
+                blurb="Grab bar, mirror, dispenser and reach heights from the 2010 ADA Standards, on one wall.",
+                cta=("Shop grab bars", "catalog.html?cat=grab-bars"),
+                body='''<section class="fsec"><div class="wrap">
+  <div class="adabox">%s</div>
+  <div class="ctable-wrap" style="margin-top:28px"><table class="ctable"><thead><tr><th>What</th><th>Dimension</th><th>Section</th></tr></thead><tbody>%s</tbody></table></div>
+  <p class="adanote">%s</p>
+  <div class="pub" style="margin-top:28px">
+    <div class="pub-card"><h3>What we put on the quote</h3><ul class="ticks">
+      <li><span><b>The maker's dimensions</b><span>Diameter, wall clearance, projection and mounting height range from the manufacturer's sheet, line by line.</span></span></li>
+      <li><span><b>The maker's words, not ours</b><span>If a manufacturer states an item is designed to meet the ADA Standards, the quote quotes them. We do not certify installations.</span></span></li>
+    </ul></div>
+    <div class="pub-card"><h3>What to send us</h3><ul class="ticks">
+      <li><span><b>Wall type and blocking</b><span>Drywall with blocking, masonry or partition, so the right fasteners come with the order.</span></span></li>
+      <li><span><b>Lengths and finish</b><span>Grab bar lengths per stall, finish, and whether flanges show.</span></span></li>
+    </ul></div>
+  </div>
+</div></section>''' % (ada_svg(), tbl, ADA_NOTE))
+
+
+ROOMS = [
+    ("Men's restroom", "#0B5FD8", [("Towel dispensers", "?cat=dispensers"), ("Hand dryers", "?cat=hand-dryers"), ("Urinal screens", "?q=urinal"), ("Receptacles", "?cat=receptacles"), ("Signs", "?cat=signs")]),
+    ("Women's restroom", "#007C9E", [("Sanitary receptacles", "?cat=feminine"), ("Seat covers", "?q=seat cover"), ("Mirrors", "?q=mirror"), ("Baby changing", "?q=baby changing"), ("Receptacles", "?cat=receptacles")]),
+    ("Family and single-user", "#0B6B4F", [("Grab bars", "?cat=grab-bars"), ("Baby changing", "?q=baby changing"), ("Tilt mirror", "?q=tilt mirror"), ("Family sign", "?q=family restroom")]),
+    ("Locker room", "#B45309", [("Robe hooks", "?q=hook"), ("Soap and sanitizer", "?cat=sanitizer"), ("Grab bars", "?cat=grab-bars"), ("Shelves", "?q=shelf")]),
+    ("Break room", "#0A2540", [("Paper towels", "?q=towel"), ("Sanitizer stations", "?cat=sanitizer"), ("Liners", "?cat=liners"), ("Receptacles", "?cat=receptacles")]),
+    ("Park and public restroom", "#5B3FD8", [("Partition hardware", "?q=partition"), ("Stainless mirrors", "?q=stainless mirror"), ("Hand dryers", "?cat=hand-dryers"), ("Liners", "?cat=liners")]),
+]
+
+
+def fam_home_restroom(site, payload, guide_objs):
+    f = site["fam"]
+    tiles = "".join('<a class="jtile" href="catalog.html?cat=%s"><span class="pic">%s</span><span class="tx"><b>%s</b><span class="d">%s</span><span class="n">%d item types &rarr;</span></span></a>'
+                    % (g["id"], G.draw(g["draw"]), g["job"], g["blurb"], g["_n"]) for g in site["groups"])
+    rooms = "".join('<div class="room" style="--rc:%s"><h3>%s</h3><div class="rchips">%s</div></div>'
+                    % (c, n, "".join('<a href="catalog.html%s">%s</a>' % (h, t) for t, h in chips)) for n, c, chips in ROOMS)
+    fin = []
+    for name, q, sw in (("Stainless steel", "stainless", "linear-gradient(135deg,#e9edf1,#aeb7c0 45%,#f4f6f8 55%,#9aa4ae)"), ("Satin", "satin", "linear-gradient(135deg,#d7dde3,#bcc4cc)"),
+                        ("Matte black", "matte black", "#1d1f22"), ("White", "white", "#ffffff")):
+        n = sum(1 for it in payload["items"] if q in it["n"].lower())
+        if n:
+            fin.append('<a class="swatch" href="catalog.html?q=%s"><span style="background:%s"></span><b>%s</b><small>%d item%s</small></a>' % (q.replace(" ", "+"), sw, name, n, "" if n == 1 else "s"))
+    doors = "".join('<a class="door" href="#quote" data-who="%s"><b>%s</b><span>%s</span></a>' % w for w in [
+        ("School or university buyer", "Schools and campuses", "Summer refits, building by building, on one quote."),
+        ("State or local buyer", "Cities and parks", "Vandal-resistant stainless and park restroom hardware."),
+        ("Federal buyer", "Bases and federal offices", "Card buys under the micro-purchase limit, or a PO."),
+        ("Facilities or custodial manager", "Building services", "Refills matched to the dispensers you already run.")])
+    faq = "".join('<details><summary>%s</summary><p%s>%s</p></details>\n    ' % (q, ' data-f="%s"' % key if key else "", ans if ans else "Yes, up to your card's limit.") for q, key, ans in site["faq"])
+    guides = "".join('<a class="short" href="%s"><span class="ic">%s</span><span><b>%s</b><span>%s</span></span></a>' % (g["file"], svg("doc"), g["title"], g["blurb"]) for g in guide_objs)
+    chips = "".join('<a href="catalog.html?q=%s">%s</a>' % (q.replace(" ", "+"), q) for q in ("grab bar 36", "touchless towel dispenser", "hand dryer", "baby changing", "braille sign", "partition latch"))
+    body = fam_head(site, home=True) + '''
+<main id="main">
+<section class="fhero"><div class="wrap">
+  <div>
+    <span class="kicker">%s</span>
+    <h1>%s</h1>
+    <p class="lede">%s</p>
+    <form class="hsearch" action="catalog.html" method="get" role="search"><label class="sr" for="hq2">Search restroom supplies</label><input id="hq2" name="q" type="search" placeholder="Try: grab bar 36, hand dryer, seat covers"><button class="btn" type="submit">Search</button></form>
+    <div class="hchips"><span>Popular:</span>%s</div>
+  </div>
+  <a class="adamini" href="ada-mounting-heights.html" aria-label="Open the ADA mounting heights cheat sheet">
+    <span class="adamini-top"><b>ADA quick check</b><small>Open the cheat sheet &rarr;</small></span>%s</a>
+</div></section>
+%s
+
+<section class="fsec" id="rooms"><div class="wrap">
+  <div class="fhd"><div><span class="kick">Shop by room</span><h2>Outfit the whole room at once</h2></div><p>Each room lists what usually goes in it. Tap a chip to see those items, then add them to one quote list.</p></div>
+  <div class="rooms">%s</div>
+</div></section>
+
+<section class="fsec mist" id="categories"><div class="wrap">
+  <div class="fhd"><div><span class="kick">Shop by type</span><h2>%d item types, sorted by what is on the wall</h2></div><p>Open a type to compare sizes, finishes and mounting in a table.</p></div>
+  <div class="jtiles">%s</div>
+</div></section>
+
+<section class="fsec dark" id="ada"><div class="wrap adaband">
+  <div><span class="kick">ADA quick check</span><h2>Check the height before you order.</h2>
+  <p>Grab bars, mirrors, dispensers and reach ranges from the 2010 ADA Standards on one wall diagram, with the section numbers. Every grab bar and dispenser quote states the maker's dimensions so you can check it against your plan.</p>
+  <div class="actions" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><a class="btn" href="ada-mounting-heights.html">Open the cheat sheet</a><a class="btn ghost" href="catalog.html?cat=grab-bars">Shop grab bars</a></div>
+  <p class="adanote light">A summary for ordering, not legal advice. Your architect or building official decides what applies.</p></div>
+  <div class="adabox">%s</div>
+</div></section>
+
+<section class="fsec" id="finder-sec"><div class="wrap fq">
+  <div class="fq-side"><span class="kick">Refills that fit</span><h2>Match my dispenser</h2>
+    <p>Three picks show which towels, tissue and soap we list in the format your dispenser takes. Brand-locked dispensers need the make and model; a photo of the label inside the cover is enough.</p>
+    <div class="swatches" aria-label="Shop by finish"><b>Shop by finish</b>%s</div></div>
+  %s
+</div></section>
+
+<section class="fsec mist" id="public"><div class="wrap">
+  <div class="fhd"><div><span class="kick">Who we supply</span><h2>Public buildings, every kind</h2></div><p>Pick yours and the request form below opens with it filled in.</p></div>
+  <div class="doors3">%s</div>
+</div></section>
+
+<section class="fsec" id="faq"><div class="wrap">
+  <div class="fhd"><div><span class="kick">Guides and answers</span><h2>Before you order</h2></div><p>What to count, which liner fits which can, and the questions buyers ask most.</p></div>
+  <div class="shorts" id="guides" style="margin-bottom:22px">%s</div>
+  <div class="ffaq">
+    %s
+  </div>
+</div></section>
+
+%s
+</main>
+''' % (f["kicker"], f["h1"], f["lede"], chips, ada_svg(True), fam_trust(site), rooms, payload["total"], tiles, ada_svg(), "".join(fin), paper_finder(payload), doors, guides, faq,
+       fam_quote(site, items_ph="One per line: item, size, finish, quantity. Or a dispenser make and model.")) + fam_foot(site)
+    return body

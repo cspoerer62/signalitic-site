@@ -144,12 +144,47 @@
       '<input class="cc-qty" id="qty-' + it.ix + '" type="number" min="1" max="99999" value="1" inputmode="numeric">' +
       '<button class="btn blue sm cc-add" type="button" data-add="' + it.ix + '">Add to quote list</button></div></article>';
   }
+  /* ---------- table view: columns picked from the specs the shown items actually share ---------- */
+  var VIEWDEF = dataEl.getAttribute("data-view") === "table";
+  var view = (VIEWDEF && window.innerWidth >= 900) ? "table" : "grid";
+  function specVal(sp, k) {
+    var v = sp[k]; if (v === false || v === null || v === "" || v === undefined) return "";
+    if (v === true) return "Yes";
+    var h = humanKey(k), val = String(v);
+    if (h.unit === "%" && /^[\d.]+$/.test(val)) return v + "%";
+    if (h.unit && /^[\d.\/\- x]+$/.test(val)) val += " " + h.unit;
+    return val.trim();
+  }
+  function tableHtml(list) {
+    var freq = {}, order = [];
+    list.forEach(function (it) { Object.keys(it.sp).forEach(function (k) { if (SKIP[k] || specVal(it.sp, k) === "") return; if (!freq[k]) { freq[k] = 0; order.push(k); } freq[k]++; }); });
+    var cols = order.filter(function (k) { return freq[k] >= Math.max(2, list.length * 0.35); }).slice(0, 5);
+    var h = '<div class="ctable-wrap"><table class="ctable"><thead><tr><th scope="col">Item</th>' +
+      cols.map(function (k) { return '<th scope="col">' + esc(humanKey(k).label) + "</th>"; }).join("") +
+      '<th scope="col">Pack</th><th scope="col"><span class="sr">Quantity and add</span></th></tr></thead><tbody>';
+    list.forEach(function (it) {
+      h += '<tr class="crow" data-ix="' + it.ix + '"><th scope="row">' + esc(it.n) + (it.d ? ' <span class="cc-badge sds">SDS</span>' : "") + "</th>" +
+        cols.map(function (k) { var v = specVal(it.sp, k); return v ? "<td>" + esc(v) + "</td>" : "<td class=\"nil\">&ndash;</td>"; }).join("") +
+        "<td>" + esc(it.p || it.u) + '</td><td class="t-buy"><div class="tb"><label class="sr" for="qty-' + it.ix + '">Quantity for ' + esc(it.n) + '</label>' +
+        '<input class="cc-qty" id="qty-' + it.ix + '" type="number" min="1" max="99999" value="1" inputmode="numeric">' +
+        '<button class="btn blue sm cc-add" type="button" data-add="' + it.ix + '">Add</button></div></td></tr>';
+    });
+    return h + "</tbody></table></div>";
+  }
+  var vbar = document.createElement("div");
+  vbar.className = "cat-view"; vbar.setAttribute("role", "group"); vbar.setAttribute("aria-label", "View");
+  vbar.innerHTML = '<button type="button" data-view="table">Table</button><button type="button" data-view="grid">Cards</button>';
+  els.count.parentNode.appendChild(vbar);
+  vbar.addEventListener("click", function (ev) { var b = ev.target.closest("[data-view]"); if (!b) return; view = b.getAttribute("data-view"); renderResults(); });
+
   var matches = [];
   function renderResults() {
     matches = filtered();
     var n = matches.length, show = Math.min(state.shown, n);
     els.count.textContent = "Showing " + n + " of " + D.total + " items";
-    els.grid.innerHTML = matches.slice(0, show).map(cardHtml).join("");
+    Array.prototype.forEach.call(vbar.querySelectorAll("[data-view]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === view)); });
+    els.grid.classList.toggle("tableview", view === "table");
+    els.grid.innerHTML = view === "table" ? tableHtml(matches.slice(0, show)) : matches.slice(0, show).map(cardHtml).join("");
     els.empty.hidden = n > 0;
     els.grid.hidden = n === 0;
     els.more.hidden = show >= n;
@@ -214,6 +249,7 @@
   function save() { try { localStorage.setItem(STORE, JSON.stringify(lines)); } catch (e) { /* private mode: list lasts for this visit */ } }
   function renderQuote() {
     qCount.textContent = lines.length;
+    if (window.SIG_QCOUNT) window.SIG_QCOUNT();
     qCount.setAttribute("aria-label", lines.length + (lines.length === 1 ? " line" : " lines") + " in your quote list");
     fab.classList.toggle("has", lines.length > 0);
     qEmpty.hidden = lines.length > 0;
@@ -233,7 +269,7 @@
   }
   els.grid.addEventListener("click", function (ev) {
     var b = ev.target.closest("[data-add]"); if (!b) return;
-    var it = items[+b.getAttribute("data-add")], card = b.closest(".ccard");
+    var it = items[+b.getAttribute("data-add")], card = b.closest(".ccard, .crow");
     var qty = clampQty(card.querySelector(".cc-qty").value);
     card.querySelector(".cc-qty").value = qty;
     addLine({ id: it.i, n: it.n, p: it.p, q: qty });
@@ -358,6 +394,15 @@
     if (qs.q) { state.q = qs.q.trim().slice(0, 120); els.q.value = state.q; }
   })();
 
+  var wantList = location.hash === "#list";   /* read before renderAll() rewrites the URL */
   renderQuote();
   renderAll();
+  /* the family header's quote-list pill links here as catalog.html#list */
+  var openFromHash = function () { if ((wantList || location.hash === "#list") && panel.hidden) { wantList = false; openPanel(); } };
+  window.addEventListener("hashchange", openFromHash);
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest("[data-qpill], .mbar a[href$='#list']"); if (!a) return;
+    ev.preventDefault(); if (panel.hidden) openPanel();
+  });
+  openFromHash();
 })();
