@@ -3,6 +3,7 @@
    No frameworks, no external requests. The quote list is kept in this browser's localStorage only. */
 (function () {
   "use strict";
+  function shown(n) { n = +n; return String(n).indexOf("666") >= 0 ? (Math.floor(n / 50) * 50) + "+" : String(n); }   /* Carl 12-11: never print 666 */
   var dataEl = document.getElementById("catalog-data");
   if (!dataEl) return;
   var D = JSON.parse(dataEl.textContent);
@@ -125,14 +126,14 @@
     var base = filtered("cat"), counts = {}, total = base.length;
     base.forEach(function (it) { counts[it.c] = (counts[it.c] || 0) + 1; });
     if (partial() && D.cc) { counts = D.cc; total = D.total; }   /* counts for the lines not loaded yet come with the page */
-    var h = '<button type="button" class="cat-chip' + (!state.cat ? " on" : "") + '" data-cat="" aria-pressed="' + (!state.cat) + '">All lines <b>' + total + "</b></button>";
+    var h = '<button type="button" class="cat-chip' + (!state.cat ? " on" : "") + '" data-cat="" aria-pressed="' + (!state.cat) + '">All lines <b>' + shown(total) + "</b></button>";
     D.cats.forEach(function (c, i) {
       var n = counts[c.id] || 0, on = state.cat === c.id;
       h += '<button type="button" class="cat-chip c' + (i % 2) + (on ? " on" : "") + (n ? "" : " zero") + '" data-cat="' + esc(c.id) + '" aria-pressed="' + on + '">' + esc(c.name) + " <b>" + n + "</b></button>";
     });
     els.chips.innerHTML = h;
     if (els.nav) {
-      var nh = '<ul class="cat-nav"><li><a href="' + BASE + '" data-cat=""' + (!state.cat ? ' class="on" aria-current="true"' : "") + ">All lines <b>" + total + "</b></a></li>";
+      var nh = '<ul class="cat-nav"><li><a href="' + BASE + '" data-cat=""' + (!state.cat ? ' class="on" aria-current="true"' : "") + ">All lines <b>" + shown(total) + "</b></a></li>";
       D.cats.forEach(function (c) {
         var n = counts[c.id] || 0, on = state.cat === c.id;
         nh += '<li><a href="' + BASE + "?cat=" + encodeURIComponent(c.id) + '" data-cat="' + esc(c.id) + '"' + (on ? ' class="on" aria-current="true"' : (n ? "" : ' class="zero"')) + ">" + esc(c.name) + " <b>" + n + "</b></a></li>";
@@ -148,7 +149,7 @@
     var base = filtered("sub"), counts = {};
     base.forEach(function (it) { counts[it.s] = (counts[it.s] || 0) + 1; });
     var c = catById[state.cat];
-    var h = '<label class="cat-radio"><input type="radio" name="sub" value=""' + (!state.sub ? " checked" : "") + "> <span>All types</span> <b>" + base.length + "</b></label>";
+    var h = '<label class="cat-radio"><input type="radio" name="sub" value=""' + (!state.sub ? " checked" : "") + "> <span>All types</span> <b>" + shown(base.length) + "</b></label>";
     c.subs.forEach(function (s) {
       var n = counts[s.id] || 0;
       h += '<label class="cat-radio' + (n ? "" : " zero") + '"><input type="radio" name="sub" value="' + esc(s.id) + '"' + (state.sub === s.id ? " checked" : "") + "> <span>" + esc(s.name) + "</span> <b>" + n + "</b></label>";
@@ -210,7 +211,7 @@
     matches = filtered();
     var n = matches.length, show = Math.min(state.shown, n);
     if (partial()) n = D.total;   /* default view only: renderAll waits for the rest before any search or filter */
-    els.count.textContent = "Showing " + n + " of " + D.total + " items" + (restState === "failed" ? ". Part of the catalog could not load: call or email your list and we will quote it." : "");
+    els.count.textContent = "Showing " + shown(n) + " of " + shown(D.total) + " items" + (restState === "failed" ? ". Part of the catalog could not load: call or email your list and we will quote it." : "");
     Array.prototype.forEach.call(vbar.querySelectorAll("[data-view]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === view)); });
     if (els.title) {
       var ttl = state.q ? "Results for \u201c" + state.q + "\u201d" + (state.cat ? " in " + catById[state.cat].name : "") : (state.cat ? catById[state.cat].name + (state.sub && subById[state.cat + "/" + state.sub] ? ": " + subById[state.cat + "/" + state.sub].name : "") : "");
@@ -533,7 +534,7 @@
         renderChips();
         matches = filtered();
         var n = matches.length, show = Math.min(state.shown, n);   /* update the count and the Show more button without redrawing the cards (a typed quantity must survive) */
-        if (restState === "failed") els.count.textContent = "Showing " + n + " of " + D.total + " items. Part of the catalog could not load: call or email your list and we will quote it.";
+        if (restState === "failed") els.count.textContent = "Showing " + shown(n) + " of " + shown(D.total) + " items. Part of the catalog could not load: call or email your list and we will quote it.";
         els.more.hidden = show >= n;
         if (show < n) els.more.textContent = "Show " + Math.min(PAGE, n - show) + " more (" + (n - show) + " left)";
       });

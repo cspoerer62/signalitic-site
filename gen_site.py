@@ -117,19 +117,25 @@ def tcard(key, title, desc):
 SEARCH_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'
 
 
+def shown_count(n):
+    """Count as printed to buyers. Carl 12-11: never print 666 anywhere; round down to the nearest 50 with '+'."""
+    n = int(n)
+    return ("%d+" % (n // 50 * 50)) if "666" in str(n) else str(n)
+
+
 def header_search():
     """Catalog search bar in the header of every shop page. Submits to catalog.html?q=...; shop/search.js adds the typeahead."""
     n = len(load_catalog()["items"])
     return ('''<div class="hs"><div class="hs-in">
   <form class="hs-form" id="hsForm" role="search" action="catalog.html" method="get" autocomplete="off">
     <label for="hsQ" class="sr">Search the catalog by item, size or keyword</label>
-    <span class="hs-field"><span class="hs-ic">%s</span><input id="hsQ" type="search" name="q" maxlength="120" placeholder="Search %d items: gloves, paper towels, AA batteries, 33 gallon liners..." role="combobox" aria-expanded="false" aria-controls="hsSug" aria-autocomplete="list" spellcheck="false" enterkeyhint="search"></span>
+    <span class="hs-field"><span class="hs-ic">%s</span><input id="hsQ" type="search" name="q" maxlength="120" placeholder="Search %s items: gloves, paper towels, AA batteries, 33 gallon liners..." role="combobox" aria-expanded="false" aria-controls="hsSug" aria-autocomplete="list" spellcheck="false" enterkeyhint="search"></span>
     <button class="btn hs-go" type="submit">Search</button>
     <div class="hs-sug" id="hsSug" role="listbox" aria-label="Suggestions" hidden></div>
   </form>
   <a class="hs-all" href="catalog.html">Browse all categories</a>
 </div></div>
-''' % (SEARCH_IC, n))
+''' % (SEARCH_IC, shown_count(n)))
 
 
 # ---------------------------------------------------------------- shop chrome
@@ -620,7 +626,7 @@ def catalog_inner(data, crumb, h1, lede, placeholder, note, fine, lazy=None, her
     """Catalog markup from the icon sprite through the data script (shared by the shop and the sector sites)."""
     payload = json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
     sprite = "".join('<symbol id="ci-%s" viewBox="0 0 24 24">%s</symbol>' % (k, v) for k, v in CATALOG_ICONS.items())
-    total = data["total"]
+    total = shown_count(data["total"])
     who = [("federal_card", "Federal purchase-card buyers"), ("campus", "Campus buyers"), ("facilities", "Facilities and custodial"), ("state_local", "State and local buyers")]
     who_opts = "".join('<option value="%s">%s</option>' % w_ for w_ in who)
     pay_who = ["Office or department buyer", "Purchase card holder", "Facilities or custodial manager", "University buyer", "State or local buyer", "Other"]
@@ -665,7 +671,7 @@ def catalog_inner(data, crumb, h1, lede, placeholder, note, fine, lazy=None, her
 
     <div class="cat-results">
       <h2 class="cat-title" id="catTitle" hidden></h2>
-      <div class="cat-bar"><p class="cat-count" id="catCount" role="status" aria-live="polite">Showing %d of %d items</p></div>
+      <div class="cat-bar"><p class="cat-count" id="catCount" role="status" aria-live="polite">Showing %s of %s items</p></div>
       <div class="cat-grid" id="catGrid"></div>
       <div class="cat-empty" id="catEmpty" hidden>
         <h2>No match in the catalog</h2>
@@ -742,32 +748,32 @@ def browse_section(data):
     for c in data["cats"]:
         subs = ", ".join(sx["name"] for sx in c["subs"][:3])
         cards += ('<a class="bc" href="catalog.html?cat=%s"><span class="bc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg></span>'
-                  '<span class="bc-tx"><b>%s</b><small>%s</small></span><span class="bc-n">%d</span></a>\n    ' % (c["id"], CATALOG_ICONS.get(c["icon"], CATALOG_ICONS["general"]), c["name"].replace("&", "&amp;"), subs.replace("&", "&amp;"), cnt.get(c["id"], 0)))
+                  '<span class="bc-tx"><b>%s</b><small>%s</small></span><span class="bc-n">%s</span></a>\n    ' % (c["id"], CATALOG_ICONS.get(c["icon"], CATALOG_ICONS["general"]), c["name"].replace("&", "&amp;"), subs.replace("&", "&amp;"), shown_count(cnt.get(c["id"], 0))))
     pops = ["gloves", "paper towels", "trash bags", "AA batteries", "copy paper", "hand soap", "tape", "safety glasses"]
     chips = "".join('<a class="chip" href="catalog.html?q=%s">%s</a>' % (x.replace(" ", "+"), x) for x in pops)
     return ('''<section id="browse" class="browse"><div class="wrap">
-  <div class="sec-head"><span class="kick">The catalog</span><h2>Browse %d item types by category</h2><p>Search by item, size or keyword, or start with a category. Every item can be added to a quote list; prices come on the quote.</p></div>
+  <div class="sec-head"><span class="kick">The catalog</span><h2>Browse %s item types by category</h2><p>Search by item, size or keyword, or start with a category. Every item can be added to a quote list; prices come on the quote.</p></div>
   <div class="bgrid">
-    %s<a class="bc bc-all" href="catalog.html"><span class="bc-tx"><b>All categories</b><small>Search and filter the full catalog</small></span><span class="bc-n">%d</span></a>
+    %s<a class="bc bc-all" href="catalog.html"><span class="bc-tx"><b>All categories</b><small>Search and filter the full catalog</small></span><span class="bc-n">%s</span></a>
   </div>
   <p class="pops"><span>Popular searches:</span> %s</p>
-</div></section>''' % (len(data["items"]), cards, len(data["items"]), chips))
+</div></section>''' % (shown_count(len(data["items"])), cards, shown_count(len(data["items"])), chips))
 
 
 def catalog_page():
     data = catalog_data()
     write_suggest(data)
-    total = data["total"]
+    total = shown_count(data["total"])
     body = shop_head() + catalog_inner(
         data, '<a href="index.html">Shop</a> / Catalog', "Browse everyday supplies",
-        "%d item types across ten product lines. Search, narrow by line, add what you need to a quote list, and send it. We aim to reply with a firm line-item quote by the next business day." % total,
+        "%s item types across ten product lines. Search, narrow by line, add what you need to a quote list, and send it. We aim to reply with a firm line-item quote by the next business day." % total,
         "Search: towel, nitrile gloves, AA battery, 33 gallon liner...",
         '<strong>Not seeing your item?</strong> Items outside the catalog in these lines can be quoted too; add a free-text line. Open your quote list and use "Add a custom line".',
         "Item types are listed by what a buyer specifies. We are a reseller; every quote names the manufacturer and country of origin line by line. No prices are shown here; the quote has them. Federal buyers: we check the AbilityOne Procurement List before quoting.",
         lazy=("catalog-rest.json", ("janitorial", "hygiene")), hero_search=False) \
         + r7.first_time() + shop_foot("../", "#list") + '\n<script src="catalog.js"></script>'
     return page("Browse everyday supplies | Signalitic Supplies",
-                "Search %d everyday supply item types across janitorial, office, safety, packaging, batteries and more. Build a quote list and send it for a firm line-item quote." % total,
+                "Search %s everyday supply item types across janitorial, office, safety, packaging, batteries and more. Build a quote list and send it for a firm line-item quote." % total,
                 body, css=("shop.css", "catalog.css"))
 
 
