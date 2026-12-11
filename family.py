@@ -86,7 +86,7 @@ def fam_foot(site, extra_js=""):
     shop = "".join('<a href="%s">%s</a>' % (h, t) for h, t, _ in nav)
     return ('''<footer class="ffoot"><div class="wrap">
   <div><div class="big">%s</div><p>A Signalitic Inc store. We supply products only, delivered to your building, with a firm line-item quote first.</p>
-    <div class="id">Signalitic Inc<br>477 County Road 2500 North<br>Mahomet, Illinois 61853<br>UEI <span data-f="uei">X3CHCA59D4G3</span> &middot; NAICS 424130<br>SAM.gov: <span data-f="samShort">Submitted December 8, 2026</span></div></div>
+    <div class="id">Signalitic Inc<br>Mahomet, Illinois 61853<br>UEI <span data-f="uei">X3CHCA59D4G3</span> &middot; NAICS 424130<br>SAM.gov: <span data-f="samShort">Submitted December 8, 2026</span></div></div>
   <div><h4>Shop</h4>%s</div>
   <div><h4>Contact</h4><a data-f="emailLink" href="mailto:sales@signalitic.net">sales@signalitic.net</a><a href="index.html#quote">Request a quote</a><a href="catalog.html#list">Your quote list</a><a href="''' + r7.CAP_URL + '''">Capability statement (PDF)</a></div>
   %s
