@@ -346,6 +346,14 @@ table.sizes td:first-child { font-weight: 800; font-family: var(--mono); }
 .cta .btn { background: #ffc21a; color: #1b2430; box-shadow: 0 4px 0 #b88a00; }
 
 </style>
+<!-- Google Analytics: visits, plus the conversions: quote form sent and email link clicked -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9C38MGE7NH"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-9C38MGE7NH');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(a)gtag('event','email_click',{link_url:a.href});},true);
+document.addEventListener('submit',function(e){if(e.target&&e.target.id==='rfqForm')gtag('event','generate_lead',{form_id:'rfqForm'});},true);
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

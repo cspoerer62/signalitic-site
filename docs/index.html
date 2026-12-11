@@ -700,6 +700,14 @@ footer .id{margin-top:14px;font-family:var(--mono);font-size:14px;line-height:1.
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Signalitic Inc","description":"New Illinois company supplying commercial off-the-shelf products to federal, state and local buyers.","email":"sales@signalitic.net","address":{"@type":"PostalAddress","addressLocality":"Mahomet","addressRegion":"IL","postalCode":"61853","addressCountry":"US"}}
 </script>
+<!-- Google Analytics: visits, plus the conversions: quote form sent and email link clicked -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9C38MGE7NH"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-9C38MGE7NH');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(a)gtag('event','email_click',{link_url:a.href});},true);
+document.addEventListener('submit',function(e){if(e.target&&e.target.id==='rfqForm')gtag('event','generate_lead',{form_id:'rfqForm'});},true);
+</script>
 </head>
 <body>
 <a class="skip" href="#rfq">Skip to the request form</a>

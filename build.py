@@ -178,6 +178,31 @@ def prerender(browser, profile, paths=None):
         print("prerendered", page, len(dom), "bytes")
 
 
+GA_ID = "G-9C38MGE7NH"   # Google Analytics 4, account "Signalitic Inc" under carl@signalitic.net (Carl approved 2026-12-10)
+GA_TAG = """<!-- Google Analytics: visits, plus the conversions: quote form sent and email link clicked -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','%s');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(a)gtag('event','email_click',{link_url:a.href});},true);
+document.addEventListener('submit',function(e){if(e.target&&e.target.id==='rfqForm')gtag('event','generate_lead',{form_id:'rfqForm'});},true);
+</script>
+""" % (GA_ID, GA_ID)
+
+
+def add_analytics(paths):
+    """Put the Google Analytics tag in each page's head. Runs after prerender, so the saved pages never hold a second copy."""
+    for path in paths:
+        if not os.path.exists(path):
+            continue
+        h = io.open(path, encoding="utf-8").read()
+        if GA_ID in h or "</head>" not in h:
+            continue
+        h = h.replace("</head>", GA_TAG + "</head>", 1)
+        io.open(path, "w", encoding="utf-8", newline="\n").write(h)
+        print("analytics ", os.path.relpath(path, here).replace("\\", "/"))
+
+
 def make_pdf(browser, profile):
     src = os.path.join(docs, "capability-statement.html")
     out = os.path.join(docs, PDF)
@@ -219,6 +244,7 @@ if __name__ == "__main__":
     browser = find_browser()
     if not browser:
         print("WARNING: no Chrome or Edge found - skipped prerender and PDF")
+        add_analytics([os.path.join(docs, p) for p in PAGES])
         sys.exit(0)
     profile = tempfile.mkdtemp(prefix="signalitic-build-")
     try:
@@ -228,3 +254,4 @@ if __name__ == "__main__":
     finally:
         kill_profile(profile)
         shutil.rmtree(profile, ignore_errors=True)
+        add_analytics([os.path.join(docs, p) for p in PAGES])
