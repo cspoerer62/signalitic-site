@@ -114,6 +114,24 @@ def tcard(key, title, desc):
     return '<div class="tc rv"><div class="draw">%s</div><h3>%s</h3><p>%s</p></div>' % (draw(key), title, desc)
 
 
+SEARCH_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'
+
+
+def header_search():
+    """Catalog search bar in the header of every shop page. Submits to catalog.html?q=...; shop/search.js adds the typeahead."""
+    n = len(load_catalog()["items"])
+    return ('''<div class="hs"><div class="hs-in">
+  <form class="hs-form" id="hsForm" role="search" action="catalog.html" method="get" autocomplete="off">
+    <label for="hsQ" class="sr">Search the catalog by item, size or keyword</label>
+    <span class="hs-field"><span class="hs-ic">%s</span><input id="hsQ" type="search" name="q" maxlength="120" placeholder="Search %d items: gloves, paper towels, AA batteries, 33 gallon liners..." role="combobox" aria-expanded="false" aria-controls="hsSug" aria-autocomplete="list" spellcheck="false" enterkeyhint="search"></span>
+    <button class="btn hs-go" type="submit">Search</button>
+    <div class="hs-sug" id="hsSug" role="listbox" aria-label="Suggestions" hidden></div>
+  </form>
+  <a class="hs-all" href="catalog.html">Browse all categories</a>
+</div></div>
+''' % (SEARCH_IC, n))
+
+
 # ---------------------------------------------------------------- shop chrome
 def shop_head(root="../", here_name=""):
     nav = [("index.html#categories", "Shop"), ("paper-products.html", "Paper &amp; dispensers"), ("catalog.html", "Catalog"), ("index.html#card", "Purchase card"),
@@ -128,7 +146,8 @@ def shop_head(root="../", here_name=""):
       %s
   </nav>
   <div class="head-actions"><a class="btn sm" href="index.html#quote">Get a quote</a><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button></div>
-</div></header>
+</div>
+''' + header_search() + '''</header>
 ''' + REG) % (root, root, LOGO_SVG, links)
 
 
@@ -144,7 +163,8 @@ def shop_foot(root="../", quote_href="index.html#quote"):
 </div></footer>
 ''' + r7.mbar(quote_href) + '''
 <script src="../config.js"></script>
-<script src="../app.js"></script>''') % doors(root)
+<script src="../app.js"></script>
+<script src="search.js"></script>''') % doors(root)
 
 
 def page(title, desc, body, css=("shop.css",), root_style=False, fonts=None):
@@ -246,6 +266,8 @@ def shop_index():
     </ul></aside>
 </div></section>
 
+<!--BROWSE-->
+
 <section id="categories"><div class="wrap">
   <div class="sec-head rv"><span class="kick">Shop by category</span><h2>What do you need to restock?</h2><p>Start with the item you run out of most. Each page lists the types we quote and what to send us so the first quote is the right one.</p></div>
   <div class="lines">
@@ -304,6 +326,7 @@ def shop_index():
 ''' % (ic("clock"), ic("card"), ic("paper"), ic("truck"), tiles, CARD_NOTE,
        tile("building"), tile("building", "r"), tile("building"), tile("building", "r"), tile("building"), tile("receipt", "r"),
        r7.how_to_buy("#quote") + r7.first_time() + '<div class="wrap vehwrap">' + r7.vehicles() + '</div>' + quote_section()) + shop_foot()
+    body = body.replace("<!--BROWSE-->", browse_section(catalog_data()), 1)
     return page("Signalitic Supplies | Everyday supplies for Illinois offices and campuses",
                 "Paper towels and tissue matched to your dispensers, cleaning and janitorial supplies, gloves, batteries and packaging for Illinois offices, campuses and public buildings. Quote target: next business day.",
                 body)
@@ -581,7 +604,7 @@ def catalog_data():
     return {"total": len(items), "cats": cats, "items": items}
 
 
-def catalog_inner(data, crumb, h1, lede, placeholder, note, fine, lazy=None):
+def catalog_inner(data, crumb, h1, lede, placeholder, note, fine, lazy=None, hero_search=True):
     """lazy = (file name, product-line ids kept in the page): the other lines' items go to a JSON file (shop/<file>) that catalog.js fetches
     once the page is idle, or at once when a search or filter needs them. The kept lines must be the first items of the list."""
     if lazy:
@@ -602,7 +625,7 @@ def catalog_inner(data, crumb, h1, lede, placeholder, note, fine, lazy=None):
     who_opts = "".join('<option value="%s">%s</option>' % w_ for w_ in who)
     pay_who = ["Office or department buyer", "Purchase card holder", "Facilities or custodial manager", "University buyer", "State or local buyer", "Other"]
     pay_opts = "".join("<option>%s</option>" % o for o in pay_who)
-    return '''
+    out = '''
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>%s</defs></svg>
 <main id="main">
 <section class="phero cat-hero"><div class="wrap">
@@ -627,6 +650,7 @@ def catalog_inner(data, crumb, h1, lede, placeholder, note, fine, lazy=None):
     <aside class="cat-side" aria-label="Filters">
       <button class="btn line sm cat-filter-btn" id="filterBtn" type="button" aria-expanded="false" aria-controls="catFilters">Filters <span id="filterBadge" class="cat-badge" hidden></span></button>
       <div class="cat-filters" id="catFilters">
+        <nav class="cat-fs cat-navfs" id="catNavFs" aria-label="Product categories"><h2 class="cat-navh">Categories</h2><div id="catNav"></div></nav>
         <fieldset class="cat-fs" id="subFs"><legend>Type of item</legend><div id="subList"></div></fieldset>
         <fieldset class="cat-fs"><legend>Show only</legend>
           <label class="cat-check"><input type="checkbox" id="fSds"> <span>Safety Data Sheet available</span></label>
@@ -640,6 +664,7 @@ def catalog_inner(data, crumb, h1, lede, placeholder, note, fine, lazy=None):
     </aside>
 
     <div class="cat-results">
+      <h2 class="cat-title" id="catTitle" hidden></h2>
       <div class="cat-bar"><p class="cat-count" id="catCount" role="status" aria-live="polite">Showing %d of %d items</p></div>
       <div class="cat-grid" id="catGrid"></div>
       <div class="cat-empty" id="catEmpty" hidden>
@@ -687,12 +712,51 @@ def catalog_inner(data, crumb, h1, lede, placeholder, note, fine, lazy=None):
     </form>
   </div>
 </aside>
+<div class="iscrim" id="iScrim" hidden></div>
+<aside class="ipanel" id="iPanel" role="dialog" aria-modal="true" aria-labelledby="iTitle" hidden tabindex="-1">
+  <div class="ip-head"><span class="ip-kick">Item details</span><button class="qp-x" id="iClose" type="button" aria-label="Close item details">&times;</button></div>
+  <div class="ip-body" id="iBody"></div>
+</aside>
 <script type="application/json" id="catalog-data">%s</script>
 ''' % (sprite, crumb, h1, lede, placeholder, note, who_opts, total, total, fine, pay_opts, payload)
+    if not hero_search:
+        out = re.sub(r'\s*<form class="cat-search".*?</form>', "", out, count=1, flags=re.S)
+    return out
+
+
+def write_suggest(data):
+    """shop/catalog-suggest.json: [[item id, name, category id]...] plus category counts, for the header search typeahead (shop/search.js)."""
+    cnt = {}
+    for it in data["items"]:
+        cnt[it["c"]] = cnt.get(it["c"], 0) + 1
+    w("shop/catalog-suggest.json", json.dumps({"c": [[c["id"], c["name"], cnt.get(c["id"], 0)] for c in data["cats"]],
+                                               "i": [[it["i"], it["n"], it["c"]] for it in data["items"]]}, separators=(",", ":"), ensure_ascii=False))
+
+
+def browse_section(data):
+    """Category navigation for the shop home: every catalog category with its item count, linking to catalog.html?cat=<id>."""
+    cnt = {}
+    for it in data["items"]:
+        cnt[it["c"]] = cnt.get(it["c"], 0) + 1
+    cards = ""
+    for c in data["cats"]:
+        subs = ", ".join(sx["name"] for sx in c["subs"][:3])
+        cards += ('<a class="bc" href="catalog.html?cat=%s"><span class="bc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg></span>'
+                  '<span class="bc-tx"><b>%s</b><small>%s</small></span><span class="bc-n">%d</span></a>\n    ' % (c["id"], CATALOG_ICONS.get(c["icon"], CATALOG_ICONS["general"]), c["name"].replace("&", "&amp;"), subs.replace("&", "&amp;"), cnt.get(c["id"], 0)))
+    pops = ["gloves", "paper towels", "trash bags", "AA batteries", "copy paper", "hand soap", "tape", "safety glasses"]
+    chips = "".join('<a class="chip" href="catalog.html?q=%s">%s</a>' % (x.replace(" ", "+"), x) for x in pops)
+    return ('''<section id="browse" class="browse"><div class="wrap">
+  <div class="sec-head"><span class="kick">The catalog</span><h2>Browse %d item types by category</h2><p>Search by item, size or keyword, or start with a category. Every item can be added to a quote list; prices come on the quote.</p></div>
+  <div class="bgrid">
+    %s<a class="bc bc-all" href="catalog.html"><span class="bc-tx"><b>All categories</b><small>Search and filter the full catalog</small></span><span class="bc-n">%d</span></a>
+  </div>
+  <p class="pops"><span>Popular searches:</span> %s</p>
+</div></section>''' % (len(data["items"]), cards, len(data["items"]), chips))
 
 
 def catalog_page():
     data = catalog_data()
+    write_suggest(data)
     total = data["total"]
     body = shop_head() + catalog_inner(
         data, '<a href="index.html">Shop</a> / Catalog', "Browse everyday supplies",
@@ -700,7 +764,7 @@ def catalog_page():
         "Search: towel, nitrile gloves, AA battery, 33 gallon liner...",
         '<strong>Not seeing your item?</strong> Items outside the catalog in these lines can be quoted too; add a free-text line. Open your quote list and use "Add a custom line".',
         "Item types are listed by what a buyer specifies. We are a reseller; every quote names the manufacturer and country of origin line by line. No prices are shown here; the quote has them. Federal buyers: we check the AbilityOne Procurement List before quoting.",
-        lazy=("catalog-rest.json", ("janitorial", "hygiene"))) \
+        lazy=("catalog-rest.json", ("janitorial", "hygiene")), hero_search=False) \
         + r7.first_time() + shop_foot("../", "#list") + '\n<script src="catalog.js"></script>'
     return page("Browse everyday supplies | Signalitic Supplies",
                 "Search %d everyday supply item types across janitorial, office, safety, packaging, batteries and more. Build a quote list and send it for a firm line-item quote." % total,

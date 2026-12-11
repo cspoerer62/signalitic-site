@@ -1,0 +1,6 @@
+supplier,supplier_sku,name,category,sub,unit,pack,keywords,spec_material,spec_color,spec_size,spec_thickness_mil,sds,image_url
+Example Supplier Co,EX-1001,"Nitrile exam glove, 3.5 mil, purple, size M, 100/box, 10 boxes/case",safety,gloves,CS,10 boxes/case,exam glove;purple nitrile;GLOVES,nitrile,purple,M,3.5,,https://example.com/ignored.jpg
+Example Supplier Co,EX-1002,"Microfiber cleaning cloth, 16 in x 16 in, blue, 12/pack",janitorial,cloths-sponges,PK,12/pack,microfiber cloth;shop rag,microfiber,blue,,,,
+Example Supplier Co,EX-1003,"Heavy-duty shipping tape, 2 in x 110 yd, clear, 36 rolls/case",packaging,tape-wrap,CS,36 rolls/case,packing tape;carton sealing tape,polypropylene,clear,,,,
+Example Supplier Co,EX-1004,"Spiral notebook, 70 sheets, wide ruled, assorted colors, 12/pack",office,notebooks-forms,PK,12/pack,notebook;wide ruled,paper,assorted,,,,
+Example Supplier Co,EX-1005,"Hand soap refill, foaming, 1,000 mL, 6/case",hygiene,soap-sanitizer,CS,6/case,foam soap;soap refill,,,,,yes,

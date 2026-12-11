@@ -29,7 +29,17 @@
       <a href="index.html#faq">FAQ</a>
   </nav>
   <div class="head-actions"><a class="btn sm" href="index.html#quote">Get a quote</a><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button></div>
-</div></header>
+</div>
+<div class="hs"><div class="hs-in">
+  <form class="hs-form" id="hsForm" role="search" action="catalog.html" method="get" autocomplete="off">
+    <label for="hsQ" class="sr">Search the catalog by item, size or keyword</label>
+    <span class="hs-field"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><input id="hsQ" type="search" name="q" maxlength="120" placeholder="Search 666 items: gloves, paper towels, AA batteries, 33 gallon liners..." role="combobox" aria-expanded="false" aria-controls="hsSug" aria-autocomplete="list" spellcheck="false" enterkeyhint="search"></span>
+    <button class="btn hs-go" type="submit">Search</button>
+    <div class="hs-sug" id="hsSug" role="listbox" aria-label="Suggestions" hidden></div>
+  </form>
+  <a class="hs-all" href="catalog.html">Browse all categories</a>
+</div></div>
+</header>
 <div class="regstrip"><div class="wrap"><span data-f="factStrip">UEI X3CHCA59D4G3 &middot; SAM.gov pending &middot; CAGE pending &middot; Small business (self-assessed) &middot; Mahomet, IL</span><span data-f="phoneBlock" hidden>Call <a data-f="phoneLink" href="#"></a></span><span data-f="cardOnly">Visa and Mastercard purchase cards accepted on a secure invoice</span></div></div>
 <main id="main">
 <section class="phero"><div class="wrap">
@@ -85,5 +95,6 @@
 <div class="mbar" aria-label="Quick actions"><a class="btn line" href="tel:+12178413419">Call</a><a class="btn" href="index.html#quote">Request a quote</a></div>
 <script src="../config.js"></script>
 <script src="../app.js"></script>
+<script src="search.js"></script>
 </body>
 </html>

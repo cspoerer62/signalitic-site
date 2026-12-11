@@ -1,6 +1,6 @@
 import json, os, collections, sys
 here = os.path.dirname(os.path.abspath(__file__))
-d = json.load(open(os.path.join(here, "catalog.json"), encoding="utf-8"))
+d = json.load(open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, "catalog.json"), encoding="utf-8"))   # optional path: validate a copy
 icons = set(d["icons"])
 cats = {c["id"]: c for c in d["categories"]}
 errs = []

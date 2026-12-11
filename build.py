@@ -70,6 +70,8 @@ def inline():
             h = h.replace('<link rel="stylesheet" href="%s">' % ref, "<style>\n" + text + "\n</style>")
         h = h.replace('<script src="%sconfig.js"></script>' % pre, "<script>\n" + cfg + "\n</script>")
         h = h.replace('<script src="%sapp.js"></script>' % pre, "<script>\n" + app + "\n</script>")
+        h = h.replace('<script src="search.js"></script>', "<script>\n" + rd("shop/search.js") + "\n</script>")
+        assert 'src="search.js"' not in h, page
         if page == "shop/catalog.html":
             h = h.replace('<script src="catalog.js"></script>', "<script>\n" + rd("shop/catalog.js") + "\n</script>")
             assert 'src="catalog.js"' not in h, page
@@ -80,6 +82,9 @@ def inline():
     rest = os.path.join(here, "shop", "catalog-rest.json")     # the catalog's later product lines, fetched by catalog.js
     if "shop/catalog.html" in PAGES and os.path.exists(rest):
         shutil.copyfile(rest, os.path.join(docs, "shop", "catalog-rest.json"))
+    sug = os.path.join(here, "shop", "catalog-suggest.json")   # item names for the header search typeahead (shop/search.js)
+    if os.path.exists(sug) and any(p.startswith("shop/") for p in PAGES):
+        shutil.copyfile(sug, os.path.join(docs, "shop", "catalog-suggest.json"))
     io.open(os.path.join(docs, ".nojekyll"), "w").write("")
     write_seo_files()
 
