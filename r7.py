@@ -19,7 +19,7 @@ import domains as DOM
 here = os.path.dirname(os.path.abspath(__file__))
 PHONE = "217-841-3419"
 TEL = "tel:+12178413419"
-EMAIL = "signalitic@gmail.com"
+EMAIL = "sales@signalitic.net"
 CAP_URL = DOM.url("federal", "Signalitic-Capability-Statement.pdf")
 SAMPLE_URL = DOM.url("federal", "sample-quote.html")
 ILSOS = "https://apps.ilsos.gov/businessentitysearch/"

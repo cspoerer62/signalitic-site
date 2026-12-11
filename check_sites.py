@@ -205,7 +205,7 @@ def check_site(slug, browser, report):
         parsed = urllib.parse.urlparse(mailto)
         qs = urllib.parse.parse_qs(parsed.query)
         subj, body = (qs.get("subject") or [""])[0], (qs.get("body") or [""])[0]
-        ok("quote mailto goes to signalitic@gmail.com", parsed.path == "signalitic@gmail.com", mailto[:90])
+        ok("quote mailto goes to sales@signalitic.net", parsed.path == "sales@signalitic.net", mailto[:90])
         ok("quote mailto subject names the store", site_name in subj, subj)
         ok("quote mailto body has qty 3 x item, reply-to and Sent from", "3 x " in body and "buyer@example.org" in body and "Sent from: " + site_name in body, body[:160].replace("\n", " / "))
         # --- home RFQ form
@@ -213,7 +213,7 @@ def check_site(slug, browser, report):
         page.js("window.__m=null; var f=document.getElementById('rfqForm'); f.elements.items.value='2 cases hardwound towel'; f.elements.email.value='buyer@example.org'; f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}))")
         page.pump(0.8)
         t = page.js("document.getElementById('rfqText').value") or ""
-        ok("home RFQ form composes mail to signalitic@gmail.com", t.startswith("To: signalitic@gmail.com") and "2 cases hardwound towel" in t, t[:80].replace("\n", " / "))
+        ok("home RFQ form composes mail to sales@signalitic.net", t.startswith("To: sales@signalitic.net") and "2 cases hardwound towel" in t, t[:80].replace("\n", " / "))
         # --- company facts filled from config.js
         facts = page.js("JSON.stringify({strip:(document.querySelector('[data-f=factStrip]')||{}).textContent||'', phone:(document.querySelector('[data-f=phoneLink]')||{}).textContent||'', email:document.querySelector('[data-f=emailLink]').textContent})")
         ok("fact strip filled from config.js (UEI, SAM pending, CAGE pending, self-assessed, Mahomet)", all(x in facts for x in ("X3CHCA59D4G3", "SAM.gov pending", "CAGE pending", "Small business (self-assessed)", "Mahomet, IL")), facts)

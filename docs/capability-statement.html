@@ -531,7 +531,7 @@ footer .doors a { display: inline; color: #fff; text-decoration: underline; padd
 
       <h3>Contact</h3>
       <dl class="kv">
-        <dt>RFQs</dt><dd><a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a></dd>
+        <dt>RFQs</dt><dd><a data-f="emailLink" href="mailto:sales@signalitic.net">sales@signalitic.net</a></dd>
         <dt>Web</dt><dd>signalitic.net</dd>
       </dl>
       <div data-f="ownerBlock"><dl class="kv"><dt>Contact</dt><dd data-f="ownerName">Carl Spoerer, Owner</dd></dl></div>
@@ -565,7 +565,7 @@ window.SIGNALITIC = {
 
   owner: "Carl Spoerer",     // optional: owner's name, shows only when filled
   ownerRole: "Owner",        // optional: title shown after the name
-  email: "signalitic@gmail.com",
+  email: "sales@signalitic.net",
   phone: "217-841-3419",     // Carl's business line (on his IPG registration, 12-10)
   // Quote and RFQ forms POST here when set (a form service URL). Empty = the form falls back to a pre-filled email.
   formEndpoint: "",
@@ -919,7 +919,7 @@ window.SIGNALITIC = {
   /* ---- shared RFQ fallback (every RFQ form and the catalog quote list on every site): a mailto fails silently for webmail users,
          so next to the send button we add Copy request text, Open in Gmail, Open in Outlook and a call-or-email line ---- */
   var SigRfq = window.SigRfq = (function () {
-    var TO = C.email || "signalitic@gmail.com", PH = C.phone || "217-841-3419", enc = encodeURIComponent;
+    var TO = C.email || "sales@signalitic.net", PH = C.phone || "217-841-3419", enc = encodeURIComponent;
     var gmail = function (m) { return "https://mail.google.com/mail/?view=cm&fs=1&to=" + enc(TO) + "&su=" + enc(m.subject) + "&body=" + enc(m.body); };
     var outlook = function (m) { return "https://outlook.office.com/mail/deeplink/compose?to=" + enc(TO) + "&subject=" + enc(m.subject) + "&body=" + enc(m.body); };
     var text = function (m) { return "To: " + TO + "\nSubject: " + m.subject + "\n\n" + m.body; };

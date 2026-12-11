@@ -298,7 +298,7 @@ def foot(site, scripts=True):
   <div class="cols">
     <div><div class="big">Signalitic Inc</div><p><strong>A Signalitic Inc store</strong><br>%s<br><span data-f="location">Illinois, USA</span></p></div>
     <div><h4>Shop</h4><a href="catalog.html">Catalog</a><a href="index.html#categories">Shop by type</a><a href="index.html#guides">Guides</a><a href="index.html#faq">FAQ</a></div>
-    <div><h4>Contact</h4><a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a><a href="index.html#quote">Request a quote</a></div>
+    <div><h4>Contact</h4><a data-f="emailLink" href="mailto:sales@signalitic.net">sales@signalitic.net</a><a href="index.html#quote">Request a quote</a></div>
   </div>
   %s
   <div class="fine"><span data-f="cardOnly">%s. </span>&copy; <span id="yr">2026</span> Signalitic Inc. %s is operated by Signalitic Inc, an independent commercial supplier and reseller. This is not a government website, and Signalitic Inc is not affiliated with or endorsed by any government agency, university or manufacturer. Brand names belong to their owners. Last updated <span data-f="updated">December 9, 2026</span>.</div>

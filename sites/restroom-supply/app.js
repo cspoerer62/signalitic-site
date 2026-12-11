@@ -227,7 +227,7 @@
   /* ---- shared RFQ fallback (every RFQ form and the catalog quote list on every site): a mailto fails silently for webmail users,
          so next to the send button we add Copy request text, Open in Gmail, Open in Outlook and a call-or-email line ---- */
   var SigRfq = window.SigRfq = (function () {
-    var TO = C.email || "signalitic@gmail.com", PH = C.phone || "217-841-3419", enc = encodeURIComponent;
+    var TO = C.email || "sales@signalitic.net", PH = C.phone || "217-841-3419", enc = encodeURIComponent;
     var gmail = function (m) { return "https://mail.google.com/mail/?view=cm&fs=1&to=" + enc(TO) + "&su=" + enc(m.subject) + "&body=" + enc(m.body); };
     var outlook = function (m) { return "https://outlook.office.com/mail/deeplink/compose?to=" + enc(TO) + "&subject=" + enc(m.subject) + "&body=" + enc(m.body); };
     var text = function (m) { return "To: " + TO + "\nSubject: " + m.subject + "\n\n" + m.body; };

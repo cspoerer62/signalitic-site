@@ -88,7 +88,7 @@ def fam_foot(site, extra_js=""):
   <div><div class="big">%s</div><p>A Signalitic Inc store. We supply products only, delivered to your building, with a firm line-item quote first.</p>
     <div class="id">Signalitic Inc<br>477 County Road 2500 North<br>Mahomet, Illinois 61853<br>UEI <span data-f="uei">X3CHCA59D4G3</span> &middot; NAICS 424130<br>SAM.gov: <span data-f="samShort">Submitted December 8, 2026</span></div></div>
   <div><h4>Shop</h4>%s</div>
-  <div><h4>Contact</h4><a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a><a href="index.html#quote">Request a quote</a><a href="catalog.html#list">Your quote list</a><a href="''' + r7.CAP_URL + '''">Capability statement (PDF)</a></div>
+  <div><h4>Contact</h4><a data-f="emailLink" href="mailto:sales@signalitic.net">sales@signalitic.net</a><a href="index.html#quote">Request a quote</a><a href="catalog.html#list">Your quote list</a><a href="''' + r7.CAP_URL + '''">Capability statement (PDF)</a></div>
   %s
   <div class="fine"><span data-f="cardOnly">%s. </span>&copy; <span id="yr">2026</span> Signalitic Inc. %s is operated by Signalitic Inc, an independent commercial supplier and reseller. This is not a government website, and Signalitic Inc is not affiliated with or endorsed by any government agency, university or manufacturer. Brand names belong to their owners. Last updated <span data-f="updated">December 9, 2026</span>.</div>
 </div></footer>
@@ -276,7 +276,7 @@ def fam_quote(site, who=None, items_ph="One per line: item, size or part number,
       <li><span><b>Every line spelled out</b><span>Maker, part number, country of origin, price and valid-through date.</span></span></li>
       <li><span><b>Nothing to pay until you approve</b><span>A purchase order once we are set up as your vendor, or a card invoice for exactly the quoted amount.</span></span></li>
     </ul>
-    <p class="fq-mail">Or email <a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a></p>
+    <p class="fq-mail">Or email <a data-f="emailLink" href="mailto:sales@signalitic.net">sales@signalitic.net</a></p>
   </div>
   <div class="fq-card">
     <form id="rfqForm" novalidate>
@@ -297,7 +297,7 @@ def fam_quote(site, who=None, items_ph="One per line: item, size or part number,
       <div class="hp" aria-hidden="true"><label for="q-website">Leave this empty</label><input id="q-website" name="website" tabindex="-1" autocomplete="off"></div>
       <div class="send wide"><button class="btn" type="submit">Prepare my request email &rarr;</button><small id="rfqMsg" role="status">We aim to quote by the next business day. Nothing is charged until you approve a quote.</small></div>
       <div class="fallback wide" id="rfqFallback" hidden>
-        <p><strong>Email program did not open?</strong> Copy the text below and send it to <a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a>.</p>
+        <p><strong>Email program did not open?</strong> Copy the text below and send it to <a data-f="emailLink" href="mailto:sales@signalitic.net">sales@signalitic.net</a>.</p>
         <textarea id="rfqText" rows="8" readonly aria-label="Request text to copy"></textarea>
         <button class="btn sm line" type="button" id="rfqCopy">Copy RFQ text</button>
       </div>

@@ -1026,7 +1026,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <div><div class="big">Signalitic Restroom Supply</div><p>A Signalitic Inc store. We supply products only, delivered to your building, with a firm line-item quote first.</p>
     <div class="id">Signalitic Inc<br>477 County Road 2500 North<br>Mahomet, Illinois 61853<br>UEI <span data-f="uei">X3CHCA59D4G3</span> · NAICS 424130<br>SAM.gov: <span data-f="samShort">Submitted December 8, 2026</span></div></div>
   <div><h4>Shop</h4><a href="index.html#rooms">Shop by room</a><a href="catalog.html">Catalog</a><a href="ada-mounting-heights.html">ADA heights</a><a href="index.html#finder-sec">Match a refill</a><a href="index.html#quote">Quick order</a></div>
-  <div><h4>Contact</h4><a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a><a href="index.html#quote">Request a quote</a><a href="catalog.html#list">Your quote list</a><a href="https://signalitic.info/Signalitic-Capability-Statement.pdf">Capability statement (PDF)</a></div>
+  <div><h4>Contact</h4><a data-f="emailLink" href="mailto:sales@signalitic.net">sales@signalitic.net</a><a href="index.html#quote">Request a quote</a><a href="catalog.html#list">Your quote list</a><a href="https://signalitic.info/Signalitic-Capability-Statement.pdf">Capability statement (PDF)</a></div>
   <div class="doors"><b>Other Signalitic Inc sites</b><a href="https://signalitic.info/">Federal contracting officers</a><a href="https://signalitic.info/#illinois">Illinois buyers</a><a href="https://signalitic.shop/">Office &amp; campus shop</a><a href="https://signalitic.info/facilities/">Facilities &amp; custodial</a></div>
   <div class="fine"><span data-f="cardOnly">Visa and Mastercard purchase cards accepted on a secure invoice. </span>© <span id="yr">2026</span> Signalitic Inc. Signalitic Restroom Supply is operated by Signalitic Inc, an independent commercial supplier and reseller. This is not a government website, and Signalitic Inc is not affiliated with or endorsed by any government agency, university or manufacturer. Brand names belong to their owners. Last updated <span data-f="updated">December 10, 2026</span>.</div>
 </div></footer>
@@ -1051,7 +1051,7 @@ window.SIGNALITIC = {
 
   owner: "Carl Spoerer",     // optional: owner's name, shows only when filled
   ownerRole: "Owner",        // optional: title shown after the name
-  email: "signalitic@gmail.com",
+  email: "sales@signalitic.net",
   phone: "217-841-3419",     // Carl's business line (on his IPG registration, 12-10)
   // Quote and RFQ forms POST here when set (a form service URL). Empty = the form falls back to a pre-filled email.
   formEndpoint: "",
@@ -1405,7 +1405,7 @@ window.SIGNALITIC = {
   /* ---- shared RFQ fallback (every RFQ form and the catalog quote list on every site): a mailto fails silently for webmail users,
          so next to the send button we add Copy request text, Open in Gmail, Open in Outlook and a call-or-email line ---- */
   var SigRfq = window.SigRfq = (function () {
-    var TO = C.email || "signalitic@gmail.com", PH = C.phone || "217-841-3419", enc = encodeURIComponent;
+    var TO = C.email || "sales@signalitic.net", PH = C.phone || "217-841-3419", enc = encodeURIComponent;
     var gmail = function (m) { return "https://mail.google.com/mail/?view=cm&fs=1&to=" + enc(TO) + "&su=" + enc(m.subject) + "&body=" + enc(m.body); };
     var outlook = function (m) { return "https://outlook.office.com/mail/deeplink/compose?to=" + enc(TO) + "&subject=" + enc(m.subject) + "&body=" + enc(m.body); };
     var text = function (m) { return "To: " + TO + "\nSubject: " + m.subject + "\n\n" + m.body; };

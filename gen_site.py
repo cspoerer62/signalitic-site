@@ -137,7 +137,7 @@ def shop_foot(root="../", quote_href="index.html#quote"):
   <div class="cols">
     <div><div class="big">Signalitic Inc</div><p>Everyday supplies for offices, campuses and buildings.<br><span data-f="location">Illinois, USA</span></p></div>
     <div><h4>Shop</h4><a href="paper-products.html">Paper towels, tissue and dispensers</a><a href="janitorial.html">Janitorial and cleaning</a><a href="index.html#categories">All categories</a><a href="catalog.html">Catalog</a></div>
-    <div><h4>Contact</h4><a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a><a href="index.html#quote">Request a quote</a><a href="''' + r7.CAP_URL + '''">Capability statement (PDF)</a></div>
+    <div><h4>Contact</h4><a data-f="emailLink" href="mailto:sales@signalitic.net">sales@signalitic.net</a><a href="index.html#quote">Request a quote</a><a href="''' + r7.CAP_URL + '''">Capability statement (PDF)</a></div>
   </div>
   %s
   <div class="fine"><span data-f="cardOnly">Visa and Mastercard purchase cards accepted on a secure invoice. </span>&copy; <span id="yr">2026</span> Signalitic Inc. Signalitic Inc is an independent commercial supplier and reseller. This is not a government website and Signalitic Inc is not affiliated with or endorsed by any government agency, university or manufacturer. Last updated <span data-f="updated">December 9, 2026</span>.</div>
@@ -186,7 +186,7 @@ def shop_form(prefill_item="", who_options=None, hint="Fill in what you have. A 
   <div class="send"><small id="rfqMsg" role="status">%s This opens a ready-to-send message in your email program. Nothing is stored on this site.</small>
     <button class="btn" type="submit">Compose quote email &rarr;</button></div>
   <div class="fallback" id="rfqFallback" hidden>
-    <p><strong>Email program did not open?</strong> Copy the text below and send it to <a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a>.</p>
+    <p><strong>Email program did not open?</strong> Copy the text below and send it to <a data-f="emailLink" href="mailto:sales@signalitic.net">sales@signalitic.net</a>.</p>
     <textarea id="rfqText" rows="9" readonly aria-label="Quote text to copy"></textarea>
     <button class="btn blue sm" type="button" id="rfqCopy">Copy RFQ text</button>
   </div>
@@ -196,7 +196,7 @@ def shop_form(prefill_item="", who_options=None, hint="Fill in what you have. A 
 def quote_section(heading="Request a quote", lede="Tell us what you need and where it goes. We send a firm line-item quote, with manufacturer and country of origin on each line."):
     return ('''<section id="quote" class="tint"><div class="wrap qgrid">
   <div class="qside rv"><span class="kick">Quote</span><h2 style="font-size:clamp(28px,3.4vw,40px)">%s</h2><p>%s</p>
-    <div class="direct"><p style="margin:14px 0 4px;font-weight:700">Or email us directly</p><a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a></div>
+    <div class="direct"><p style="margin:14px 0 4px;font-weight:700">Or email us directly</p><a data-f="emailLink" href="mailto:sales@signalitic.net">sales@signalitic.net</a></div>
     <p style="margin:12px 0 0"><a href="''' + r7.SAMPLE_URL + '''">See a sample quote</a></p></div>
   %s
 </div></section>''') % (heading, lede, shop_form())
@@ -619,7 +619,7 @@ def catalog_inner(data, crumb, h1, lede, placeholder, note, fine, lazy=None):
 
 <section class="cat-main"><div class="wrap">
   <p class="note cat-note">%s</p>
-  <noscript><p class="note warn"><strong>This catalog needs JavaScript.</strong> You can still email a list to <a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a> and we quote it.</p></noscript>
+  <noscript><p class="note warn"><strong>This catalog needs JavaScript.</strong> You can still email a list to <a data-f="emailLink" href="mailto:sales@signalitic.net">sales@signalitic.net</a> and we quote it.</p></noscript>
 
   <div class="cat-chips" id="catChips" role="group" aria-label="Product line"></div>
 
@@ -680,7 +680,7 @@ def catalog_inner(data, crumb, h1, lede, placeholder, note, fine, lazy=None):
       <p class="qp-msg" id="qMsg" role="status">This opens a ready-to-send message in your email program. Nothing is stored on this site, and your list stays in this browser.</p>
       <div class="qp-actions"><button class="btn" type="submit">Send for a quote &rarr;</button><button class="btn line sm" type="button" id="qClear">Clear list</button></div>
       <div class="fallback" id="qFallback" hidden>
-        <p><strong>Email program did not open?</strong> Copy the text below and send it to <a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a>.</p>
+        <p><strong>Email program did not open?</strong> Copy the text below and send it to <a data-f="emailLink" href="mailto:sales@signalitic.net">sales@signalitic.net</a>.</p>
         <textarea id="qText" rows="8" readonly aria-label="Quote text to copy"></textarea>
         <button class="btn blue sm" type="button" id="qCopy">Copy RFQ text</button>
       </div>
@@ -788,7 +788,7 @@ def fac_page():
 
 <section id="list"><div class="wrap qgrid">
   <div class="qside rv"><span class="kick">Send your dispenser list</span><h2 style="font-size:clamp(28px,3.4vw,40px)">Start with the list you already have</h2><p>Paste your dispenser list, can sizes or last month's order. We aim to quote by the next business day with a firm quote and a proposed standing order.</p>
-  <div class="direct"><p style="margin:14px 0 4px;font-weight:700">Or email it</p><a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a></div></div>
+  <div class="direct"><p style="margin:14px 0 4px;font-weight:700">Or email it</p><a data-f="emailLink" href="mailto:sales@signalitic.net">sales@signalitic.net</a></div></div>
   %s
 </div></section>
 </main>
@@ -801,7 +801,7 @@ def fac_page():
   <div class="cols">
     <div><div class="big">Signalitic Inc</div><p>Custodial and building supplies.<br><span data-f="location">Illinois, USA</span></p></div>
     <div><h4>Related</h4><a href="../shop/paper-products.html">Paper towels, tissue and dispensers</a><a href="../shop/janitorial.html">Janitorial and cleaning</a></div>
-    <div><h4>Contact</h4><a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a><a href="#list">Send your dispenser list</a><a href="''' + r7.CAP_URL + '''">Capability statement (PDF)</a></div>
+    <div><h4>Contact</h4><a data-f="emailLink" href="mailto:sales@signalitic.net">sales@signalitic.net</a><a href="#list">Send your dispenser list</a><a href="''' + r7.CAP_URL + '''">Capability statement (PDF)</a></div>
   </div>
   %s
   <div class="fine"><span data-f="cardOnly">Visa and Mastercard purchase cards accepted on a secure invoice. </span>&copy; <span id="yr">2026</span> Signalitic Inc. Signalitic Inc is an independent commercial supplier and reseller, not affiliated with or endorsed by any government agency, university or manufacturer. Last updated <span data-f="updated">December 9, 2026</span>.</div>
@@ -922,7 +922,7 @@ def primes_page():
 
 <section id="rfq" class="alt"><div class="wrap rfq">
   <div class="rfq-side"><div class="sec-num">04</div><h2>Request a quote</h2><p>Send the line items with the solicitation number, end customer and ship-to. We aim to quote by the next business day.</p>
-    <div class="direct"><span>Or email the RFQ directly</span><a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a></div></div>
+    <div class="direct"><span>Or email the RFQ directly</span><a data-f="emailLink" href="mailto:sales@signalitic.net">sales@signalitic.net</a></div></div>
   <form class="blank" id="rfqForm" novalidate>
     <div class="f"><label for="q-sol">A. Solicitation / RFQ number</label><input id="q-sol" name="sol"></div>
     <div class="f"><label for="q-agency">B. End customer</label><input id="q-agency" name="agency" placeholder="Agency and office"></div>
@@ -934,7 +934,7 @@ def primes_page():
     <div class="f"><label for="q-who">H. I am a</label><select id="q-who" name="who"><option value="">Select</option><option>Contracting officer or specialist</option><option>Purchase card holder or program office</option><option selected>Prime contractor or teaming partner</option><option>State or local buyer</option><option>University buyer</option><option>Other</option></select></div>
     <div class="f"><label for="q-fund">I. Funding</label><select id="q-fund" name="fund"><option value="">Select</option><option selected>Purchase order or contract</option><option data-f="cardOnly">Government purchase card</option><option>Not sure yet</option></select></div>
     <div class="send"><small id="rfqMsg" role="status">This opens a ready-to-send message in your email program. Nothing is stored on this site.</small><button class="btn signal" type="submit">Compose RFQ email &rarr;</button></div>
-    <div class="fallback" id="rfqFallback" hidden><p><strong>Email program did not open?</strong> Copy the text below and send it to <a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a>.</p>
+    <div class="fallback" id="rfqFallback" hidden><p><strong>Email program did not open?</strong> Copy the text below and send it to <a data-f="emailLink" href="mailto:sales@signalitic.net">sales@signalitic.net</a>.</p>
       <textarea id="rfqText" rows="9" readonly aria-label="RFQ text to copy"></textarea><button class="btn" type="button" id="rfqCopy">Copy RFQ text</button></div>
   </form>
 </div></section>
@@ -942,7 +942,7 @@ def primes_page():
 <footer><div class="wrap">
   <div><div class="big">SIGNALITIC INC</div><p>Commercial supplies for federal buyers and primes.<br><span data-f="location">Illinois, USA</span></p></div>
   <div><h4>Site</h4><a href="../">Federal site</a><a href="../capability-statement.html">Capability statement</a></div>
-  <div><h4>Contact</h4><a data-f="emailLink" href="mailto:signalitic@gmail.com">signalitic@gmail.com</a><a href="#rfq">Request a quote</a></div>
+  <div><h4>Contact</h4><a data-f="emailLink" href="mailto:sales@signalitic.net">sales@signalitic.net</a><a href="#rfq">Request a quote</a></div>
   <div class="fine">%s<br><span data-f="cardOnly">Visa and Mastercard purchase cards accepted on a secure invoice. </span>&copy; <span id="yr">2026</span> Signalitic Inc. This is not a government website and Signalitic Inc is not affiliated with or endorsed by any U.S. government agency. Last updated <span data-f="updated">December 9, 2026</span>.</div>
 </div></footer>
 <script src="../config.js"></script>

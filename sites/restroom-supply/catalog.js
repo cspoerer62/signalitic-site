@@ -7,7 +7,7 @@
   if (!dataEl) return;
   var D = JSON.parse(dataEl.textContent);
   var C = window.SIGNALITIC || {};
-  var EMAIL = C.email || "signalitic@gmail.com";
+  var EMAIL = C.email || "sales@signalitic.net";
   var PAGE = 48;
   var STORE = "signalitic.catalog.quote.v1";
 
