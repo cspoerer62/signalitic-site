@@ -6,9 +6,9 @@ To change a domain (for example when a candidate is bought, or a different one i
     3. python sites.py          (the sector sites, their links and CNAME.example files)
     4. python build.py sites    and  python build.py <changed pages>   (inline and prerender)
 
-Status: federal and shop are owned. signalitic.store and signalitic.online are owned and unused: they will redirect to the shop.
-The three sector domains are candidates and are not bought yet: no page links to a domain with owned=False.
-Set owned=True the day one is bought and the links come back on the next rebuild.
+Status (2026-12-10): signalitic.net is the GitHub Pages home (federal root; the shop is its /shop/ folder).
+signalitic.info, .shop, .store, .online forward to it at GoDaddy; forwarding drops paths, so no page links them.
+The three sector domains were bought 2026-12-10 and each is its own GitHub Pages repo (deploy_sectors.sh).
 """
 import io, os, re
 
@@ -16,14 +16,14 @@ here = os.path.dirname(os.path.abspath(__file__))
 
 DOMAINS = {
     # key               domain                          link text used in the "Other ways to buy" rows
-    "federal":          dict(domain="signalitic.info",              label="Federal contracting officers", owned=True),
-    "shop":             dict(domain="signalitic.shop",              label="Office & campus", owned=True),
-    "paper-janitorial": dict(domain="bulkpapersupply.com",          label="Paper & janitorial supply", owned=False),   # candidate
-    "restroom-supply":  dict(domain="restroomsupplydirect.com",     label="Restroom supply", owned=False),             # candidate
-    "safety-ppe":       dict(domain="workplacesafetysupply.com",    label="Safety & PPE supply", owned=False),         # candidate
+    "federal":          dict(domain="signalitic.net",               label="Federal contracting officers", owned=True),
+    "shop":             dict(domain="signalitic.net/shop",          label="Office & campus", owned=True),
+    "paper-janitorial": dict(domain="bulkpapersupply.com",          label="Paper & janitorial supply", owned=True),   # bought 2026-12-10 GoDaddy order 4240149489
+    "restroom-supply":  dict(domain="restroomsupplydirect.com",     label="Restroom supply", owned=True),   # bought 2026-12-10 GoDaddy order 4240149489
+    "safety-ppe":       dict(domain="workplacesafetysupply.com",    label="Safety & PPE supply", owned=True),   # bought 2026-12-10 GoDaddy order 4240149489
 }
 SECTOR_KEYS = ("paper-janitorial", "restroom-supply", "safety-ppe")     # one generated site each (sites.py)
-REDIRECTS = {"signalitic.store": "shop", "signalitic.online": "shop"}   # owned, unused: point them at the shop in the registrar
+REDIRECTS = {"signalitic.info": "federal", "signalitic.shop": "shop", "signalitic.store": "shop", "signalitic.online": "shop"}   # GoDaddy 301 forwarding set 2026-12-10 (forwarding drops paths, so pages never link these)
 
 
 def domain(key):
