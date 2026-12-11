@@ -18,9 +18,9 @@ DOMAINS = {
     # key               domain                          link text used in the "Other ways to buy" rows
     "federal":          dict(domain="signalitic.net",               label="Federal contracting officers", owned=True),
     "shop":             dict(domain="signalitic.net/shop",          label="Office & campus", owned=True),
-    "paper-janitorial": dict(domain="bulkpapersupply.com",          label="Paper & janitorial supply", owned=True),   # bought 2026-12-10 GoDaddy order 4240149489
-    "restroom-supply":  dict(domain="restroomsupplydirect.com",     label="Restroom supply", owned=True),   # bought 2026-12-10 GoDaddy order 4240149489
-    "safety-ppe":       dict(domain="workplacesafetysupply.com",    label="Safety & PPE supply", owned=True),   # bought 2026-12-10 GoDaddy order 4240149489
+    "paper-janitorial": dict(domain="bulkpapersupply.com",          label="Paper & janitorial supply", owned=False),   # bought 2026-12-10 order 4240149489; False until DNS resolves + https OK, then True + rebuild
+    "restroom-supply":  dict(domain="restroomsupplydirect.com",     label="Restroom supply", owned=False),   # bought 2026-12-10 order 4240149489; False until DNS resolves + https OK, then True + rebuild
+    "safety-ppe":       dict(domain="workplacesafetysupply.com",    label="Safety & PPE supply", owned=False),   # bought 2026-12-10 order 4240149489; False until DNS resolves + https OK, then True + rebuild
 }
 SECTOR_KEYS = ("paper-janitorial", "restroom-supply", "safety-ppe")     # one generated site each (sites.py)
 REDIRECTS = {"signalitic.info": "federal", "signalitic.shop": "shop", "signalitic.store": "shop", "signalitic.online": "shop"}   # GoDaddy 301 forwarding set 2026-12-10 (forwarding drops paths, so pages never link these)
