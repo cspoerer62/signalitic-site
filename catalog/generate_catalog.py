@@ -393,6 +393,31 @@ for nm, typ, form, size, cs, kw, br in chem:
     I("chemicals", nm, sp, "CS", f"{cs}/case" if cs > 1 else "1 each", kw + ["cleaner", "cleaning chemical"], sds=True, brands=br or None,
       ao=(typ in ("glass cleaner",)))
 
+# ---------------------------------------------------------------- WINTER (added 12-11: buyers order these Dec-Feb)
+for nm, typ, form, kw, br in [
+    ("Ice melter, rock salt (sodium chloride), 50 lb bag", "ice melt", "crystals", ["ICE MELT", "rock salt", "road salt", "deicer"], ["Morton"]),
+    ("Ice melter, magnesium chloride, pet and concrete friendlier, 50 lb bag", "ice melt", "pellets", ["ICE MELT", "pet safe ice melt", "magnesium chloride", "deicer"], []),
+    ("Ice melter, calcium chloride flake, 50 lb bag", "ice melt", "flake", ["ICE MELT", "calcium chloride", "deicer", "snow melt"], []),
+]:
+    I("chemicals", nm, {"product_type": typ, "form": form, "container_size": "50 lb", "case_pack": 1}, "CS", "1 each",
+      kw + ["winter", "sidewalk", "entrance"], sds=True, brands=br or None)
+I("mops-brooms", "Snow shovel, 24 in poly blade, D-grip handle",
+  {"type": "snow shovel", "blade": "poly", "blade_width_in": 24, "handle": "D-grip"}, "EA", "1 each",
+  ["SHOVEL,SNOW", "snow shovel", "winter", "sidewalk"])
+I("mops-brooms", "Snow pusher, 36 in poly blade, steel handle",
+  {"type": "snow pusher", "blade": "poly", "blade_width_in": 36}, "EA", "1 each",
+  ["SHOVEL,SNOW", "snow pusher", "snow plow shovel", "winter"])
+I("mops-brooms", "Ice scraper, 7 in steel blade, long handle",
+  {"type": "ice scraper", "blade": "steel", "blade_width_in": 7}, "EA", "1 each",
+  ["SCRAPER,ICE", "ice chopper", "sidewalk scraper", "winter"])
+I("mops-brooms", "Ice melt spreader, handheld broadcast",
+  {"type": "spreader", "capacity": "handheld"}, "EA", "1 each",
+  ["SPREADER", "salt spreader", "ice melt spreader", "winter"])
+for sz in ("3 x 5 ft", "4 x 6 ft", "3 x 10 ft"):
+    I("floor-care", f"Entrance mat, scraper/wiper carpet, {sz}, vinyl backing",
+      {"type": "entrance mat", "surface": "scraper/wiper carpet", "size": sz, "backing": "vinyl"}, "EA", "1 each",
+      ["MAT,FLOOR", "entrance mat", "walk-off mat", "door mat", "winter"])
+
 # ---------------------------------------------------------------- MOPS / BROOMS
 for nm, kind, fib, wt, sz, extra in [
     ("Wet mop head, cut-end, cotton blend, 16 oz, white, large, 12/case", "cut-end", "cotton/rayon blend", "16 oz", "large", "12"),
@@ -1640,14 +1665,17 @@ CAPS = {"paper-towels": 14, "toilet-tissue": 10, "facial-napkins": 8, "dispenser
         "wrenches-sockets": 8, "screwdrivers-pliers": 9, "hammers-striking": 6, "measuring-cutting": 10, "tool-sets": 5, "shop-consumables": 12,
         "disposables": 8, "food-wraps": 6, "dog-food": 5, "kennel": 4}
 _by = {}
+_keep = [_it for _it in ITEMS if "winter" in _it["keywords"]]   # seasonal items added 12-11 are never sampled out by the caps
 for _it in ITEMS:
-    _by.setdefault(_it["subcategory"], []).append(_it)
+    if "winter" not in _it["keywords"]:
+        _by.setdefault(_it["subcategory"], []).append(_it)
 ITEMS[:] = []
 for _s, _lst in _by.items():
     _cap = CAPS.get(_s)
     if _cap and len(_lst) > _cap:
         _lst = [_lst[int(i * len(_lst) / _cap)] for i in range(_cap)]
     ITEMS.extend(_lst)
+ITEMS.extend(_keep)
 
 ALL4 = ["federal_card", "campus", "facilities", "state_local"]
 AO_SUBS = {"paper-towels", "toilet-tissue", "trash-liners", "chemicals", "mops-brooms", "cloths-sponges", "copy-paper",
@@ -1703,4 +1731,5 @@ ITEMS.sort(key=lambda it: (cat_order[it["category"]], sub_order[it["subcategory"
 out = {"version": "1.0.0", "updated": "2026-12-09", "icons": ICONS, "categories": cats_out, "items": ITEMS}
 with open(os.path.join(HERE, "catalog.json"), "w", encoding="utf-8") as f:
     json.dump(out, f, indent=1, ensure_ascii=False)
+assert "666" not in str(len(ITEMS)), "item count contains 666 (Carl 12-11): add or drop an item"
 print("items:", len(ITEMS))

@@ -3780,6 +3780,120 @@
    ]
   },
   {
+   "id": "ice-melter-rock-salt-sodium-chloride-50-lb-bag",
+   "category": "janitorial",
+   "subcategory": "chemicals",
+   "name": "Ice melter, rock salt (sodium chloride), 50 lb bag",
+   "specs": {
+    "product_type": "ice melt",
+    "form": "crystals",
+    "container_size": "50 lb",
+    "case_pack": 1
+   },
+   "unit": "CS",
+   "pack": "1 each",
+   "keywords": [
+    "ICE MELT",
+    "rock salt",
+    "road salt",
+    "deicer",
+    "winter",
+    "sidewalk",
+    "entrance"
+   ],
+   "psc": "7930",
+   "naics": "424690",
+   "sds": true,
+   "common_brands": [
+    "Morton"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "abilityone_note": true,
+   "abilityone_check": true,
+   "lead_for": [
+    "facilities",
+    "federal_card"
+   ]
+  },
+  {
+   "id": "ice-melter-magnesium-chloride-pet-and-concrete-friendlier-50-lb-bag",
+   "category": "janitorial",
+   "subcategory": "chemicals",
+   "name": "Ice melter, magnesium chloride, pet and concrete friendlier, 50 lb bag",
+   "specs": {
+    "product_type": "ice melt",
+    "form": "pellets",
+    "container_size": "50 lb",
+    "case_pack": 1
+   },
+   "unit": "CS",
+   "pack": "1 each",
+   "keywords": [
+    "ICE MELT",
+    "pet safe ice melt",
+    "magnesium chloride",
+    "deicer",
+    "winter",
+    "sidewalk",
+    "entrance"
+   ],
+   "psc": "7930",
+   "naics": "424690",
+   "sds": true,
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "abilityone_note": true,
+   "abilityone_check": true,
+   "lead_for": [
+    "facilities",
+    "federal_card"
+   ]
+  },
+  {
+   "id": "ice-melter-calcium-chloride-flake-50-lb-bag",
+   "category": "janitorial",
+   "subcategory": "chemicals",
+   "name": "Ice melter, calcium chloride flake, 50 lb bag",
+   "specs": {
+    "product_type": "ice melt",
+    "form": "flake",
+    "container_size": "50 lb",
+    "case_pack": 1
+   },
+   "unit": "CS",
+   "pack": "1 each",
+   "keywords": [
+    "ICE MELT",
+    "calcium chloride",
+    "deicer",
+    "snow melt",
+    "winter",
+    "sidewalk",
+    "entrance"
+   ],
+   "psc": "7930",
+   "naics": "424690",
+   "sds": true,
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "abilityone_note": true,
+   "abilityone_check": true,
+   "lead_for": [
+    "facilities",
+    "federal_card"
+   ]
+  },
+  {
    "id": "wet-mop-head-cut-end-cotton-blend-16-oz-white-large-12-case",
    "category": "janitorial",
    "subcategory": "mops-brooms",
@@ -4221,6 +4335,134 @@
    ]
   },
   {
+   "id": "snow-shovel-24-in-poly-blade-d-grip-handle",
+   "category": "janitorial",
+   "subcategory": "mops-brooms",
+   "name": "Snow shovel, 24 in poly blade, D-grip handle",
+   "specs": {
+    "type": "snow shovel",
+    "blade": "poly",
+    "blade_width_in": 24,
+    "handle": "D-grip"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SHOVEL,SNOW",
+    "snow shovel",
+    "winter",
+    "sidewalk"
+   ],
+   "psc": "7920",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "abilityone_note": true,
+   "abilityone_check": true,
+   "lead_for": [
+    "facilities",
+    "federal_card"
+   ]
+  },
+  {
+   "id": "snow-pusher-36-in-poly-blade-steel-handle",
+   "category": "janitorial",
+   "subcategory": "mops-brooms",
+   "name": "Snow pusher, 36 in poly blade, steel handle",
+   "specs": {
+    "type": "snow pusher",
+    "blade": "poly",
+    "blade_width_in": 36
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SHOVEL,SNOW",
+    "snow pusher",
+    "snow plow shovel",
+    "winter"
+   ],
+   "psc": "7920",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "abilityone_note": true,
+   "abilityone_check": true,
+   "lead_for": [
+    "facilities",
+    "federal_card"
+   ]
+  },
+  {
+   "id": "ice-scraper-7-in-steel-blade-long-handle",
+   "category": "janitorial",
+   "subcategory": "mops-brooms",
+   "name": "Ice scraper, 7 in steel blade, long handle",
+   "specs": {
+    "type": "ice scraper",
+    "blade": "steel",
+    "blade_width_in": 7
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SCRAPER,ICE",
+    "ice chopper",
+    "sidewalk scraper",
+    "winter"
+   ],
+   "psc": "7920",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "abilityone_note": true,
+   "abilityone_check": true,
+   "lead_for": [
+    "facilities",
+    "federal_card"
+   ]
+  },
+  {
+   "id": "ice-melt-spreader-handheld-broadcast",
+   "category": "janitorial",
+   "subcategory": "mops-brooms",
+   "name": "Ice melt spreader, handheld broadcast",
+   "specs": {
+    "type": "spreader",
+    "capacity": "handheld"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "SPREADER",
+    "salt spreader",
+    "ice melt spreader",
+    "winter"
+   ],
+   "psc": "7920",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "abilityone_note": true,
+   "abilityone_check": true,
+   "lead_for": [
+    "facilities",
+    "federal_card"
+   ]
+  },
+  {
    "id": "upright-vacuum-commercial-12-to-15-in-bagged-hepa-filtration",
    "category": "janitorial",
    "subcategory": "floor-care",
@@ -4427,6 +4669,102 @@
     "Rubbermaid",
     "Cortina"
    ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus"
+   ]
+  },
+  {
+   "id": "entrance-mat-scraper-wiper-carpet-3-x-5-ft-vinyl-backing",
+   "category": "janitorial",
+   "subcategory": "floor-care",
+   "name": "Entrance mat, scraper/wiper carpet, 3 x 5 ft, vinyl backing",
+   "specs": {
+    "type": "entrance mat",
+    "surface": "scraper/wiper carpet",
+    "size": "3 x 5 ft",
+    "backing": "vinyl"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "MAT,FLOOR",
+    "entrance mat",
+    "walk-off mat",
+    "door mat",
+    "winter"
+   ],
+   "psc": "7910",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus"
+   ]
+  },
+  {
+   "id": "entrance-mat-scraper-wiper-carpet-4-x-6-ft-vinyl-backing",
+   "category": "janitorial",
+   "subcategory": "floor-care",
+   "name": "Entrance mat, scraper/wiper carpet, 4 x 6 ft, vinyl backing",
+   "specs": {
+    "type": "entrance mat",
+    "surface": "scraper/wiper carpet",
+    "size": "4 x 6 ft",
+    "backing": "vinyl"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "MAT,FLOOR",
+    "entrance mat",
+    "walk-off mat",
+    "door mat",
+    "winter"
+   ],
+   "psc": "7910",
+   "naics": "423850",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "facilities",
+    "campus"
+   ]
+  },
+  {
+   "id": "entrance-mat-scraper-wiper-carpet-3-x-10-ft-vinyl-backing",
+   "category": "janitorial",
+   "subcategory": "floor-care",
+   "name": "Entrance mat, scraper/wiper carpet, 3 x 10 ft, vinyl backing",
+   "specs": {
+    "type": "entrance mat",
+    "surface": "scraper/wiper carpet",
+    "size": "3 x 10 ft",
+    "backing": "vinyl"
+   },
+   "unit": "EA",
+   "pack": "1 each",
+   "keywords": [
+    "MAT,FLOOR",
+    "entrance mat",
+    "walk-off mat",
+    "door mat",
+    "winter"
+   ],
+   "psc": "7910",
+   "naics": "423850",
    "image": null,
    "mfr": null,
    "mfr_part": null,
