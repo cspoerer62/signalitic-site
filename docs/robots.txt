@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /sample-quote.html
+
+Sitemap: https://signalitic.net/sitemap.xml

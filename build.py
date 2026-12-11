@@ -29,6 +29,35 @@ PDF = "Signalitic-Capability-Statement.pdf"
 rd = lambda n: io.open(os.path.join(here, n), encoding="utf-8").read()
 
 
+SITE = "https://signalitic.net/"
+FAVICON_SVG = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='9' fill='#061B33'/>"
+               "<rect x='8' y='24' width='8' height='8' fill='#C93F12'/>"
+               "<path d='M8 17a15 15 0 0 1 15 15M8 9a23 23 0 0 1 23 23' fill='none' stroke='#FFC21A' stroke-width='4'/></svg>")
+
+
+def write_seo_files():
+    """robots.txt, sitemap.xml (every built page plus the capability PDF) and favicon.svg (N12, 2026-12-10)."""
+    import datetime
+    today = datetime.date.today().isoformat()
+    urls = []
+    for page in list(PAGES):
+        if not os.path.exists(os.path.join(docs, page)):
+            continue
+        u = SITE + (page[:-len("index.html")] if page.endswith("index.html") else page)
+        if u not in urls:
+            urls.append(u)
+    if os.path.exists(os.path.join(docs, "Signalitic-Capability-Statement.pdf")):
+        urls.append(SITE + "Signalitic-Capability-Statement.pdf")
+    xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    xml += ["  <url><loc>%s</loc><lastmod>%s</lastmod></url>" % (u, today) for u in urls]
+    xml.append("</urlset>")
+    io.open(os.path.join(docs, "sitemap.xml"), "w", encoding="utf-8", newline="\n").write("\n".join(xml) + "\n")
+    io.open(os.path.join(docs, "robots.txt"), "w", encoding="utf-8", newline="\n").write(
+        "User-agent: *\nAllow: /\nDisallow: /sample-quote.html\n\nSitemap: %ssitemap.xml\n" % SITE)
+    io.open(os.path.join(docs, "favicon.svg"), "w", encoding="utf-8", newline="\n").write(FAVICON_SVG + "\n")
+    print("seo        sitemap.xml (%d urls), robots.txt, favicon.svg" % len(urls))
+
+
 def inline():
     css, cfg, app = rd("styles.css"), rd("config.js"), rd("app.js")
     os.makedirs(docs, exist_ok=True)
@@ -52,6 +81,7 @@ def inline():
     if "shop/catalog.html" in PAGES and os.path.exists(rest):
         shutil.copyfile(rest, os.path.join(docs, "shop", "catalog-rest.json"))
     io.open(os.path.join(docs, ".nojekyll"), "w").write("")
+    write_seo_files()
 
 
 def site_slugs(only=None):
