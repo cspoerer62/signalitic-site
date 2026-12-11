@@ -563,6 +563,16 @@ for nm, sp, kw, br in [
     ("Shower cap, disposable, 100/box", {"count": 100, "material": "polyethylene"}, ["CAP,SHOWER", "shower cap"], []),
     ("Washcloth, disposable, dry, 500/case", {"type": "disposable", "case_pack": 500}, ["WASHCLOTH", "wash cloth disposable"], []),
     ("Nail clipper, stainless steel, 12/box", {"material": "stainless steel", "box": 12}, ["CLIPPER,NAIL", "nail clipper"], []),
+    # patient toiletries (added 12-11: hospitals, nursing homes, shelters)
+    ("Patient admission kit: toothbrush, toothpaste, mouthwash, comb, lotion, deodorant, in bag, 50/case", {"contents": "toothbrush, toothpaste, mouthwash, comb, lotion, deodorant", "kit": True, "case_pack": 50}, ["KIT,HYGIENE", "admission kit", "patient kit", "toiletry kit", "patient", "hospital"], ["Medline", "Dynarex"]),
+    ("Shampoo, travel size, 0.75-1 oz bottle, 288/case", {"size": "0.75-1 oz", "case_pack": 288}, ["SHAMPOO", "travel shampoo", "patient", "hospital"], ["Freshmint", "Medline"]),
+    ("Body wash and shampoo, 2 oz travel bottle, 96/case", {"size": "2 oz", "case_pack": 96}, ["SHAMPOO", "body wash", "patient", "hospital"], ["Medline", "McKesson"]),
+    ("Body lotion, 2-4 oz bottle, 96/case", {"size": "2-4 oz", "case_pack": 96}, ["LOTION", "patient lotion", "skin care", "patient", "hospital"], ["Medline", "Dynarex"]),
+    ("No-rinse bathing wipes, 8 per pack, 30 packs/case", {"type": "no-rinse bathing cloth", "per_pack": 8, "case_pack": 30}, ["WIPES,BATHING", "bath wipes", "patient bathing", "patient", "hospital"], ["Medline", "Sage"]),
+    ("Denture cup with lid, 8 oz, 250/case", {"size": "8 oz", "lid": True, "case_pack": 250}, ["CUP,DENTURE", "denture cup", "patient", "hospital"], ["Medline", "Dynarex"]),
+    ("Mouthwash, alcohol-free, 4 oz travel bottle, 48/case", {"size": "4 oz", "case_pack": 48}, ["MOUTHWASH", "mouth rinse", "patient", "hospital"], ["Freshmint", "Medline"]),
+    ("Deodorant, travel size, 0.5 oz, 144/case", {"form": "solid stick", "size": "0.5 oz", "case_pack": 144}, ["DEODORANT", "travel deodorant", "patient", "hospital"], ["Freshmint", "Dynarex"]),
+    ("Non-skid patient slipper socks, one size, 48 pairs/case", {"type": "slipper sock", "tread": "non-skid", "case_pack": 48}, ["SOCKS,SLIPPER", "non-skid socks", "patient socks", "patient", "hospital"], ["Medline"]),
 ]:
     I("personal-care", nm, sp, "CS" if "case" in nm else "BX" if "/box" in nm else "KT" if "kit" in nm.lower() else "CS", nm.split(",")[-1].strip() if "/" in nm.split(",")[-1] else "1 each", kw, psc="8520" if any(x in nm for x in ("Toothbrush", "Toothpaste", "Mouthwash", "floss", "Shaving", "razor", "Deodorant")) else "8530",
       sds=any(x in nm for x in ("Mouthwash", "Shaving cream", "Sunscreen")), brands=br or None)
@@ -1658,7 +1668,7 @@ for nm, sp, kw in [
 # raise a cap (or set to None) to publish more of that subcategory.
 CAPS = {"paper-towels": 14, "toilet-tissue": 10, "facial-napkins": 8, "dispensers": 8, "trash-liners": 14, "chemicals": 20,
         "mops-brooms": 12, "floor-care": 6, "carts-containers": 6, "cloths-sponges": 5,
-        "soap-sanitizer": 8, "personal-care": 8, "breakroom": 8,
+        "soap-sanitizer": 8, "personal-care": 40, "breakroom": 8,
         "copy-paper": 10, "writing": 12, "filing": 10, "labels-envelopes": 8, "desk-supplies": 12, "notebooks-forms": 8,
         "toner": 12, "furniture": 8, "boxes": 10, "tape-wrap": 9, "mailers-bags": 10, "cushioning": 6,
         "exam-gloves": 5, "alkaline-lithium": 10, "rechargeable": 6, "led-lamps": 10, "fixtures": 6, "cords-power": 5,

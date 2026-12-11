@@ -7805,6 +7805,37 @@
    ]
   },
   {
+   "id": "toothbrush-adult-soft-bristle-individually-wrapped-144-case",
+   "category": "hygiene",
+   "subcategory": "personal-care",
+   "name": "Toothbrush, adult, soft bristle, individually wrapped, 144/case",
+   "specs": {
+    "bristle": "soft",
+    "size": "adult",
+    "case_pack": 144
+   },
+   "unit": "CS",
+   "pack": "144/case",
+   "keywords": [
+    "TOOTHBRUSH"
+   ],
+   "psc": "8520",
+   "naics": "424210",
+   "common_brands": [
+    "Oral-B",
+    "Colgate"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local"
+   ]
+  },
+  {
    "id": "toothpaste-fluoride-4-6-oz-tube-24-case",
    "category": "hygiene",
    "subcategory": "personal-care",
@@ -7820,6 +7851,39 @@
     "DENTIFRICE",
     "TOOTHPASTE",
     "toothpaste"
+   ],
+   "psc": "8520",
+   "naics": "424210",
+   "common_brands": [
+    "Colgate",
+    "Crest"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local"
+   ]
+  },
+  {
+   "id": "toothpaste-fluoride-0-85-oz-travel-tube-144-case",
+   "category": "hygiene",
+   "subcategory": "personal-care",
+   "name": "Toothpaste, fluoride, 0.85 oz travel tube, 144/case",
+   "specs": {
+    "type": "fluoride",
+    "size": "0.85 oz",
+    "case_pack": 144
+   },
+   "unit": "CS",
+   "pack": "144/case",
+   "keywords": [
+    "DENTIFRICE",
+    "TOOTHPASTE",
+    "travel toothpaste"
    ],
    "psc": "8520",
    "naics": "424210",
@@ -7870,6 +7934,71 @@
    ]
   },
   {
+   "id": "dental-floss-waxed-50-yd-144-case",
+   "category": "hygiene",
+   "subcategory": "personal-care",
+   "name": "Dental floss, waxed, 50 yd, 144/case",
+   "specs": {
+    "length_yd": 50,
+    "waxed": true,
+    "case_pack": 144
+   },
+   "unit": "CS",
+   "pack": "144/case",
+   "keywords": [
+    "FLOSS,DENTAL",
+    "dental floss"
+   ],
+   "psc": "8520",
+   "naics": "424210",
+   "common_brands": [
+    "Oral-B",
+    "Glide"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local"
+   ]
+  },
+  {
+   "id": "deodorant-stick-antiperspirant-2-6-2-7-oz-12-case",
+   "category": "hygiene",
+   "subcategory": "personal-care",
+   "name": "Deodorant stick, antiperspirant, 2.6-2.7 oz, 12/case",
+   "specs": {
+    "form": "solid stick",
+    "size": "2.6-2.7 oz",
+    "case_pack": 12
+   },
+   "unit": "CS",
+   "pack": "12/case",
+   "keywords": [
+    "DEODORANT",
+    "antiperspirant"
+   ],
+   "psc": "8520",
+   "naics": "424210",
+   "common_brands": [
+    "Dial",
+    "Degree",
+    "Secret"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local"
+   ]
+  },
+  {
    "id": "disposable-razor-twin-blade-100-case",
    "category": "hygiene",
    "subcategory": "personal-care",
@@ -7902,6 +8031,40 @@
    ]
   },
   {
+   "id": "shaving-cream-11-oz-aerosol-12-case",
+   "category": "hygiene",
+   "subcategory": "personal-care",
+   "name": "Shaving cream, 11 oz aerosol, 12/case",
+   "specs": {
+    "form": "aerosol foam",
+    "size": "11 oz",
+    "case_pack": 12
+   },
+   "unit": "CS",
+   "pack": "12/case",
+   "keywords": [
+    "SHAVING CREAM",
+    "shave cream",
+    "shaving foam"
+   ],
+   "psc": "8520",
+   "naics": "424210",
+   "sds": true,
+   "common_brands": [
+    "Barbasol",
+    "Gillette"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local"
+   ]
+  },
+  {
    "id": "comb-plastic-7-in-12-dozen",
    "category": "hygiene",
    "subcategory": "personal-care",
@@ -7918,6 +8081,37 @@
    ],
    "psc": "8530",
    "naics": "424210",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local"
+   ]
+  },
+  {
+   "id": "lip-balm-spf-15-12-box",
+   "category": "hygiene",
+   "subcategory": "personal-care",
+   "name": "Lip balm, SPF 15, 12/box",
+   "specs": {
+    "spf": 15,
+    "box": 12
+   },
+   "unit": "BX",
+   "pack": "12/box",
+   "keywords": [
+    "LIP BALM",
+    "chapstick"
+   ],
+   "psc": "8530",
+   "naics": "424210",
+   "common_brands": [
+    "ChapStick",
+    "Carmex"
+   ],
    "image": null,
    "mfr": null,
    "mfr_part": null,
@@ -7962,6 +8156,70 @@
    ]
   },
   {
+   "id": "sanitary-napkins-maxi-pad-250-case",
+   "category": "hygiene",
+   "subcategory": "personal-care",
+   "name": "Sanitary napkins, maxi pad, 250/case",
+   "specs": {
+    "form": "pad",
+    "case_pack": 250
+   },
+   "unit": "CS",
+   "pack": "250/case",
+   "keywords": [
+    "SANITARY NAPKIN",
+    "feminine pads",
+    "maxi pad"
+   ],
+   "psc": "8530",
+   "naics": "424210",
+   "common_brands": [
+    "Always",
+    "Kotex"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local"
+   ]
+  },
+  {
+   "id": "tampons-regular-500-case",
+   "category": "hygiene",
+   "subcategory": "personal-care",
+   "name": "Tampons, regular, 500/case",
+   "specs": {
+    "form": "tampon",
+    "size": "regular",
+    "case_pack": 500
+   },
+   "unit": "CS",
+   "pack": "500/case",
+   "keywords": [
+    "TAMPON",
+    "feminine hygiene"
+   ],
+   "psc": "8530",
+   "naics": "424210",
+   "common_brands": [
+    "Tampax",
+    "Playtex"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local"
+   ]
+  },
+  {
    "id": "cotton-swabs-500-count-box-24-case",
    "category": "hygiene",
    "subcategory": "personal-care",
@@ -7993,6 +8251,36 @@
    ]
   },
   {
+   "id": "hygiene-kit-men-s-or-women-s-in-bag-toothbrush-toothpaste-soap-comb-razor-shaving-cream-de",
+   "category": "hygiene",
+   "subcategory": "personal-care",
+   "name": "Hygiene kit, men's or women's, in bag: toothbrush, toothpaste, soap, comb, razor, shaving cream, deodorant",
+   "specs": {
+    "contents": "toothbrush, toothpaste, soap, comb, razor, shaving cream, deodorant",
+    "kit": true
+   },
+   "unit": "KT",
+   "pack": "1 each",
+   "keywords": [
+    "KIT,HYGIENE",
+    "hygiene kit",
+    "toiletry kit",
+    "personal hygiene kit",
+    "comfort kit"
+   ],
+   "psc": "8520",
+   "naics": "424210",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local"
+   ]
+  },
+  {
    "id": "shower-cap-disposable-100-box",
    "category": "hygiene",
    "subcategory": "personal-care",
@@ -8009,6 +8297,367 @@
    ],
    "psc": "8530",
    "naics": "424210",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local"
+   ]
+  },
+  {
+   "id": "washcloth-disposable-dry-500-case",
+   "category": "hygiene",
+   "subcategory": "personal-care",
+   "name": "Washcloth, disposable, dry, 500/case",
+   "specs": {
+    "type": "disposable",
+    "case_pack": 500
+   },
+   "unit": "CS",
+   "pack": "500/case",
+   "keywords": [
+    "WASHCLOTH",
+    "wash cloth disposable"
+   ],
+   "psc": "8530",
+   "naics": "424210",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local"
+   ]
+  },
+  {
+   "id": "nail-clipper-stainless-steel-12-box",
+   "category": "hygiene",
+   "subcategory": "personal-care",
+   "name": "Nail clipper, stainless steel, 12/box",
+   "specs": {
+    "material": "stainless steel",
+    "box": 12
+   },
+   "unit": "BX",
+   "pack": "12/box",
+   "keywords": [
+    "CLIPPER,NAIL",
+    "nail clipper"
+   ],
+   "psc": "8530",
+   "naics": "424210",
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local"
+   ]
+  },
+  {
+   "id": "patient-admission-kit-toothbrush-toothpaste-mouthwash-comb-lotion-deodorant-in-bag-50-case",
+   "category": "hygiene",
+   "subcategory": "personal-care",
+   "name": "Patient admission kit: toothbrush, toothpaste, mouthwash, comb, lotion, deodorant, in bag, 50/case",
+   "specs": {
+    "contents": "toothbrush, toothpaste, mouthwash, comb, lotion, deodorant",
+    "kit": true,
+    "case_pack": 50
+   },
+   "unit": "CS",
+   "pack": "50/case",
+   "keywords": [
+    "KIT,HYGIENE",
+    "admission kit",
+    "patient kit",
+    "toiletry kit",
+    "patient",
+    "hospital"
+   ],
+   "psc": "8530",
+   "naics": "424210",
+   "common_brands": [
+    "Medline",
+    "Dynarex"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local"
+   ]
+  },
+  {
+   "id": "shampoo-travel-size-0-75-1-oz-bottle-288-case",
+   "category": "hygiene",
+   "subcategory": "personal-care",
+   "name": "Shampoo, travel size, 0.75-1 oz bottle, 288/case",
+   "specs": {
+    "size": "0.75-1 oz",
+    "case_pack": 288
+   },
+   "unit": "CS",
+   "pack": "288/case",
+   "keywords": [
+    "SHAMPOO",
+    "travel shampoo",
+    "patient",
+    "hospital"
+   ],
+   "psc": "8530",
+   "naics": "424210",
+   "common_brands": [
+    "Freshmint",
+    "Medline"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local"
+   ]
+  },
+  {
+   "id": "body-wash-and-shampoo-2-oz-travel-bottle-96-case",
+   "category": "hygiene",
+   "subcategory": "personal-care",
+   "name": "Body wash and shampoo, 2 oz travel bottle, 96/case",
+   "specs": {
+    "size": "2 oz",
+    "case_pack": 96
+   },
+   "unit": "CS",
+   "pack": "96/case",
+   "keywords": [
+    "SHAMPOO",
+    "body wash",
+    "patient",
+    "hospital"
+   ],
+   "psc": "8530",
+   "naics": "424210",
+   "common_brands": [
+    "Medline",
+    "McKesson"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local"
+   ]
+  },
+  {
+   "id": "body-lotion-2-4-oz-bottle-96-case",
+   "category": "hygiene",
+   "subcategory": "personal-care",
+   "name": "Body lotion, 2-4 oz bottle, 96/case",
+   "specs": {
+    "size": "2-4 oz",
+    "case_pack": 96
+   },
+   "unit": "CS",
+   "pack": "96/case",
+   "keywords": [
+    "LOTION",
+    "patient lotion",
+    "skin care",
+    "patient",
+    "hospital"
+   ],
+   "psc": "8530",
+   "naics": "424210",
+   "common_brands": [
+    "Medline",
+    "Dynarex"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local"
+   ]
+  },
+  {
+   "id": "no-rinse-bathing-wipes-8-per-pack-30-packs-case",
+   "category": "hygiene",
+   "subcategory": "personal-care",
+   "name": "No-rinse bathing wipes, 8 per pack, 30 packs/case",
+   "specs": {
+    "type": "no-rinse bathing cloth",
+    "per_pack": 8,
+    "case_pack": 30
+   },
+   "unit": "CS",
+   "pack": "30 packs/case",
+   "keywords": [
+    "WIPES,BATHING",
+    "bath wipes",
+    "patient bathing",
+    "patient",
+    "hospital"
+   ],
+   "psc": "8530",
+   "naics": "424210",
+   "common_brands": [
+    "Medline",
+    "Sage"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local"
+   ]
+  },
+  {
+   "id": "denture-cup-with-lid-8-oz-250-case",
+   "category": "hygiene",
+   "subcategory": "personal-care",
+   "name": "Denture cup with lid, 8 oz, 250/case",
+   "specs": {
+    "size": "8 oz",
+    "lid": true,
+    "case_pack": 250
+   },
+   "unit": "CS",
+   "pack": "250/case",
+   "keywords": [
+    "CUP,DENTURE",
+    "denture cup",
+    "patient",
+    "hospital"
+   ],
+   "psc": "8530",
+   "naics": "424210",
+   "common_brands": [
+    "Medline",
+    "Dynarex"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local"
+   ]
+  },
+  {
+   "id": "mouthwash-alcohol-free-4-oz-travel-bottle-48-case",
+   "category": "hygiene",
+   "subcategory": "personal-care",
+   "name": "Mouthwash, alcohol-free, 4 oz travel bottle, 48/case",
+   "specs": {
+    "size": "4 oz",
+    "case_pack": 48
+   },
+   "unit": "CS",
+   "pack": "48/case",
+   "keywords": [
+    "MOUTHWASH",
+    "mouth rinse",
+    "patient",
+    "hospital"
+   ],
+   "psc": "8520",
+   "naics": "424210",
+   "sds": true,
+   "common_brands": [
+    "Freshmint",
+    "Medline"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local"
+   ]
+  },
+  {
+   "id": "deodorant-travel-size-0-5-oz-144-case",
+   "category": "hygiene",
+   "subcategory": "personal-care",
+   "name": "Deodorant, travel size, 0.5 oz, 144/case",
+   "specs": {
+    "form": "solid stick",
+    "size": "0.5 oz",
+    "case_pack": 144
+   },
+   "unit": "CS",
+   "pack": "144/case",
+   "keywords": [
+    "DEODORANT",
+    "travel deodorant",
+    "patient",
+    "hospital"
+   ],
+   "psc": "8520",
+   "naics": "424210",
+   "common_brands": [
+    "Freshmint",
+    "Dynarex"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local"
+   ]
+  },
+  {
+   "id": "non-skid-patient-slipper-socks-one-size-48-pairs-case",
+   "category": "hygiene",
+   "subcategory": "personal-care",
+   "name": "Non-skid patient slipper socks, one size, 48 pairs/case",
+   "specs": {
+    "type": "slipper sock",
+    "tread": "non-skid",
+    "case_pack": 48
+   },
+   "unit": "CS",
+   "pack": "48 pairs/case",
+   "keywords": [
+    "SOCKS,SLIPPER",
+    "non-skid socks",
+    "patient socks",
+    "patient",
+    "hospital"
+   ],
+   "psc": "8530",
+   "naics": "424210",
+   "common_brands": [
+    "Medline"
+   ],
    "image": null,
    "mfr": null,
    "mfr_part": null,
