@@ -1132,6 +1132,7 @@ Nitrile exam gloves, large, 10 boxes of 100, brand name or equal"></textarea>
       <details><summary>Can you quote for a prime contractor?</summary><p>Yes. Send the solicitation number, end customer and ship-to with the lines, and we quote each with a firm price, validity date and country of origin.</p></details>
       <details><summary>Are you the manufacturer?</summary><p>No. We are a reseller. Every quote names the manufacturer and part number for each line, and states the country of origin or says we could not confirm it.</p></details>
       <details><summary>Are you eligible for small-business set-asides?</summary><p>We are a self-assessed small business (pending SAM registration). That is not certified by the SBA or the state. We hold no GSA schedule and no 8(a), HUBZone, WOSB or SDVOSB status, so set-asides that need those do not apply to us.</p></details>
+      <details><summary>What if something is wrong with an order?</summary><p>Tell us at <a data-f="emailLink" href="mailto:sales@signalitic.net">sales@signalitic.net</a> or 217-841-3419 with the order number and a photo if there is damage.</p><ul><li><b>Damaged, short or wrong item:</b> report it within 5 business days of delivery. We send the replacement or credit the line at no cost to you, including any return freight.</li><li><b>Cancel before it ships:</b> no charge.</li><li><b>Changed your mind after delivery:</b> standard stock items, unopened, within 30 days. Any restocking fee is written on the quote before you order; if the quote shows none, there is none.</li><li><b>Special-order items:</b> the quote says so when an item cannot be returned.</li><li><b>Refunds:</b> to the same card, or as a credit on your purchase order.</li></ul></details>
       <details><summary>What do you not do?</summary><p>We supply products only. We do not install, manufacture or perform services.</p></details>
     </div>
     </details>
@@ -1650,7 +1651,8 @@ window.SIGNALITIC = {
       if (C.formEndpoint && window.fetch) {
         var data = {}; rows.forEach(function (r) { data[r[0]] = String(r[1]).trim(); }); data._subject = subject; data._replyto = v("email");
         sendBtn.disabled = true; say("Sending...");
-        fetch(C.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
+        fetch(C.formEndpoint, { method: "POST", headers: /script\.google\.com/.test(C.formEndpoint) ? { "Content-Type": "text/plain;charset=utf-8" } : { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
+          .then(function (r) { return r.ok && /script\.google\.com/.test(C.formEndpoint) ? r.json().then(function (j) { if (!j.ok) throw new Error(j.error || "relay"); return r; }) : r; })
           .then(function (r) { if (!r.ok) throw new Error(r.status); showDone("Your request was sent to our inbox."); })
           .catch(function () { sendBtn.disabled = false; say("The form could not reach us. Your email program will open with the request filled in instead.", true); toEmail(); });
       } else { toEmail(); }

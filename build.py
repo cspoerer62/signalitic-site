@@ -21,7 +21,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 docs = os.path.join(here, "docs")
 SITES_SRC = os.path.join(here, "sites")
 SITES_DIST = os.path.join(here, "sites-dist")
-PAGES = ("index.html", "capability-statement.html", "sample-quote.html", "shop/index.html", "shop/paper-products.html", "shop/catalog.html",
+PAGES = ALL_PAGES = ("index.html", "capability-statement.html", "sample-quote.html", "shop/index.html", "shop/paper-products.html", "shop/catalog.html",
          "shop/janitorial.html", "shop/hygiene.html", "shop/office.html", "shop/packaging.html", "shop/safety-ppe.html",
          "shop/medical.html", "shop/batteries-lighting.html", "shop/tools-hardware.html", "shop/food-service.html",
          "shop/animal-care.html", "facilities/index.html", "primes/index.html")
@@ -40,8 +40,8 @@ def write_seo_files():
     import datetime
     today = datetime.date.today().isoformat()
     urls = []
-    for page in list(PAGES):
-        if not os.path.exists(os.path.join(docs, page)):
+    for page in list(ALL_PAGES):   # every page, not just the ones a partial build touched (fix 12-12: a one-page build shrank the sitemap to 2 URLs)
+        if not os.path.exists(os.path.join(docs, page)) or page == "sample-quote.html":   # robots.txt disallows it
             continue
         u = SITE + (page[:-len("index.html")] if page.endswith("index.html") else page)
         if u not in urls:
