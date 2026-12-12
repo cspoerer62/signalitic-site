@@ -576,7 +576,7 @@ window.SIGNALITIC = {
   email: "sales@signalitic.net",
   phone: "217-841-3419",     // Carl's business line (on his IPG registration, 12-10)
   // Quote and RFQ forms POST here when set (a form service URL). Empty = the form falls back to a pre-filled email.
-  formEndpoint: "",
+  formEndpoint: "https://formsubmit.co/ajax/carl@signalitic.net",
 
   acceptsCards: true,        // Stripe live 2026-12-08 (Government Purchase Card)
 
@@ -1027,9 +1027,10 @@ window.SIGNALITIC = {
         window.location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       };
       if (C.formEndpoint && window.fetch) {
-        var data = {}; rows.forEach(function (r) { data[r[0]] = String(r[1]).trim(); }); data._subject = subject; data._replyto = v("email");
+        var data = {}; rows.forEach(function (r) { data[r[0]] = String(r[1]).trim(); }); data._subject = subject; data._replyto = v("email"); data._template = "table"; data._captcha = "false"; if (v("email")) { data.email = v("email"); data._autoresponse = "Thank you. Signalitic Inc received your request (reference " + ref + "). You will have a written quote by the end of the next business day. Questions: call 217-841-3419 or reply to this email."; }
         sendBtn.disabled = true; say("Sending...");
-        fetch(C.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
+        fetch(C.formEndpoint, { method: "POST", headers: /script\.google\.com/.test(C.formEndpoint) ? { "Content-Type": "text/plain;charset=utf-8" } : { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
+          .then(function (r) { return r.ok && /script\.google\.com|formsubmit\.co/.test(C.formEndpoint) ? r.json().then(function (j) { if (j.ok === false || !(j.ok || String(j.success) === "true")) throw new Error(j.error || j.message || "relay"); return r; }) : r; })
           .then(function (r) { if (!r.ok) throw new Error(r.status); showDone("Your request was sent to our inbox."); })
           .catch(function () { sendBtn.disabled = false; say("The form could not reach us. Your email program will open with the request filled in instead.", true); toEmail(); });
       } else { toEmail(); }

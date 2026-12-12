@@ -19,7 +19,7 @@ PY = sys.executable
 
 
 # words the sites must never carry: prices, stock claims, a phone number other than the owner's published 217-841-3419, owner-status claims, past performance
-COPY_RULES = re.compile(r"\$\s?\d|\bin stock\b|\bavailable now\b|\bships today\b|\(\d{3}\)\s?\d{3}-\d{4}|\b(?!217-841-3419\b)\d{3}[-.]\d{3}[-.]\d{4}\b|\bveteran[- ]owned|\bminority[- ]owned|\bwoman[- ]owned|\bwomen[- ]owned|\bservice[- ]disabled|\bpast performance\b|\btrusted by\b|\bour customers include\b", re.I)
+COPY_RULES = re.compile(r"\$\s?\d|\bin stock\b|\bavailable now\b|\bships today\b|\(\d{3}\)\s?\d{3}-\d{4}|\b(?!217-841-3419\b)\d{3}[-.]\d{3}[-.]\d{4}\b|\bveteran[- ]owned|\bminority[- ]owned|\bwoman[- ]owned|\bwomen[- ]owned|\bservice[- ]disabled|\bpast performance\b|\btrusted by\b|\bour customers include\b|\[fill in|\[ipg #|\blorem ipsum\b|\bnet[- ]30\b|\b666\b", re.I)
 
 
 def free_port():
@@ -169,6 +169,8 @@ def check_site(slug, browser, report):
             for h in hrefs:
                 if h.startswith(("http://", "https://", "mailto:", "tel:")) and not h.startswith(base):
                     continue
+                if h.startswith("#item="):
+                    continue   # catalog deep links: handled by the catalog script, not page anchors
                 if h.startswith("#"):
                     ok("%s anchor %s exists" % (f, h), h == "#" or page.js("!!document.querySelector(%s)" % json.dumps(h)))
                     continue
@@ -210,10 +212,14 @@ def check_site(slug, browser, report):
         ok("quote mailto body has qty 3 x item, reply-to and Sent from", "3 x " in body and "buyer@example.org" in body and "Sent from: " + site_name in body, body[:160].replace("\n", " / "))
         # --- home RFQ form
         page.go(base + "index.html")
-        page.js("window.__m=null; var f=document.getElementById('rfqForm'); f.elements.items.value='2 cases hardwound towel'; f.elements.email.value='buyer@example.org'; f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}))")
+        page.js("window.__post=null; window.fetch=function(u,o){window.__post={u:String(u),b:String(o&&o.body)}; return new Promise(function(){});}; window.__m=null; var f=document.getElementById('rfqForm'); f.elements.items.value='2 cases hardwound towel'; f.elements.email.value='buyer@example.org'; f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}))")
         page.pump(0.8)
-        t = page.js("document.getElementById('rfqText').value") or ""
-        ok("home RFQ form composes mail to sales@signalitic.net", t.startswith("To: sales@signalitic.net") and "2 cases hardwound towel" in t, t[:80].replace("\n", " / "))
+        post = page.js("window.__post") or {}
+        if post:   # formEndpoint set: the form POSTs to the relay (fetch is stubbed above, so checks never send a real request)
+            ok("home RFQ form posts to the quote relay with the items and reply-to", "formsubmit.co/ajax/" in post.get("u", "") and "2 cases hardwound towel" in post.get("b", "") and "buyer@example.org" in post.get("b", ""), post.get("u", "")[:80])
+        else:
+            t = page.js("document.getElementById('rfqText').value") or ""
+            ok("home RFQ form composes mail to sales@signalitic.net", t.startswith("To: sales@signalitic.net") and "2 cases hardwound towel" in t, t[:80].replace("\n", " / "))
         # --- company facts filled from config.js
         facts = page.js("JSON.stringify({strip:(document.querySelector('[data-f=factStrip]')||{}).textContent||'', phone:(document.querySelector('[data-f=phoneLink]')||{}).textContent||'', email:document.querySelector('[data-f=emailLink]').textContent})")
         ok("fact strip filled from config.js (UEI, SAM pending, CAGE pending, self-assessed, Mahomet)", all(x in facts for x in ("X3CHCA59D4G3", "SAM.gov pending", "CAGE pending", "Small business (self-assessed)", "Mahomet, IL")), facts)
