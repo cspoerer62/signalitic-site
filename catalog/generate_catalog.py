@@ -698,7 +698,7 @@ for nm, sp, kw, unit, pk in [
     ("Shipping labels, 2 x 4 in, 10-up, white, laser, 1,000/box", {"size_in": "2 x 4", "up": 10, "labels": 1000}, ["LABEL,SHIPPING", "shipping labels", "10-up"], "BX", "1,000 labels"),
     ("Shipping labels, 3.33 x 4 in, 6-up, white, laser, 600/box", {"size_in": "3.33 x 4", "up": 6, "labels": 600}, ["LABEL,SHIPPING", "shipping labels"], "BX", "600 labels"),
     ("Shipping labels, 8.5 x 5.5 in, 2-up, white, laser, 200/box", {"size_in": "8.5 x 5.5", "up": 2, "labels": 200}, ["LABEL,SHIPPING", "half-sheet labels"], "BX", "200 labels"),
-    ("File folder labels, 3-7/16 x 2/3 in, white with color stripe, 1,500/box", {"size_in": "3.4375 x 0.6667", "labels": 1500}, ["LABEL,FILE FOLDER", "file folder labels"], "BX", "1,500 labels"),
+    ("File folder labels, 3-7/16 x 2/3 in, white with color stripe, 1,500/box", {"size_in": "3-7/16 x 2/3", "labels": 1500}, ["LABEL,FILE FOLDER", "file folder labels"], "BX", "1,500 labels"),
     ("Name badge labels, 3.5 x 2.25 in, adhesive, 100/pack", {"size_in": "3.5 x 2.25", "labels": 100}, ["LABEL,NAME BADGE", "name tag", "hello my name is"], "PK", "100 labels"),
     ("Round color-coding labels, 3/4 in, assorted, 1,000/pack", {"size_in": 0.75, "labels": 1000}, ["LABEL,COLOR CODING", "dot labels", "color dots"], "PK", "1,000 labels"),
     ("Thermal direct label roll, 4 x 6 in, 250/roll, 4 rolls/case", {"size_in": "4 x 6", "type": "direct thermal", "labels_per_roll": 250}, ["LABEL,THERMAL", "thermal shipping label", "4x6 label"], "CS", "4 rolls/case"),
@@ -1742,4 +1742,5 @@ out = {"version": "1.0.0", "updated": "2026-12-09", "icons": ICONS, "categories"
 with open(os.path.join(HERE, "catalog.json"), "w", encoding="utf-8") as f:
     json.dump(out, f, indent=1, ensure_ascii=False)
 assert "666" not in str(len(ITEMS)), "item count contains 666 (Carl 12-11): add or drop an item"
+assert "666" not in json.dumps(ITEMS), "a catalog field contains 666 (Carl 12-11): reword it"
 print("items:", len(ITEMS))
