@@ -572,6 +572,10 @@ for nm, sp, kw, br in [
     ("Denture cup with lid, 8 oz, 250/case", {"size": "8 oz", "lid": True, "case_pack": 250}, ["CUP,DENTURE", "denture cup", "patient", "hospital"], ["Medline", "Dynarex"]),
     ("Mouthwash, alcohol-free, 4 oz travel bottle, 48/case", {"size": "4 oz", "case_pack": 48}, ["MOUTHWASH", "mouth rinse", "patient", "hospital"], ["Freshmint", "Medline"]),
     ("Deodorant, travel size, 0.5 oz, 144/case", {"form": "solid stick", "size": "0.5 oz", "case_pack": 144}, ["DEODORANT", "travel deodorant", "patient", "hospital"], ["Freshmint", "Dynarex"]),
+    ("Disposable underpads, 23 x 36 in, 150/case", {"size_in": "23 x 36", "case_pack": 150}, ["UNDERPAD", "chux", "bed pad", "incontinence pad", "patient", "hospital"], ["Medline", "McKesson"]),
+    ("No-rinse perineal cleanser, 8 oz spray, 12/case", {"size": "8 oz", "form": "spray", "case_pack": 12}, ["CLEANSER,SKIN", "perineal wash", "no-rinse cleanser", "patient", "hospital"], ["Medline", "Coloplast"]),
+    ("Skin barrier cream, zinc oxide, 4 oz tube, 12/case", {"size": "4 oz", "active": "zinc oxide", "case_pack": 12}, ["CREAM,BARRIER", "barrier cream", "skin protectant", "patient", "hospital"], ["Medline", "Dynarex"]),
+    ("Emesis bag, graduated, 36 oz, 48/case", {"capacity_oz": 36, "graduated": True, "case_pack": 48}, ["BAG,EMESIS", "emesis bag", "vomit bag", "patient", "hospital"], ["Medline"]),
     ("Non-skid patient slipper socks, one size, 48 pairs/case", {"type": "slipper sock", "tread": "non-skid", "case_pack": 48}, ["SOCKS,SLIPPER", "non-skid socks", "patient socks", "patient", "hospital"], ["Medline"]),
 ]:
     I("personal-care", nm, sp, "CS" if "case" in nm else "BX" if "/box" in nm else "KT" if "kit" in nm.lower() else "CS", nm.split(",")[-1].strip() if "/" in nm.split(",")[-1] else "1 each", kw, psc="8520" if any(x in nm for x in ("Toothbrush", "Toothpaste", "Mouthwash", "floss", "Shaving", "razor", "Deodorant")) else "8530",

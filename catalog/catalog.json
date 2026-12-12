@@ -8635,6 +8635,145 @@
    ]
   },
   {
+   "id": "disposable-underpads-23-x-36-in-150-case",
+   "category": "hygiene",
+   "subcategory": "personal-care",
+   "name": "Disposable underpads, 23 x 36 in, 150/case",
+   "specs": {
+    "size_in": "23 x 36",
+    "case_pack": 150
+   },
+   "unit": "CS",
+   "pack": "150/case",
+   "keywords": [
+    "UNDERPAD",
+    "chux",
+    "bed pad",
+    "incontinence pad",
+    "patient",
+    "hospital"
+   ],
+   "psc": "8530",
+   "naics": "424210",
+   "common_brands": [
+    "Medline",
+    "McKesson"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local"
+   ]
+  },
+  {
+   "id": "no-rinse-perineal-cleanser-8-oz-spray-12-case",
+   "category": "hygiene",
+   "subcategory": "personal-care",
+   "name": "No-rinse perineal cleanser, 8 oz spray, 12/case",
+   "specs": {
+    "size": "8 oz",
+    "form": "spray",
+    "case_pack": 12
+   },
+   "unit": "CS",
+   "pack": "12/case",
+   "keywords": [
+    "CLEANSER,SKIN",
+    "perineal wash",
+    "no-rinse cleanser",
+    "patient",
+    "hospital"
+   ],
+   "psc": "8530",
+   "naics": "424210",
+   "common_brands": [
+    "Medline",
+    "Coloplast"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local"
+   ]
+  },
+  {
+   "id": "skin-barrier-cream-zinc-oxide-4-oz-tube-12-case",
+   "category": "hygiene",
+   "subcategory": "personal-care",
+   "name": "Skin barrier cream, zinc oxide, 4 oz tube, 12/case",
+   "specs": {
+    "size": "4 oz",
+    "active": "zinc oxide",
+    "case_pack": 12
+   },
+   "unit": "CS",
+   "pack": "12/case",
+   "keywords": [
+    "CREAM,BARRIER",
+    "barrier cream",
+    "skin protectant",
+    "patient",
+    "hospital"
+   ],
+   "psc": "8530",
+   "naics": "424210",
+   "common_brands": [
+    "Medline",
+    "Dynarex"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local"
+   ]
+  },
+  {
+   "id": "emesis-bag-graduated-36-oz-48-case",
+   "category": "hygiene",
+   "subcategory": "personal-care",
+   "name": "Emesis bag, graduated, 36 oz, 48/case",
+   "specs": {
+    "capacity_oz": 36,
+    "graduated": true,
+    "case_pack": 48
+   },
+   "unit": "CS",
+   "pack": "48/case",
+   "keywords": [
+    "BAG,EMESIS",
+    "emesis bag",
+    "vomit bag",
+    "patient",
+    "hospital"
+   ],
+   "psc": "8530",
+   "naics": "424210",
+   "common_brands": [
+    "Medline"
+   ],
+   "image": null,
+   "mfr": null,
+   "mfr_part": null,
+   "price": null,
+   "distributor_sku": null,
+   "lead_for": [
+    "federal_card",
+    "state_local"
+   ]
+  },
+  {
    "id": "non-skid-patient-slipper-socks-one-size-48-pairs-case",
    "category": "hygiene",
    "subcategory": "personal-care",
