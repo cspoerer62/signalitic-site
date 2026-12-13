@@ -16,7 +16,7 @@ window.SIGNALITIC = {
   updated: "December 10, 2026",        // shown in the footer; change it when facts change
 
   owner: "Carl Spoerer",     // optional: owner's name, shows only when filled
-  ownerRole: "Owner",        // optional: title shown after the name
+  ownerRole: "CEO",          // optional: title shown after the name
   email: "sales@signalitic.net",
   phone: "217-841-3419",     // Carl's business line (on his IPG registration, 12-10)
   // Quote and RFQ forms POST here when set (a form service URL). Empty = the form falls back to a pre-filled email.

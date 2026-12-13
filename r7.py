@@ -24,7 +24,7 @@ CAP_URL = DOM.url("federal", "Signalitic-Capability-Statement.pdf")
 SAMPLE_URL = DOM.url("federal", "sample-quote.html")
 ILSOS = "https://apps.ilsos.gov/businessentitysearch/"
 
-RESP = ('<div class="respline"><div class="wrap"><span>Owner Carl Spoerer answers <a href="%s">%s</a> &middot; '
+RESP = ('<div class="respline"><div class="wrap"><span>CEO Carl Spoerer answers <a href="%s">%s</a> &middot; '
         'Quote by the next business day for complete requests in by 3 pm Central</span></div></div>') % (TEL, PHONE)
 
 
