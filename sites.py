@@ -209,8 +209,8 @@ def mark(p, site=None):
     if site and site.get("shape") == "triangle":
         return ('<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="%s"/><path d="M20 6L35 33H5z" fill="%s"/>'
                 '<rect x="18" y="15" width="4" height="10" fill="%s"/><rect x="18" y="27" width="4" height="4" fill="%s"/></svg>') % (p["dark"], p["bright"], p["dark"], p["dark"])
-    return ('<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="%s"/><rect x="8" y="24" width="8" height="8" fill="%s"/>'
-            '<path d="M8 17a15 15 0 0 1 15 15M8 9a23 23 0 0 1 23 23" fill="none" stroke="#fff" stroke-width="4"/></svg>') % (p["dark"], p["bright"])
+    return ('<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="%s"/><g transform="scale(.4)"><path d="M50 40 L80 52 L50 64 L20 52Z" fill="#F07A3C"/><path d="M20 52 L50 64 L50 90 L20 78Z" fill="#D9531B"/><path d="M50 64 L80 52 L80 78 L50 90Z" fill="#A83C0E"/><g transform="matrix(1,0.4,0,1,20,52)"><rect x="4" y="3" width="22" height="20" rx="2" fill="#FFFFFF"/><g transform="translate(3,1) scale(.24)"><path d="M63 27.5 A15 15 0 1 0 50 50 A15 15 0 1 1 37 72.5" fill="none" stroke="#0A1F3C" stroke-width="14"/></g></g><path d="M42.2 29.5 A9 9 0 0 1 57.8 29.5" fill="none" stroke="%s" stroke-width="6"/><path d="M33.5 24.5 A19 19 0 0 1 66.5 24.5" fill="none" stroke="%s" stroke-width="6"/></g>'
+            '</svg>') % (p["dark"], p["bright"])
 
 
 def favicon(p, site=None):
@@ -224,7 +224,7 @@ def favicon(p, site=None):
         return ("data:image/svg+xml,%%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%%3E%%3Crect width='40' height='40' rx='9' fill='%s'/%%3E"
                 "%%3Cpath d='M20 6L35 33H5z' fill='%s'/%%3E%%3Crect x='18' y='15' width='4' height='10' fill='%s'/%%3E%%3Crect x='18' y='27' width='4' height='4' fill='%s'/%%3E%%3C/svg%%3E") % (c(p["dark"]), c(p["bright"]), c(p["dark"]), c(p["dark"]))
     return ("data:image/svg+xml,%%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%%3E%%3Crect width='40' height='40' rx='9' fill='%s'/%%3E"
-            "%%3Crect x='8' y='24' width='8' height='8' fill='%s'/%%3E%%3Cpath d='M8 17a15 15 0 0 1 15 15M8 9a23 23 0 0 1 23 23' fill='none' stroke='%%23fff' stroke-width='4'/%%3E%%3C/svg%%3E") % (c(p["dark"]), c(p["bright"]))
+            "%%3Cg transform='scale(.4)'%%3E%%3Cpath d='M50 40 L80 52 L50 64 L20 52Z' fill='%%23F07A3C'/%%3E%%3Cpath d='M20 52 L50 64 L50 90 L20 78Z' fill='%%23D9531B'/%%3E%%3Cpath d='M50 64 L80 52 L80 78 L50 90Z' fill='%%23A83C0E'/%%3E%%3Cg transform='matrix(1,0.4,0,1,20,52)'%%3E%%3Crect x='4' y='3' width='22' height='20' rx='2' fill='%%23FFFFFF'/%%3E%%3Cg transform='translate(3,1) scale(.24)'%%3E%%3Cpath d='M63 27.5 A15 15 0 1 0 50 50 A15 15 0 1 1 37 72.5' fill='none' stroke='%%230A1F3C' stroke-width='14'/%%3E%%3C/g%%3E%%3C/g%%3E%%3Cpath d='M42.2 29.5 A9 9 0 0 1 57.8 29.5' fill='none' stroke='%s' stroke-width='6'/%%3E%%3Cpath d='M33.5 24.5 A19 19 0 0 1 66.5 24.5' fill='none' stroke='%s' stroke-width='6'/%%3E%%3C/g%%3E%%3C/svg%%3E") % (c(p["dark"]), c(p["bright"]))
 
 
 def fonts_link(site):

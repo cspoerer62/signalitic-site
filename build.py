@@ -31,8 +31,7 @@ rd = lambda n: io.open(os.path.join(here, n), encoding="utf-8").read()
 
 SITE = "https://signalitic.net/"
 FAVICON_SVG = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='9' fill='#061B33'/>"
-               "<rect x='8' y='24' width='8' height='8' fill='#C93F12'/>"
-               "<path d='M8 17a15 15 0 0 1 15 15M8 9a23 23 0 0 1 23 23' fill='none' stroke='#FFC21A' stroke-width='4'/></svg>")
+               "<g transform='scale(.4)'><path d='M50 40 L80 52 L50 64 L20 52Z' fill='#F07A3C'/><path d='M20 52 L50 64 L50 90 L20 78Z' fill='#D9531B'/><path d='M50 64 L80 52 L80 78 L50 90Z' fill='#A83C0E'/><g transform='matrix(1,0.4,0,1,20,52)'><rect x='4' y='3' width='22' height='20' rx='2' fill='#FFFFFF'/><g transform='translate(3,1) scale(.24)'><path d='M63 27.5 A15 15 0 1 0 50 50 A15 15 0 1 1 37 72.5' fill='none' stroke='#0A1F3C' stroke-width='14'/></g></g><path d='M42.2 29.5 A9 9 0 0 1 57.8 29.5' fill='none' stroke='#FFC21A' stroke-width='6'/><path d='M33.5 24.5 A19 19 0 0 1 66.5 24.5' fill='none' stroke='#FFC21A' stroke-width='6'/></g></svg>")
 
 
 def write_seo_files():
