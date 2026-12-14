@@ -74,6 +74,10 @@ def inline():
         if page == "shop/catalog.html":
             h = h.replace('<script src="catalog.js"></script>', "<script>\n" + rd("shop/catalog.js") + "\n</script>")
             assert 'src="catalog.js"' not in h, page
+        if 'rel="canonical"' not in h:   # P17 12-13: Search Console "Duplicate without user-selected canonical" (/ and /index.html both 200)
+            canon = SITE + (page[:-len("index.html")] if page.endswith("index.html") else page)
+            h = h.replace("</head>", '<link rel="canonical" href="%s">\n</head>' % canon, 1)
+            assert canon in h, page
         assert 'rel="stylesheet" href="' not in h.replace("fonts.googleapis.com", "") and 'src="%sconfig.js"' % pre not in h and 'src="%sapp.js"' % pre not in h, page
         os.makedirs(os.path.dirname(os.path.join(docs, page)), exist_ok=True)
         io.open(os.path.join(docs, page), "w", encoding="utf-8", newline="\n").write(h)
