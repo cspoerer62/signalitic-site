@@ -192,7 +192,7 @@ GA_TAG = """<!-- Google Analytics: visits, plus the conversions: quote form sent
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());gtag('config','%s');
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(a)gtag('event','email_click',{link_url:a.href});},true);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(a)gtag('event','email_click',{link_url:a.href});var t=e.target.closest&&e.target.closest('a[href^="tel:"]');if(t)gtag('event','phone_click',{link_url:t.href});},true);
 document.addEventListener('submit',function(e){if(e.target&&e.target.id==='rfqForm')gtag('event','generate_lead',{form_id:'rfqForm'});},true);
 </script>
 """ % (GA_ID, GA_ID)
