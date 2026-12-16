@@ -1087,7 +1087,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <div><span><i></i><b>Signalitic Inc</b></span><span data-f="factStrip">UEI X3CHCA59D4G3 · SAM.gov pending · CAGE pending · Small business (self-assessed) · Mahomet, IL</span><span data-f="phoneBlock">Call <a data-f="phoneLink" href="tel:2178413419">217-841-3419</a></span></div>
   <div><a href="https://signalitic.net/Signalitic-Capability-Statement.pdf">Capability statement (PDF)</a><a href="https://signalitic.net/">Federal contracting officers →</a></div>
 </div></div>
-<div class="respline"><div class="wrap"><span>CEO Carl Spoerer answers <a href="tel:+12178413419">217-841-3419</a> · Quote by the next business day for complete requests in by 3 pm Central</span></div></div>
+<div class="respline"><div class="wrap"><span>CEO Carl Spoerer answers <a href="tel:+12178413419">217-841-3419</a> · A straight answer in one business day: a written price on each line we can beat, and a plain no on the rest</span></div></div>
 <header class="fhead" id="head"><div class="wrap">
   <a class="flogo" href="index.html" aria-label="Signalitic Paper &amp; Janitorial Supply home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#065C39"></rect><circle cx="17" cy="18" r="9" fill="none" stroke="#fff" stroke-width="3.6"></circle><circle cx="17" cy="18" r="2.6" fill="#3DDC84"></circle><path d="M26 18v12H12" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round"></path></svg><span><strong><span class="bw">Signalitic </span>Paper &amp; Janitorial</strong><small>Towels, tissue, liners, cleaning</small></span></a>
   <form class="fsearch" action="catalog.html" method="get" role="search"><label class="sr" for="hq">Search the catalog</label><input id="hq" name="q" type="search" placeholder="Search: hardwound towel, JRT tissue, 33 gal liner..."><button type="submit">Search</button></form>
@@ -1122,7 +1122,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <div class="sec-head rv"><span class="kick">What to send us</span><h2>Spec checklist</h2><p>You do not need all of these. The dispenser make and model and the case size you use now cover most of it.</p></div>
   <ul class="checks"><li><span><b>Ply:</b> 1-, 2- or 3-ply.</span></li><li><span><b>Sheets or feet per roll:</b> and sheet size.</span></li><li><span><b>Roll width and core size:</b> in inches.</span></li><li><span><b>Case pack:</b> rolls or packs per case.</span></li><li><span><b>Color:</b> white or natural.</span></li><li><span><b>Recycled content:</b> percent, and post-consumer percent if required.</span></li><li><span><b>Certification:</b> Green Seal, UL ECOLOGO, or none.</span></li><li><span><b>Dispenser make and model:</b> the most useful single detail.</span></li></ul>
 </div></section>
-<section><div class="wrap"><div class="cta rv"><div><h2>Send the list</h2><p>We aim to send a firm quote by the next business day, with recycled content and country of origin on each line.</p></div><a class="btn" href="index.html#quote">Request a quote →</a></div></div></section>
+<section><div class="wrap"><div class="cta rv"><div><h2>Send the list</h2><p>You get a straight answer in one business day, with recycled content and country of origin on each line.</p></div><a class="btn" href="index.html#quote">Request a quote →</a></div></div></section>
 </main>
 <footer class="ffoot"><div class="wrap">
   <div><div class="big">Signalitic Paper &amp; Janitorial Supply</div><p>A Signalitic Inc store. We supply products only, delivered to your building, with a firm line-item quote first.</p>
@@ -1361,12 +1361,12 @@ window.SIGNALITIC = {
   });
   set("faqCards", function (e) {
     e.textContent = cards
-      ? "Yes. Buys under the $15,000 micro-purchase threshold can go on a Government Purchase Card with no solicitation. Send part numbers and ship-to, get a quote (our target is the next business day), and pay by card on a secure invoice."
+      ? "Yes. Buys under the $15,000 micro-purchase threshold can go on a Government Purchase Card with no solicitation. Send part numbers and ship-to, get a straight answer in one business day, and pay by card on a secure invoice."
       : "Not yet. We accept purchase orders and EFT on your standard payment terms. Card payment is not available yet.";
   });
   set("faqShopCards", function (e) {
     e.textContent = cards
-      ? "Yes, up to your card's limit. Send the items and ship-to, we aim to quote back by the next business day, and you pay on a secure online invoice. Larger orders go by purchase order."
+      ? "Yes, up to your card's limit. Send the items and ship-to, we give a straight answer in one business day, and you pay on a secure online invoice. Larger orders go by purchase order."
       : "Not yet. We accept purchase orders and EFT on your standard payment terms. Card payment is not available yet.";
   });
   set("facPay", function (e) {
@@ -1590,30 +1590,47 @@ window.SIGNALITIC = {
       ];
       return { ref: ref, subject: subject, rows: rows, body: rows.map(function (r) { return r[0] + ": " + r[1]; }).join("\n") };
     };
+    var PHN = C.phone || "217-841-3419";
+    var sending = false;
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
-      if (v("website")) { form.hidden = true; if (done) done.hidden = false; return; }   /* honeypot: bots fill it */
+      if (sending) return;
       var m = compose(); if (!m) return;
       var ref = m.ref, subject = m.subject, rows = m.rows, body = m.body;
+      /* The "Received" panel is shown ONLY by showDone(), and showDone() is called ONLY after the relay answered with a confirmed success. */
       var showDone = function (how) {
         var r = $("#rfqRef"); if (r) r.textContent = ref;
         var h = $("#rfqHow"); if (h) h.textContent = how;
+        if (fb) fb.hidden = true;
         form.hidden = true; if (done) { done.hidden = false; done.focus(); }
       };
-      var toEmail = function () {
+      /* Fallback: the request has NOT been sent. Make sure the success panel is hidden and the form is visible. */
+      var toEmail = function (why) {
+        if (done) done.hidden = true;
+        form.hidden = false;
         txt.value = "To: " + C.email + "\nSubject: " + subject + "\n\n" + body;
         fb.hidden = false;
-        say("Your email is ready. Press Send in your email program; nothing has been sent until you do. If nothing opened, use Copy request text, Open in Gmail or Open in Outlook below, or call " + (C.phone || "217-841-3419") + ".");
+        say((why ? why + " " : "") + "NOT SENT YET. Your request (reference " + ref + ") has not reached us. Press Send in the email program that opens, or use Copy request text, Open in Gmail or Open in Outlook below, or call " + PHN + ".", true);
         window.location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       };
+      /* honeypot: bots fill it, and so can a browser autofill. Never claim success; send nobody a fake receipt. */
+      if (v("website")) { toEmail("We could not send this form automatically."); return; }
       if (C.formEndpoint && window.fetch) {
-        var data = {}; rows.forEach(function (r) { data[r[0]] = String(r[1]).trim(); }); data._subject = subject; data._replyto = v("email"); data._template = "table"; data._captcha = "false"; if (v("email")) { data.email = v("email"); data._autoresponse = "Thank you. Signalitic Inc received your request (reference " + ref + "). You will have a written quote by the end of the next business day. Questions: call 217-841-3419 or reply to this email."; }
-        sendBtn.disabled = true; say("Sending...");
-        var ac = window.AbortController ? new AbortController() : null, tmo = ac ? setTimeout(function () { ac.abort(); }, 15000) : 0;   /* a slow relay must never strand a buyer: after 15 s fall back to email */
+        var data = {}; rows.forEach(function (r) { data[r[0]] = String(r[1]).trim(); }); data._subject = subject; data._replyto = v("email"); data._template = "table"; data._captcha = "false"; if (v("email")) { data.email = v("email"); data._autoresponse = "Thank you. Signalitic Inc received your request (reference " + ref + "). A straight answer in one business day: a written price on each line we can beat, and a plain no on the rest. Questions: call 217-841-3419 or reply to this email."; }
+        sending = true; sendBtn.disabled = true; say("Sending... this can take up to 20 seconds.");
+        var settled = false;
+        var fail = function (why) { if (settled) return; settled = true; sending = false; sendBtn.disabled = false; toEmail(why); };
+        var ok = function () { if (settled) return; settled = true; sending = false; sendBtn.disabled = false; showDone("Our mail relay confirmed delivery of your request to our inbox."); };
+        var ac = window.AbortController ? new AbortController() : null;
+        var tmo = setTimeout(function () { if (ac) ac.abort(); fail("Our form did not confirm within 20 seconds."); }, 20000);   /* a slow relay must never strand a buyer, and must never be reported as success */
         fetch(C.formEndpoint, { method: "POST", signal: ac ? ac.signal : undefined, headers: /script\.google\.com/.test(C.formEndpoint) ? { "Content-Type": "text/plain;charset=utf-8" } : { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
-          .then(function (r) { return r.ok && /script\.google\.com|formsubmit\.co/.test(C.formEndpoint) ? r.json().then(function (j) { if (j.ok === false || !(j.ok || String(j.success) === "true")) throw new Error(j.error || j.message || "relay"); return r; }) : r; })
-          .then(function (r) { clearTimeout(tmo); if (!r.ok) throw new Error(r.status); showDone("Your request was sent to our inbox."); })
-          .catch(function () { sendBtn.disabled = false; say("Our form is slow right now. Your email program will open with the request filled in; press Send there, or call " + (C.phone || "217-841-3419") + ".", true); toEmail(); });
+          .then(function (r) {
+            if (!r.ok) throw new Error(r.status);
+            /* only a parsed JSON body that says success counts; anything else is a failure */
+            return r.json().then(function (j) { if (!j || j.ok === false || !(j.ok || String(j.success) === "true")) throw new Error((j && (j.error || j.message)) || "relay"); });
+          })
+          .then(function () { clearTimeout(tmo); ok(); })
+          .catch(function () { clearTimeout(tmo); fail("Our form could not confirm delivery."); });
       } else { toEmail(); }
     });
     if (sendBtn) SigRfq.mount(sendBtn.closest(".send") || sendBtn.parentNode, function () { var m = compose(); return m ? { subject: m.subject, body: m.body } : null; });
@@ -1950,7 +1967,7 @@ window.SIGNALITIC = {
       });
     });
     html += "</ul>";
-    if (!groups.yes.length && !groups.likely.length && !groups.check.length) html = "<h4>No listed refill matches</h4><p>Send the make and model, or a photo of the label. We aim to quote it by the next business day.</p>";
+    if (!groups.yes.length && !groups.likely.length && !groups.check.length) html = "<h4>No listed refill matches</h4><p>Send the make and model, or a photo of the label. You get a straight answer in one business day.</p>";
     res.innerHTML = html;
   }
 
@@ -2014,7 +2031,7 @@ window.SIGNALITIC = {
       hit.forEach(function (it) { h += li(it, "Cut level " + lvl(it.n)); });
       up.slice(0, 2).forEach(function (it) { h += li(it, "One level up: " + lvl(it.n)); });
       h += "</ul>";
-      if (!hit.length) h += "<p>No glove listed at this level yet. Ask and we aim to quote one by the next business day.</p>";
+      if (!hit.length) h += "<p>No glove listed at this level yet. Ask and you get a straight answer in one business day.</p>";
     } else {
       var O = OTHER[g.k], L = D.gloves.filter(function (it) { return O[0].test(it.n); }).slice(0, 8);
       h = "<h4>" + O[1] + ": " + L.length + " gloves listed</h4>" + why([O[2]]) + "<ul>" + L.map(function (it) { return li(it, ""); }).join("") + "</ul>";

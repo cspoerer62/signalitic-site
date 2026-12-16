@@ -56,19 +56,19 @@ SITES = [
                                   (pre + "#guides", "Guides", False), (pre + "#quote", "Quick order", False)],
                  kicker="Paper and janitorial supply for public buildings",
                  h1="The right refill for the dispenser <mark>already on your wall.</mark>",
-                 lede="Towels, tissue, liners, cleaners and soap for schools, offices and agencies. Match your dispenser in three picks, build one quote list, and get a firm price (our target is the next business day).",
+                 lede="Towels, tissue, liners, cleaners and soap for schools, offices and agencies. Match your dispenser in three picks, build one quote list, and get a straight answer in one business day.",
                  css=""),
         palette=dict(dark="#0b3a42", dark2="#0f5560", link="#0a7486", linkdeep="#065a69", tint="#e8f7f9", tint2="#cdeef3",
                      accent="#2b7a2f", accent2="#1f6a28", bright="#7ccf45", soft="#e9f6e6", em="#0a7486",
                      shadow="11,58,66", acc_rgb="43,122,47", link_rgb="10,116,134", topbar_text="#d3eef2"),
         fonts=("Figtree", "Figtree:wght@400;500;600;700;800", None),
-        topline="Illinois company in Mahomet. Quote target: next business day.",
+        topline="Illinois company in Mahomet. A straight answer in one business day: a written price on each line we can beat, and a plain no on the rest.",
         pill="For offices, schools, campuses and public buildings",
         h1="Paper and janitorial supplies, <em>quoted to fit what you already use</em>",
-        lede="See the towel, tissue, liner and cleaner formats and sizes, add what you need to a quote list, and get a firm line-item quote (our target is the next business day).",
+        lede="See the towel, tissue, liner and cleaner formats and sizes, add what you need to a quote list, and get a straight answer in one business day.",
         title="Signalitic Paper & Janitorial Supply | Paper towels, tissue, liners and cleaning supplies",
-        desc="Paper towels, toilet tissue, dispensers, trash liners by can size, cleaning chemicals, floor care, mops and hand soap. Search the catalog, build a quote list and get a firm quote (target: next business day).",
-        bullets=[("clock", "Quote target: next business day", "Firm prices by line, freight shown on every quote.", False),
+        desc="Paper towels, toilet tissue, dispensers, trash liners by can size, cleaning chemicals, floor care, mops and hand soap. Search the catalog, build a quote list and get a straight answer in one business day.",
+        bullets=[("clock", "A straight answer in one business day", "Firm prices by line, freight shown on every quote.", False),
                  ("card", "Purchase card friendly", "Pay by card on a secure invoice, up to your card's limit.", True),
                  ("paper", "Matched to your dispensers", "Tell us the make and model; we quote the right refill.", False),
                  ("truck", "FOB destination", "Tracking when the carrier issues it.", False)],
@@ -91,7 +91,7 @@ SITES = [
         checklist_head=("Spec checklist", "You do not need all of these. The dispenser make and model and the case size you use now cover most of it."),
         match_lede="Many dispensers only work with their own brand's refills. Tell us the make and model, or send a photo of the label inside the cover, and we quote the correct refill or a compatible one. Compatible items are always labeled as compatible, never passed off as the original brand.",
         faq=[("Can I pay with a purchase card?", "faqShopCards", None),
-             ("How fast do I get a quote?", None, "Quote target: next business day for a complete request."),
+             ("How fast do I get a quote?", None, "A straight answer in one business day: a written price on each line we can beat, and a plain no on the rest."),
              ("Can you match the refills for my dispensers?", None, "Yes. Send the dispenser make and model, or a photo of the label inside it, and we quote the correct refill or a compatible one, labeled as compatible."),
              ("Do you install dispensers or do the cleaning?", None, "No. We supply products only, delivered to your building. We do not install equipment or provide cleaning services."),
              ("Are you the manufacturer?", None, "No. We are a reseller. Every quote names the manufacturer and the country of origin.")],
@@ -111,20 +111,20 @@ SITES = [
                                   (pre + "#finder-sec", "Match a refill", False), (pre + "#quote", "Quick order", False)],
                  kicker="Restroom supply for schools, cities and agencies",
                  h1="Find it, check it fits, <mark>quote it in one day.</mark>",
-                 lede="Dispensers, grab bars, hand dryers, mirrors, signs and the refills that load them. Build one quote list for the whole room and get a firm price by the next business day.",
+                 lede="Dispensers, grab bars, hand dryers, mirrors, signs and the refills that load them. Build one quote list for the whole room and get a straight answer in one business day.",
                  css=".btn.ghost{border-color:rgba(255,255,255,.55)}"),
-        guide_cta="We aim to send a firm quote by the next business day, with the maker, part number and the maker's stated dimensions on each line.",
+        guide_cta="You get a straight answer in one business day, with the maker, part number and the maker's stated dimensions on each line.",
         palette=dict(dark="#2a1740", dark2="#43285f", link="#6a3fa8", linkdeep="#4f2d86", tint="#f4effb", tint2="#e5d9f6",
                      accent="#b02a5b", accent2="#962150", bright="#f08cb0", soft="#fbe8ef", em="#f4b6cf",
                      shadow="42,23,64", acc_rgb="176,42,91", link_rgb="106,63,168", topbar_text="#e6dcf5"),
         fonts=("DM Sans", "DM+Sans:wght@400;500;600;700;800", "Fraunces:opsz,wght@9..144,600;9..144,700"),
-        topline="Illinois company in Mahomet. Quote target: next business day.",
+        topline="Illinois company in Mahomet. A straight answer in one business day: a written price on each line we can beat, and a plain no on the rest.",
         pill="For facilities, schools, parks and public buildings",
         h1="Restroom dispensers, receptacles and refills, <em>sorted by what is on your wall</em>",
-        lede="Towel, tissue, soap and seat-cover dispensers, waste and sanitary receptacles, liners and restroom accessories. Find the type, add it to a quote list, and get a firm line-item quote (our target is the next business day).",
+        lede="Towel, tissue, soap and seat-cover dispensers, waste and sanitary receptacles, liners and restroom accessories. Find the type, add it to a quote list, and get a straight answer in one business day.",
         title="Signalitic Restroom Supply | Dispensers, grab bars, hand dryers and restroom refills",
-        desc="Restroom dispensers, grab bars, hand dryers, mirrors, partition hardware, restroom signs, receptacles and refills, with an ADA mounting-height cheat sheet. Build a quote list and get a firm quote (target: next business day).",
-        bullets=[("clock", "Quote target: next business day", "Firm prices by line, freight shown on every quote.", False),
+        desc="Restroom dispensers, grab bars, hand dryers, mirrors, partition hardware, restroom signs, receptacles and refills, with an ADA mounting-height cheat sheet. Build a quote list and get a straight answer in one business day.",
+        bullets=[("clock", "A straight answer in one business day", "Firm prices by line, freight shown on every quote.", False),
                  ("card", "Purchase card friendly", "Pay by card on a secure invoice, up to your card's limit.", True),
                  ("paper", "Refills that fit", "Send the dispenser make and model; we quote the matching refill.", False),
                  ("truck", "FOB destination", "Tracking when the carrier issues it.", False)],
@@ -153,7 +153,7 @@ SITES = [
         checklist_head=("What to send us", "A photo of what is on the wall is the fastest start. The make and model and the size of each receptacle cover most of it."),
         match_lede="Many dispensers only work with their own brand's refills. Tell us the make and model, or send a photo of the label inside the cover, and we quote the correct refill or a compatible one. Compatible items are always labeled as compatible, never passed off as the original brand.",
         faq=[("Can I pay with a purchase card?", "faqShopCards", None),
-             ("How fast do I get a quote?", None, "Quote target: next business day for a complete request."),
+             ("How fast do I get a quote?", None, "A straight answer in one business day: a written price on each line we can beat, and a plain no on the rest."),
              ("Can you match refills to the dispensers I already have?", None, "Yes. Send the make and model, or a photo of the label inside the cover, and we quote the correct refill or a compatible one, labeled as compatible."),
              ("Do you install dispensers or receptacles?", None, "No. We supply products only, delivered to your building. We do not install equipment or provide cleaning services."),
              ("Are you the manufacturer?", None, "No. We are a reseller. Every quote names the manufacturer and the country of origin.")],
@@ -534,7 +534,7 @@ SAFETY = dict(
                               (pre + "#starters", "Starter kits", False), ("sign-guide.html", "Sign guide", False), (pre + "#quote", "Quick order", False)],
              kicker="Safety supply for schools, cities and agencies",
              h1="Kits, gloves, hi-vis and signs, <mark>quoted to the standard.</mark>",
-             lede="Restock first aid kits building by building, outfit a crew, or match a glove to the job. Every quote line names the standard and class the maker states, with a firm price by the next business day.",
+             lede="Restock first aid kits building by building, outfit a crew, or match a glove to the job. Every quote line names the standard and class the maker states, with a straight answer in one business day.",
              css=(".btn.ghost{border-color:rgba(255,255,255,.55)}"
                   ".fhero{border-bottom:14px solid transparent;border-image:repeating-linear-gradient(-45deg,#FFD100 0 18px,#14161A 18px 36px) 14}"
                   ".fhero h1{font-stretch:85%;font-weight:900;letter-spacing:-.01em}"
@@ -545,13 +545,13 @@ SAFETY = dict(
                  accent="#a85f00", accent2="#8c4e00", bright="#ffc20e", soft="#fff1c4", em="#ffc20e",
                  shadow="27,27,29", acc_rgb="168,95,0", link_rgb="11,95,165", topbar_text="#ffe9a6"),
     fonts=("Barlow", "Barlow:wght@400;500;600;700;800", "Barlow Condensed:wght@600;700;800"),
-    topline="Illinois company in Mahomet. Quote target: next business day.",
+    topline="Illinois company in Mahomet. A straight answer in one business day: a written price on each line we can beat, and a plain no on the rest.",
     pill="For facilities, schools, campuses and public buildings",
     h1="Safety signs, floor marking, first aid and PPE, <em>quoted to the standard you name</em>",
-    lede="Signs by signal word, floor marking tape, first aid kits and refills, gloves, eye and ear protection, hi-vis and spill kits. Find the type, add it to a quote list, and get a firm line-item quote (our target is the next business day).",
+    lede="Signs by signal word, floor marking tape, first aid kits and refills, gloves, eye and ear protection, hi-vis and spill kits. Find the type, add it to a quote list, and get a straight answer in one business day.",
     title="Signalitic Safety & PPE Supply | Safety signs, floor marking, first aid kits, gloves and PPE",
-    desc="Safety signs, floor marking tape, ANSI Z308.1 first aid kits and refills, work gloves, eye and ear protection, hi-vis, spill kits and eyewash. Search the catalog, build a quote list and get a firm quote (target: next business day).",
-    bullets=[("clock", "Quote target: next business day", "Firm prices by line, freight shown on every quote.", False),
+    desc="Safety signs, floor marking tape, ANSI Z308.1 first aid kits and refills, work gloves, eye and ear protection, hi-vis, spill kits and eyewash. Search the catalog, build a quote list and get a straight answer in one business day.",
+    bullets=[("clock", "A straight answer in one business day", "Firm prices by line, freight shown on every quote.", False),
              ("card", "Purchase card friendly", "Pay by card on a secure invoice, up to your card's limit.", True),
              ("list", "Standards named on the quote", "ANSI class, size and rating on every line, so you can check it.", False),
              ("truck", "FOB destination", "Tracking when the carrier issues it.", False)],
@@ -592,12 +592,12 @@ SAFETY = dict(
                cards=[("shield", "r", "Standards on the quote", "Each quote line names the standard and class that item is sold to, such as ANSI/ISEA Z308.1 for first aid kits, ANSI Z87.1 for eye protection and ANSI Z535 for signs. Standards are revised from time to time, so we state the edition we quote."),
                       ("list", "", "General guidance, not compliance advice", "The guides on this site explain common practice in plain words. They are not legal, safety or compliance advice. Your safety officer, insurer or the rule itself decides what your workplace needs.")]),
     faq=[("Can I pay with a purchase card?", "faqShopCards", None),
-         ("How fast do I get a quote?", None, "Quote target: next business day for a complete request."),
+         ("How fast do I get a quote?", None, "A straight answer in one business day: a written price on each line we can beat, and a plain no on the rest."),
          ("Can you quote to a standard or a class?", None, "Yes. Tell us the standard or class you were given, such as a Class B first aid kit or ANSI cut level A4, and we quote to it and name it on the quote."),
          ("Can you make a sign with our wording?", None, "Send the signal word, the message, the size and the material, and we quote it, or tell you if a stock sign already fits."),
          ("Do you give safety advice or training?", None, "We supply the products; your safety officer decides what is required. Bring them the guides here, and send us the standard or class they name: we quote to it and print it on each line."),
          ("Are you the manufacturer?", None, "No. We are a reseller. Every quote names the manufacturer and the country of origin.")],
-    guide_cta="We aim to send a firm quote by the next business day, with the standard, manufacturer and country of origin on each line.",
+    guide_cta="You get a straight answer in one business day, with the standard, manufacturer and country of origin on each line.",
     extra_css='''
 /* hazard-stripe edge under the top bar, and sign-color swatches in the guides */
 .topbar { border-bottom: 5px solid transparent; border-image: repeating-linear-gradient(-45deg, #ffc20e 0 12px, #1b1b1d 12px 24px) 1; }
@@ -625,7 +625,7 @@ def guide_page(site, g):
 %s
 <section><div class="wrap"><div class="cta rv"><div><h2>Send the list</h2><p>%s</p></div><a class="btn" href="index.html#quote">Request a quote &rarr;</a></div></div></section>
 </main>
-''' % (g["title"], g["title"], g["blurb"], g["cta"][1], g["cta"][0], g["body"], site.get("guide_cta", "We aim to send a firm quote by the next business day, with recycled content and country of origin on each line.")) + foot(site)
+''' % (g["title"], g["title"], g["blurb"], g["cta"][1], g["cta"][0], g["body"], site.get("guide_cta", "You get a straight answer in one business day, with recycled content and country of origin on each line.")) + foot(site)
     return sector_page(site, "%s | %s" % (g["title"], site["name"]), g["blurb"], body)
 
 
@@ -730,7 +730,7 @@ def home_page(site, payload):
 
 <section id="card" class="tint" data-f="cardOnly"><div class="wrap">
   <div class="band rv">
-    <div><span class="kick" style="color:#fff;opacity:.85">Purchase cards</span><h2>Put it on the card</h2><p>%s. Send the items and the ship-to, we aim to quote back by the next business day, and you pay on a secure online invoice. Check your own card's per-purchase limit before ordering. Larger orders go by purchase order.</p></div>
+    <div><span class="kick" style="color:#fff;opacity:.85">Purchase cards</span><h2>Put it on the card</h2><p>%s. Send the items and the ship-to, we give a straight answer in one business day, and you pay on a secure online invoice. Check your own card's per-purchase limit before ordering. Larger orders go by purchase order.</p></div>
     <ol><li>Build a quote list<small>Add items from the catalog, or send a photo or a list.</small></li><li>Get the quote<small>Firm prices, manufacturer and country of origin on each line.</small></li><li>Pay the invoice by card<small>Items ship FOB destination. Tracking when the carrier issues it.</small></li></ol>
   </div>
 </div></section>
@@ -766,7 +766,7 @@ def home_page(site, payload):
 def catalog_page(site, payload):
     body = head(site) + G.catalog_inner(
         payload, '<a href="index.html">Home</a> / Catalog', "Browse the catalog",
-        "%d item types in %d groups. Search, narrow by group, add what you need to a quote list, and send it. We aim to reply with a firm line-item quote by the next business day." % (payload["total"], len(payload["cats"])),
+        "%d item types in %d groups. Search, narrow by group, add what you need to a quote list, and send it. You get a straight answer in one business day." % (payload["total"], len(payload["cats"])),
         site["search_ph"],
         '<strong>Not seeing your item?</strong> Items outside the catalog in these lines can be quoted too; add a free-text line. Open your quote list and use "Add a custom line".',
         "Item types are listed by what a buyer specifies. We are a reseller; every quote names the manufacturer and country of origin line by line. No prices are shown here; the quote has them. Federal buyers: we check the AbilityOne Procurement List before quoting.") \

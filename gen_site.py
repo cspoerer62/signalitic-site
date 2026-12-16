@@ -195,7 +195,7 @@ def page(title, desc, body, css=("shop.css",), root_style=False, fonts=None):
 ''' % (title, desc, FAV, fonts or FONTS, links, body)
 
 
-def shop_form(prefill_item="", who_options=None, hint="Fill in what you have. A part number or a photo of the dispenser label is plenty. We aim to quote by the next business day.",
+def shop_form(prefill_item="", who_options=None, hint="Fill in what you have. A part number or a photo of the dispenser label is plenty. You get a straight answer in one business day.",
               items_label="Items, sizes and quantities", items_ph="Item / brand and part number / size / quantity"):
     who = who_options or ["Office or department buyer", "Purchase card holder", "Facilities or custodial manager", "University buyer", "State or local buyer", "Other"]
     wopts = "".join("<option>%s</option>" % o for o in who)
@@ -212,7 +212,7 @@ def shop_form(prefill_item="", who_options=None, hint="Fill in what you have. A 
   <div class="send"><small id="rfqMsg" role="status">%s This opens a ready-to-send message in your email program. Nothing is stored on this site.</small>
     <button class="btn" type="submit">Compose quote email &rarr;</button></div>
   <div class="fallback" id="rfqFallback" hidden>
-    <p><strong>Email program did not open?</strong> Copy the text below and send it to <a data-f="emailLink" href="mailto:sales@signalitic.net">sales@signalitic.net</a>.</p>
+    <p><strong>Prefer to send it yourself?</strong> Copy the text below and send it to <a data-f="emailLink" href="mailto:sales@signalitic.net">sales@signalitic.net</a>.</p>
     <textarea id="rfqText" rows="9" readonly aria-label="Quote text to copy"></textarea>
     <button class="btn blue sm" type="button" id="rfqCopy">Copy RFQ text</button>
   </div>
@@ -260,12 +260,12 @@ def shop_index():
   <div>
     <span class="pill">For offices, departments, campuses and buildings</span>
     <h1>Everyday supplies for <em>Illinois offices and campuses</em></h1>
-    <p class="lede">Paper towels and tissue that fit the dispensers you already have, cleaning and janitorial supplies, breakroom items, gloves, batteries and packaging. Send a list and get a firm quote (target: next business day), delivered FOB destination.</p>
+    <p class="lede">Paper towels and tissue that fit the dispensers you already have, cleaning and janitorial supplies, breakroom items, gloves, batteries and packaging. Send a list and get a straight answer in one business day, delivered FOB destination.</p>
     <div class="actions"><a class="btn" href="#quote">Get a quote</a><a class="btn line light" href="paper-products.html">Paper towels and tissue</a><a class="btn line light" href="catalog.html">Browse the catalog</a></div>
   </div>
   <aside class="hero-card" aria-label="Why order here"><h2>Easy to order, easy to pay</h2>
     <ul>
-      <li>%s<span><b>Quote target: next business day</b>Firm prices by line, freight shown on every quote.</span></li>
+      <li>%s<span><b>A straight answer in one business day</b>Firm prices by line, freight shown on every quote.</span></li>
       <li data-f="cardOnly">%s<span><b>Purchase card friendly</b>Pay by card on a secure invoice, up to your card's limit.</span></li>
       <li>%s<span><b>Matched to your dispensers</b>Tell us the make and model on the wall; we quote the right refill.</span></li>
       <li>%s<span><b>FOB destination</b>Tracking when the carrier issues it.</span></li>
@@ -283,7 +283,7 @@ def shop_index():
 
 <section id="card" class="tint" data-f="cardOnly"><div class="wrap">
   <div class="band rv">
-    <div><span class="kick" style="color:#cfe0ff">Purchase cards</span><h2>Put it on the card</h2><p>%s Send the items and the ship-to, we aim to quote back by the next business day, and you pay on a secure online invoice. Check your own card's per-purchase limit before ordering.</p></div>
+    <div><span class="kick" style="color:#cfe0ff">Purchase cards</span><h2>Put it on the card</h2><p>%s Send the items and the ship-to, we give a straight answer in one business day, and you pay on a secure online invoice. Check your own card's per-purchase limit before ordering.</p></div>
     <ol><li>Send items and ship-to<small>Part numbers if you have them, a description if you do not.</small></li><li>Get the quote<small>Firm prices, manufacturer and country of origin on each line.</small></li><li>Pay the invoice by card<small>Items ship FOB destination. Tracking when the carrier issues it.</small></li></ol>
   </div>
 </div></section>
@@ -320,7 +320,7 @@ def shop_index():
   <div class="sec-head rv"><span class="kick">Questions</span><h2>Quick answers</h2></div>
   <div class="faq rv">
     <details><summary>Can I pay with a purchase card?</summary><p data-f="faqShopCards">Yes, up to your card's limit.</p></details>
-    <details><summary>How fast do I get a quote?</summary><p>Quote target: next business day for a complete request.</p></details>
+    <details><summary>How fast do I get a quote?</summary><p>A straight answer in one business day: a written price on each line we can beat, and a plain no on the rest.</p></details>
     <details><summary>Can you match the refills for my dispensers?</summary><p>Yes. Send the dispenser make and model, or a photo of the label inside it, and we quote the correct refill or a compatible one, labeled as compatible.</p></details>
     <details><summary>Do you install dispensers or do the cleaning?</summary><p>No. We supply products only, delivered to your building. We do not install equipment or provide cleaning services.</p></details>
     <details><summary>Are you the manufacturer?</summary><p>No. We are a reseller. Every quote names the manufacturer and the country of origin.</p></details>
@@ -334,7 +334,7 @@ def shop_index():
        r7.how_to_buy("#quote") + r7.first_time() + '<div class="wrap vehwrap">' + r7.vehicles() + '</div>' + quote_section()) + shop_foot()
     body = body.replace("<!--BROWSE-->", browse_section(catalog_data()), 1)
     return page("Signalitic Supplies | Everyday supplies for Illinois offices and campuses",
-                "Paper towels and tissue matched to your dispensers, cleaning and janitorial supplies, gloves, batteries and packaging for Illinois offices, campuses and public buildings. Quote target: next business day.",
+                "Paper towels and tissue matched to your dispensers, cleaning and janitorial supplies, gloves, batteries and packaging for Illinois offices, campuses and public buildings. A straight answer in one business day: a written price on each line we can beat, and a plain no on the rest.",
                 body)
 
 
@@ -365,7 +365,7 @@ def line_page_body(title, lede, groups, spec, idx, item_key, on_request=False, e
   <div class="sec-head rv"><span class="kick">Codes</span><h2>Codes for this line</h2><p>For buyers who classify purchases by product service code or NAICS.</p></div>
   <div class="card codes2 rv" data-line="%d"></div>
 </div></section>
-<section><div class="wrap"><div class="cta rv"><div><h2>Need %s?</h2><p>Send the list. We aim to send a firm quote by the next business day. We are a reseller; quotes name the manufacturer and country of origin.</p></div><a class="btn" href="index.html?item=%s#quote">Request a quote &rarr;</a></div></div></section>
+<section><div class="wrap"><div class="cta rv"><div><h2>Need %s?</h2><p>Send the list. You get a straight answer in one business day. We are a reseller; quotes name the manufacturer and country of origin.</p></div><a class="btn" href="index.html?item=%s#quote">Request a quote &rarr;</a></div></div></section>
 </main>
 ''' % (title, title, lede, item_key, cat, g, req, n_items, cat, extra, checks(spec), idx, title.lower(), item_key) + shop_foot()
 
@@ -492,7 +492,7 @@ def paper_page():
   <div class="sec-head rv"><span class="kick">Codes</span><h2>Codes for this line</h2></div>
   <div class="card codes2 rv"><div><h3>PSC</h3><ul><li><b>8540</b> Toiletry Paper Products</li></ul></div><div><h3>NAICS</h3><ul><li><b>424130</b> Industrial and Personal Service Paper Merchant Wholesalers</li></ul></div></div>
 </div></section>
-<section class="tint"><div class="wrap"><div class="cta rv"><div><h2>Send the dispenser list</h2><p>Make, model and count is enough. We aim to send a firm quote by the next business day, with recycled content and country of origin on each line.</p></div><a class="btn" href="index.html?item=Paper+towels%%2C+tissue+and+dispensers#quote">Request a quote &rarr;</a></div></div></section>
+<section class="tint"><div class="wrap"><div class="cta rv"><div><h2>Send the dispenser list</h2><p>Make, model and count is enough. You get a straight answer in one business day, with recycled content and country of origin on each line.</p></div><a class="btn" href="index.html?item=Paper+towels%%2C+tissue+and+dispensers#quote">Request a quote &rarr;</a></div></div></section>
 </main>
 ''' % (grp("Paper towels", "Choose the format your dispenser takes.", towels), grp("Toilet tissue", "From household-style rolls to high-capacity restroom rolls.", tissue),
        grp("Facial tissue, napkins and wipers", "", other), grp("Dispensers", "We quote dispensers with the matching refills.", disp),
@@ -711,7 +711,7 @@ def catalog_inner(data, crumb, h1, lede, placeholder, note, fine, lazy=None, her
       <p class="qp-msg" id="qMsg" role="status">This opens a ready-to-send message in your email program. Nothing is stored on this site, and your list stays in this browser.</p>
       <div class="qp-actions"><button class="btn" type="submit">Send for a quote &rarr;</button><button class="btn line sm" type="button" id="qClear">Clear list</button></div>
       <div class="fallback" id="qFallback" hidden>
-        <p><strong>Email program did not open?</strong> Copy the text below and send it to <a data-f="emailLink" href="mailto:sales@signalitic.net">sales@signalitic.net</a>.</p>
+        <p><strong>Prefer to send it yourself?</strong> Copy the text below and send it to <a data-f="emailLink" href="mailto:sales@signalitic.net">sales@signalitic.net</a>.</p>
         <textarea id="qText" rows="8" readonly aria-label="Quote text to copy"></textarea>
         <button class="btn blue sm" type="button" id="qCopy">Copy RFQ text</button>
       </div>
@@ -766,7 +766,7 @@ def catalog_page():
     total = shown_count(data["total"])
     body = shop_head() + catalog_inner(
         data, '<a href="index.html">Shop</a> / Catalog', "Browse everyday supplies",
-        "%s item types across ten product lines. Search, narrow by line, add what you need to a quote list, and send it. We aim to reply with a firm line-item quote by the next business day." % total,
+        "%s item types across ten product lines. Search, narrow by line, add what you need to a quote list, and send it. You get a straight answer in one business day." % total,
         "Search: towel, nitrile gloves, AA battery, 33 gallon liner...",
         '<strong>Not seeing your item?</strong> Items outside the catalog in these lines can be quoted too; add a free-text line. Open your quote list and use "Add a custom line".',
         "Item types are listed by what a buyer specifies. We are a reseller; every quote names the manufacturer and country of origin line by line. No prices are shown here; the quote has them. Federal buyers: we check the AbilityOne Procurement List before quoting.",
@@ -857,7 +857,7 @@ def fac_page():
 %s
 
 <section id="list"><div class="wrap qgrid">
-  <div class="qside rv"><span class="kick">Send your dispenser list</span><h2 style="font-size:clamp(28px,3.4vw,40px)">Start with the list you already have</h2><p>Paste your dispenser list, can sizes or last month's order. We aim to quote by the next business day with a firm quote and a proposed standing order.</p>
+  <div class="qside rv"><span class="kick">Send your dispenser list</span><h2 style="font-size:clamp(28px,3.4vw,40px)">Start with the list you already have</h2><p>Paste your dispenser list, can sizes or last month's order. You get a straight answer in one business day with a firm quote and a proposed standing order.</p>
   <div class="direct"><p style="margin:14px 0 4px;font-weight:700">Or email it</p><a data-f="emailLink" href="mailto:sales@signalitic.net">sales@signalitic.net</a></div></div>
   %s
 </div></section>
@@ -945,7 +945,7 @@ def primes_page():
   <div>
     <div class="eyebrow"><i></i> For prime contractors and small businesses holding a bid</div>
     <h1>Need a supplier for the <em>line items?</em></h1>
-    <p class="lede"><strong>Signalitic Inc</strong> quotes commercial supply line items to prime contractors and other small businesses. Send the line items and the solicitation details. A <strong>firm price with a validity date</strong> comes back by the next business day (our target).</p>
+    <p class="lede"><strong>Signalitic Inc</strong> quotes commercial supply line items to prime contractors and other small businesses. Send the line items and the solicitation details. A <strong>firm price with a validity date</strong> comes back within one business day, or you get a plain no.</p>
     <div class="actions"><a class="btn signal" href="#rfq">Send an RFQ &rarr;</a><a class="btn ghost" href="../">Federal contracting officers</a></div>
     <p class="verify">Reseller of commercial products, not a manufacturer. Supplies only: no installation and no services. Every line names the manufacturer, part number and country of origin.</p>
   </div>
@@ -991,7 +991,7 @@ def primes_page():
 </div></section>
 
 <section id="rfq" class="alt"><div class="wrap rfq">
-  <div class="rfq-side"><div class="sec-num">04</div><h2>Request a quote</h2><p>Send the line items with the solicitation number, end customer and ship-to. We aim to quote by the next business day.</p>
+  <div class="rfq-side"><div class="sec-num">04</div><h2>Request a quote</h2><p>Send the line items with the solicitation number, end customer and ship-to. You get a straight answer in one business day.</p>
     <div class="direct"><span>Or email the RFQ directly</span><a data-f="emailLink" href="mailto:sales@signalitic.net">sales@signalitic.net</a></div></div>
   <form class="blank" id="rfqForm" novalidate>
     <div class="f"><label for="q-sol">A. Solicitation / RFQ number</label><input id="q-sol" name="sol"></div>
@@ -1004,7 +1004,7 @@ def primes_page():
     <div class="f"><label for="q-who">H. I am a</label><select id="q-who" name="who"><option value="">Select</option><option>Contracting officer or specialist</option><option>Purchase card holder or program office</option><option selected>Prime contractor or teaming partner</option><option>State or local buyer</option><option>University buyer</option><option>Other</option></select></div>
     <div class="f"><label for="q-fund">I. Funding</label><select id="q-fund" name="fund"><option value="">Select</option><option selected>Purchase order or contract</option><option data-f="cardOnly">Government purchase card</option><option>Not sure yet</option></select></div>
     <div class="send"><small id="rfqMsg" role="status">This opens a ready-to-send message in your email program. Nothing is stored on this site.</small><button class="btn signal" type="submit">Compose RFQ email &rarr;</button></div>
-    <div class="fallback" id="rfqFallback" hidden><p><strong>Email program did not open?</strong> Copy the text below and send it to <a data-f="emailLink" href="mailto:sales@signalitic.net">sales@signalitic.net</a>.</p>
+    <div class="fallback" id="rfqFallback" hidden><p><strong>Prefer to send it yourself?</strong> Copy the text below and send it to <a data-f="emailLink" href="mailto:sales@signalitic.net">sales@signalitic.net</a>.</p>
       <textarea id="rfqText" rows="9" readonly aria-label="RFQ text to copy"></textarea><button class="btn" type="button" id="rfqCopy">Copy RFQ text</button></div>
   </form>
 </div></section>

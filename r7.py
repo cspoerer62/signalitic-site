@@ -25,13 +25,13 @@ SAMPLE_URL = DOM.url("federal", "sample-quote.html")
 ILSOS = "https://apps.ilsos.gov/businessentitysearch/"
 
 RESP = ('<div class="respline"><div class="wrap"><span>CEO Carl Spoerer answers <a href="%s">%s</a> &middot; '
-        'Quote by the next business day for complete requests in by 3 pm Central</span></div></div>') % (TEL, PHONE)
+        'A straight answer in one business day: a written price on each line we can beat, and a plain no on the rest</span></div></div>') % (TEL, PHONE)
 
 
 def how_to_buy(rfq_href="#quote"):
     cards = [
         ("State agency", "Our Illinois Procurement Gateway registration is in state review. Purchase cards accepted now; purchase orders once we are a registered vendor.", "State or local buyer"),
-        ("University or college", "Department purchase cards accepted. W-9 on request. We quote below your bid thresholds by the next business day.", "University buyer"),
+        ("University or college", "Department purchase cards accepted. W-9 on request. We answer in one business day with a price below your bid thresholds or a plain no.", "University buyer"),
         ("Federal", "SAM.gov registration submitted Dec 8, 2026 and pending. No CAGE code yet. Purchase-card micro-purchases once active.", ""),
     ]
     out = []

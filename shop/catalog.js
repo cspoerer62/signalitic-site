@@ -460,7 +460,7 @@
       (it.a ? '<p class="cc-ab">Federal buyers: the AbilityOne Procurement List may cover this item type. We check it before quoting.</p>' : "") +
       '<div class="ip-buy"><label class="sr" for="ip-qty">Quantity</label><input class="cc-qty" id="ip-qty" type="number" min="1" max="99999" value="1" inputmode="numeric">' +
       '<button class="btn blue" type="button" id="ipAdd">Add to quote list</button><button class="btn" type="button" id="ipReq">Request a quote &rarr;</button></div>' +
-      '<p class="ip-note">No price is listed. Every quote is firm, line by line, and names the manufacturer and country of origin. Quote target: next business day.</p>';
+      '<p class="ip-note">No price is listed. Every quote is firm, line by line, and names the manufacturer and country of origin. A straight answer in one business day: a written price on each line we can beat, and a plain no on the rest.</p>';
     if (rel.length) h += '<h3 class="ip-reh">Other items of this type</h3><ul class="ip-rel">' + rel.map(function (r) { return '<li><a href="' + itemHref(r.i) + '">' + esc(r.n) + "</a></li>"; }).join("") + "</ul>";
     return h;
   }

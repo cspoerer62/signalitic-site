@@ -74,7 +74,7 @@ def fam_head(site, home=False):
 
 
 def fam_trust(site):
-    items = [("clock", "Quote target: next business day"), ("card", "Card now; PO once we are your vendor"), ("truck", "FOB destination. Tracking when the carrier issues it."),
+    items = [("clock", "A straight answer in one business day"), ("card", "Card now; PO once we are your vendor"), ("truck", "FOB destination. Tracking when the carrier issues it."),
              ("doc", "Maker and origin named on each quote line")]
     return '<div class="ftrust"><div class="wrap"><ul>%s</ul></div></div>' % "".join("<li>%s%s</li>" % (svg(i), t) for i, t in items)
 
@@ -156,7 +156,7 @@ def chips(it):
 
 def pcard(it, pic, badge=""):
     return ('<article class="pcard"><div class="pic">%s%s</div><div class="tx"><h3>%s</h3><div class="pk">%s</div><div class="chips">%s</div>'
-            '<div class="price">Quote target: next business day</div>'
+            '<div class="price">A straight answer in one business day</div>'
             '<button class="btn sm line" type="button" data-add="%s" data-n="%s" data-p="%s">Add to quote list</button></div></article>'
             % ('<span class="badge">%s</span>' % badge if badge else "", G.draw(pic), E(it["n"]), E(it.get("p", "")), chips(it),
                it["i"], E(it["n"]).replace('"', "&quot;"), E(it.get("p", "")).replace('"', "&quot;")))
@@ -202,7 +202,7 @@ def fam_home_paper(site, payload, guide_objs):
 </div></section>
 
 <section class="fsec mist" id="formats"><div class="wrap">
-  <div class="fhd"><div><span class="kick">Common formats</span><h2>The refills most buildings run on</h2></div><p>Each card shows the size, ply and case pack. Sizes are checked against your dispenser before we quote, and we aim to send the firm price by the next business day.</p></div>
+  <div class="fhd"><div><span class="kick">Common formats</span><h2>The refills most buildings run on</h2></div><p>Each card shows the size, ply and case pack. Sizes are checked against your dispenser before we quote, and we give a straight answer in one business day.</p></div>
   <div class="pcards">%s</div>
   <p style="margin-top:22px"><a class="btn line" href="catalog.html">See all %d item types &rarr;</a></p>
 </div></section>
@@ -272,7 +272,7 @@ def fam_quote(site, who=None, items_ph="One per line: item, size or part number,
     <h2>Send the list. Get a firm price.</h2>
     <p>Items from your quote list fill in below. A dispenser model or a photo of the label is plenty to start.</p>
     <ul class="ticks">
-      <li><span><b>By the next business day</b><span>Received by 3 pm Central, quoted by the end of the next business day.</span></span></li>
+      <li><span><b>One business day</b><span>A straight answer in one business day: a written price on each line we can beat, and a plain no on the rest.</span></span></li>
       <li><span><b>Every line spelled out</b><span>Maker, part number, country of origin, price and valid-through date.</span></span></li>
       <li><span><b>Nothing to pay until you approve</b><span>A purchase order once we are set up as your vendor, or a card invoice for exactly the quoted amount.</span></span></li>
     </ul>
@@ -294,10 +294,10 @@ def fam_quote(site, who=None, items_ph="One per line: item, size or part number,
         <div class="f"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel"><span class="why">Only if a question would hold up the quote.</span></div>
         <label class="tick"><input type="checkbox" name="orEqual" checked> An equal brand is fine (always labeled as an equal on the quote)</label>
       </div></details>
-      <div class="hp" aria-hidden="true"><label for="q-website">Leave this empty</label><input id="q-website" name="website" tabindex="-1" autocomplete="off"></div>
-      <div class="send wide"><button class="btn" type="submit">Prepare my request email &rarr;</button><small id="rfqMsg" role="status">We aim to quote by the next business day. Nothing is charged until you approve a quote.</small></div>
+      <div class="hp" aria-hidden="true"><label for="q-website">Leave this empty</label><input id="q-website" name="sig_hp_x7" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore></div>
+      <div class="send wide"><button class="btn" type="submit">Prepare my request email &rarr;</button><small id="rfqMsg" role="status">You get a straight answer in one business day. Nothing is charged until you approve a quote.</small></div>
       <div class="fallback wide" id="rfqFallback" hidden>
-        <p><strong>Email program did not open?</strong> Copy the text below and send it to <a data-f="emailLink" href="mailto:sales@signalitic.net">sales@signalitic.net</a>.</p>
+        <p><strong>Prefer to send it yourself?</strong> Copy the text below and send it to <a data-f="emailLink" href="mailto:sales@signalitic.net">sales@signalitic.net</a>.</p>
         <textarea id="rfqText" rows="8" readonly aria-label="Request text to copy"></textarea>
         <button class="btn sm line" type="button" id="rfqCopy">Copy RFQ text</button>
       </div>
@@ -306,7 +306,7 @@ def fam_quote(site, who=None, items_ph="One per line: item, size or part number,
       <span class="kick">Received</span><h3>Thank you. Your request is in.</h3>
       <p><span id="rfqHow">Your request reached our inbox.</span> Keep this reference number:</p>
       <div class="ref mono" id="rfqRef">SIG-</div>
-      <p>Received by 3 pm Central, you get a firm quote by the end of the next business day. If we cannot meet your date, we tell you the same day.</p>
+      <p>A straight answer in one business day: a written price on each line we can beat, and a plain no on the rest. If we cannot meet your date, we tell you the same day.</p>
     </div>
   </div>
 </div></section>''' % (items_ph, wopts))
