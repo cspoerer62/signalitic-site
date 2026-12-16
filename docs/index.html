@@ -1662,20 +1662,22 @@ window.SIGNALITIC = {
       if (v("sig_hp_x7")) { toEmail("We could not send this form automatically."); return; }
       if (C.formEndpoint && window.fetch) {
         var data = {}; rows.forEach(function (r) { data[r[0]] = String(r[1]).trim(); }); data._subject = subject; data._replyto = v("email"); data._template = "table"; data._captcha = "false"; if (v("email")) { data.email = v("email"); data._autoresponse = "Thank you. Signalitic Inc received your request (reference " + ref + "). A straight answer in one business day: a written price on each line we can beat, and a plain no on the rest. Questions: call 217-841-3419 or reply to this email."; }
-        sending = true; sendBtn.disabled = true; say("Sending... this can take up to 20 seconds.");
+        sending = true; sendBtn.disabled = true; say("Sending... this can take up to a minute. Please keep this page open.");
         var settled = false;
-        var fail = function (why) { if (settled) return; settled = true; sending = false; sendBtn.disabled = false; toEmail(why); };
-        var ok = function () { if (settled) return; settled = true; sending = false; sendBtn.disabled = false; showDone("Our mail relay confirmed delivery of your request to our inbox."); };
-        var ac = window.AbortController ? new AbortController() : null;
-        var tmo = setTimeout(function () { if (ac) ac.abort(); fail("Our form did not confirm within 20 seconds."); }, 20000);   /* a slow relay must never strand a buyer, and must never be reported as success */
+        var fail = function (why) { if (settled) { if (timedOut) { sending = false; sendBtn.disabled = false; } return; } settled = true; sending = false; sendBtn.disabled = false; toEmail(why); };
+        var timedOut = false;
+        var ok = function () { if (settled && !timedOut) return; var late = timedOut; settled = true; sending = false; sendBtn.disabled = false; if (fb) fb.hidden = true; showDone(late ? "Your request reached our office inbox after all. If you also emailed it, we will treat both as one request." : "Our mail relay confirmed delivery of your request to our inbox."); };
+        var ac = null;   /* never abort: the relay can take over 30 s and an aborted request is lost (12-16 tests) */
+        var soft = setTimeout(function () { if (settled) return; txt.value = "To: " + C.email + "\nSubject: " + subject + "\n\n" + body; fb.hidden = false; say("Still sending. This is taking longer than usual and your request may still arrive. Please keep this page open. To be safe, you can also use Copy request text, Open in Gmail or Open in Outlook below, or call " + PHN + " with reference " + ref + ".", true); }, 20000);
+        var tmo = setTimeout(function () { fail("Our form did not confirm within a minute."); timedOut = true; sendBtn.disabled = true; sending = true; }, 60000);   /* keep the button off until the first send settles, so no duplicate */   /* a slow relay must never strand a buyer, and must never be reported as success */
         fetch(C.formEndpoint, { method: "POST", signal: ac ? ac.signal : undefined, headers: /script\.google\.com/.test(C.formEndpoint) ? { "Content-Type": "text/plain;charset=utf-8" } : { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
           .then(function (r) {
             if (!r.ok) throw new Error(r.status);
             /* only a parsed JSON body that says success counts; anything else is a failure */
             return r.json().then(function (j) { if (!j || j.ok === false || !(j.ok || String(j.success) === "true")) throw new Error((j && (j.error || j.message)) || "relay"); });
           })
-          .then(function () { clearTimeout(tmo); ok(); })
-          .catch(function () { clearTimeout(tmo); fail("Our form could not confirm delivery."); });
+          .then(function () { clearTimeout(tmo); clearTimeout(soft); ok(); })
+          .catch(function () { clearTimeout(tmo); clearTimeout(soft); fail("Our form could not confirm delivery."); });
       } else { toEmail(); }
     });
     if (sendBtn) SigRfq.mount(sendBtn.closest(".send") || sendBtn.parentNode, function () { var m = compose(); return m ? { subject: m.subject, body: m.body } : null; });
