@@ -1177,11 +1177,12 @@ window.SIGNALITIC = {
         form.hidden = false;
         txt.value = "To: " + C.email + "\nSubject: " + subject + "\n\n" + body;
         fb.hidden = false;
-        say((why ? why + " " : "") + "NOT SENT YET. Your request (reference " + ref + ") has not reached us. Press Send in the email program that opens, or use Copy request text, Open in Gmail or Open in Outlook below, or call " + PHN + ".", true);
+        say("We could not confirm that your request reached us. Please send it from your own email: press Send in the email window that opens, or use Copy request text, Open in Gmail or Open in Outlook below. Or call " + PHN + " and give us reference " + ref + ".", true);
+        try { var mEl = fb.closest(".send") || fb; mEl.scrollIntoView({ block: "center" }); } catch (e) {}
         window.location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       };
       /* honeypot: bots fill it, and so can a browser autofill. Never claim success; send nobody a fake receipt. */
-      if (v("website")) { toEmail("We could not send this form automatically."); return; }
+      if (v("sig_hp_x7")) { toEmail("We could not send this form automatically."); return; }
       if (C.formEndpoint && window.fetch) {
         var data = {}; rows.forEach(function (r) { data[r[0]] = String(r[1]).trim(); }); data._subject = subject; data._replyto = v("email"); data._template = "table"; data._captcha = "false"; if (v("email")) { data.email = v("email"); data._autoresponse = "Thank you. Signalitic Inc received your request (reference " + ref + "). A straight answer in one business day: a written price on each line we can beat, and a plain no on the rest. Questions: call 217-841-3419 or reply to this email."; }
         sending = true; sendBtn.disabled = true; say("Sending... this can take up to 20 seconds.");
