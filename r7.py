@@ -32,7 +32,7 @@ def how_to_buy(rfq_href="#quote"):
     cards = [
         ("State agency", "Our Illinois Procurement Gateway registration is in state review. Purchase cards accepted now; purchase orders once we are a registered vendor.", "State or local buyer"),
         ("University or college", "Department purchase cards accepted. W-9 on request. We answer in one business day with a price below your bid thresholds or a plain no.", "University buyer"),
-        ("Federal", "SAM.gov registration submitted Dec 8, 2026 and pending. No CAGE code yet. Purchase-card micro-purchases once active.", ""),
+        ("Federal", "SAM.gov registration active, CAGE 28P83. Purchase-card micro-purchases accepted.", ""),
     ]
     out = []
     for h, p, who in cards:
@@ -62,7 +62,7 @@ def first_time(sample_href=None, cap_href=None):
 
 def vehicles():
     return ('<div class="veh" id="vehicles"><b>Buying vehicles</b><span>No GSA schedule.</span><span>Illinois Procurement Gateway: in review.</span>'
-            '<span>SAM.gov: pending.</span><span>Purchase card and micro-purchase friendly.</span></div>')
+            '<span>SAM.gov: active, CAGE 28P83.</span><span>Purchase card and micro-purchase friendly.</span></div>')
 
 
 def mbar(rfq_href="index.html#quote"):

@@ -10,8 +10,8 @@ window.SIGNALITIC = {
 
   // Fill these in the day SAM.gov issues them. Leave "" until then.
   uei: "X3CHCA59D4G3",
-  cage: "",
-  samActive: false,          // set true when SAM shows "Active"
+  cage: "28P83",
+  samActive: true,           // set true when SAM shows "Active"
   samSubmitted: "December 8, 2026",   // the day the registration was submitted
   updated: "December 10, 2026",        // shown in the footer; change it when facts change
 

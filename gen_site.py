@@ -32,7 +32,7 @@ def tile(name, cls=""):
 
 
 GPC = "Visa and Mastercard purchase cards accepted on a secure invoice"
-FACT = "UEI X3CHCA59D4G3 &middot; SAM.gov pending &middot; CAGE pending &middot; Small business (self-assessed) &middot; Mahomet, IL"
+FACT = "UEI X3CHCA59D4G3 &middot; SAM.gov active &middot; CAGE 28P83 &middot; Small business (self-assessed) &middot; Mahomet, IL"
 PHONE = '<span data-f="phoneBlock" hidden>Call <a data-f="phoneLink" href="#"></a></span>'
 REG = ('<div class="regstrip"><div class="wrap"><span data-f="factStrip">' + FACT + '</span>' + PHONE +
        '<span data-f="cardOnly">' + GPC + '</span></div></div>')
@@ -931,7 +931,7 @@ table.sizes td:first-child { font-weight: 800; font-family: var(--mono); }
 def primes_page():
     body = '''<a class="skip" href="#rfq">Skip to request a quote</a>
 <div class="strip"><div class="wrap">
-  <div><span>Supplier to primes and small businesses</span><span data-f="factStrip">UEI X3CHCA59D4G3 &middot; SAM.gov pending &middot; CAGE pending &middot; Small business (self-assessed) &middot; Mahomet, IL</span><span data-f="phoneBlock" hidden>Call <a data-f="phoneLink" href="#"></a></span></div>
+  <div><span>Supplier to primes and small businesses</span><span data-f="factStrip">UEI X3CHCA59D4G3 &middot; SAM.gov active &middot; CAGE 28P83 &middot; Small business (self-assessed) &middot; Mahomet, IL</span><span data-f="phoneBlock" hidden>Call <a data-f="phoneLink" href="#"></a></span></div>
   <div class="strip2"><span data-f="cardOnly">Visa and Mastercard purchase cards accepted on a secure invoice</span></div>
 </div></div>
 <header class="head" id="head"><div class="wrap">
@@ -981,8 +981,8 @@ def primes_page():
 <section id="terms"><div class="wrap">
   <div class="sec-head"><div class="sec-num">03</div><div><h2>Terms in brief</h2></div></div>
   <dl class="terms">
-    <div><dt>Registration</dt><dd data-f="samTerm"><strong>SAM.gov registration submitted December 8, 2026, activation pending.</strong></dd></div>
-    <div><dt>Business size</dt><dd><strong>Small business</strong> (self-assessed). SAM.gov registration pending.</dd></div>
+    <div><dt>Registration</dt><dd data-f="samTerm"><strong>Active registration in SAM.gov.</strong> UEI X3CHCA59D4G3, CAGE 28P83.</dd></div>
+    <div><dt>Business size</dt><dd><strong>Small business</strong> (self-assessed).</dd></div>
     <div><dt>Role</dt><dd><strong>Supplier.</strong> We quote supply line items. We do not install, assemble or perform services.</dd></div>
     <div><dt>Delivery</dt><dd><strong>FOB destination</strong> within the United States, with a matching packing list. Tracking when the carrier issues it.</dd></div>
     <div><dt>Payment</dt><dd><strong data-f="paymentLong">EFT on your standard payment terms.</strong></dd></div>

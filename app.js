@@ -75,7 +75,7 @@
   });
   set("cardOnly", function (e) { if (!cards) e.parentNode.removeChild(e); });
   set("faqSet", function (e) {
-    e.textContent = "Yes, as a small business. We report small-business size in our SAM.gov registration, which is pending. " + (active
+    e.textContent = "Yes, as a small business. We are a self-assessed small business. " + (active
       ? "The registration is active."
       : "The registration was submitted" + submitted + " and activation is pending, so we answer RFQs now and respond to solicitations that require an active registration as soon as it activates.");
   });
