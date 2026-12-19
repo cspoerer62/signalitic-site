@@ -20,7 +20,7 @@ window.SIGNALITIC = {
   email: "sales@signalitic.net",
   phone: "217-841-3419",     // Carl's business line (on his IPG registration, 12-10)
   // Quote and RFQ forms POST here when set (a form service URL). Empty = the form falls back to a pre-filled email.
-  formEndpoint: "https://formsubmit.co/ajax/carl@signalitic.net",
+  formEndpoint: "https://script.google.com/macros/s/AKfycbxMyR937xSlYDh7ti63Y7cp3ukWPw4lpz4gPTjUz3KyaeqnPoILyRzxt_tdfYyIei9EsA/exec",
 
   acceptsCards: true,        // Stripe live 2026-12-08 (Government Purchase Card)
 

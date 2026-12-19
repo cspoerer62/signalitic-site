@@ -723,7 +723,7 @@ window.SIGNALITIC = {
   email: "sales@signalitic.net",
   phone: "217-841-3419",     // Carl's business line (on his IPG registration, 12-10)
   // Quote and RFQ forms POST here when set (a form service URL). Empty = the form falls back to a pre-filled email.
-  formEndpoint: "https://formsubmit.co/ajax/carl@signalitic.net",
+  formEndpoint: "https://script.google.com/macros/s/AKfycbxMyR937xSlYDh7ti63Y7cp3ukWPw4lpz4gPTjUz3KyaeqnPoILyRzxt_tdfYyIei9EsA/exec",
 
   acceptsCards: true,        // Stripe live 2026-12-08 (Government Purchase Card)
 
@@ -1189,7 +1189,7 @@ window.SIGNALITIC = {
         var settled = false;
         var fail = function (why) { if (settled) { if (timedOut) { sending = false; sendBtn.disabled = false; } return; } settled = true; sending = false; sendBtn.disabled = false; toEmail(why); };
         var timedOut = false;
-        var ok = function () { if (settled && !timedOut) return; var late = timedOut; settled = true; sending = false; sendBtn.disabled = false; if (fb) fb.hidden = true; showDone(late ? "Your request reached our office inbox after all. If you also emailed it, we will treat both as one request." : "Our mail relay confirmed delivery of your request to our inbox."); };
+        var ok = function () { if (settled && !timedOut) return; var late = timedOut; settled = true; sending = false; sendBtn.disabled = false; if (fb) fb.hidden = true; showDone(late ? "Your request reached our office inbox after all. If you also emailed it, we will treat both as one request." : "Thank you. Your request reached our inbox. If you gave an email address, a confirmation copy is on its way to it."); };
         var ac = null;   /* never abort: the relay can take over 30 s and an aborted request is lost (12-16 tests) */
         var soft = setTimeout(function () { if (settled) return; txt.value = "To: " + C.email + "\nSubject: " + subject + "\n\n" + body; fb.hidden = false; say("Still sending. This is taking longer than usual and your request may still arrive. Please keep this page open. To be safe, you can also use Copy request text, Open in Gmail or Open in Outlook below, or call " + PHN + " with reference " + ref + ".", true); }, 20000);
         var tmo = setTimeout(function () { fail("Our form did not confirm within a minute."); timedOut = true; sendBtn.disabled = true; sending = true; }, 60000);   /* keep the button off until the first send settles, so no duplicate */   /* a slow relay must never strand a buyer, and must never be reported as success */

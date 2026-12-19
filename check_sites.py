@@ -216,7 +216,7 @@ def check_site(slug, browser, report):
         page.pump(0.8)
         post = page.js("window.__post") or {}
         if post:   # formEndpoint set: the form POSTs to the relay (fetch is stubbed above, so checks never send a real request)
-            ok("home RFQ form posts to the quote relay with the items and reply-to", "formsubmit.co/ajax/" in post.get("u", "") and "2 cases hardwound towel" in post.get("b", "") and "buyer@example.org" in post.get("b", ""), post.get("u", "")[:80])
+            ok("home RFQ form posts to the quote relay with the items and reply-to", ("formsubmit.co/ajax/" in post.get("u", "") or "script.google.com/macros/" in post.get("u", "")) and "2 cases hardwound towel" in post.get("b", "") and "buyer@example.org" in post.get("b", ""), post.get("u", "")[:80])
         else:
             t = page.js("document.getElementById('rfqText').value") or ""
             ok("home RFQ form composes mail to sales@signalitic.net", t.startswith("To: sales@signalitic.net") and "2 cases hardwound towel" in t, t[:80].replace("\n", " / "))
