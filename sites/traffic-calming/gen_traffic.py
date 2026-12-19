@@ -188,7 +188,7 @@ form.addEventListener("submit",function(ev){ev.preventDefault();if(sending)retur
  if(v("website_hp"))return toMail();
  sending=true;btn.disabled=true;say("Sending. This can take up to a minute. Keep this page open.");
  var done=false,t=setTimeout(function(){if(!done){done=true;sending=false;btn.disabled=false;toMail()}},60000);
- fetch(C.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
+ fetch(C.formEndpoint,{method:"POST",headers:/script\.google\.com/.test(C.formEndpoint)?{"Content-Type":"text/plain;charset=utf-8"}:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
  .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||j.ok===false||!(j.ok||String(j.success)==="true"))throw 0;if(done)return;done=true;clearTimeout(t);$("#qRef").textContent=ref;form.hidden=true;$("#qDone").hidden=false;$("#qDone").focus()})
  .catch(function(){if(done)return;done=true;clearTimeout(t);sending=false;btn.disabled=false;toMail()});
 });
