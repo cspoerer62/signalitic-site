@@ -30,7 +30,7 @@ RESP = ('<div class="respline"><div class="wrap"><span>CEO Carl Spoerer answers 
 
 def how_to_buy(rfq_href="#quote"):
     cards = [
-        ("State agency", "Our Illinois Procurement Gateway registration is in state review. Purchase cards accepted now; purchase orders once we are a registered vendor.", "State or local buyer"),
+        ("State agency", "Our Illinois Procurement Gateway registration is in progress. Purchase cards accepted now; purchase orders once we are a registered vendor.", "State or local buyer"),
         ("University or college", "Department purchase cards accepted. W-9 on request. We answer in one business day with a price below your bid thresholds or a plain no.", "University buyer"),
         ("Federal", "SAM.gov registration active, CAGE 28P83. Purchase-card micro-purchases accepted.", ""),
     ]

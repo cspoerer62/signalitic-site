@@ -306,7 +306,7 @@ def shop_index():
     <div class="card rv" style="--d:.12s">%s<h3>Community colleges</h3><p>Campus operations, classrooms and offices.</p></div>
     <div class="card rv">%s<h3>Counties and cities</h3><p>County and municipal offices, parks and public works.</p></div>
     <div class="card rv" style="--d:.06s">%s<h3>School districts</h3><p>Custodial, classroom and office supplies for the building.</p></div>
-    <div class="card rv" style="--d:.12s">%s<h3>Tax and registration</h3><p>Illinois corporation. Our Illinois Procurement Gateway registration and small business certification are in state review.</p></div>
+    <div class="card rv" style="--d:.12s">%s<h3>Tax and registration</h3><p>Illinois corporation. Our Illinois Procurement Gateway registration is in progress. We hold no certifications.</p></div>
   </div>
 </div></section>
 
