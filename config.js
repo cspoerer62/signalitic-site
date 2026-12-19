@@ -13,7 +13,7 @@ window.SIGNALITIC = {
   cage: "28P83",
   samActive: true,           // set true when SAM shows "Active"
   samSubmitted: "December 8, 2026",   // the day the registration was submitted
-  updated: "December 10, 2026",        // shown in the footer; change it when facts change
+  updated: "December 19, 2026",        // shown in the footer; change it when facts change
 
   owner: "Carl Spoerer",     // optional: owner's name, shows only when filled
   ownerRole: "CEO",          // optional: title shown after the name
