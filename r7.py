@@ -30,7 +30,7 @@ RESP = ('<div class="respline"><div class="wrap"><span>CEO Carl Spoerer answers 
 
 def how_to_buy(rfq_href="#quote"):
     cards = [
-        ("State agency", "Our Illinois Procurement Gateway registration is in progress. Purchase cards accepted now; purchase orders once we are a registered vendor.", "State or local buyer"),
+        ("State agency", "Our Illinois Procurement Gateway registration is active. Purchase cards accepted now; purchase orders under your agency's rules.", "State or local buyer"),
         ("University or college", "Department purchase cards accepted. W-9 on request. We answer in one business day with a price below your bid thresholds or a plain no.", "University buyer"),
         ("Federal", "SAM.gov registration active, CAGE 28P83. Purchase-card micro-purchases accepted.", ""),
     ]
@@ -61,7 +61,7 @@ def first_time(sample_href=None, cap_href=None):
 
 
 def vehicles():
-    return ('<div class="veh" id="vehicles"><b>Buying vehicles</b><span>No GSA schedule.</span><span>Illinois Procurement Gateway: in review.</span>'
+    return ('<div class="veh" id="vehicles"><b>Buying vehicles</b><span>No GSA schedule.</span><span>Illinois Procurement Gateway: active.</span>'
             '<span>SAM.gov: active, CAGE 28P83.</span><span>Purchase card and micro-purchase friendly.</span></div>')
 
 
